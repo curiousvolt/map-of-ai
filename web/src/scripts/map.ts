@@ -6,11 +6,12 @@
    and evenly dotted straight lines (drawn in screen space) link them. */
 import data from '../data/map.json';
 import { iconFor } from '../data/icons';
-import { fillCard, updateCardProgress } from './card';
+import { fillCard } from './card';
 import { initHot } from './hot';
 import { initAnalytics, track } from './analytics';
-import { clearLearned, getLearned, LEARNED_EVENT, pushRecent, toggleLearned } from './chrome/progress';
+import { pushRecent } from './chrome/recent';
 import { topicSharePayload, triggerShare } from './chrome/share';
+import { attachSwipeToClose, closeActiveSheet } from './chrome/sheet';
 initAnalytics();   // no-op unless PUBLIC_ANALYTICS_* env vars are set at build time
 
 type Region = (typeof data.regions)[number] & { x: number; y: number; w: number; h: number; cells: number };
@@ -41,13 +42,6 @@ const regionNeighbors = (t: Topic) => {
     prev: list[(i - 1 + list.length) % list.length],
     next: list[(i + 1) % list.length],
   };
-};
-const regionProgress = (regionId: string) => {
-  const list = regionTopics.get(regionId) ?? [];
-  const learned = getLearned();
-  let done = 0;
-  for (const t of list) if (learned.has(t.id)) done++;
-  return { done, total: list.length };
 };
 
 /* ---------- first-visit hint ---------- */
@@ -703,21 +697,12 @@ stage.addEventListener('dragstart', e => e.preventDefault());
 
 /* ---------- topic card ---------- */
 const card = $('card');
-function syncLearned() {
-  const learned = getLearned();
-  for (const r of its) r.el.classList.toggle('learned', learned.has(r.t.id));
-  if (selected && byId[selected]) {
-    const t = byId[selected];
-    const reg = regById[t.region];
-    const prog = regionProgress(t.region);
-    updateCardProgress(reg.name, learned.has(t.id), prog.done, prog.total);
-  }
-}
-syncLearned();
-window.addEventListener(LEARNED_EVENT, syncLearned);
+const cardScroll = document.getElementById('card-scroll') ?? card;
+const cardHandle = document.getElementById('card-handle');
 
 function openTopic(id: string, flyToTarget = false) {
   const t = byId[id]; if (!t) return;
+  closeActiveSheet(false);
   const switched = selected !== t.id;
   if (switched) { userOff.clear(); autoOff.clear(); endNudge(); }
   selected = t.id;
@@ -725,17 +710,13 @@ function openTopic(id: string, flyToTarget = false) {
   clearTimeout(tIn); clearTimeout(tOut);
   pushRecent(t.id);
   const reg = regById[t.region];
-  const prog = regionProgress(t.region);
   const { prev, next } = regionNeighbors(t);
   card.style.setProperty('--tint', reg.color);
   fillCard(t as any, reg.name, id => byId[id]?.name, iconHtml(t), {
-    learned: getLearned().has(t.id),
-    regionDone: prog.done,
-    regionTotal: prog.total,
     prev: { id: prev.id, name: prev.name },
     next: { id: next.id, name: next.name },
   });   // card layout lives in card.ts (owner: S7a)
-  if (switched) card.scrollTop = 0;
+  if (switched) { card.scrollTop = 0; cardScroll.scrollTop = 0; }
   card.classList.add('open'); card.setAttribute('aria-hidden', 'false');
   track('open_topic', { id: t.id });
   history.replaceState(null, '', `#t=${t.id}`);
@@ -753,6 +734,10 @@ function closeTopic() {
   history.replaceState(null, '', location.pathname);
   drawLinks();
 }
+attachSwipeToClose(card, cardScroll, closeTopic, {
+  handle: cardHandle,
+  enabled: () => matchMedia('(max-width:640px)').matches && card.classList.contains('open'),
+});
 stage.addEventListener('click', e => {
   if (suppressClick) { suppressClick = false; return; }
   dismissHint();
@@ -762,9 +747,6 @@ stage.addEventListener('click', e => {
 });
 $('cx').addEventListener('click', closeTopic);
 $('crel').addEventListener('click', e => { const b = (e.target as HTMLElement).closest('[data-go]') as HTMLElement | null; if (b) openTopic(b.dataset.go!, true); });
-document.getElementById('clearn')?.addEventListener('click', () => {
-  if (selected) toggleLearned(selected);
-});
 const cshareBtn = document.getElementById('cshare');
 cshareBtn?.addEventListener('click', () => {
   if (selected && byId[selected]) {
@@ -822,8 +804,6 @@ const mapApi = {
     drawLinks();
     req();
   },
-  getRegionProgress: (id: string) => regionProgress(id),
-  clearLearned: () => clearLearned(),
   getSelectedTopic: () => (selected && byId[selected])
     ? { id: byId[selected].id, name: byId[selected].name, oneLiner: byId[selected].oneLiner }
     : null,

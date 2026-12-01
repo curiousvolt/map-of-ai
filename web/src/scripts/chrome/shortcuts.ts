@@ -1,6 +1,6 @@
 /* "?" keyboard shortcuts help dialog. Works on every page (imported from Base.astro). */
 
-const SHORTCUTS: Array<[string[], string]> = [
+export const SHORTCUTS: Array<[string[], string]> = [
   [['/'], 'Search'],
   [['↑', '↓', '←', '→'], 'Pan'],
   [['+', '−'], 'Zoom'],
@@ -8,6 +8,26 @@ const SHORTCUTS: Array<[string[], string]> = [
   [['Esc'], 'Close'],
   [['?'], 'This help'],
 ];
+
+export function buildShortcutsList(): HTMLDListElement {
+  const dl = document.createElement('dl');
+  dl.className = 'sc-list';
+  for (const [keys, label] of SHORTCUTS) {
+    const dt = document.createElement('dt');
+    keys.forEach((k, i) => {
+      if (i > 0 && (k === '−' || k === '→') && keys.length === 2) {
+        dt.append(document.createTextNode(' '));
+      }
+      const kbd = document.createElement('kbd');
+      kbd.textContent = k;
+      dt.appendChild(kbd);
+    });
+    const dd = document.createElement('dd');
+    dd.textContent = label;
+    dl.append(dt, dd);
+  }
+  return dl;
+}
 
 let backdrop: HTMLDivElement | null = null;
 let closeBtn: HTMLButtonElement | null = null;
@@ -45,24 +65,7 @@ function ensureDialog() {
   closeBtn.onclick = () => closeShortcuts();
   head.append(h, closeBtn);
 
-  const dl = document.createElement('dl');
-  dl.className = 'sc-list';
-  for (const [keys, label] of SHORTCUTS) {
-    const dt = document.createElement('dt');
-    keys.forEach((k, i) => {
-      if (i > 0 && (k === '−' || k === '→') && keys.length === 2) {
-        dt.append(document.createTextNode(' '));
-      }
-      const kbd = document.createElement('kbd');
-      kbd.textContent = k;
-      dt.appendChild(kbd);
-    });
-    const dd = document.createElement('dd');
-    dd.textContent = label;
-    dl.append(dt, dd);
-  }
-
-  dlg.append(head, dl);
+  dlg.append(head, buildShortcutsList());
   backdrop.appendChild(dlg);
   backdrop.addEventListener('pointerdown', e => {
     if (e.target === backdrop) closeShortcuts();

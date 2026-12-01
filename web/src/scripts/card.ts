@@ -11,9 +11,6 @@ export type CardTopic = {
 };
 
 export type CardMeta = {
-  learned: boolean;
-  regionDone: number;
-  regionTotal: number;
   prev?: { id: string; name: string };
   next?: { id: string; name: string };
 };
@@ -43,15 +40,6 @@ const STYLE = `
 
 let conn: { h: HTMLElement | null; box: HTMLElement } | null = null;
 
-export function updateCardProgress(regionName: string, learned: boolean, regionDone: number, regionTotal: number) {
-  $('creg').textContent = `${regionName} · ${regionDone} of ${regionTotal} learned`;
-  const btn = document.getElementById('clearn');
-  if (btn) {
-    btn.setAttribute('aria-pressed', String(learned));
-    btn.textContent = learned ? '✓ Learned' : '✓ Mark as learned';
-  }
-}
-
 export function fillCard(
   t: CardTopic,
   regionName: string,
@@ -63,8 +51,7 @@ export function fillCard(
     const s = document.createElement('style'); s.id = 'card-style'; s.textContent = STYLE; document.head.appendChild(s);
   }
   $('cic').innerHTML = iconHtml;
-  if (meta) updateCardProgress(regionName, meta.learned, meta.regionDone, meta.regionTotal);
-  else $('creg').textContent = regionName;
+  $('creg').textContent = regionName;
   $('ct').textContent = t.name;
   $('cone').textContent = t.oneLiner;
 

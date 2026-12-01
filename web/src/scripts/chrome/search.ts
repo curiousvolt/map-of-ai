@@ -1,6 +1,6 @@
 /* Site-wide topic search (top bar). Same on every page. */
 import map from '../../data/map.json';
-import { getRecent } from './progress';
+import { getRecent } from './recent';
 
 interface Topic { id: string; name: string; region: string; subTerms?: string[] }
 const regionName = new Map<string, string>((map.regions as { id: string; name: string }[]).map(r => [r.id, r.name]));

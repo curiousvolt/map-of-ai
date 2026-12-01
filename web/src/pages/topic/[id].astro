@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import data from '../../data/map.json';
 import { iconFor } from '../../data/icons';
 import { domainOf } from '../../scripts/card';
+import { PORTFOLIO_URL } from '../../scripts/chrome/share';
 
 export function getStaticPaths() {
   return data.topics.map(t => ({ params: { id: t.id } }));
@@ -30,16 +31,13 @@ const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//
       data-topic-id={t.id}
       data-topic-name={t.name}
       data-topic-one={t.oneLiner}
-      data-region-name={reg.name}
-      data-region-ids={JSON.stringify(regionTopics.map(x => x.id))}
     >
       <div class="ic" set:html={t.iconFile ? `<img src="${t.iconFile}" alt="">` : iconFor(t.icon)} />
-      <div class="reg" id="treg">{reg.name}</div>
+      <div class="reg">{reg.name}</div>
       <h1>{t.name}</h1>
       <p class="one">{t.oneLiner}</p>
       <div class="act-row">
-        <button type="button" class="act-btn" id="tlearn" aria-pressed="false">✓ Mark as learned</button>
-        <button type="button" class="act-btn" id="tshare" aria-haspopup="menu" aria-expanded="false">
+        <button type="button" class="act-btn" id="tshare" aria-haspopup="dialog" aria-expanded="false">
           <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="2.2"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="14.5" cy="15.5" r="2.2"/><path d="M7.5 8.9l5-3.3M7.5 11.1l5 3.3"/></svg>
           Share
         </button>
@@ -72,10 +70,13 @@ const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//
         </a>
       </nav>
     </article>
+    <footer class="t-credit">
+      Made by <a href={PORTFOLIO_URL} target="_blank" rel="noopener">Curious World <span aria-hidden="true">→</span></a>
+    </footer>
   </main>
 </Base>
 <script>
-  import { getLearned, LEARNED_EVENT, pushRecent, toggleLearned } from '../../scripts/chrome/progress';
+  import { pushRecent } from '../../scripts/chrome/recent';
   import { topicSharePayload, triggerShare } from '../../scripts/chrome/share';
 
   const page = document.getElementById('topic-page');
@@ -83,30 +84,8 @@ const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//
     const id = page.dataset.topicId ?? '';
     const name = page.dataset.topicName ?? document.title;
     const oneLiner = page.dataset.topicOne ?? '';
-    const regionName = page.dataset.regionName ?? '';
-    let regionIds: string[] = [];
-    try { regionIds = JSON.parse(page.dataset.regionIds ?? '[]'); } catch { regionIds = []; }
 
     if (id) pushRecent(id);
-
-    const learnBtn = document.getElementById('tlearn');
-    const regEl = document.getElementById('treg');
-    const sync = () => {
-      const learned = getLearned();
-      const on = learned.has(id);
-      if (learnBtn) {
-        learnBtn.setAttribute('aria-pressed', String(on));
-        learnBtn.textContent = on ? '✓ Learned' : '✓ Mark as learned';
-      }
-      if (regEl && regionIds.length) {
-        let done = 0;
-        for (const rid of regionIds) if (learned.has(rid)) done++;
-        regEl.textContent = `${regionName} · ${done} of ${regionIds.length} learned`;
-      }
-    };
-    sync();
-    window.addEventListener(LEARNED_EVENT, sync);
-    learnBtn?.addEventListener('click', () => { if (id) toggleLearned(id); });
 
     const shareBtn = document.getElementById('tshare');
     shareBtn?.addEventListener('click', () => {
@@ -115,8 +94,11 @@ const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//
   }
 </script>
 <style>
-  .wrap{max-width:720px;margin:0 auto;padding:110px 16px 60px}
+  .wrap{max-width:720px;margin:0 auto;padding:110px 16px 48px}
   .page{border-radius:var(--r-panel);padding:32px;background-image:linear-gradient(color-mix(in srgb,var(--tint) 50%,transparent),transparent 220px)}
+  .t-credit{margin-top:20px;text-align:center;font:600 13px var(--ui);color:var(--ink);opacity:.72}
+  .t-credit a{text-decoration:none;padding:4px 10px;border-radius:999px;transition:background .18s}
+  .t-credit a:hover,.t-credit a:focus-visible{background:rgba(255,255,255,.7);opacity:1}
   .ic :global(svg){width:110px;height:110px}
   .ic :global(img){width:176px;height:132px;object-fit:contain}
   .reg{font:600 12px var(--ui);opacity:.6;letter-spacing:.4px;text-transform:uppercase}

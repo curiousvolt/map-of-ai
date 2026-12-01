@@ -9,26 +9,29 @@ import Base from '../layouts/Base.astro';
     <svg id="titlelayer" aria-hidden="true"><g id="gtitles"></g></svg>
   </main>
   <div class="hint glass" id="hint" role="status" hidden>
-    <span>Drag to explore · Tap a topic · ⚙ to customise · ? for shortcuts</span>
+    <span class="hint-desk">Drag to explore · Tap a topic · ⚙ to customise · ? for shortcuts</span>
+    <span class="hint-mob">Drag to explore · Pinch to zoom · Tap a topic · ☰ for more</span>
     <button type="button" class="hint-x" id="hint-x" aria-label="Dismiss hint">✕</button>
   </div>
   <nav class="bottom glass" id="bottom" aria-label="Regions and zoom"></nav>
   <aside class="card glass" id="card" aria-hidden="true" aria-live="polite">
+    <button type="button" class="sheet-handle card-handle" id="card-handle" aria-label="Close topic"><span aria-hidden="true"></span></button>
     <button class="x" id="cx" aria-label="Close">✕</button>
-    <div class="ic" id="cic"></div>
-    <div class="reg" id="creg"></div>
-    <h2 id="ct"></h2>
-    <p class="one" id="cone"></p>
-    <div class="act-row">
-      <button type="button" class="act-btn" id="clearn" aria-pressed="false">✓ Mark as learned</button>
-      <button type="button" class="act-btn" id="cshare" aria-haspopup="menu" aria-expanded="false">
-        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="2.2"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="14.5" cy="15.5" r="2.2"/><path d="M7.5 8.9l5-3.3M7.5 11.1l5 3.3"/></svg>
-        Share
-      </button>
+    <div class="card-scroll" id="card-scroll">
+      <div class="ic" id="cic"></div>
+      <div class="reg" id="creg"></div>
+      <h2 id="ct"></h2>
+      <p class="one" id="cone"></p>
+      <div class="act-row">
+        <button type="button" class="act-btn" id="cshare" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="2.2"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="14.5" cy="15.5" r="2.2"/><path d="M7.5 8.9l5-3.3M7.5 11.1l5 3.3"/></svg>
+          Share
+        </button>
+      </div>
+      <div id="cbody"></div>
+      <h3>Connected to</h3><div id="crel"></div>
+      <p><a class="btn" id="cmore" href="/">Open full page</a></p>
     </div>
-    <div id="cbody"></div>
-    <h3>Connected to</h3><div id="crel"></div>
-    <p><a class="btn" id="cmore" href="/">Open full page</a></p>
     <nav class="pager" aria-label="Topics in this region">
       <button type="button" class="pager-btn" id="cprev">‹ Previous</button>
       <button type="button" class="pager-btn pager-next" id="cnext">Next ›</button>
@@ -68,7 +71,6 @@ import Base from '../layouts/Base.astro';
   .it.focus .lift svg{transform:scale(1.08);transform-origin:50% 100%}
   .it.focus .sh,.it.linked .sh{transform:scale(1.2);opacity:1;background:#1d1d1b40}
   .it.focus .lbl{background:var(--yellow)}
-  .it.learned .lift::after{content:"✓";position:absolute;top:20px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);font:700 11px/15px var(--ui);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.2);pointer-events:none;z-index:2}
   .it.dim .sz{opacity:0;transform:scale(.6);pointer-events:none}.it.dim .sh{opacity:0}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   .it:nth-child(3n+1) .fl{animation-delay:-1.3s}.it:nth-child(3n+2) .fl{animation-delay:-2.6s}
@@ -79,6 +81,7 @@ import Base from '../layouts/Base.astro';
   .lbl{transition:opacity .25s}
   .hint{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 15px;border-radius:22px;font:500 12.5px/1.35 var(--ui);color:var(--ink);width:max-content;max-width:calc(100vw - 24px);z-index:19}
   .hint[hidden]{display:none}
+  .hint-mob{display:none}
   .hint-x{flex:none;width:24px;height:24px;border:0;border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;font-size:12px;display:grid;place-items:center;padding:0}
   .hint-x:hover{background:#fff}
   .bottom{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);border-radius:999px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:5px;gap:2px;width:max-content;max-width:calc(100% - 32px);z-index:20}
@@ -88,17 +91,18 @@ import Base from '../layouts/Base.astro';
   .bottom button[aria-expanded="true"]{background:var(--yellow)}
   .bottom .zb{width:36px;justify-content:center;font-size:19px;padding:0}
   .bottom .help-btn{font-size:15px;font-weight:700}
+  .bottom .more-btn{display:none}
   .bottom .note{font-weight:500;opacity:.7;cursor:default}
   .bottom .sep{width:1px;height:22px;background:rgba(0,0,0,.12);margin:0 4px}
   .bottom .rg-btn .car{font-size:10px;opacity:.7}
   .bottom .hot-toggle{height:36px}
   .rg-wrap,.st-wrap{position:relative;display:flex}
-  .rg-menu,.st-menu{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:max-content;min-width:230px;max-width:min(320px,calc(100vw - 32px));max-height:min(60vh,440px);overflow:auto;padding:6px;border-radius:24px;background:rgba(255,255,255,.82);animation:rgpop .2s var(--ease)}
+  .rg-menu,.st-menu{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:max-content;min-width:230px;max-width:min(320px,calc(100vw - 32px));max-height:min(60vh,440px);overflow:auto;padding:8px;border-radius:24px;background:rgba(255,255,255,.82);animation:rgpop .2s var(--ease)}
   .rg-menu[hidden],.st-menu[hidden]{display:none}
-  .rg-menu .rg-item,.st-menu .st-item{border:0;background:none;font:600 13.5px var(--ui);border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--ink);width:100%;height:auto;padding:9px 14px;text-align:left;white-space:normal;transition:background .2s}
-  .rg-menu .rg-item:hover,.rg-menu .rg-item:focus-visible,.st-menu .st-item:hover,.st-menu .st-item:focus-visible{background:var(--yellow)}
+  .rg-menu .rg-item,.st-menu .st-item,.sheet .rg-item,.sheet .st-item{border:0;background:none;font:600 13.5px var(--ui);border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--ink);width:100%;height:auto;padding:9px 14px;text-align:left;white-space:normal;transition:background .2s}
+  .sheet .rg-item,.sheet .st-item{min-height:44px;padding:10px 14px;border-radius:16px;font-size:14.5px}
+  .rg-menu .rg-item:hover,.rg-menu .rg-item:focus-visible,.st-menu .st-item:hover,.st-menu .st-item:focus-visible,.sheet .rg-item:hover,.sheet .rg-item:focus-visible,.sheet .st-item:hover,.sheet .st-item:focus-visible{background:var(--yellow)}
   .rg-item .dot{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
-  .rg-item .rg-prog{margin-left:auto;font-size:12px;opacity:.62;font-variant-numeric:tabular-nums;flex:none}
   .st-menu{min-width:265px}
   .st-item{justify-content:space-between;gap:12px}
   .st-sw{flex:none;width:32px;height:18px;border-radius:999px;background:rgba(29,29,27,.18);position:relative;transition:background .2s}
@@ -106,24 +110,39 @@ import Base from '../layouts/Base.astro';
   .st-item[aria-checked="true"] .st-sw{background:var(--ink)}
   .st-item[aria-checked="true"] .st-sw::after{transform:translateX(14px)}
   .st-reset{margin-top:4px;border-top:1px solid rgba(29,29,27,.08);border-radius:14px;justify-content:center;color:#9b2c2c}
-  .st-danger{border-radius:14px;justify-content:center;color:#9b2c2c}
   @keyframes rgpop{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes rgpop-r{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (max-width:900px) and (min-width:641px){
+    .bottom{flex-wrap:nowrap;padding:4px}
+    .bottom .note,.bottom .sep-note{display:none}
+    .bottom button{padding:0 10px}
+    .bottom .zb{padding:0}
+    .st-menu{left:auto;right:0;transform:none;animation-name:rgpop-r}
+  }
   @media (max-width:640px){
-    .hint{bottom:62px;font-size:12px;padding:6px 8px 6px 12px}
-    .bottom{bottom:12px;padding:4px;gap:2px;flex-wrap:nowrap;max-width:calc(100% - 24px);border:1px solid rgba(29,29,27,.08);box-shadow:0 4px 16px rgba(20,40,60,.12)}
-    .bottom .note,.bottom .sep{display:none}
-    .bottom button{height:34px;padding:0 10px;font-size:12.5px}
-    .bottom .zb{width:34px;font-size:18px;padding:0}
-    .bottom .help-btn{font-size:14px}
-    .bottom .hot-toggle{width:34px;height:34px;padding:0;justify-content:center}
+    .hint-desk{display:none}
+    .hint-mob{display:inline}
+    .hint{bottom:calc(70px + env(safe-area-inset-bottom,0px));font-size:12px;padding:6px 8px 6px 12px}
+    .bottom{bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:4px;gap:2px;flex-wrap:nowrap;max-width:calc(100% - 24px);border:1px solid rgba(29,29,27,.08);box-shadow:0 4px 16px rgba(20,40,60,.12)}
+    .bottom .note,.bottom .sep,.bottom .zb-zoom,.bottom .st-wrap,.bottom .help-btn,.rg-menu,.st-menu{display:none}
+    .bottom button{height:36px;padding:0 11px;font-size:13px}
+    .bottom .zb{width:36px;font-size:18px;padding:0}
+    .bottom .rg-wrap{order:1}
+    .bottom .zb-fit{order:2}
+    .bottom .hot-toggle{width:36px;height:36px;padding:0;justify-content:center;order:3}
     .bottom .hot-toggle .hot-lbl{display:none}
-    .rg-menu,.st-menu{position:fixed;left:12px;right:12px;bottom:62px;width:auto;min-width:0;max-width:none;max-height:55vh;transform:none;animation:none;z-index:25;border-color:rgba(29,29,27,.08);box-shadow:0 8px 24px rgba(20,40,60,.14)}
+    .bottom .more-btn{display:flex;order:4;gap:5px;font-size:13px}
+  }
+  @media (max-width:340px){
+    .bottom .more-btn{width:36px;padding:0;justify-content:center}
+    .bottom .more-lbl{display:none}
   }
   @media (prefers-reduced-motion:reduce){.rg-menu,.st-menu{animation:none}.bottom button,.st-sw,.st-sw::after{transition:none}}
   .card{position:fixed;top:88px;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));border-radius:var(--r-panel);padding:24px;overflow:auto;z-index:21;
     background-image:linear-gradient(color-mix(in srgb,var(--tint,#fff) 45%,transparent),transparent 160px);
     transform:translate3d(calc(100% + 24px),0,0);visibility:hidden;pointer-events:none;transition:transform .4s var(--ease),visibility 0s linear .4s}
   .card.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .4s var(--ease),visibility 0s}
+  .card-handle{display:none}
   .card .ic svg{width:88px;height:88px}
   .card .ic img{width:136px;height:102px;object-fit:contain}
   .card .reg{font:600 12px var(--ui);opacity:.6;letter-spacing:.4px;text-transform:uppercase}
@@ -134,7 +153,14 @@ import Base from '../layouts/Base.astro';
   .card button.chip{border:0;cursor:pointer;font:600 12px var(--ui)}
   .card .btn{margin-top:18px}
   .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.7);cursor:pointer;font-size:15px}
-  @media (max-width:640px){.card{top:auto;height:58%;width:auto;left:12px;right:12px;bottom:12px;padding:18px;box-shadow:0 8px 24px rgba(20,40,60,.14);transform:translate3d(0,calc(100% + 24px),0)}}
+  @media (max-width:640px){
+    .card{top:auto;left:0;right:0;bottom:0;width:auto;height:auto;max-height:76vh;max-height:76dvh;padding:0;border-radius:24px 24px 0 0;border-bottom:0;background-color:rgba(255,255,255,.94);box-shadow:0 -8px 32px rgba(20,40,60,.18);display:flex;flex-direction:column;overflow:hidden;transform:translate3d(0,100%,0);touch-action:pan-y}
+    .card.dragging{transition:none}
+    .card-handle{display:grid}
+    .card .x{top:10px;right:12px;z-index:2}
+    .card-scroll{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 18px}
+    .card .pager{flex:none;margin:0;padding:10px 20px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);border-top:1px solid rgba(29,29,27,.1)}
+  }
   @media (pointer:coarse),(hover:none){.rg-menu,.st-menu{background-color:rgba(255,255,255,.96)}.fl{animation:none}}
   html.coarse-ui .rg-menu,html.coarse-ui .st-menu{background-color:rgba(255,255,255,.96)}
   html.coarse-ui .fl{animation:none}
