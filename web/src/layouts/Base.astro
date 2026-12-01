@@ -4,8 +4,9 @@ import TopBar from '../components/TopBar.astro';
 interface Props { title: string; description: string; active?: 'map' | 'timeline' | 'topics' | null; bodyClass?: string; search?: boolean; ogImage?: string }
 const { title, description, active = null, bodyClass = '', search = false, ogImage = '/og/home.png' } = Astro.props;
 // Absolute URLs need `site` in astro.config.mjs (placeholder https://mapof.ai until the real domain is chosen).
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogUrl = new URL(ogImage, Astro.site).href;
+const siteBase = Astro.site ?? Astro.url.origin;   // falls back to the current origin when `site` isn't set
+const canonical = new URL(Astro.url.pathname, siteBase);
+const ogUrl = new URL(ogImage, siteBase).href;
 ---
 <!doctype html>
 <html lang="en">

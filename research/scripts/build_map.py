@@ -121,6 +121,12 @@ if CD.exists():
         for tid, fields in json.loads(f.read_text(encoding='utf-8')).items():
             if tid in known_ids: content[tid] = fields
             else: print(f'  ! {f.name}: unknown topic id {tid!r} skipped')
+# reviewer corrections (Claude review of Gemini-written cards) override field by field
+RD = ROOT / 'research' / 'qa' / 'content-review'
+if RD.exists():
+    for f in sorted(RD.glob('*.json')):
+        for tid, fields in json.loads(f.read_text(encoding='utf-8')).items():
+            if tid in content: content[tid] = {**content[tid], **fields}
 
 out_regions, out_topics = [], []
 for rid in ORDER:
@@ -145,6 +151,8 @@ for rid in ORDER:
             'startups': list(dict.fromkeys(startups_for.get(t['id'], [])))[:6],
             'tools': list(dict.fromkeys(tools_for.get(t['id'], [])))[:6],
         })
+        if (ROOT / 'web' / 'public' / 'icons' / f"{t['id']}.svg").exists():
+            out_topics[-1]['iconFile'] = f"/icons/{t['id']}.svg"   # final Figma artwork replaces the placeholder
         c = content.get(t['id'], {})
         for k in ('whatItIs', 'inRealLife', 'howItWorks', 'whyItMatters'):
             if c.get(k): out_topics[-1][k] = c[k]

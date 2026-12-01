@@ -43,3 +43,12 @@ Every topic in your region must appear, with all five fields. The JSON must be v
 
 ## Important: tools
 Do **not** run any shell or terminal commands (no python, no scripts). Use only your file-writing and web search/browse tools. The orchestrator validates your file afterwards.
+
+## Lessons from review (apply to every card)
+1. Cite the exact page that holds the claim, not a landing page or a loosely related page. Drop a source if nothing in the card depends on it.
+2. Say what a statistic measures (which platform, how many tasks, internal eval or public benchmark) and date market figures.
+3. Never produce precise ranges or timings that no source gives; use the sourced number or a rounded version.
+4. Explain small jargon words on first use (tokens, weights, SDK, benchmark…), not just the main concept.
+5. Use the final URL, not one that redirects or is out of date.
+6. Name example products only where the product's own docs show the behaviour.
+7. Use few em dashes (at most one per card); prefer full stops and commas.
