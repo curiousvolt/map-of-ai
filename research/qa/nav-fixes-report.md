@@ -29,3 +29,28 @@
 
 ## Left Undone / Not Verified
 - **Build & runtime verification:** Per brief instructions, no shell commands were run (`build_map.py` was not executed to regenerate `web/src/data/map.json`, and TypeScript/Astro build and browser checks were not run).
+
+
+---
+
+## Part 2
+
+### 1. Automatic Screen-Space Focus Spread (`web/src/pages/index.astro`, `web/src/scripts/map.ts`)
+- **`web/src/pages/index.astro` (lines 35–36, 99):** Added `translate: 0px 0px; transition: translate .4s var(--ease)` on `.it` (separate from `transform` so pan/zoom stays immediate), `.it.nudging { transition: none }` for 1:1 dragging, and included `.it` in `@media (prefers-reduced-motion: reduce)`.
+- **`web/src/scripts/map.ts` (`spreadFocus`, `applyOffsets`, `draw`, `drawLinks`, `drawLines`):**
+  - When a topic is focused (`selected ?? hot`), `spreadFocus()` computes screen-space bounding boxes for only the focus set (the focused icon + its linked icons), including `.sz`, `.lbl`, and `.cl` (for `.linked` items) scaled by `zoomFactor()` with `6px` padding.
+  - Runs up to 8 pairwise separation passes along the minimum-penetration axis, clamping each automatic offset (`autoOff`) to `60px`.
+  - Applies combined offsets (`autoOff + userOff`) via `e.style.translate` and updates `drawLines()` to use `pos(t)` so dotted lines follow displaced positions.
+  - Recomputes at most once per frame inside `draw()` during pan/zoom, and resets `autoOff` when focus clears so icons animate smoothly back to `0px 0px`.
+
+### 2. Manual Nudge of Focused Icons (`web/src/scripts/map.ts`)
+- **Pointer handling (`pointerdown`, `pointermove`, `pointerup`, `pointercancel`, `blur`):**
+  - When `selected` is set and a pointer starts on a visible focused icon (`.it.focus` or `.it.linked`):
+    - **Mouse:** Transitions into icon-nudge mode (`activateNudge`) once movement reaches the `8px` threshold; movements `< 8px` still trigger `click` to select.
+    - **Touch:** Starts a `350ms` long-press timer (`LONG_PRESS_MS`). Lifting before `350ms` with `< 8px` movement still selects; moving `>= 8px` before `350ms` cancels the timer and pans the map normally with inertia; holding for `350ms` activates icon-nudge mode (`dragged = true`, `.nudging` class) so subsequent drags move only that icon's `userOff` (clamped to `120px`) without panning or triggering inertia on release.
+    - **Pinch zoom (`pts.size === 2`):** Immediately cancels any pending long-press timer or active nudge so two-finger pinch zoom works uninterrupted.
+  - **Lifecycle:** `userOff` is reset when `selected` changes or clears (`openTopic` / `closeTopic`), and is never persisted.
+
+### 3. Logical Verification (No Shell Commands Run)
+- **375px mobile scenario:** Selecting a topic whose connected topic sits adjacent triggers `spreadFocus()` over both icons' label + caption boxes, separating them along the minimum-penetration axis (up to `60px` each) so both `.lbl` labels and `.cl` captions remain readable. Long-pressing (`350ms`) and dragging one focused icon updates only that icon's `userOff` (pinned in `spreadFocus()`), while `drawLines()` tracks its displaced coordinates.
+- **Not run:** Per brief instructions, no shell commands, builds, or live browser tests were executed.

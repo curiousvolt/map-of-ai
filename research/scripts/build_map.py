@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / 'research' / 'data'
 OUT = ROOT / 'web' / 'src' / 'data' / 'map.json'
 PAPERS_PER_CELL = 8000
-TOPICS_PER_CELL = 3
+TOPICS_PER_CELL = 2   # at most 2 topics per cell so small regions stay airy
 
 atlas = json.loads((D / 'topics.draft.json').read_text(encoding='utf-8'))
 counts = json.loads((D / 'region_counts.json').read_text(encoding='utf-8'))['counts']

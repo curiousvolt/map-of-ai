@@ -64,6 +64,85 @@ const its: [HTMLElement, Topic][] = T.map(t => {
   e.innerHTML = `<div class="sh"></div><button class="sz" aria-label="${esc(t.name)}: ${esc(t.oneLiner)}"><div class="fl"><div class="lift"><span class="lbl">${esc(t.name)}</span>${iconHtml(t)}<span class="cl"></span></div></div></button>`;
   icons.appendChild(e); return [e, t];
 });
+const elById = new Map(its.map(([e, t]) => [t.id, e]));
+
+/* ---------- focus collision spread + manual nudge offsets ---------- */
+const MAX_AUTO = 60, MAX_NUDGE = 120, LONG_PRESS_MS = 350, COLLISION_PAD = 6;
+const autoOff = new Map<string, [number, number]>();
+const userOff = new Map<string, [number, number]>();
+const getOff = (id: string): [number, number] => {
+  const u = userOff.get(id), a = autoOff.get(id);
+  return [(u?.[0] ?? 0) + (a?.[0] ?? 0), (u?.[1] ?? 0) + (a?.[1] ?? 0)];
+};
+const pos = (t: Topic): [number, number] => {
+  const [x, y] = P(t.a, t.b), [dx, dy] = getOff(t.id);
+  return [x + dx, y + dy];
+};
+function spreadFocus() {
+  autoOff.clear();
+  const id = selected ?? hot, t = id ? byId[id] : null;
+  if (!t) return;
+  const seen = new Set<string>([t.id]);
+  const focusIds = [t.id];
+  for (const c of t.connections) {
+    if (byId[c.to] && !seen.has(c.to)) { seen.add(c.to); focusIds.push(c.to); }
+  }
+  if (focusIds.length < 2) return;
+  const z = zoomFactor();
+  const items = focusIds.map(fid => {
+    const u = byId[fid], el = elById.get(fid)!, [bx, by] = P(u.a, u.b), uo = userOff.get(fid);
+    const lbl = el.querySelector('.lbl') as HTMLElement, cl = el.querySelector('.cl') as HTMLElement;
+    const lblW = lbl.offsetWidth || 80;
+    const hasCl = fid !== id && !!cl.textContent;
+    const clW = hasCl ? (cl.offsetWidth || 70) : 0, clH = hasCl ? (cl.offsetHeight || 20) : 0;
+    const l = Math.min(-46, lblW > 92 ? -46 : -lblW / 2, -clW / 2) * z;
+    const r = Math.max(46, lblW > 92 ? -46 + lblW : lblW / 2, clW / 2) * z;
+    return {
+      id: fid, bx: bx + (uo?.[0] ?? 0), by: by + (uo?.[1] ?? 0),
+      l, r, top: -78 * z, bot: (clH > 0 ? 12 + clH : 4) * z,
+      ax: 0, ay: 0, pinned: userOff.has(fid),
+    };
+  });
+  const clampAuto = (it: { ax: number; ay: number }) => {
+    const len = Math.hypot(it.ax, it.ay);
+    if (len > MAX_AUTO) { it.ax *= MAX_AUTO / len; it.ay *= MAX_AUTO / len; }
+  };
+  for (let iter = 0; iter < 8; iter++) {
+    let moved = false;
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const A = items[i], B = items[j];
+        if (A.pinned && B.pinned) continue;
+        const ax0 = A.bx + A.ax, ay0 = A.by + A.ay, bx0 = B.bx + B.ax, by0 = B.by + B.ay;
+        const ovX = Math.min(ax0 + A.r, bx0 + B.r) - Math.max(ax0 + A.l, bx0 + B.l) + COLLISION_PAD;
+        const ovY = Math.min(ay0 + A.bot, by0 + B.bot) - Math.max(ay0 + A.top, by0 + B.top) + COLLISION_PAD;
+        if (ovX > 0 && ovY > 0) {
+          moved = true;
+          const acx = ax0 + (A.l + A.r) / 2, acy = ay0 + (A.top + A.bot) / 2;
+          const bcx = bx0 + (B.l + B.r) / 2, bcy = by0 + (B.top + B.bot) / 2;
+          const wA = A.pinned ? 0 : B.pinned ? 1 : 0.5, wB = B.pinned ? 0 : A.pinned ? 1 : 0.5;
+          if (ovX < ovY) {
+            const dir = acx === bcx ? (i % 2 ? 1 : -1) : (acx < bcx ? -1 : 1), push = ovX * 0.52;
+            A.ax += dir * push * wA * 2; B.ax -= dir * push * wB * 2;
+          } else {
+            const dir = acy === bcy ? (i % 2 ? 1 : -1) : (acy < bcy ? -1 : 1), push = ovY * 0.52;
+            A.ay += dir * push * wA * 2; B.ay -= dir * push * wB * 2;
+          }
+          if (!A.pinned) clampAuto(A);
+          if (!B.pinned) clampAuto(B);
+        }
+      }
+    }
+    if (!moved) break;
+  }
+  for (const it of items) { if (it.ax || it.ay) autoOff.set(it.id, [it.ax, it.ay]); }
+}
+function applyOffsets() {
+  for (const [e, t] of its) {
+    const [dx, dy] = getOff(t.id);
+    e.style.translate = dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : '0px 0px';
+  }
+}
 
 /* ---------- render loop ---------- */
 let raf = 0;
@@ -76,7 +155,14 @@ const draw = () => {
   const mob = innerWidth <= 640;
   stage.style.setProperty('--tw', Math.max(mob ? 0.9 : 1, Math.min(mob ? 1.35 : 2.4, (mob ? 1.35 : 2.4) * s / REF)).toFixed(2) + 'px');
   stage.classList.toggle('far', z < 0.8);   // zoomed out: icons only; names appear as you zoom in
-  for (const [e, t] of its) { const [x, y] = P(t.a, t.b); e.style.transform = `translate3d(${x}px,${y}px,0) scale(${z})`; e.style.zIndex = String(Math.round(y)); }
+  if (selected ?? hot) spreadFocus();
+  else autoOff.clear();
+  for (const [e, t] of its) {
+    const [x, y] = P(t.a, t.b), [dx, dy] = getOff(t.id);
+    e.style.transform = `translate3d(${x}px,${y}px,0) scale(${z})`;
+    e.style.translate = dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : '0px 0px';
+    e.style.zIndex = String(Math.round(y + dy));
+  }
   if (selected ?? hot) drawLines();
 };
 const frame = (now: number) => {
@@ -114,15 +200,18 @@ function drawLinks() {
     e.classList.toggle('focus', on); e.classList.toggle('linked', !!lk); e.classList.toggle('dim', !!id && !on && !lk);
     (e.querySelector('.cl') as HTMLElement).textContent = lk ? lk.relation : '';
   }
+  if (id) spreadFocus();
+  else autoOff.clear();
+  applyOffsets();
   drawLines();
 }
 function drawLines() {
   const id = selected ?? hot, t = id ? byId[id] : null;
   if (!t) { linkSvg.innerHTML = ''; return; }
   const z = zoomFactor(), trim = 26 * Math.max(0.7, z), dot = Math.max(3, 4 * z), step = Math.max(9, 13 * z);
-  const [x0, y0] = P(t.a, t.b);
+  const [x0, y0] = pos(t);
   linkSvg.innerHTML = t.connections.filter(c => byId[c.to]).map(c => {
-    const u = byId[c.to], [x9, y9] = P(u.a, u.b), dx = x9 - x0, dy = y9 - y0, L = Math.hypot(dx, dy) || 1;
+    const u = byId[c.to], [x9, y9] = pos(u), dx = x9 - x0, dy = y9 - y0, L = Math.hypot(dx, dy) || 1;
     const k = Math.min(trim, L * 0.35) / L, x1 = x0 + dx * k, y1 = y0 + dy * k, x2 = x9 - dx * k, y2 = y9 - dy * k;
     const len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.round(len / step)), gap = len / n;
     return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="${dot + 5}" stroke-linecap="round" opacity=".7"/>
@@ -176,7 +265,11 @@ const start = () => {
   if (innerWidth < 700) { const r = REG[0]; lookAt(r.x + r.w * 0.65, r.y + r.h * 0.72, 0.62); }
   else if (innerHeight > innerWidth && s < 0.6) { const [u0, u1, v0, v1] = bounds(); lookAt(((u0 + u1) / 2 / C + (v0 + v1) / 2 / S) / 2, ((v0 + v1) / 2 / S - (u0 + u1) / 2 / C) / 2, 0.64); }
 };
-start(); addEventListener('resize', start);
+// Re-fit only when the width changes (rotation, window resize). On tablets and phones the address bar
+// shows and hides while dragging, which fires height-only resizes; re-fitting then made the map jump and flicker.
+let lastW = innerWidth;
+start();
+addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; start(); } else req(); });
 const zoomAt = (f: number, cx: number, cy: number) => { const ns = Math.min(1.6, Math.max(fitS * 0.7, s * f)), k = ns / s; ox = cx - (cx - ox) * k; oy = cy - (cy - oy) * k; s = ns; req(); };
 stage.addEventListener('wheel', e => {
   e.preventDefault();
@@ -191,16 +284,59 @@ stage.addEventListener('wheel', e => {
     zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.004 : 0.0015)), e.clientX, e.clientY);
   }
 }, { passive: false });
-/* drag to pan (with gentle inertia), pinch to zoom */
+/* drag to pan (with gentle inertia), pinch to zoom, or nudge a focused icon */
 const pts = new Map<number, [number, number]>();
 let last: number | null = null, down: [number, number] | null = null, dragged = false, suppressClick = false;
 let vx = 0, vy = 0, lastMove = 0;
+let nudgeId: string | null = null, nudgeActive = false, nudgeTimer = 0;
+const endNudge = () => {
+  clearTimeout(nudgeTimer);
+  nudgeTimer = 0;
+  if (nudgeId) elById.get(nudgeId)?.classList.remove('nudging');
+  nudgeId = null;
+  nudgeActive = false;
+};
+const activateNudge = (id: string) => {
+  nudgeId = id;
+  nudgeActive = true;
+  elById.get(id)?.classList.add('nudging');
+  const a = autoOff.get(id);
+  if (a) {
+    const u = userOff.get(id) ?? [0, 0];
+    let ux = u[0] + a[0], uy = u[1] + a[1];
+    const len = Math.hypot(ux, uy);
+    if (len > MAX_NUDGE) { ux *= MAX_NUDGE / len; uy *= MAX_NUDGE / len; }
+    userOff.set(id, [ux, uy]);
+    autoOff.delete(id);
+  }
+};
 stage.addEventListener('pointerdown', e => {
   if (e.button > 0) return;
   suppressClick = false;
   inertia = fly = null;
-  if (!pts.size) { down = [e.clientX, e.clientY]; dragged = false; vx = 0; vy = 0; lastMove = performance.now(); }
-  else { dragged = true; vx = 0; vy = 0; }
+  if (!pts.size) {
+    down = [e.clientX, e.clientY]; dragged = false; vx = 0; vy = 0; lastMove = performance.now();
+    endNudge();
+    if (selected) {
+      const it = (e.target as HTMLElement).closest('.it') as HTMLElement | null;
+      const hitId = it?.dataset.id;
+      if (hitId && (it!.classList.contains('focus') || it!.classList.contains('linked'))) {
+        nudgeId = hitId;
+        if (e.pointerType !== 'mouse') {
+          nudgeTimer = window.setTimeout(() => {
+            nudgeTimer = 0;
+            if (nudgeId === hitId && pts.size === 1 && !dragged) {
+              dragged = true;
+              activateNudge(hitId);
+            }
+          }, LONG_PRESS_MS);
+        }
+      }
+    }
+  } else {
+    endNudge();
+    dragged = true; vx = 0; vy = 0;
+  }
   pts.set(e.pointerId, [e.clientX, e.clientY]);
   stage.classList.add('drag');
 });
@@ -210,7 +346,22 @@ addEventListener('pointermove', e => {
   pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (pts.size === 1) {
     const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
-    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) >= 8) dragged = true;
+    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) >= 8 && !dragged) {
+      dragged = true;
+      if (nudgeId && !nudgeActive) {
+        if (e.pointerType === 'mouse') activateNudge(nudgeId);
+        else endNudge();
+      }
+    }
+    if (nudgeActive && nudgeId) {
+      const u = userOff.get(nudgeId) ?? [0, 0];
+      let ux = u[0] + dx, uy = u[1] + dy;
+      const len = Math.hypot(ux, uy);
+      if (len > MAX_NUDGE) { ux *= MAX_NUDGE / len; uy *= MAX_NUDGE / len; }
+      userOff.set(nudgeId, [ux, uy]);
+      req();
+      return;
+    }
     ox += dx; oy += dy; req();
     const now = performance.now(), dt = now - lastMove;
     if (dt > 0) {
@@ -220,6 +371,7 @@ addEventListener('pointermove', e => {
       lastMove = now;
     }
   } else if (pts.size === 2) {
+    endNudge();
     dragged = true;
     const [p, q] = [...pts.values()], dist = Math.hypot(p[0] - q[0], p[1] - q[1]);
     if (last) zoomAt(dist / last, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
@@ -230,22 +382,26 @@ const up = (e: PointerEvent) => {
   if (!pts.has(e.pointerId)) return;
   pts.delete(e.pointerId); last = null;
   if (!pts.size) {
+    const wasNudge = nudgeActive;
+    endNudge();
     stage.classList.remove('drag');
     if (dragged) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 0);
-      const now = performance.now();
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce && now - lastMove < 80 && Math.hypot(vx, vy) > 0.05) {
-        inertia = { vx, vy, t0: now, last: now };
-        req();
+      if (!wasNudge) {
+        const now = performance.now();
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && now - lastMove < 80 && Math.hypot(vx, vy) > 0.05) {
+          inertia = { vx, vy, t0: now, last: now };
+          req();
+        }
       }
     }
     down = null; dragged = false; vx = 0; vy = 0;
   }
 };
 addEventListener('pointerup', up); addEventListener('pointercancel', up);
-addEventListener('blur', () => { pts.clear(); last = null; down = null; dragged = false; vx = 0; vy = 0; inertia = null; stage.classList.remove('drag'); });
+addEventListener('blur', () => { endNudge(); pts.clear(); last = null; down = null; dragged = false; vx = 0; vy = 0; inertia = null; stage.classList.remove('drag'); });
 stage.addEventListener('dblclick', e => e.preventDefault());
 stage.addEventListener('dragstart', e => e.preventDefault());
 
@@ -253,6 +409,7 @@ stage.addEventListener('dragstart', e => e.preventDefault());
 const card = $('card');
 function openTopic(id: string, flyToTarget = false) {
   const t = byId[id]; if (!t) return;
+  if (selected !== t.id) { userOff.clear(); autoOff.clear(); endNudge(); }
   selected = t.id;
   hot = null;
   clearTimeout(tIn); clearTimeout(tOut);
@@ -268,6 +425,7 @@ function openTopic(id: string, flyToTarget = false) {
 function closeTopic() {
   card.classList.remove('open'); card.setAttribute('aria-hidden', 'true');
   selected = null; hot = null;
+  userOff.clear(); autoOff.clear(); endNudge();
   clearTimeout(tIn); clearTimeout(tOut);
   history.replaceState(null, '', location.pathname);
   drawLinks();

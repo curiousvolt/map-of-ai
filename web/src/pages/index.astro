@@ -32,7 +32,8 @@ import Base from '../layouts/Base.astro';
   #icons{position:absolute;inset:0}
   .tile{stroke-width:var(--tw,2px)}
   .gt{transition:opacity .3s}.focusing .gt{opacity:.4}
-  .it{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+  .it{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;translate:0px 0px;transition:translate .4s var(--ease)}
+  .it.nudging{transition:none}
   .sh{position:absolute;left:-22px;top:-7px;width:44px;height:14px;border-radius:50%;background:#1d1d1b2e;transition:transform .4s var(--ease),opacity .3s}
   .sz{all:unset;position:absolute;left:-46px;top:-84px;width:92px;height:80px;pointer-events:auto;touch-action:none;cursor:pointer;transform-origin:50% 84px;transition:transform .4s var(--ease),opacity .3s}
   .fl{animation:bob 4s ease-in-out infinite}
@@ -94,5 +95,5 @@ import Base from '../layouts/Base.astro';
   .card .btn{margin-top:18px}
   .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.7);cursor:pointer;font-size:15px}
   @media (max-width:640px){.card{top:auto;height:58%;width:auto;left:12px;right:12px;bottom:12px;padding:18px;box-shadow:0 8px 24px rgba(20,40,60,.14);transform:translate3d(0,calc(100% + 24px),0)}}
-  @media (prefers-reduced-motion:reduce){.fl{animation:none}.lift,.sh,.card,.sz{transition:none}}
+  @media (prefers-reduced-motion:reduce){.fl{animation:none}.it,.lift,.sh,.card,.sz{transition:none}}
 </style>
