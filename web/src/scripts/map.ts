@@ -7,6 +7,9 @@
 import data from '../data/map.json';
 import { iconFor } from '../data/icons';
 import { fillCard } from './card';
+import { initHot } from './hot';
+import { initAnalytics, track } from './analytics';
+initAnalytics();   // no-op unless PUBLIC_ANALYTICS_* env vars are set at build time
 
 type Region = (typeof data.regions)[number] & { x: number; y: number; w: number; h: number; cells: number };
 type Conn = { to: string; relation: string };
@@ -170,6 +173,7 @@ function openTopic(id: string, fly = false) {
   card.style.setProperty('--tint', reg.color);
   fillCard(t as any, reg.name, id => byId[id]?.name, iconHtml(t));   // card layout lives in card.ts (owner: S7a)
   card.classList.add('open'); card.setAttribute('aria-hidden', 'false');
+  track('open_topic', { id: t.id });
   history.replaceState(null, '', `#t=${t.id}`);
   drawLinks();
   if (fly) flyTo(t.a, t.b, Math.max(s, 1));
@@ -215,6 +219,10 @@ if (q && res) {
   res.addEventListener('click', e => { const li = (e.target as HTMLElement).closest('li') as HTMLElement | null; if (li) { openTopic(li.dataset.id!, true); hits = []; paint(); } });
   q.addEventListener('blur', () => setTimeout(() => { hits = []; paint(); }, 150));
 }
+
+/* ---------- "Hot right now" toggle (hot.ts, owner S7e): glow sits on the floating drawing ---------- */
+const iconEl = new Map(its.map(([e, t]) => [t.id, e.querySelector('.lift') as HTMLElement]));
+initHot({ stage, getIconEl: id => iconEl.get(id), onToggle: on => track('hot_toggle', { on }) });
 
 /* ---------- deep links: /#t=<topic>  or  /?q=<name> ---------- */
 const deep = () => {

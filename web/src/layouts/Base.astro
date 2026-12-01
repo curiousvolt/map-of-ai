@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import TopBar from '../components/TopBar.astro';
-interface Props { title: string; description: string; active?: 'map' | 'timeline' | null; bodyClass?: string; search?: boolean }
+interface Props { title: string; description: string; active?: 'map' | 'timeline' | 'topics' | null; bodyClass?: string; search?: boolean }
 const { title, description, active = null, bodyClass = '', search = false } = Astro.props;
 ---
 <!doctype html>
