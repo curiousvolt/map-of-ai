@@ -8,4 +8,5 @@ export default defineConfig({
   // Needed for the sitemap, canonical links and absolute og:image URLs.
   site: 'https://mapof.ai',
   integrations: [sitemap()],
+  devToolbar: { enabled: false },
 });

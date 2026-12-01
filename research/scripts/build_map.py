@@ -103,13 +103,13 @@ mx, my = min(p[0] for p in place.values()), min(p[1] for p in place.values())
 place = {k: (x - mx, y - my, c, r) for k, (x, y, c, r) in place.items()}
 total = len(occ)
 
-# ---- topic scatter: a spaced "web" inside each region, not a grid ----
+# ---- topic scatter: seeded Poisson-disk random scatter inside each region, never a grid ----
 import random
 def scatter(ts, cols, rows, rid):
-    """Relaxed placement: start jittered, then push topics apart to an even spacing, pull connected topics
-    together a little (web-like), keep clear of the edges and of the region's painted name."""
+    """Seeded Poisson-disk style random scatter with a small relaxation pass.
+    Reserves the painted section name band + >=0.5 cell margin, and keeps 1-cell tiles above their bottom label."""
     n = len(ts); W, H = float(cols), float(rows)
-    rng = random.Random(sum(map(ord, rid)) * 7919)
+    rng = random.Random(rid)
     m = 0.24                                   # margin from the tile edge, in cells
     # Match map.ts (#gtitles) heading geometry so icons + labels never touch the painted name
     cell_px, gut_px = 170.0, 14.0
@@ -120,35 +120,55 @@ def scatter(ts, cols, rows, rid):
     title_cells = (pad_px + fs_px * 1.05) / (rh / rows)
     small = cols * rows < 2
     if small:
-        y_min, y_max = m, max(m, H - title_cells - 0.45)        # 1-cell tile: name sits along the bottom
+        y_min, y_max = m, max(m + 0.06, H - title_cells - 0.5)   # 1-cell tile: name at bottom, >=0.5 cell margin
     else:
-        y_min = min(H - m - 0.06, max(0.85, title_cells + 0.5))  # top band + >=0.5 cell clear margin
+        y_min = min(H - m - 0.06, title_cells + 0.5)             # top band + >=0.5 cell clear margin
         y_max = H - m
-    usable_W = max(0.25, W - 2 * m)
+    x_min, x_max = m, max(m + 0.06, W - m)
+    usable_W = max(0.25, x_max - x_min)
     usable_H = max(0.20, y_max - y_min)
-    tc = max(1, math.ceil(math.sqrt(n * usable_W / usable_H))); tr = math.ceil(n / tc)
-    pts = [[m + ((i % tc) + 0.5 + rng.uniform(-0.3, 0.3)) / tc * usable_W,
-            y_min + ((i // tc) + 0.5 + rng.uniform(-0.3, 0.3)) / tr * usable_H] for i in range(n)]
-    ix = {t['id']: i for i, t in enumerate(ts)}
-    edges = [(ix[t['id']], ix[c['to']]) for t in ts for c in t.get('connections', []) if c['to'] in ix]
-    r0 = math.sqrt(usable_W * usable_H / n) * 0.85             # shrink spacing in crowded tiles
-    def clamp(p):
-        p[0] = min(max(p[0], m), W - m)
-        p[1] = min(max(p[1], y_min), y_max)
-    for _ in range(400):
+
+    pts = []
+    d_min = math.sqrt(usable_W * usable_H / max(1, n)) * 0.95
+    for _ in range(n):
+        placed = False
+        cur_d = d_min
+        while cur_d > 0.02 and not placed:
+            for _ in range(60):
+                cx = rng.uniform(x_min, x_max)
+                cy = rng.uniform(y_min, y_max)
+                if all(math.hypot(cx - px, cy - py) >= cur_d for px, py in pts):
+                    pts.append([cx, cy])
+                    placed = True
+                    break
+            if not placed:
+                cur_d *= 0.88
+        if not placed:
+            best_p, best_d = None, -1.0
+            for _ in range(60):
+                cx = rng.uniform(x_min, x_max)
+                cy = rng.uniform(y_min, y_max)
+                nd = min((math.hypot(cx - px, cy - py) for px, py in pts), default=1e9)
+                if nd > best_d:
+                    best_d = nd
+                    best_p = [cx, cy]
+            pts.append(best_p)
+
+    # Small relaxation pass to even out spacing while staying strictly outside the heading band
+    target_d = d_min * 1.05
+    for _ in range(50):
         f = [[0.0, 0.0] for _ in range(n)]
         for i in range(n):
             for j in range(i + 1, n):
-                dx, dy = pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]; d = math.hypot(dx, dy) or 1e-6
-                if d < r0 * 1.5:
-                    k = (r0 * 1.5 - d) / d * 0.35
-                    f[i][0] += dx * k; f[i][1] += dy * k; f[j][0] -= dx * k; f[j][1] -= dy * k
-        for i, j in edges:                                     # gentle springs: related topics drift closer
-            dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]; d = math.hypot(dx, dy) or 1e-6
-            k = (d - r0) / d * 0.04
-            f[i][0] += dx * k; f[i][1] += dy * k; f[j][0] -= dx * k; f[j][1] -= dy * k
+                dx, dy = pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]
+                d = math.hypot(dx, dy) or 1e-6
+                if d < target_d:
+                    k = (target_d - d) / d * 0.18
+                    f[i][0] += dx * k; f[i][1] += dy * k
+                    f[j][0] -= dx * k; f[j][1] -= dy * k
         for i in range(n):
-            pts[i][0] += f[i][0]; pts[i][1] += f[i][1]; clamp(pts[i])
+            pts[i][0] = min(max(pts[i][0] + f[i][0], x_min), x_max)
+            pts[i][1] = min(max(pts[i][1] + f[i][1], y_min), y_max)
     return [(p[0] / W, p[1] / H) for p in pts]
 
 # ---- optional enrichments, matched by loose topic name ----
