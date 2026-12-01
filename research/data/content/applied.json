@@ -1,0 +1,251 @@
+{
+  "protein-structure": {
+    "whatItIs": "Proteins are tiny folded molecules inside every cell, and their three-dimensional shape determines what biological job they perform. AI models now predict that folded shape directly from a protein's sequence of amino acids (its chemical building blocks) or invent brand-new proteins for a chosen purpose. What once took months of painstaking lab imaging can now be estimated directly on a computer.",
+    "inRealLife": "Biologists worldwide look up predicted shapes for over 200 million proteins in the free AlphaFold Protein Structure Database, run by EMBL-EBI and Google DeepMind. Researchers use those structures to study diseases, design vaccines, and engineer enzymes (proteins that speed up chemical reactions) that break down plastics.",
+    "howItWorks": [
+      "The model reads a protein's amino acid sequence and compares it with related sequences across species.",
+      "It predicts distances between pairs of building blocks and folds the chain into a 3D structure.",
+      "To design new proteins, generative models start from random shapes and refine them to fit a target."
+    ],
+    "whyItMatters": "The 2024 Nobel Prize in Chemistry went to Demis Hassabis, John Jumper, and David Baker for solving structure prediction and pioneering computational protein design. Models like AlphaFold 3 (published in Nature in 2024) now predict how proteins interact with DNA, RNA, and small drug molecules, while tools like RFdiffusion build custom proteins from scratch. A key remaining challenge in 2025 and 2026 is predicting how proteins flex and change shape in real time inside living cells.",
+    "sources": [
+      "https://www.nobelprize.org/prizes/chemistry/2024/summary/",
+      "https://www.nature.com/articles/s41586-024-07487-w",
+      "https://www.nature.com/articles/s41586-023-06415-8"
+    ]
+  },
+  "drug-discovery": {
+    "whatItIs": "Creating a new medicine usually takes years of trial and error to find a molecule that treats a disease without harming patients. AI helps across the pipeline by spotting biological targets linked to illness, generating candidate drug molecules, and predicting how safely the body will absorb and clear them. It narrows millions of chemical possibilities down to a small shortlist for real lab testing.",
+    "inRealLife": "Patients with idiopathic pulmonary fibrosis, a serious lung-scarring disease, have already taken part in human clinical trials for rentosertib, a drug whose biological target and chemical structure were both proposed by AI. Pharmaceutical teams also use AI screening software daily to filter out toxic chemical candidates before making them in a lab.",
+    "howItWorks": [
+      "Models scan biological data and research papers to identify a protein target driving a disease.",
+      "Generative models propose candidate molecules shaped to bind tightly to that target.",
+      "Prediction models filter candidates for safety and solubility before chemists test the best ones."
+    ],
+    "whyItMatters": "A 2024 analysis in Drug Discovery Today found that AI-discovered molecules passed Phase I human safety trials at 80% to 90% rates, above the historical average of 40% to 65%, while Phase II mid-stage effectiveness rates sat near the usual 40%. In 2025, Nature Medicine published positive Phase 2a results for Insilico Medicine's AI-designed drug rentosertib across 71 patients, showing improved lung capacity at the highest dose. Proving that AI-generated drugs succeed in large late-stage Phase III trials and reach pharmacies remains the field's decisive test.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/38692505/",
+      "https://www.nature.com/articles/s41591-025-03743-2",
+      "https://www.nature.com/articles/s41587-024-02143-0"
+    ]
+  },
+  "materials-discovery": {
+    "whatItIs": "Materials discovery uses AI to predict and invent new solid materials, such as crystal structures for batteries, magnets, solar cells, and computer chips. Instead of mixing chemicals by hand and testing each one in a furnace, models simulate how atoms bond and whether a proposed crystal will stay stable. Researchers can also specify desired properties, like magnetism or electrical behaviour, and ask a model to generate matching structures.",
+    "inRealLife": "Although new materials take years to reach everyday devices, researchers already search open AI-generated crystal catalogues for better battery electrolytes and rare-earth-free magnets. In automated chemistry labs, robotic systems mix and heat AI-proposed recipes to verify which ones can physically be made.",
+    "howItWorks": [
+      "Models learn atomic bonding rules from databases of known stable and unstable crystal structures.",
+      "They either screen millions of atomic combinations for stability or generate new crystals from target properties.",
+      "Physics simulations and lab experiments check whether promising candidates can actually be made."
+    ],
+    "whyItMatters": "In late 2023, Google DeepMind's GNoME model (published in Nature) predicted 2.2 million new crystal structures, including 380,000 stable candidates, multiplying the catalogue of known stable inorganic materials. In January 2025, Microsoft Research published MatterGen in Nature, demonstrating a diffusion model (a system that refines random atomic arrangements step by step) that generates novel crystals directly from desired chemical, mechanical, or magnetic properties. The big open bottleneck is synthesis: turning a stable computer prediction into a practical, affordable material in a real factory.",
+    "sources": [
+      "https://www.nature.com/articles/s41586-023-06735-9",
+      "https://www.nature.com/articles/s41586-025-08628-5"
+    ]
+  },
+  "ai-for-maths": {
+    "whatItIs": "AI for maths builds systems that solve hard mathematical problems, write step-by-step proofs, and discover new mathematical constructions or algorithms. Because maths follows exact rules, AI outputs can often be checked automatically by proof assistants (software that verifies every logical step with zero ambiguity) or by computer code. That makes mathematics both a strict test of AI reasoning and a domain where AI can assist working researchers.",
+    "inRealLife": "Mathematicians and computer scientists use AI tools to search for counterexamples, check tedious proof steps in the Lean proof assistant, and optimise mathematical algorithms used in software and hardware. Students and hobbyists see a simpler version when reasoning models walk through university calculus or competition-style puzzles.",
+    "howItWorks": [
+      "A reasoning model explores candidate proof strategies or mathematical programs step by step.",
+      "A formal verifier or automated test checks whether each logical step or formula is valid.",
+      "Reinforcement learning or evolutionary search rewards working steps and iterates towards a complete solution."
+    ],
+    "whyItMatters": "Progress accelerated sharply across 2024 and 2025: Google DeepMind's AlphaProof (published in Nature in 2025) used reinforcement learning (learning through trial and reward) in Lean to reach silver-medal level at the 2024 International Mathematical Olympiad, and in July 2025 an advanced Gemini Deep Think model officially reached gold-medal standard at the 2025 IMO with 35 out of 42 points in plain language. Alongside competition maths, DeepMind's AlphaEvolve (2025) evolved code to improve known mathematical bounds and speed up matrix multiplication (a core grid operation in computing). Open research now tests whether AI can formulate useful new conjectures and tackle long-standing unsolved problems alongside human mathematicians.",
+    "sources": [
+      "https://www.nature.com/articles/s41586-025-09833-y",
+      "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+      "https://arxiv.org/abs/2506.13131"
+    ]
+  },
+  "weather-climate": {
+    "whatItIs": "AI weather and climate models learn how Earth's atmosphere behaves from decades of historical weather records instead of solving fluid-physics equations from scratch on a supercomputer. Once trained, they take today's global measurements of wind, pressure, and temperature and predict how weather will evolve days ahead. Newer ensemble models generate dozens of possible futures at once to estimate the odds of storms and heatwaves.",
+    "inRealLife": "Since February 2025, Europe's leading weather agency, ECMWF, has run its Artificial Intelligence Forecasting System (AIFS) operationally around the clock alongside its traditional physics forecast. National weather offices and forecasting apps increasingly blend these AI predictions to track cyclones and warn communities about severe weather.",
+    "howItWorks": [
+      "The model trains on decades of gridded global weather records reconstructed from satellites and sensors.",
+      "At forecast time, it reads current atmospheric conditions across a worldwide mesh of points.",
+      "It steps forward in fixed time intervals to predict global weather days ahead."
+    ],
+    "whyItMatters": "Google DeepMind's GraphCast (Science, 2023) outperformed traditional global forecasts on most weather variables up to 10 days ahead, and its generative GenCast model (Nature, 2024) beat ECMWF's physics ensemble on 15-day probabilistic forecasts and tropical cyclone tracks. In February 2025, ECMWF put AIFS into full 24/7 operational service, reporting roughly 1,000 times lower energy use per forecast than its supercomputer physics model. A major open challenge is long-term climate modelling, where AI must stay physically reliable in warmer conditions outside the historical records it trained on.",
+    "sources": [
+      "https://www.science.org/doi/10.1126/science.adi2336",
+      "https://www.nature.com/articles/s41586-024-08252-9",
+      "https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational"
+    ]
+  },
+  "ai-for-science": {
+    "whatItIs": "AI for science applies machine learning across physics, chemistry, biology, and astronomy to speed up discovery beyond any single field. Scientists use AI both as a fast stand-in for expensive physical simulations and as a research assistant that reads papers, spots patterns in sensor data, and proposes experiments to run. In some facilities, models are wired directly to steer laboratory equipment in real time.",
+    "inRealLife": "Fusion physicists have tested reinforcement learning (learning through trial and reward) to shape superheated plasma inside a tokamak (a doughnut-shaped fusion reactor), while biomedical labs have begun testing multi-agent AI assistants to propose drug-repurposing hypotheses for experimental verification. Astronomers and particle physicists also rely on neural networks to sift rare signals from huge telescope and collider data streams.",
+    "howItWorks": [
+      "Models ingest experimental measurements, physical constraints, or thousands of published scientific papers.",
+      "They predict physical outcomes, rank promising hypotheses, or compute real-time control signals.",
+      "Human scientists or automated lab instruments run real experiments to validate the AI's proposals."
+    ],
+    "whyItMatters": "DeepMind and EPFL's 2022 Nature study on magnetically controlling tokamak fusion plasma showed AI could master delicate physical systems directly from sensors. In 2025, Google Research introduced its multi-agent AI co-scientist, which generated new hypotheses for drug repurposing, liver fibrosis, and bacterial gene transfer that independent lab teams validated experimentally. Across 2025 and 2026, research is moving towards closed-loop self-driving labs and stronger scientific agents, while guarding against plausible-sounding errors that waste lab time.",
+    "sources": [
+      "https://www.nature.com/articles/s41586-021-04301-9",
+      "https://arxiv.org/abs/2502.18864"
+    ]
+  },
+  "medical-imaging": {
+    "whatItIs": "Medical imaging AI uses computer vision (models trained to interpret pictures) to analyse X-rays, CT scans, MRI scans, retinal photographs, and pathology slides. Most approved tools act as a second pair of eyes that prioritises urgent cases, highlights suspicious regions, or measures organs so doctors can review them faster. A small number of autonomous systems are cleared to make screening decisions without a specialist reviewing the image first.",
+    "inRealLife": "During a routine diabetic eye check at a primary care clinic, FDA-authorised software such as IDx-DR can photograph the retina and flag signs of diabetic retinopathy without an eye specialist on site. Hospital radiology departments also use cleared AI tools to flag suspected strokes and lung nodules in emergency scans.",
+    "howItWorks": [
+      "A vision model trains on thousands of medical scans labelled by specialist doctors.",
+      "When a new scan arrives, the model highlights abnormal regions or scores disease risk.",
+      "A clinician reviews the flagged scan, or an autonomous screener refers patients for specialist care."
+    ],
+    "whyItMatters": "By 2026, the U.S. Food and Drug Administration (FDA) had authorised more than 1,400 AI-enabled medical devices, and a November 2025 JAMA Network Open systematic review of 950 devices found that 76% were in radiology. Yet the same review found that fewer than 30% of those radiology devices underwent formal clinical testing before clearance, relying mainly on historical manufacturer data. A central priority in 2025 and 2026 is prospective testing (evaluating devices forward in time on live patients) so accuracy holds up across different hospital scanners and diverse populations.",
+    "sources": [
+      "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices",
+      "https://pubmed.ncbi.nlm.nih.gov/41201805/",
+      "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180001"
+    ]
+  },
+  "clinical-ai": {
+    "whatItIs": "Clinical and health AI applies language and data models to the everyday work of healthcare beyond reading scans. Common uses include ambient AI scribes (software that listens to a clinic visit and drafts medical notes), clinical decision support tools, and systems that analyse electronic health records or genetic data. Because clinical mistakes carry serious risks, these tools operate under strict health privacy rules and require clinician review.",
+    "inRealLife": "At a doctor's appointment, your clinician may ask permission to switch on an ambient scribe such as Microsoft Dragon Copilot. Instead of typing into a computer throughout the visit, the doctor talks naturally with you while the software drafts a structured clinical note for the doctor to check and approve.",
+    "howItWorks": [
+      "Speech recognition transcribes the visit or pulls patient history from electronic health records.",
+      "A healthcare-tuned language model extracts symptoms, diagnoses, and follow-up plans into structured notes.",
+      "The clinician checks, edits, and signs off on the note before it enters the medical chart."
+    ],
+    "whyItMatters": "Ambient scribing has become one of healthcare's most widely adopted AI workflows. An October 2025 JAMA Network Open study across 263 ambulatory clinicians in six U.S. health systems found clinician burnout fell from 51.9% to 38.8% after 30 days of using an ambient AI scribe, alongside roughly 0.9 fewer hours per day of after-hours charting. Key open challenges in 2025 and 2026 include catching subtle omissions or invented details in draft notes, safeguarding patient privacy, and rigorously testing patient-facing medical chatbots.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/41037268/",
+      "https://www.microsoft.com/en-us/healthcare/microsoft-dragon-copilot"
+    ]
+  },
+  "code-generation": {
+    "whatItIs": "Code generation uses large language models (AI trained on huge collections of text and code) to write, explain, debug, and review software from plain-English instructions. Early tools suggested the next few lines as a programmer typed, whereas newer systems read whole codebases, run automated tests, and propose changes across many files. Software engineering has become the largest everyday workplace use of generative AI.",
+    "inRealLife": "Developers use tools such as GitHub Copilot directly inside their code editor to autocomplete functions, generate unit tests (small automated checks), and hand multi-step bug fixes to background coding agents. Non-programmers also use conversational app builders to sketch working websites and prototypes by describing what they want.",
+    "howItWorks": [
+      "The editor sends your prompt and surrounding project files to a coding model.",
+      "The model predicts code edits, explains errors, or drafts new tests matching the project.",
+      "Automated tests and human developers run and review the changes before shipping them."
+    ],
+    "whyItMatters": "In Stack Overflow's October 2026 Developer Survey of over 30,000 developers, 83% used at least one AI tool and 73% of AI coding tool users used them daily. Yet trust remains conditional: 48% of respondents trusted AI output only when they could easily verify it themselves, and just 20% used AI to deploy, operate, or troubleshoot live production systems. Benchmarks such as SWE-bench Verified (500 human-filtered real GitHub software issues) now steer research towards agents that fix complex bugs reliably without introducing security flaws.",
+    "sources": [
+      "https://docs.github.com/en/copilot",
+      "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+      "https://openai.com/index/introducing-swe-bench-verified/"
+    ]
+  },
+  "education": {
+    "whatItIs": "AI in education includes chatbots designed to tutor students step by step, tools that help teachers plan lessons or draft feedback, and systems that adapt practice questions to a learner's level. Unlike a general chatbot that hands over a finished essay or solution, a teaching-focused AI tutor is instructed to ask guiding questions and give hints. The field sits at the centre of a debate over whether AI deepens learning or lets students skip the mental effort required to build real skills.",
+    "inRealLife": "Students meet guided tutoring in features like OpenAI's ChatGPT Study Mode, which asks what you already know, breaks topics into stages, and offers hints instead of giving away the final answer straight away. Teachers also use AI assistants to draft practice quizzes, adjust reading levels, and prepare lesson materials.",
+    "howItWorks": [
+      "System instructions tell the language model to act as a patient coach, not an answer key.",
+      "When a student asks for help, the tutor checks what they know and offers a small hint.",
+      "It adapts follow-up questions to the student's mistakes until they reach the solution themselves."
+    ],
+    "whyItMatters": "Controlled classroom studies in 2025 showed that instructional design determines whether AI helps or harms learning. In a Harvard physics randomised trial published in Scientific Reports (194 undergraduates), students using a custom, teaching-focused AI tutor achieved more than double the learning gains of an active-learning classroom in less time (a median of 49 minutes versus 75 minutes). By contrast, a PNAS high school maths experiment across nearly 1,000 students found that an unguarded GPT-4 chatbot hurt exam performance by 17% once AI access was removed, pushing schools towards built-in guardrails and redesigned assessments.",
+    "sources": [
+      "https://www.nature.com/articles/s41598-025-97652-6",
+      "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+      "https://openai.com/index/chatgpt-study-mode/"
+    ]
+  },
+  "finance": {
+    "whatItIs": "Finance uses machine learning to detect payment fraud, estimate credit risk, flag money laundering, and analyse markets. Long before generative AI arrived, banks relied on classic statistical and decision-tree models trained on structured tables of transactions and account histories. Today, institutions pair those fast numerical risk models with language models that summarise financial filings, compliance rules, and research reports.",
+    "inRealLife": "Every time you tap a payment card, network systems such as Visa Advanced Authorisation evaluate over 500 risk attributes in about a millisecond to score whether the transaction looks fraudulent before approving it. Lenders and insurers also rely on automated scoring models when assessing credit applications and claims.",
+    "howItWorks": [
+      "Models train on millions of past transactions, loan outcomes, or market records.",
+      "When a new payment or application arrives, the model scores fraud or default risk instantly.",
+      "Automated rules or human analysts approve, flag, or block the action using risk thresholds."
+    ],
+    "whyItMatters": "A joint October 2026 survey by the Bank of England and the UK Financial Conduct Authority found that 86% of UK financial firms used AI (including 94% of large firms), with generative AI accounting for 56% of reported implementations. Finance is a strict testing ground for AI governance because model errors can trigger unfair credit denials or rapid financial losses. Regulators and banks focus closely on explainability (showing why a model refused credit), fairness audits, and concentration risk from relying on a few third-party AI providers.",
+    "sources": [
+      "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services",
+      "https://corporate.visa.com/en/products/visa-protect/visa-advanced-authorisation.html"
+    ]
+  },
+  "legal": {
+    "whatItIs": "AI in law helps lawyers review contracts, search past court rulings, sort huge collections of legal evidence (e-discovery), and draft routine documents. Specialist legal platforms pair large language models with retrieval-augmented generation (looking up verified statutes and court cases before writing an answer) to keep claims grounded in real law. Even with those safeguards, lawyers remain legally responsible for verifying every citation before filing.",
+    "inRealLife": "Corporate legal teams use AI tools to flag unusual clauses across hundreds of vendor contracts and summarise lengthy case files during litigation. Everyday people also see legal AI in court notices warning self-represented litigants not to submit unchecked chatbot-written briefs.",
+    "howItWorks": [
+      "The system indexes contracts, statutes, and court opinions into a searchable legal database.",
+      "When a lawyer asks a question, retrieval software pulls the most relevant passages first.",
+      "A language model drafts a summary or clause comparison with links for the lawyer to verify."
+    ],
+    "whyItMatters": "A 2024 Stanford RegLab benchmark study tested leading retrieval-backed legal research tools, including Lexis+ AI and Westlaw AI-Assisted Research, and found they still hallucinated (stated false or misgrounded legal claims) on 17% to 33% of test queries. In real courtrooms, researcher Damien Charlotin's public AI Hallucination Cases Database had logged over 2,000 documented decisions globally by late 2026 involving AI-fabricated citations, leading to fines and disciplinary sanctions. Research in 2025 and 2026 focuses on automated citation verification and strict human review before any document reaches a judge.",
+    "sources": [
+      "https://arxiv.org/abs/2405.20362",
+      "https://www.damiencharlotin.com/hallucinations/"
+    ]
+  },
+  "creative-work": {
+    "whatItIs": "Creative AI uses generative models (systems that produce new images, audio, video, or text from patterns learned during training) across illustration, photography, writing, music, film visual effects, and game design. Artists and studios use these tools to brainstorm concepts, remove objects, extend backgrounds, and prototype scenes faster. At the same time, generative media has triggered major disputes over creative jobs, artist consent, and training data rights.",
+    "inRealLife": "Photo editors and designers use features such as Adobe Firefly's Generative Fill to add, remove, or expand parts of an image from a short text prompt. Independent creators and studios also use AI tools to storyboard shots, mock up visual styles, and edit audio.",
+    "howItWorks": [
+      "Generative models train on large collections of licensed or public images, audio, video, or text.",
+      "A creator guides the model with text prompts, reference sketches, or selected regions to edit.",
+      "The artist curates, edits, and blends the generated elements into a finished human-directed work."
+    ],
+    "whyItMatters": "Creative tools are splitting between models trained on licensed catalogues, such as Adobe Firefly (trained on Adobe Stock and public-domain works), and web-scraped generators facing ongoing copyright disputes. In January 2025, the U.S. Copyright Office's Part 2 report concluded that outputs generated solely from text prompts cannot be copyrighted under U.S. law, although human edits and creative arrangements can be protected. Across 2025 and 2026, studios, publishers, and AI developers are working out licensing models and provenance standards to clarify ownership and creator pay.",
+    "sources": [
+      "https://helpx.adobe.com/firefly/using/use-generative-fill.html",
+      "https://helpx.adobe.com/stock/contributor/help/firefly-faq-for-adobe-stock-contributors.html",
+      "https://www.copyright.gov/ai/docs/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf"
+    ]
+  },
+  "recommender-systems": {
+    "whatItIs": "Recommender systems are machine learning models that decide which videos, songs, products, articles, or ads to show you next. They learn your tastes from what you click, watch, skip, or buy, and compare your activity with millions of other people who share similar habits. Because billions of people scroll personalised feeds every day, recommenders are quietly the most widely used AI in the world.",
+    "inRealLife": "Netflix's help documentation explains that its home-screen rows rank titles using your viewing history, ratings, time of day, device, and patterns from members with similar tastes, without using demographic data such as age or gender. Online shops, music services, and social video feeds run similar recommendation pipelines every time you refresh a page.",
+    "howItWorks": [
+      "A retrieval model turns your activity and every item into embeddings (lists of numbers) to shortlist candidates.",
+      "A ranking model scores those hundreds of candidates by how likely you are to click or finish them.",
+      "A final layer mixes in variety, freshness, and safety rules before displaying the feed."
+    ],
+    "whyItMatters": "For years, major platforms relied on multi-stage pipelines pairing fast retrieval models with separate ranking models, but research is now shifting towards generative recommenders built like large language models. In 2024, Meta introduced HSTU (Hierarchical Sequential Transduction Units), scaling recommendation transformers (the neural architecture behind modern language models) past 1.5 trillion parameters (learned internal numbers) and demonstrating predictable scaling gains with more compute. A persistent challenge in 2025 and 2026 is optimising feeds for long-term user satisfaction rather than short-term clicks or narrow filter bubbles.",
+    "sources": [
+      "https://help.netflix.com/en/node/100639",
+      "https://arxiv.org/abs/2402.17152"
+    ]
+  },
+  "enterprise-ai": {
+    "whatItIs": "Business and enterprise AI covers the AI systems companies deploy inside daily operations: customer support bots, office copilots, document processors, and automated internal workflows. Unlike consumer chatbots, enterprise deployments must connect safely to private company databases, respect staff access permissions, and log activity for audits. The goal is measurable business value rather than standalone demos.",
+    "inRealLife": "Office staff use tools such as Microsoft 365 Copilot inside Word, Outlook, Excel, and Teams to summarise meetings, draft emails, and pull facts from internal company files. Shoppers and banking customers also meet enterprise AI through automated support bots that resolve routine order or account enquiries.",
+    "howItWorks": [
+      "Company documents and software tools are connected to a model with strict user permissions.",
+      "Employees or customers submit requests that trigger retrieval, summarisation, or multi-step agent actions.",
+      "Dashboards track accuracy, costs, and human handoffs so teams can measure real business results."
+    ],
+    "whyItMatters": "Menlo Ventures estimated that enterprise AI deployment spending rose more than fivefold from $33 billion in 2025 to nearly $177 billion by September 2026, driven heavily by coding tools and autonomous agents. Yet McKinsey's 2026 State of AI survey found that while individual adoption is widespread, only 37% of organisations reported a positive impact on operating profit (EBIT), and just 6% saw gains of 5% or more. Those high performers stood out by redesigning end-to-end business workflows around AI rather than simply handing out chat licences.",
+    "sources": [
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+      "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+      "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview"
+    ]
+  },
+  "ai-cybersecurity": {
+    "whatItIs": "AI for cybersecurity uses machine learning and coding agents to defend software and networks by hunting for hidden bugs, drafting security patches, and spotting suspicious network traffic. It is distinct from AI security (which protects AI models themselves) because it applies AI to everyday software and infrastructure. The field is dual-use: the same models that help defenders audit code can also help attackers craft phishing messages or probe systems faster.",
+    "inRealLife": "When your phone or browser installs a quiet security update fixing a flaw in shared open-source code, an AI vulnerability hunter may have helped uncover it before criminals did. Email providers and corporate security teams also run AI classifiers continuously to block phishing and flag unusual account logins.",
+    "howItWorks": [
+      "Security agents scan source code, run test inputs, and inspect crash traces for hidden bugs.",
+      "When a flaw is confirmed, a model drafts a code patch and verifies that tests pass.",
+      "Network monitoring models compare live traffic against normal behaviour to alert defenders to intrusions."
+    ],
+    "whyItMatters": "Autonomous bug hunting reached real-world software across 2024 and 2025: Google's Big Sleep agent found its first exploitable memory bug (a flaw in how software handles computer memory) in the widely used SQLite database in late 2024, and in July 2025 helped uncover a SQLite zero-day flaw (a previously unknown bug, CVE-2025-6965) before threat actors could exploit it publicly. At DARPA's AI Cyber Challenge finals in August 2025, seven autonomous AI systems scanned open-source codebases and generated working patches without human intervention, with finalists open-sourcing their tools. As both defenders and attackers adopt coding agents in 2025 and 2026, the race is whether automated patching can outpace automated exploit discovery.",
+    "sources": [
+      "https://projectzero.google/blog/from-naptime-to-big-sleep/",
+      "https://blog.google/technology/safety-security/cybersecurity-updates-summer-2025/",
+      "https://www.darpa.mil/news/2025/ai-cyber-challenge-marks-pivotal-inflection-point-for-cyber-defense"
+    ]
+  },
+  "ai-search": {
+    "whatItIs": "AI search and answer engines combine web search with large language models to write a direct, cited summary instead of only returning a list of links. Behind the scenes, they rely on retrieval-augmented generation (fetching live web pages first and handing them to the model) so answers stay current and link back to sources. For complex questions, the engine often runs several background sub-searches at once before combining the results.",
+    "inRealLife": "When you type a multi-part question into Google Search, AI Overviews often appear above regular results with a concise summary and clickable source links. Dedicated answer engines build the whole search experience around conversational follow-up questions with inline citations.",
+    "howItWorks": [
+      "The engine breaks your question into one or more web search queries.",
+      "Search indexes retrieve relevant, up-to-date web pages and extract key passages.",
+      "A language model synthesises a plain-English answer with links pointing back to each source."
+    ],
+    "whyItMatters": "AI summaries are changing how people browse the web and how publishers earn traffic. A July 2025 Pew Research Center study of 900 U.S. adults across nearly 69,000 Google searches found users clicked a traditional search link in only 8% of visits when an AI summary appeared, compared with 15% without one, and clicked a link inside the summary just 1% of the time. Keeping citations faithful, reducing subtle summary errors, and sustaining an economic model for the websites supplying the underlying facts remain major open challenges in 2025 and 2026.",
+    "sources": [
+      "https://developers.google.com/search/docs/appearance/ai-features",
+      "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+      "https://arxiv.org/abs/2005.11401"
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="384" fill="#E5E5E5"/>
+<g id="Generated illustration">
+<g id="Group">
+<g id="blackboard">
+<path id="Vector" d="M476 35H218C211.373 35 206 40.3726 206 47V201C206 207.627 211.373 213 218 213H476C482.627 213 488 207.627 488 201V47C488 40.3726 482.627 35 476 35Z" fill="#4E5D6C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M220 199H474" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M424 207H270C266.686 207 264 209.686 264 213C264 216.314 266.686 219 270 219H424C427.314 219 430 216.314 430 213C430 209.686 427.314 207 424 207Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="lightbulb">
+<path id="Vector_4" d="M350 51V60M311 66L318 73M297 102H307M393 102H403M382 73L389 66M310 137L318 130M382 130L390 137" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD23F"/>
+<path id="Vector_5" d="M320 102C320 85 333 73 350 73C367 73 380 85 380 102C380 115 374 121 367 129C362 135 362 139 362 145H338C338 139 338 135 333 129C326 121 320 115 320 102Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M345 144V120M345 120L338 111M345 120H355M355 144V120M355 120L362 111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M338 145H362V156C362 162 357 166 350 166C343 166 338 162 338 156V145Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M339 154H361" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="teacher-legs">
+<path id="Vector_9" d="M94 263H90C84.4772 263 80 267.477 80 273V319C80 324.523 84.4772 329 90 329H94C99.5228 329 104 324.523 104 319V273C104 267.477 99.5228 263 94 263Z" fill="#4E5D6C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M137 263H133C127.477 263 123 267.477 123 273V319C123 324.523 127.477 329 133 329H137C142.523 329 147 324.523 147 319V273C147 267.477 142.523 263 137 263Z" fill="#4E5D6C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M80 320H101V347H61V337C61 327 68 320 80 320Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M125 320H145C157 320 165 327 165 337V347H125V320Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="teacher-lowered-arm">
+<path id="Vector_13" d="M73.9991 181C65.9991 176 57.9991 181 55.9991 191L44.9991 236C42.9991 244 47.9991 251 54.9991 252C62.9991 254 68.9991 248 70.9991 241L81.9991 197C83.9991 189 80.9991 184 73.9991 181Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_14" d="M53 270C59.6274 270 65 264.627 65 258C65 251.373 59.6274 246 53 246C46.3726 246 41 251.373 41 258C41 264.627 46.3726 270 53 270Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="teacher-pointing-arm">
+<path id="Vector_15" d="M145.001 181C141.001 187 144.001 195 150.001 199L174.001 214C180.001 218 186.001 217 192.001 212L223.001 182L209.001 166L181.001 191L160.001 178C154.001 174 148.001 176 145.001 181Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M181 210C184.866 210 188 206.866 188 203C188 199.134 184.866 196 181 196C177.134 196 174 199.134 174 203C174 206.866 177.134 210 181 210Z" fill="#4E5D6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_17" d="M220 173L303 112" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_18" d="M219 185C225.075 185 230 180.075 230 174C230 167.925 225.075 163 219 163C212.925 163 208 167.925 208 174C208 180.075 212.925 185 219 185Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="teacher-body">
+<path id="Vector_19" d="M120 146H104C100.134 146 97 149.134 97 153V166C97 169.866 100.134 173 104 173H120C123.866 173 127 169.866 127 166V153C127 149.134 123.866 146 120 146Z" fill="#4E5D6C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_20" d="M135 167H91C80.5066 167 72 175.507 72 186V256C72 266.493 80.5066 275 91 275H135C145.493 275 154 266.493 154 256V186C154 175.507 145.493 167 135 167Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_21" d="M130 191H96C91.5817 191 88 194.582 88 199V222C88 226.418 91.5817 230 96 230H130C134.418 230 138 226.418 138 222V199C138 194.582 134.418 191 130 191Z" fill="#4E5D6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_22" d="M103 217C106.866 217 110 213.866 110 210C110 206.134 106.866 203 103 203C99.134 203 96 206.134 96 210C96 213.866 99.134 217 103 217Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_23" d="M120 205H127M120 215H127" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#59CD90"/>
+<path id="Vector_24" d="M99 249H127" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="teacher-head">
+<path id="Vector_25" d="M111 75V57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_26" d="M111 58C115.971 58 120 53.9706 120 49C120 44.0294 115.971 40 111 40C106.029 40 102 44.0294 102 49C102 53.9706 106.029 58 111 58Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_27" d="M59 101H56C52.134 101 49 104.134 49 108V123C49 126.866 52.134 130 56 130H59C62.866 130 66 126.866 66 123V108C66 104.134 62.866 101 59 101Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_28" d="M167 101H164C160.134 101 157 104.134 157 108V123C157 126.866 160.134 130 164 130H167C170.866 130 174 126.866 174 123V108C174 104.134 170.866 101 167 101Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_29" d="M142 77H82C70.402 77 61 86.402 61 98V133C61 144.598 70.402 154 82 154H142C153.598 154 163 144.598 163 133V98C163 86.402 153.598 77 142 77Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_30" d="M91 115C94.866 115 98 111.866 98 108C98 104.134 94.866 101 91 101C87.134 101 84 104.134 84 108C84 111.866 87.134 115 91 115Z" fill="#1D1D1B"/>
+<path id="Vector_31" d="M136 115C139.866 115 143 111.866 143 108C143 104.134 139.866 101 136 101C132.134 101 129 104.134 129 108C129 111.866 132.134 115 136 115Z" fill="#1D1D1B"/>
+<path id="Vector_32" d="M97 129C107.667 139 118.667 139 130 129" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="student-chair">
+<path id="Vector_33" d="M422 283H413C408.582 283 405 286.582 405 291V318C405 322.418 408.582 326 413 326H422C426.418 326 430 322.418 430 318V291C430 286.582 426.418 283 422 283Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_34" d="M421 324V353M365 326V353" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_35" d="M425 319H364C361.239 319 359 321.239 359 324V325C359 327.761 361.239 330 364 330H425C427.761 330 430 327.761 430 325V324C430 321.239 427.761 319 425 319Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="student-body">
+<path id="Vector_36" d="M366 313H398V342H382V329H366V313Z" fill="#59CD90" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_37" d="M383 338H398V352H371V347C371 342 376 338 383 338Z" fill="#59CD90" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_38" d="M385 271H376C373.791 271 372 272.791 372 275V283C372 285.209 373.791 287 376 287H385C387.209 287 389 285.209 389 283V275C389 272.791 387.209 271 385 271Z" fill="#4E5D6C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_39" d="M393 280H372C365.373 280 360 285.373 360 292V310C360 316.627 365.373 322 372 322H393C399.627 322 405 316.627 405 310V292C405 285.373 399.627 280 393 280Z" fill="#59CD90" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="student-head">
+<path id="Vector_40" d="M378 232V222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_41" d="M378 226C381.314 226 384 223.314 384 220C384 216.686 381.314 214 378 214C374.686 214 372 216.686 372 220C372 223.314 374.686 226 378 226Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_42" d="M398 233H358C350.82 233 345 238.82 345 246V265C345 272.18 350.82 278 358 278H398C405.18 278 411 272.18 411 265V246C411 238.82 405.18 233 398 233Z" fill="#59CD90" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_43" d="M361 254.5C363.485 254.5 365.5 252.485 365.5 250C365.5 247.515 363.485 245.5 361 245.5C358.515 245.5 356.5 247.515 356.5 250C356.5 252.485 358.515 254.5 361 254.5Z" fill="#1D1D1B"/>
+<path id="Vector_44" d="M387 254.5C389.485 254.5 391.5 252.485 391.5 250C391.5 247.515 389.485 245.5 387 245.5C384.515 245.5 382.5 247.515 382.5 250C382.5 252.485 384.515 254.5 387 254.5Z" fill="#1D1D1B"/>
+<path id="Vector_45" d="M366 263C371.333 267.667 376.667 267.667 382 263" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="desk">
+<path id="Vector_46" d="M310 314V355M432 314V355" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_47" d="M440 302H301C298.239 302 296 304.239 296 307V310C296 312.761 298.239 315 301 315H440C442.761 315 445 312.761 445 310V307C445 304.239 442.761 302 440 302Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="open-notebook">
+<path id="Vector_48" d="M310 288C320 286 329.667 287 339 291C348.333 287 357.667 286 367 288L373 302H307L310 288Z" fill="#3FA7D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_49" d="M339 291V301" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="student-arm">
+<path id="Vector_50" d="M395.999 287C399.999 289 400.999 295 397.999 299L386.999 303H373.999C366.999 303 365.999 292 372.999 291H381.999L385.999 288C388.999 285 392.999 285 395.999 287Z" fill="#59CD90" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

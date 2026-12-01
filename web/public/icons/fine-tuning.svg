@@ -1,0 +1,17 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="512" fill="#E5E5E5"/>
+<g id="Generated illustration">
+<g id="tuning-fork">
+<path id="Vector" d="M72 64H108V235C108 257 120 271 142 271C164 271 176 257 176 235V64H212V237C212 276 193 303 160 311V427C160 437 152 445 142 445C132 445 124 437 124 427V311C91 303 72 276 72 237V64Z" fill="#B8C4CC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="dial-scale">
+<path id="Vector_2" d="M345 169V184M469 308H484M345 432V447M257 396L246 407M257 220L246 209" stroke-width="8" stroke-linecap="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M427 218L446 199C448.667 196.333 451.333 196.333 454 199L458 203C460.667 205.667 460.667 208.333 458 211L439 230L427 218Z" fill="#59CD90" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="rotary-dial">
+<path id="Vector_4" d="M345 413C402.99 413 450 365.99 450 308C450 250.01 402.99 203 345 203C287.01 203 240 250.01 240 308C240 365.99 287.01 413 345 413Z" fill="#3FA7D6" stroke-width="8" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M407 223C415.815 229.425 423.575 237.185 430 246L404 272C402 274 400 274 398 272L381 255C379 253 379 251 381 249L407 223Z" fill="#FFD23F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M345 333C358.807 333 370 321.807 370 308C370 294.193 358.807 283 345 283C331.193 283 320 294.193 320 308C320 321.807 331.193 333 345 333Z" fill="#B8C4CC" stroke-width="7" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
     <svg id="ground" aria-hidden="true"><g id="gm"></g></svg>
     <svg id="links" aria-hidden="true"></svg>
     <div id="icons"></div>
+    <svg id="titlelayer" aria-hidden="true"><g id="gtitles"></g></svg>
   </main>
   <nav class="bottom glass" id="bottom" aria-label="Regions and zoom"></nav>
   <aside class="card glass" id="card" aria-hidden="true" aria-live="polite">
@@ -26,6 +27,7 @@ import Base from '../layouts/Base.astro';
   #stage.drag{cursor:grabbing}
   #ground,#links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   #links,#icons{pointer-events:none}
+  #titlelayer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:100000}   /* names above icons */
   #icons{position:absolute;inset:0}
   .tile{stroke-width:var(--tw,2px)}
   .gt{transition:opacity .3s}.focusing .gt{opacity:.4}

@@ -1,0 +1,41 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="384" fill="#E5E5E5"/>
+<g id="Generated illustration">
+<g id="wheel-stand">
+<path id="Vector" d="M132 258H160L174 325H118L132 258Z" fill="#59CD90" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M104 324H188C198 324 204 330 204 339H88C88 330 94 324 104 324Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="prize-wheel">
+<path id="Vector_3" d="M146 289C212.274 289 266 235.274 266 169C266 102.726 212.274 49 146 49C79.7258 49 26 102.726 26 169C26 235.274 79.7258 289 146 289Z" fill="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M146 169V58C160.577 58 175.011 60.871 188.478 66.4493C201.945 72.0275 214.182 80.2037 224.489 90.511L146 169Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M146 169L224.489 90.511C234.796 100.818 242.972 113.055 248.551 126.522C254.129 139.989 257 154.423 257 169H146Z" fill="#59CD90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M146 169H257C257 183.577 254.129 198.011 248.551 211.478C242.972 224.945 234.796 237.182 224.489 247.489L146 169Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M146 169L224.489 247.489C214.182 257.796 201.945 265.972 188.478 271.551C175.011 277.129 160.577 280 146 280V169Z" fill="#FA8F3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M146.001 169V280C131.424 280 116.99 277.129 103.523 271.551C90.0556 265.972 77.8191 257.796 67.5117 247.489L146.001 169Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_9" d="M146 169L67.511 247.489C57.2037 237.182 49.0275 224.945 43.4493 211.478C37.871 198.011 35 183.577 35 169H146Z" fill="#59CD90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M146 169H35C35 154.423 37.871 139.989 43.4493 126.522C49.0275 113.055 57.2037 100.818 67.511 90.511L146 169Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M146.001 169L67.5117 90.511C77.8191 80.2037 90.0556 72.0275 103.523 66.4493C116.99 60.871 131.424 58 146.001 58V169Z" fill="#FA8F3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M146 190C157.598 190 167 180.598 167 169C167 157.402 157.598 148 146 148C134.402 148 125 157.402 125 169C125 180.598 134.402 190 146 190Z" fill="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_13" d="M146 177C150.418 177 154 173.418 154 169C154 164.582 150.418 161 146 161C141.582 161 138 164.582 138 169C138 173.418 141.582 177 146 177Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="wheel-pointer">
+<path id="Vector_14" d="M130 30H162L146 77L130 30Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="thermometer-stand">
+<path id="Vector_15" d="M374 265H398V325H374V265Z" fill="#FA8F3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M353 324H419C428 324 434 330 434 339H338C338 330 344 324 353 324Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="thermometer-dial">
+<path id="Vector_17" d="M386 274C436.258 274 477 233.258 477 183C477 132.742 436.258 92 386 92C335.742 92 295 132.742 295 183C295 233.258 335.742 274 386 274Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_18" d="M386 261C429.078 261 464 226.078 464 183C464 139.922 429.078 105 386 105C342.922 105 308 139.922 308 183C308 226.078 342.922 261 386 261Z" fill="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_19" d="M331 183C331 168.413 336.795 154.424 347.109 144.109C357.424 133.795 371.413 128 386 128C400.587 128 414.576 133.795 424.891 144.109C435.205 154.424 441 168.413 441 183" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#EE4B3E"/>
+<path id="Vector_20" d="M322 183H334M330.574 151L340.967 157M354 127.574L360 137.967M386 119V131M418 127.574L412 137.967M441.426 151L431.033 157M450 183H438" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_21" d="M380 179L422 146L392 189L380 179Z" fill="#EE4B3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_22" d="M386 193C391.523 193 396 188.523 396 183C396 177.477 391.523 173 386 173C380.477 173 376 177.477 376 183C376 188.523 380.477 193 386 193Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="thermometer-symbol">
+<path id="Vector_23" d="M374 211C374 204 384 204 384 211V231C385.906 232.101 387.396 233.8 388.239 235.833C389.081 237.867 389.229 240.122 388.659 242.248C388.09 244.375 386.834 246.254 385.088 247.594C383.341 248.934 381.201 249.66 379 249.66C376.799 249.66 374.659 248.934 372.912 247.594C371.166 246.254 369.91 244.375 369.341 242.248C368.771 240.122 368.919 237.867 369.761 235.833C370.604 233.8 372.094 232.101 374 231V211Z" fill="#EE4B3E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_24" d="M394 211H404M394 220H400M394 229H404" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

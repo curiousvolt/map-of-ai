@@ -1,0 +1,55 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="384" fill="#E5E5E5"/>
+<g id="Generated illustration">
+<g id="chart-card">
+<path id="Vector" d="M457 28H55C43.9543 28 35 36.9543 35 48V336C35 347.046 43.9543 356 55 356H457C468.046 356 477 347.046 477 336V48C477 36.9543 468.046 28 457 28Z" fill="#FFF6E0" stroke-width="5" stroke="#1D1D1B"/>
+</g>
+<g id="upward-trend">
+<path id="Vector_2" d="M85 195L413 75" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M85 195L413 75" stroke-width="7" stroke-linecap="round" stroke="#FA8F3E"/>
+<path id="Vector_4" d="M399 64L427 70L409 94L399 64Z" fill="#FA8F3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="short-stack">
+<g id="short-gpu">
+<path id="Vector_5" d="M163 266H77C73.134 266 70 269.134 70 273V303C70 306.866 73.134 310 77 310H163C166.866 310 170 306.866 170 303V273C170 269.134 166.866 266 163 266Z" fill="#B8C4CC" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M94 301C101.18 301 107 295.18 107 288C107 280.82 101.18 275 94 275C86.8203 275 81 280.82 81 288C81 295.18 86.8203 301 94 301Z" fill="#3FA7D6" stroke-width="3" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M94 292C96.2091 292 98 290.209 98 288C98 285.791 96.2091 284 94 284C91.7909 284 90 285.791 90 288C90 290.209 91.7909 292 94 292Z" fill="#FFF6E0" stroke-width="2.5" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M119 280H151M119 288H151M119 296H140" stroke-width="3" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+</g>
+<g id="medium-stack">
+<g id="medium-bottom-gpu">
+<path id="Vector_9" d="M299 266H213C209.134 266 206 269.134 206 273V303C206 306.866 209.134 310 213 310H299C302.866 310 306 306.866 306 303V273C306 269.134 302.866 266 299 266Z" fill="#B8C4CC" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M230 301C237.18 301 243 295.18 243 288C243 280.82 237.18 275 230 275C222.82 275 217 280.82 217 288C217 295.18 222.82 301 230 301Z" fill="#3FA7D6" stroke-width="3" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M230 292C232.209 292 234 290.209 234 288C234 285.791 232.209 284 230 284C227.791 284 226 285.791 226 288C226 290.209 227.791 292 230 292Z" fill="#FFF6E0" stroke-width="2.5" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M255 280H287M255 288H287M255 296H276" stroke-width="3" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="medium-top-gpu">
+<path id="Vector_13" d="M299 222H213C209.134 222 206 225.134 206 229V259C206 262.866 209.134 266 213 266H299C302.866 266 306 262.866 306 259V229C306 225.134 302.866 222 299 222Z" fill="#3FA7D6" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_14" d="M230 257C237.18 257 243 251.18 243 244C243 236.82 237.18 231 230 231C222.82 231 217 236.82 217 244C217 251.18 222.82 257 230 257Z" fill="#B8C4CC" stroke-width="3" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M230 248C232.209 248 234 246.209 234 244C234 241.791 232.209 240 230 240C227.791 240 226 241.791 226 244C226 246.209 227.791 248 230 248Z" fill="#FFF6E0" stroke-width="2.5" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M255 236H287M255 244H287M255 252H276" stroke-width="3" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+</g>
+<g id="tall-stack">
+<g id="tall-bottom-gpu">
+<path id="Vector_17" d="M435 266H349C345.134 266 342 269.134 342 273V303C342 306.866 345.134 310 349 310H435C438.866 310 442 306.866 442 303V273C442 269.134 438.866 266 435 266Z" fill="#B8C4CC" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_18" d="M366 301C373.18 301 379 295.18 379 288C379 280.82 373.18 275 366 275C358.82 275 353 280.82 353 288C353 295.18 358.82 301 366 301Z" fill="#3FA7D6" stroke-width="3" stroke="#1D1D1B"/>
+<path id="Vector_19" d="M366 292C368.209 292 370 290.209 370 288C370 285.791 368.209 284 366 284C363.791 284 362 285.791 362 288C362 290.209 363.791 292 366 292Z" fill="#FFF6E0" stroke-width="2.5" stroke="#1D1D1B"/>
+<path id="Vector_20" d="M391 280H423M391 288H423M391 296H412" stroke-width="3" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="tall-middle-gpu">
+<path id="Vector_21" d="M435 222H349C345.134 222 342 225.134 342 229V259C342 262.866 345.134 266 349 266H435C438.866 266 442 262.866 442 259V229C442 225.134 438.866 222 435 222Z" fill="#3FA7D6" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_22" d="M366 257C373.18 257 379 251.18 379 244C379 236.82 373.18 231 366 231C358.82 231 353 236.82 353 244C353 251.18 358.82 257 366 257Z" fill="#B8C4CC" stroke-width="3" stroke="#1D1D1B"/>
+<path id="Vector_23" d="M366 248C368.209 248 370 246.209 370 244C370 241.791 368.209 240 366 240C363.791 240 362 241.791 362 244C362 246.209 363.791 248 366 248Z" fill="#FFF6E0" stroke-width="2.5" stroke="#1D1D1B"/>
+<path id="Vector_24" d="M391 236H423M391 244H423M391 252H412" stroke-width="3" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="tall-top-gpu">
+<path id="Vector_25" d="M435 178H349C345.134 178 342 181.134 342 185V215C342 218.866 345.134 222 349 222H435C438.866 222 442 218.866 442 215V185C442 181.134 438.866 178 435 178Z" fill="#B8C4CC" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_26" d="M366 213C373.18 213 379 207.18 379 200C379 192.82 373.18 187 366 187C358.82 187 353 192.82 353 200C353 207.18 358.82 213 366 213Z" fill="#3FA7D6" stroke-width="3" stroke="#1D1D1B"/>
+<path id="Vector_27" d="M366 204C368.209 204 370 202.209 370 200C370 197.791 368.209 196 366 196C363.791 196 362 197.791 362 200C362 202.209 363.791 204 366 204Z" fill="#FFF6E0" stroke-width="2.5" stroke="#1D1D1B"/>
+<path id="Vector_28" d="M391 192H423M391 200H423M391 208H412" stroke-width="3" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

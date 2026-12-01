@@ -1,0 +1,208 @@
+{
+  "inference": {
+    "whatItIs": "Inference is the process of sending a new input into an already trained AI model so it can generate a prediction or reply. During inference, the model's weights, the internal numbers adjusted during training, stay frozen while the computer runs calculations through them. For language models, inference happens in two stages: prefill reads your entire prompt in parallel, and decode generates the reply one token, or short word piece, at a time.",
+    "inRealLife": "Every time you send a question to a chat app or ask a coding tool to explain a function, an inference job runs behind the scenes. The brief pause before text starts appearing is the prefill stage, and the steady stream of words that follows is the decode stage.",
+    "howItWorks": [
+      "Your prompt is converted into tokens, short word pieces that the model processes as numbers.",
+      "In prefill, the model reads all input tokens in parallel to build its initial understanding.",
+      "In decode, the model predicts and appends one output token at a time until finished."
+    ],
+    "whyItMatters": "Inference has overtaken training as the main driver of AI spending as everyday users and multi-step agents run models continuously. According to Epoch AI data cited in the 2026 State of AI Report, the cost to reach a fixed benchmark score on tests such as GPQA Diamond and AIME fell by roughly 47% per quarter since 2023, about a 13-fold drop each year. Even as individual tokens grow cheaper, Menlo Ventures estimated in November 2026 that enterprise AI deployment spending reached $177 billion in 2026, up from $33 billion in 2025, because reasoning models and autonomous agents trigger far more inference calls per task.",
+    "sources": [
+      "https://blog.vllm.ai/2025/09/05/anatomy-of-vllm.html",
+      "https://www.stateof.ai/2026-explore/business",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    ]
+  },
+  "model-serving": {
+    "whatItIs": "A model serving engine is specialised software that loads a trained AI model and delivers replies to many concurrent users quickly and reliably. Instead of finishing one prompt completely before starting the next, it packs incoming requests together onto GPUs, the specialised graphics chips that run AI maths, so costly hardware stays busy. Open-source engines such as vLLM and SGLang schedule work step by step to balance fast response speed (latency) with high total token output (throughput).",
+    "inRealLife": "When thousands of people query a busy coding assistant or customer-support bot at once without long waits, an inference engine is juggling their requests behind the scenes. Engineering teams hosting downloadable open-weight models on their own cloud servers commonly run vLLM or SGLang to handle that live traffic.",
+    "howItWorks": [
+      "The engine receives incoming prompts and groups them into active batches using continuous batching.",
+      "As soon as one reply finishes, a waiting prompt takes its slot immediately.",
+      "Shared prefixes and chunked prompts are scheduled together so long inputs do not stall short replies."
+    ],
+    "whyItMatters": "Serving software directly controls how expensive an AI product is to run and how responsive it feels to users. In the 2023 vLLM paper, paged memory management raised serving throughput by two to four times over earlier systems such as FasterTransformer and Orca at the same latency across standard language model workloads. Through 2025 and 2026, engines like vLLM and SGLang added features such as RadixAttention prefix reuse and disaggregated serving, which splits prompt reading and token generation across separate GPU pools to get more work out of every cluster.",
+    "sources": [
+      "https://arxiv.org/abs/2309.06180",
+      "https://arxiv.org/abs/2312.07104",
+      "https://blog.vllm.ai/2025/09/05/anatomy-of-vllm.html"
+    ]
+  },
+  "kv-cache": {
+    "whatItIs": "A KV (key-value) cache is a temporary memory buffer on a GPU that stores the attention calculations a language model has already completed for earlier tokens, or word pieces. Without it, the model would have to re-read the entire conversation from the start every time it generated one more token. Prompt caching extends this across separate API calls, automated requests from software, by keeping the KV cache for repeated openings such as long system instructions or reference documents.",
+    "inRealLife": "When you hold a long back-and-forth conversation with Claude or ask repeated questions about the same uploaded handbook, prompt caching avoids reprocessing the unchanged text on every turn. Anthropic's Claude API documentation lets developers mark stable instructions and reference files as cacheable so repeated requests respond faster and cost less.",
+    "howItWorks": [
+      "As the model reads a prompt, it saves each token's key and value vectors in GPU memory.",
+      "When generating the next token, the model reads those saved vectors instead of recalculating earlier words.",
+      "For repeated prompts, prefix caching matches the identical start and skips reprocessing the cached section."
+    ],
+    "whyItMatters": "Because KV cache memory expands with every token in a conversation, storing it efficiently is a major limit on serving long-context models at scale. PagedAttention, introduced in the 2023 vLLM paper, splits the KV cache into small non-contiguous memory blocks, cutting memory waste to near zero so servers can fit far more active users on the same hardware. In 2025 and 2026, provider-level prompt caching became essential for multi-step AI agents that resend huge contexts on every turn, with Anthropic's Claude API pricing cache reads at 10% of the standard input token rate, a 90% discount on repeated input tokens.",
+    "sources": [
+      "https://arxiv.org/abs/2309.06180",
+      "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    ]
+  },
+  "quantization": {
+    "whatItIs": "Quantisation shrinks an AI model by storing its weights, the billions of numerical parameters learned during training, at lower precision, such as 8-bit or 4-bit numbers instead of standard 16-bit or 32-bit decimals. Because each weight occupies less space, the model needs less chip memory and transfers data faster during generation. Related compression techniques such as pruning remove less important weights altogether to keep the network compact.",
+    "inRealLife": "Quantisation makes it possible to run a capable open-weight language model on a personal laptop or desktop graphics card instead of renting a rack of data-centre servers. Cloud providers also serve quantised models to fit more users onto each GPU and lower per-token costs.",
+    "howItWorks": [
+      "Start with a trained model whose weights are stored as high-precision 16-bit or 32-bit numbers.",
+      "Map groups of weights onto a smaller set of 8-bit or 4-bit values with scaling factors.",
+      "Adjust or protect the most sensitive weights so accuracy stays close to the original model."
+    ],
+    "whyItMatters": "Compression turned massive language models from data-centre exclusives into systems that run cheaply at scale and on consumer devices. Post-training methods such as GPTQ (2022) and AWQ (2023) showed that huge models, including 175-billion-parameter networks, could be compressed down to 4 bits per weight with minimal accuracy loss. In 2025 and 2026, low precision moved into native chip hardware and pretraining itself: NVIDIA researchers reported in September 2025 that their NVFP4 4-bit floating-point format pretrained a 12-billion-parameter model across 10 trillion tokens, the longest publicly documented 4-bit training run at the time.",
+    "sources": [
+      "https://arxiv.org/abs/2210.17323",
+      "https://arxiv.org/abs/2306.00978",
+      "https://arxiv.org/abs/2509.25149"
+    ]
+  },
+  "llm-api": {
+    "whatItIs": "A model API (application programming interface) is an internet doorway that lets software send prompts to a hosted AI model and receive answers back in code. Instead of buying GPUs or managing servers, developers sign in with an API key and pay per million input and output tokens, the short word pieces models read and write. Modern APIs also support live text streaming and structured outputs, which force replies into strict data formats such as JSON that other programs can read cleanly.",
+    "inRealLife": "When a writing app, customer-support widget, or code editor streams an AI reply right inside the screen you already use, it is usually calling a model API behind the scenes. Both Anthropic's streaming messages guide and OpenAI's structured outputs documentation show how developers display words live or feed model replies directly into app databases.",
+    "howItWorks": [
+      "An app sends a structured request with instructions, user text, and an API key over HTTPS.",
+      "The provider's servers run the model and stream tokens back or return formatted data like JSON.",
+      "The provider meters input and output tokens and bills the developer's account for exact usage."
+    ],
+    "whyItMatters": "Model APIs let small teams build AI features in days without training models or operating data centres, making them the commercial backbone of AI software. In Menlo Ventures' November 2026 enterprise report, frontier labs captured 69% of enterprise AI deployment spend, with Anthropic holding an estimated 55% of enterprise LLM API spend, OpenAI 31%, and Google 9%. Because the same report notes that autonomous agents generated 80% of all model tokens on OpenRouter in 2026, teams increasingly combine APIs with prompt caching and multi-model routing to keep per-task costs predictable.",
+    "sources": [
+      "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "https://platform.openai.com/docs/guides/structured-outputs",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    ]
+  },
+  "cloud-deployment": {
+    "whatItIs": "Cloud deployment means running AI models on rented servers in a cloud provider's data centres rather than on hardware you own and maintain yourself. Teams can call fully managed platforms such as Amazon Bedrock or Google Cloud Vertex AI, or package downloadable open-weight models into containers, portable software bundles, to run on rented cloud GPUs. This lets applications add capacity during busy periods while keeping data inside a company's private cloud region and security controls.",
+    "inRealLife": "When a bank, hospital, or retailer adds an AI assistant to its internal software while keeping customer records inside its own cloud account, it usually relies on cloud deployment rather than a public consumer app. Amazon Bedrock's documentation describes serverless access to foundation models inside AWS accounts, while Google Cloud Vertex AI lets teams deploy custom models behind managed regional endpoints, dedicated web addresses for apps to call.",
+    "howItWorks": [
+      "Engineers choose a managed cloud model service or package an open-weight model into a container.",
+      "The cloud platform assigns GPUs and exposes a secure web endpoint for applications to call.",
+      "Autoscaling adds or removes server capacity automatically as user demand rises and falls."
+    ],
+    "whyItMatters": "Few organisations can afford to build private GPU clusters, so cloud platforms serve as the main bridge between AI research and everyday business software. Menlo Ventures estimated in November 2026 that enterprise spending on AI deployment infrastructure reached $99.5 billion in 2026, surpassing the $87.2 billion spent on training compute. A major shift across 2025 and 2026 is the rise of serverless endpoints and specialised AI clouds alongside Amazon, Google, and Microsoft, helping teams avoid paying for idle GPUs during uneven agent workloads.",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+      "https://cloud.google.com/vertex-ai/docs/predictions/deploy-model-api",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    ]
+  },
+  "context-window": {
+    "whatItIs": "A model's context window is the maximum number of tokens, or short word pieces, that it can see at once across your prompt, uploaded files, and its own reply. Anything outside that window is invisible to the model unless it is sent again or stored in external memory. Early chat models held only a few thousand tokens, about the length of a short article, whereas modern long-context models accept a million tokens or more.",
+    "inRealLife": "When you upload an entire software project, a long video, or several books into Google's Gemini and ask questions across all of it in one go, you are using a long context window. Google's Gemini API long-context guide explains that a 1-million-token window corresponds to roughly 50,000 lines of code, hours of video, or about eight average-length English novels in a single prompt.",
+    "howItWorks": [
+      "System instructions, uploaded files, and chat history are converted into tokens inside one shared window.",
+      "The model's attention layers compare tokens across the window to decide what matters for the reply.",
+      "Once the token limit is reached, older text must be trimmed, summarised, or dropped."
+    ],
+    "whyItMatters": "Large context windows unlock whole-document and whole-codebase tasks, yet fitting more text into a prompt does not guarantee the model reads all of it equally well. A 2023 Stanford-led study titled Lost in the Middle showed that language models retrieved facts reliably from the start and end of long prompts, but accuracy dropped when key details sat in the middle. In July 2025, Chroma Research tested 18 leading models, including GPT-4.1, Claude 4, Gemini 2.5, and Qwen3, and documented context rot, finding that real-world accuracy still degrades unevenly as input length increases.",
+    "sources": [
+      "https://arxiv.org/abs/2307.03172",
+      "https://research.trychroma.com/context-rot",
+      "https://ai.google.dev/gemini-api/docs/long-context"
+    ]
+  },
+  "context-engineering": {
+    "whatItIs": "Context engineering is the craft of selecting, structuring, and trimming all the information passed into an AI model before every step. Whereas prompt engineering focuses on wording a single instruction well, context engineering manages the entire working memory, including system rules, retrieved passages, tool outputs, and conversation history. Its aim is to give the model the smallest set of high-signal tokens, or word pieces, needed to finish the job accurately.",
+    "inRealLife": "When an AI coding agent fixes a bug in a large repository, it does not paste every file into its context window at once. Instead, its software harness, the code wrapping the model, pulls in only relevant files and search results as needed, then summarises older steps before the window gets cluttered.",
+    "howItWorks": [
+      "Assemble only the instructions, examples, and tool descriptions needed for the current step.",
+      "Fetch extra files or data just in time using search tools rather than loading everything upfront.",
+      "Compact long histories into concise summaries and clear stale tool outputs before quality degrades."
+    ],
+    "whyItMatters": "As AI moved from single-turn chat to multi-step agents in 2025 and 2026, stuffing massive logs and entire folders into a model proved costly and error-prone. Following Chroma Research's July 2025 Context Rot study across 18 leading models, Anthropic's context engineering guide framed model attention as a finite budget and detailed practical strategies such as just-in-time retrieval, conversation compaction, and isolated sub-agents. Because context quality strongly shapes real-world reliability, teams now treat information curation around a model as a core engineering discipline.",
+    "sources": [
+      "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "https://research.trychroma.com/context-rot"
+    ]
+  },
+  "rag": {
+    "whatItIs": "Retrieval-Augmented Generation (RAG) pairs a language model with an external search system so it can look up fresh or private facts before writing an answer. Rather than depending only on what was memorised during training, the model reads relevant passages fetched at question time and grounds its reply in them. This reduces made-up answers, keeps knowledge current without retraining the model, and lets the system cite its sources.",
+    "inRealLife": "When you ask Perplexity about today's news and receive a summary with clickable source links to the pages it consulted, you are using a RAG pipeline. Perplexity's developer documentation describes how its Agent API runs live web search and attaches inline source citations to generated answers.",
+    "howItWorks": [
+      "Split reference documents into short chunks and index them for keyword and meaning-based search.",
+      "When a user asks a question, retrieve and rerank the most relevant passages.",
+      "Pass those passages alongside the question so the language model writes a grounded, cited answer."
+    ],
+    "whyItMatters": "Introduced in a 2020 Meta AI paper, RAG became the standard way to connect language models to company wikis, legal archives, and live web pages without expensive retraining. Basic single-pass retrieval still struggles with broad questions that span thousands of documents, driving newer approaches across 2024 to 2026. Microsoft Research's GraphRAG builds a knowledge graph, a connected map of entities and relationships, to answer whole-corpus questions, while agentic RAG lets models rewrite queries and search repeatedly until the retrieved evidence is sufficient.",
+    "sources": [
+      "https://arxiv.org/abs/2005.11401",
+      "https://arxiv.org/abs/2404.16130",
+      "https://docs.perplexity.ai/docs/agent-api/overview"
+    ]
+  },
+  "vector-database": {
+    "whatItIs": "A vector database is a specialised datastore built to hold embeddings, long lists of numbers that represent the meaning of text, images, or audio. Unlike a traditional database that matches exact keywords or IDs, a vector database measures geometric closeness between number lists to find items with similar meaning even when the wording differs. Because comparing a query against millions of stored lists one by one would be too slow, it uses specialised index structures to find the closest matches quickly.",
+    "inRealLife": "When an online shop's search bar links a query for waterproof hiking boots to a product labelled all-weather trail footwear, or when a workplace assistant finds the right leave policy despite different phrasing, vector search is usually behind the lookup. Developers often run dedicated vector engines like Qdrant or add the open-source pgvector extension straight into a PostgreSQL database.",
+    "howItWorks": [
+      "An embedding model turns each document or image into a list of numbers called a vector.",
+      "The database organises those vectors into an approximate nearest-neighbour index, commonly an HNSW graph.",
+      "At search time, the query becomes a vector and the index hops quickly to close neighbours."
+    ],
+    "whyItMatters": "Vector search underpins most RAG pipelines, semantic search products, and long-term agent memory systems. Most production stores rely on HNSW (Hierarchical Navigable Small World) graphs, introduced in a 2016 paper by Yury Malkov and Dmitry Yashunin, which stack sparse long-range links above dense local connections to keep lookups fast as collections grow. Through 2025 and 2026, teams have increasingly favoured hybrid search that blends vector similarity, keyword matching, and structured metadata filters inside engines such as Qdrant or standard relational databases using pgvector.",
+    "sources": [
+      "https://arxiv.org/abs/1603.09320",
+      "https://github.com/pgvector/pgvector",
+      "https://qdrant.tech/documentation/concepts/indexing/"
+    ]
+  },
+  "observability": {
+    "whatItIs": "LLM observability is the practice of recording and inspecting every step an AI application takes once real users interact with it. Rather than only checking whether a server crashed, it captures traces, step-by-step timelines of prompts, retrieved passages, tool calls, token counts, and replies, so engineers can see exactly why an answer went wrong. Monitoring tools turn those traces into live dashboards tracking answer quality, response speed (latency), and token spending.",
+    "inRealLife": "If a support bot suddenly gives outdated refund instructions or burns through a day's API budget because an agent gets stuck in a retry loop, observability traces show engineers the exact faulty step. Teams use open-source platforms such as Langfuse to inspect multi-step agent runs, track token costs, and connect live logs to automated quality evaluations.",
+    "howItWorks": [
+      "Instrumentation wraps every model call, retrieval lookup, and tool action to record timing and metadata.",
+      "Related steps are grouped into a single trace showing the full path from input to reply.",
+      "Dashboards and automated alerts flag cost spikes, slow responses, or falling quality scores in production."
+    ],
+    "whyItMatters": "Unlike traditional software that throws clear crash errors, AI apps often fail silently with confident mistakes or runaway agent loops that inflate bills. To keep tracing portable across vendors, the OpenTelemetry community maintains dedicated GenAI semantic conventions under the gen_ai attribute namespace so telemetry, automated operational records, follows one standard format across model providers. Tooling also consolidated rapidly in 2026, marked by ClickHouse acquiring Langfuse in January 2026 to pair open-source LLM tracing with high-speed analytical databases built for massive agent telemetry volumes.",
+    "sources": [
+      "https://github.com/open-telemetry/semantic-conventions-genai",
+      "https://clickhouse.com/blog/clickhouse-welcomes-langfuse-the-future-of-open-source-llm-observability"
+    ]
+  },
+  "guardrails": {
+    "whatItIs": "Guardrails are automated safety and policy checks placed around an AI model to inspect prompts going in and replies coming out. Even after safety training, a model can still be tricked into generating harmful text, revealing private data, or drifting off its intended topic, so guardrails add a separate layer of defence. They combine fast rule-based checks, such as scanning for email addresses or banned terms, with specialised classifier models that judge whether content violates policy.",
+    "inRealLife": "When a company's shopping chatbot politely declines to discuss competitors or automatically masks a customer's phone number before text reaches a model, guardrails are enforcing those rules. Amazon Bedrock Guardrails documents built-in denied-topic filters, personally identifiable information (PII) masking, and grounding checks, while OpenAI's Moderation API checks text and images for harmful categories such as hate, self-harm, and violence.",
+    "howItWorks": [
+      "An input rail scans the user's prompt for attacks, off-topic requests, or sensitive personal data.",
+      "If the prompt passes, the main model generates a candidate answer inside those boundaries.",
+      "An output rail checks the reply before delivery, blocking, rewriting, or redacting policy violations."
+    ],
+    "whyItMatters": "Guardrails let organisations customise safety and compliance boundaries for their own products without retraining a foundation model. Meta's 2023 Llama Guard paper helped popularise compact safeguard models that classify both prompts and replies against a customisable risk taxonomy, and cloud providers now build similar checks directly into model gateways. Across 2025 and 2026, guardrails have broadened from plain text filters to multimodal checks on images and defences against prompt-injection attacks, hidden instructions designed to hijack a model or agent.",
+    "sources": [
+      "https://platform.openai.com/docs/guides/moderation",
+      "https://arxiv.org/abs/2312.06674",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+    ]
+  },
+  "mlops": {
+    "whatItIs": "MLOps (Machine Learning Operations) applies disciplined software engineering practices, including version control, automated testing, and continuous deployment, across the full life of machine learning systems. Rather than leaving models as fragile experiments in notebooks, MLOps tracks datasets, training runs, model versions, and live behaviour so teams can ship updates safely and roll back regressions. LLMOps extends those practices to large language models, adding versioned prompts, trace logging, and automated evaluation suites.",
+    "inRealLife": "When a bank's fraud-detection model retrains on fresh transaction patterns, passes automated accuracy tests, and replaces the older version without disrupting payments, an MLOps pipeline manages the handover. For generative AI apps, engineering teams use platforms such as MLflow to version prompts, trace live agent runs, and score output quality before promoting an update to users.",
+    "howItWorks": [
+      "Automated pipelines validate incoming data, run training or prompt updates, and log every experiment.",
+      "Candidate models pass automated tests and enter a versioned registry before reaching live traffic.",
+      "Production monitoring watches for drift or errors, triggering alerts, rollbacks, or retraining when needed."
+    ],
+    "whyItMatters": "The field grew out of Google's landmark 2015 paper Hidden Technical Debt in Machine Learning Systems, which showed that core ML code is only a small fraction of a production system compared with data pipelines, monitoring, and configuration. Google Cloud later popularised continuous integration, delivery, and training (CI/CD/CT) pipelines to automate that surrounding machinery reliably. In 2025 and 2026, traditional MLOps platforms such as MLflow 3.0 expanded into unified LLMOps suites that version prompts, evaluation datasets, and execution traces alongside classic model weights.",
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf",
+      "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+      "https://www.databricks.com/blog/mlflow-30-build-evaluate-and-deploy-generative-ai-confidence"
+    ]
+  },
+  "chat-assistants": {
+    "whatItIs": "A chat assistant is a conversational app that wraps a large language model in an approachable messaging interface with features like conversation history, file uploads, web search, and voice mode. Rather than exposing raw model settings, the app handles system instructions, safety checks, memory across sessions, and external tools behind a familiar text box. It turns a general-purpose text predictor into an everyday helper for writing, learning, planning, and problem-solving.",
+    "inRealLife": "Hundreds of millions of students, workers, and families open ChatGPT, Claude, or Gemini on a phone or browser to draft messages, summarise documents, or learn unfamiliar topics. OpenAI's September 2025 study of consumer ChatGPT usage found that roughly 70% of messages were unrelated to work, led by practical guidance, information seeking, and writing.",
+    "howItWorks": [
+      "You type, speak, or upload files into a chat window, which bundles them with conversation history.",
+      "The assistant may search the web or run tools before feeding everything to its language model.",
+      "The model streams a tailored reply back to your screen and saves context for follow-up turns."
+    ],
+    "whyItMatters": "Starting with ChatGPT's public launch in November 2022, chat assistants turned AI from a specialist engineering tool into a mainstream consumer utility. OpenAI's September 2025 usage study reported that ChatGPT had reached 700 million weekly active users on consumer plans, roughly 10% of the global adult population, sending 18 billion messages each week. Through 2025 and 2026, chat assistants have grown beyond text-only boxes into multimodal workspaces that blend voice, vision, persistent personal memory, and multi-step research tools.",
+    "sources": [
+      "https://openai.com/index/chatgpt/",
+      "https://openai.com/index/how-people-are-using-chatgpt/"
+    ]
+  }
+}

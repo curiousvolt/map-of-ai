@@ -43,9 +43,9 @@ const rr = (r: Region) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${
 gm.innerHTML =
   `<defs><pattern id="sea" patternUnits="userSpaceOnUse" width="120" height="120"><path d="M0 0H120M0 0V120" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></pattern></defs>
    <rect x="-8000" y="-8000" width="17000" height="17000" fill="url(#sea)"/>` +
-  REG.map(r => `${rr(r)} class="tile" fill="${r.color}" stroke="#1d1d1b" ${NS}/>`).join('') +
-  `<g id="gtitles"></g>`;
-/* region names painted on the floor, sized by the block's share, always inside their own block */
+  REG.map(r => `${rr(r)} class="tile" fill="${r.color}" stroke="#1d1d1b" ${NS}/>`).join('');
+/* region names painted on the floor, sized by the block's share, always inside their own block.
+   They live in their own SVG layer ABOVE the icons (same floor transform), so an icon can never cover a name. */
 const gt = $('gtitles');
 for (const r of REG) {
   let fs = 56 * Math.sqrt(r.cells / 16);
@@ -69,7 +69,8 @@ const its: [HTMLElement, Topic][] = T.map(t => {
 let raf = 0;
 const draw = () => {
   raf = 0;
-  gm.setAttribute('transform', `matrix(${C * s} ${S * s} ${-C * s} ${S * s} ${ox} ${oy})`);
+  const floor = `matrix(${C * s} ${S * s} ${-C * s} ${S * s} ${ox} ${oy})`;
+  gm.setAttribute('transform', floor); gt.setAttribute('transform', floor);
   const z = zoomFactor();
   stage.style.setProperty('--tw', Math.max(1, Math.min(2.4, 2.4 * s / REF)).toFixed(2) + 'px');
   stage.classList.toggle('far', z < 0.8);   // zoomed out: icons only; names appear as you zoom in
@@ -184,17 +185,22 @@ $('cx').addEventListener('click', closeTopic);
 $('crel').addEventListener('click', e => { const b = (e.target as HTMLElement).closest('[data-go]') as HTMLElement | null; if (b) openTopic(b.dataset.go!, true); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('open')) closeTopic(); });
 
-/* ---------- bottom bar: regions (fly to) + zoom ---------- */
-$('bottom').innerHTML = REG.map(r => `<button class="rg" data-r="${r.id}"><i style="background:${r.color}"></i>${esc(r.name)}</button>`).join('') +
-  `<div class="sep"></div><span class="note">1 cell ≈ ${Math.round(data.meta.papersPerCell / 1000)}k research papers (${data.meta.papersYear})</span><div class="sep"></div>` +
-  `<button class="zb" id="zo" aria-label="Zoom out">−</button><button class="zb" id="zi" aria-label="Zoom in">+</button><button class="zb" id="zf" aria-label="Show whole map">⌖</button>`;
-$('bottom').addEventListener('click', e => { const b = (e.target as HTMLElement).closest('[data-r]') as HTMLElement | null; if (b) flyToRegion(regById[b.dataset.r!]); });
-$('zi').addEventListener('click', () => zoomAt(1.25, innerWidth / 2, innerHeight / 2));
-$('zo').addEventListener('click', () => zoomAt(0.8, innerWidth / 2, innerHeight / 2));
-$('zf').addEventListener('click', fitAll);
+/* ---------- public API for the page chrome ----------
+   The bottom bar and the site-wide search are owned by the UI layer (web/src/scripts/chrome/*), not by this engine.
+   They talk to the map only through window.mapApi (also delivered with the 'map:ready' event). */
+const mapApi = {
+  regions: REG.map(r => ({ id: r.id, name: r.name, color: r.color })),
+  meta: data.meta,
+  flyToRegion: (id: string) => { const r = regById[id]; if (r) flyToRegion(r); },
+  openTopic: (id: string) => openTopic(id, true),
+  zoomIn: () => zoomAt(1.25, innerWidth / 2, innerHeight / 2),
+  zoomOut: () => zoomAt(0.8, innerWidth / 2, innerHeight / 2),
+  fitAll,
+};
+(window as any).mapApi = mapApi;
+window.dispatchEvent(new CustomEvent('map:ready', { detail: mapApi }));
 
-/* ---------- search ---------- */
-const q = document.getElementById('q') as HTMLInputElement | null, res = document.getElementById('q-results') as HTMLUListElement | null;
+/* ---------- topic lookup (used by ?q= deep links) ---------- */
 const find = (term: string) => {
   const k = term.trim().toLowerCase(); if (!k) return [];
   return T.map(t => {
@@ -203,22 +209,6 @@ const find = (term: string) => {
     return { t, score };
   }).filter(x => x.score >= 0).sort((a, b) => a.score - b.score).slice(0, 8).map(x => x.t);
 };
-if (q && res) {
-  let hits: Topic[] = [], act = 0;
-  const paint = () => {
-    res.hidden = !hits.length; q.setAttribute('aria-expanded', String(!!hits.length));
-    res.innerHTML = hits.map((t, i) => `<li role="option" data-id="${t.id}" aria-selected="${i === act}">${esc(t.name)}<small>${esc(regById[t.region].name)}</small></li>`).join('');
-  };
-  q.addEventListener('input', () => { hits = find(q.value); act = 0; paint(); });
-  q.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown') { act = Math.min(hits.length - 1, act + 1); paint(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp') { act = Math.max(0, act - 1); paint(); e.preventDefault(); }
-    else if (e.key === 'Enter' && hits[act]) { openTopic(hits[act].id, true); hits = []; paint(); q.blur(); }
-    else if (e.key === 'Escape') { hits = []; paint(); }
-  });
-  res.addEventListener('click', e => { const li = (e.target as HTMLElement).closest('li') as HTMLElement | null; if (li) { openTopic(li.dataset.id!, true); hits = []; paint(); } });
-  q.addEventListener('blur', () => setTimeout(() => { hits = []; paint(); }, 150));
-}
 
 /* ---------- "Hot right now" toggle (hot.ts, owner S7e): glow sits on the floating drawing ---------- */
 const iconEl = new Map(its.map(([e, t]) => [t.id, e.querySelector('.lift') as HTMLElement]));

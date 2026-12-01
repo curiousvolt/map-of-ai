@@ -31,3 +31,21 @@ autoencoder | ok | node 8:1040 | symmetric hourglass squeeze
 gnn | ok | node 8:1066 | 5 round nodes, edges with message dots
 embeddings | ok | node 8:1094 | 2D grid, paired dots, crown/star icons
 diffusion-language-models | ok | node 8:1116 | noise->bars->text lines left to right
+training-data | ok | node 8:1165 | books/pages/photos into hopper
+data-labelling | ok | node 8:1197 | person at desk, hands hidden, stamp + tags
+tokens | retried | node 9:1351 | first try had blank tiles; retry splits unbreakable into un/break/able, text legible; layout shows bar plus tiles
+pretraining | ok | node 9:1246 | robot beside book stack + progress bar
+large-language-model | ok | node 9:1294 | book stack + speech bubble
+frontier-models | ok | node 9:1318 | podium with 3 trophies and sparkle
+scaling-laws | ok | node 9:1391 | rising line over taller GPU stacks
+synthetic-data | ok | node 9:1431 | robot printer pages loop to books
+post-training | ok | node 9:1466 | stone block to robot; hand is simple mitten
+fine-tuning | ok | node 9:1508 | tuning fork + round dial with notch and green tick
+peft-lora | ok | node 9:1518 | big machine with small green/yellow clip-on module
+rlhf | ok | node 9:1546 | thumbs up/down cards, clean
+constitutional-ai | ok | node 9:1565 | scroll with seal + robot marking sheet; hands simple
+dpo | ok | node 9:1631 | star vs X cards, arrow to winner
+rlvr | ok | node 9:1642 | 2+2=4 sheet, robotic stamper, check
+prompting | ok | node 9:1671 | note card into green robot; slot is on robot body not door
+sampling-decoding | ok | node 9:1704 | prize wheel + temperature gauge
+distillation | ok | node 9:1735 | big teacher robot, tiny student, lightbulb board
