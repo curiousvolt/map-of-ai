@@ -49,8 +49,16 @@ function build(api: Api) {
   }
   wrap.append(rbtn, menu);
 
+  const mob = matchMedia('(max-width:640px)');
+  function syncMenuParent() {
+    if (mob.matches) { if (menu.parentElement !== document.body) document.body.appendChild(menu); }
+    else if (menu.parentElement !== wrap) wrap.appendChild(menu);
+  }
+  mob.addEventListener('change', syncMenuParent);
+
   const items = () => Array.from(menu.querySelectorAll<HTMLButtonElement>('.rg-item'));
   function open() {
+    syncMenuParent();
     menu.hidden = false; rbtn.setAttribute('aria-expanded', 'true');
     const c = items(); (c[0])?.focus();
   }
@@ -70,7 +78,7 @@ function build(api: Api) {
     else if (e.key === 'Tab') close(false);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); close(true); } });
-  document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target as Node)) close(false); });
+  document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target as Node) && !menu.contains(e.target as Node)) close(false); });
 
   // Our controls go first; anything already in #bottom (e.g. the hot button) stays after them.
   const first = bar.firstChild;

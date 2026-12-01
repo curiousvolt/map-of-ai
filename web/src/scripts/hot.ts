@@ -40,7 +40,8 @@ export function initHot(opts: HotOpts): { set: (on: boolean) => void; isOn: () =
   btn.type = 'button';
   btn.className = 'hot-toggle';
   btn.id = 'hot-toggle';
-  btn.textContent = '\u{1F525} Hot right now';
+  btn.innerHTML = '\u{1F525} <span class="hot-lbl">Hot right now</span>';
+  btn.setAttribute('aria-label', 'Hot right now');
   btn.setAttribute('aria-pressed', 'false');
   btn.title = `Highlight what is hottest in AI (updated ${hot.updated})`;
   const bar = document.getElementById('bottom');

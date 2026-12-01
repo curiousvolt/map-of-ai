@@ -72,7 +72,8 @@ const draw = () => {
   const floor = `matrix(${C * s} ${S * s} ${-C * s} ${S * s} ${ox} ${oy})`;
   gm.setAttribute('transform', floor); gt.setAttribute('transform', floor);
   const z = zoomFactor();
-  stage.style.setProperty('--tw', Math.max(1, Math.min(2.4, 2.4 * s / REF)).toFixed(2) + 'px');
+  const mob = innerWidth <= 640;
+  stage.style.setProperty('--tw', Math.max(mob ? 0.9 : 1, Math.min(mob ? 1.35 : 2.4, (mob ? 1.35 : 2.4) * s / REF)).toFixed(2) + 'px');
   stage.classList.toggle('far', z < 0.8);   // zoomed out: icons only; names appear as you zoom in
   for (const [e, t] of its) { const [x, y] = P(t.a, t.b); e.style.transform = `translate3d(${x}px,${y}px,0) scale(${z})`; e.style.zIndex = String(Math.round(y)); }
   if (hot || sel) drawLines();
@@ -155,15 +156,42 @@ start(); addEventListener('resize', start);
 const zoomAt = (f: number, cx: number, cy: number) => { const ns = Math.min(1.6, Math.max(fitS * 0.7, s * f)), k = ns / s; ox = cx - (cx - ox) * k; oy = cy - (cy - oy) * k; s = ns; req(); };
 stage.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
 /* drag to pan, pinch to zoom */
-const pts = new Map<number, [number, number]>(); let last: number | null = null;
-stage.addEventListener('pointerdown', e => { if ((e.target as HTMLElement).closest('.sz')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); stage.classList.add('drag'); });
-addEventListener('pointermove', e => {
-  if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId)!; pts.set(e.pointerId, [e.clientX, e.clientY]);
-  if (pts.size === 1) { ox += e.clientX - prev[0]; oy += e.clientY - prev[1]; req(); }
-  else if (pts.size === 2) { const [p, q] = [...pts.values()], dist = Math.hypot(p[0] - q[0], p[1] - q[1]); if (last) zoomAt(dist / last, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); last = dist; }
+const pts = new Map<number, [number, number]>();
+let last: number | null = null, down: [number, number] | null = null, dragged = false, suppressClick = false;
+stage.addEventListener('pointerdown', e => {
+  if (e.button > 0) return;
+  if (!pts.size) { down = [e.clientX, e.clientY]; dragged = false; }
+  else dragged = true;
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  stage.classList.add('drag');
 });
-const up = (e: PointerEvent) => { pts.delete(e.pointerId); last = null; if (!pts.size) stage.classList.remove('drag'); };
+addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const prev = pts.get(e.pointerId)!;
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 1) {
+    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) >= 8) dragged = true;
+    ox += e.clientX - prev[0]; oy += e.clientY - prev[1]; req();
+  } else if (pts.size === 2) {
+    dragged = true;
+    const [p, q] = [...pts.values()], dist = Math.hypot(p[0] - q[0], p[1] - q[1]);
+    if (last) zoomAt(dist / last, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+    last = dist;
+  }
+});
+const up = (e: PointerEvent) => {
+  if (!pts.has(e.pointerId)) return;
+  pts.delete(e.pointerId); last = null;
+  if (!pts.size) {
+    stage.classList.remove('drag');
+    if (dragged) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
+    down = null; dragged = false;
+  }
+};
 addEventListener('pointerup', up); addEventListener('pointercancel', up);
+addEventListener('blur', () => { pts.clear(); last = null; down = null; dragged = false; stage.classList.remove('drag'); });
+stage.addEventListener('dblclick', e => e.preventDefault());
+stage.addEventListener('dragstart', e => e.preventDefault());
 
 /* ---------- topic card ---------- */
 const card = $('card');
@@ -180,7 +208,10 @@ function openTopic(id: string, fly = false) {
   if (fly) flyTo(t.a, t.b, Math.max(s, 1));
 }
 function closeTopic() { card.classList.remove('open'); card.setAttribute('aria-hidden', 'true'); sel = hot = null; history.replaceState(null, '', location.pathname); drawLinks(); }
-icons.addEventListener('click', e => { const it = (e.target as HTMLElement).closest('.it') as HTMLElement | null; if (it) openTopic(it.dataset.id!); });
+icons.addEventListener('click', e => {
+  if (suppressClick) { suppressClick = false; return; }
+  const it = (e.target as HTMLElement).closest('.it') as HTMLElement | null; if (it) openTopic(it.dataset.id!);
+});
 $('cx').addEventListener('click', closeTopic);
 $('crel').addEventListener('click', e => { const b = (e.target as HTMLElement).closest('[data-go]') as HTMLElement | null; if (b) openTopic(b.dataset.go!, true); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('open')) closeTopic(); });

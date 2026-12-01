@@ -110,19 +110,31 @@ def scatter(ts, cols, rows, rid):
     together a little (web-like), keep clear of the edges and of the region's painted name."""
     n = len(ts); W, H = float(cols), float(rows)
     rng = random.Random(sum(map(ord, rid)) * 7919)
-    tc = max(1, math.ceil(math.sqrt(n * W / H))); tr = math.ceil(n / tc)
-    pts = [[((i % tc) + 0.5 + rng.uniform(-0.35, 0.35)) / tc * W, ((i // tc) + 0.5 + rng.uniform(-0.35, 0.35)) / tr * H] for i in range(n)]
+    m = 0.24                                   # margin from the tile edge, in cells
+    # Match map.ts (#gtitles) heading geometry so icons + labels never touch the painted name
+    cell_px, gut_px = 170.0, 14.0
+    rw = cols * cell_px + (cols - 1) * gut_px
+    rh = rows * cell_px + (rows - 1) * gut_px
+    pad_px = max(14.0, rw * 0.07)
+    fs_px = 56.0 * math.sqrt((cols * rows) / 16.0)
+    title_cells = (pad_px + fs_px * 1.05) / (rh / rows)
+    small = cols * rows < 2
+    if small:
+        y_min, y_max = m, max(m, H - title_cells - 0.45)        # 1-cell tile: name sits along the bottom
+    else:
+        y_min = min(H - m - 0.06, max(0.85, title_cells + 0.5))  # top band + >=0.5 cell clear margin
+        y_max = H - m
+    usable_W = max(0.25, W - 2 * m)
+    usable_H = max(0.20, y_max - y_min)
+    tc = max(1, math.ceil(math.sqrt(n * usable_W / usable_H))); tr = math.ceil(n / tc)
+    pts = [[m + ((i % tc) + 0.5 + rng.uniform(-0.3, 0.3)) / tc * usable_W,
+            y_min + ((i // tc) + 0.5 + rng.uniform(-0.3, 0.3)) / tr * usable_H] for i in range(n)]
     ix = {t['id']: i for i, t in enumerate(ts)}
     edges = [(ix[t['id']], ix[c['to']]) for t in ts for c in t.get('connections', []) if c['to'] in ix]
-    m = 0.24                                   # margin from the tile edge, in cells
-    r0 = math.sqrt(W * H / n) * 0.95           # target spacing
-    small = cols * rows < 2
+    r0 = math.sqrt(usable_W * usable_H / n) * 0.85             # shrink spacing in crowded tiles
     def clamp(p):
-        p[0] = min(max(p[0], m), W - m); p[1] = min(max(p[1], m + (0 if small else 0.0)), H - m)
-        if small:
-            p[1] = min(p[1], H - 0.42)                         # one-cell tile: name runs along the bottom edge
-        elif p[1] < 0.66:
-            p[1] = 0.66                                        # keep the top band clear for the painted name
+        p[0] = min(max(p[0], m), W - m)
+        p[1] = min(max(p[1], y_min), y_max)
     for _ in range(400):
         f = [[0.0, 0.0] for _ in range(n)]
         for i in range(n):

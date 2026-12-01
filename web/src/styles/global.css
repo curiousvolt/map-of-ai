@@ -61,6 +61,7 @@ a.chip:hover{background:#fff}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
 @media (max-width:640px){
+  .glass{border-color:rgba(255,255,255,.45);box-shadow:0 6px 20px rgba(20,40,60,.12)}
   .top{padding-left:16px;gap:6px;grid-template-columns:auto 1fr auto}
   .brand{font-size:17px}
   .seg{justify-self:center}.seg a{padding:8px 11px;font-size:13px}
