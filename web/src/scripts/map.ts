@@ -6,9 +6,11 @@
    and evenly dotted straight lines (drawn in screen space) link them. */
 import data from '../data/map.json';
 import { iconFor } from '../data/icons';
-import { fillCard } from './card';
+import { fillCard, updateCardProgress } from './card';
 import { initHot } from './hot';
 import { initAnalytics, track } from './analytics';
+import { clearLearned, getLearned, LEARNED_EVENT, pushRecent, toggleLearned } from './chrome/progress';
+import { topicSharePayload, triggerShare } from './chrome/share';
 initAnalytics();   // no-op unless PUBLIC_ANALYTICS_* env vars are set at build time
 
 type Region = (typeof data.regions)[number] & { x: number; y: number; w: number; h: number; cells: number };
@@ -29,6 +31,38 @@ const T: Topic[] = (data.topics as any[]).map(t => {
   return { ...t, a: r.x + t.u * r.w, b: r.y + t.v * r.h };
 });
 const byId: Record<string, Topic> = Object.fromEntries(T.map(t => [t.id, t]));
+const regionTopics = new Map<string, Topic[]>();
+for (const r of REG) regionTopics.set(r.id, []);
+for (const t of T) regionTopics.get(t.region)?.push(t);
+const regionNeighbors = (t: Topic) => {
+  const list = regionTopics.get(t.region) ?? [t];
+  const i = list.findIndex(x => x.id === t.id);
+  return {
+    prev: list[(i - 1 + list.length) % list.length],
+    next: list[(i + 1) % list.length],
+  };
+};
+const regionProgress = (regionId: string) => {
+  const list = regionTopics.get(regionId) ?? [];
+  const learned = getLearned();
+  let done = 0;
+  for (const t of list) if (learned.has(t.id)) done++;
+  return { done, total: list.length };
+};
+
+/* ---------- first-visit hint ---------- */
+const HINT_KEY = 'mapofai:hinted';
+const hintEl = document.getElementById('hint');
+let hinted = false;
+try { hinted = localStorage.getItem(HINT_KEY) === '1'; } catch { hinted = false; }
+if (hintEl && !hinted) hintEl.hidden = false;
+function dismissHint() {
+  if (hinted) return;
+  hinted = true;
+  if (hintEl) hintEl.hidden = true;
+  try { localStorage.setItem(HINT_KEY, '1'); } catch { /* ignore */ }
+}
+document.getElementById('hint-x')?.addEventListener('click', dismissHint);
 
 const $ = (id: string) => document.getElementById(id)!;
 const stage = $('stage'), ground = $('ground'), gm = $('gm'), icons = $('icons'), linkSvg = $('links');
@@ -477,6 +511,7 @@ stage.addEventListener('wheel', e => {
   const dx = Math.max(-120, Math.min(120, rawDx));
   const dy = Math.max(-120, Math.min(120, rawDy));
   if (!e.ctrlKey && e.deltaMode === 0 && e.deltaX !== 0 && Math.abs(rawDy) < 60 && Math.abs(rawDx) < 60) {
+    dismissHint();
     ox -= dx; oy -= dy; req();
   } else {
     const now = performance.now();
@@ -574,6 +609,7 @@ addEventListener('pointermove', e => {
     const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
     if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) >= 8 && !dragged) {
       dragged = true;
+      dismissHint();
       if (nudgeId && !nudgeActive) {
         if (e.pointerType === 'mouse') activateNudge(nudgeId);
         else endNudge();
@@ -605,6 +641,7 @@ addEventListener('pointermove', e => {
   } else if (pts.size === 2) {
     endNudge();
     dragged = true; wasPinch = true;
+    dismissHint();
     const [dist, mx, my] = pinchState()!;
     let moved = false;
     if (lastMid) {
@@ -666,15 +703,39 @@ stage.addEventListener('dragstart', e => e.preventDefault());
 
 /* ---------- topic card ---------- */
 const card = $('card');
+function syncLearned() {
+  const learned = getLearned();
+  for (const r of its) r.el.classList.toggle('learned', learned.has(r.t.id));
+  if (selected && byId[selected]) {
+    const t = byId[selected];
+    const reg = regById[t.region];
+    const prog = regionProgress(t.region);
+    updateCardProgress(reg.name, learned.has(t.id), prog.done, prog.total);
+  }
+}
+syncLearned();
+window.addEventListener(LEARNED_EVENT, syncLearned);
+
 function openTopic(id: string, flyToTarget = false) {
   const t = byId[id]; if (!t) return;
-  if (selected !== t.id) { userOff.clear(); autoOff.clear(); endNudge(); }
+  const switched = selected !== t.id;
+  if (switched) { userOff.clear(); autoOff.clear(); endNudge(); }
   selected = t.id;
   hot = null;
   clearTimeout(tIn); clearTimeout(tOut);
+  pushRecent(t.id);
   const reg = regById[t.region];
+  const prog = regionProgress(t.region);
+  const { prev, next } = regionNeighbors(t);
   card.style.setProperty('--tint', reg.color);
-  fillCard(t as any, reg.name, id => byId[id]?.name, iconHtml(t));   // card layout lives in card.ts (owner: S7a)
+  fillCard(t as any, reg.name, id => byId[id]?.name, iconHtml(t), {
+    learned: getLearned().has(t.id),
+    regionDone: prog.done,
+    regionTotal: prog.total,
+    prev: { id: prev.id, name: prev.name },
+    next: { id: next.id, name: next.name },
+  });   // card layout lives in card.ts (owner: S7a)
+  if (switched) card.scrollTop = 0;
   card.classList.add('open'); card.setAttribute('aria-hidden', 'false');
   track('open_topic', { id: t.id });
   history.replaceState(null, '', `#t=${t.id}`);
@@ -694,22 +755,44 @@ function closeTopic() {
 }
 stage.addEventListener('click', e => {
   if (suppressClick) { suppressClick = false; return; }
+  dismissHint();
   const it = (e.target as HTMLElement).closest('.it') as HTMLElement | null;
   if (it) openTopic(it.dataset.id!);
   else if (selected) closeTopic();
 });
 $('cx').addEventListener('click', closeTopic);
 $('crel').addEventListener('click', e => { const b = (e.target as HTMLElement).closest('[data-go]') as HTMLElement | null; if (b) openTopic(b.dataset.go!, true); });
+document.getElementById('clearn')?.addEventListener('click', () => {
+  if (selected) toggleLearned(selected);
+});
+const cshareBtn = document.getElementById('cshare');
+cshareBtn?.addEventListener('click', () => {
+  if (selected && byId[selected]) {
+    const t = byId[selected];
+    triggerShare(cshareBtn, topicSharePayload(t.id, t.name, t.oneLiner));
+  }
+});
+for (const navId of ['cprev', 'cnext'] as const) {
+  document.getElementById(navId)?.addEventListener('click', e => {
+    const go = (e.currentTarget as HTMLElement).dataset.go;
+    if (go) mapApi.openTopic(go);
+  });
+}
 addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
   const active = document.activeElement as HTMLElement | null;
   const tag = active?.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active?.isContentEditable) return;
   if (e.key === 'Escape' && (card.classList.contains('open') || selected)) { closeTopic(); return; }
+  if (card.classList.contains('open') && selected && byId[selected]) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); mapApi.openTopic(regionNeighbors(byId[selected]).prev.id); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); mapApi.openTopic(regionNeighbors(byId[selected]).next.id); return; }
+  }
   const PAN = 80;
-  if (e.key === 'ArrowLeft') { e.preventDefault(); inertia = fly = null; ox += PAN; req(); }
-  else if (e.key === 'ArrowRight') { e.preventDefault(); inertia = fly = null; ox -= PAN; req(); }
-  else if (e.key === 'ArrowUp') { e.preventDefault(); inertia = fly = null; oy += PAN; req(); }
-  else if (e.key === 'ArrowDown') { e.preventDefault(); inertia = fly = null; oy -= PAN; req(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); dismissHint(); inertia = fly = null; ox += PAN; req(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); dismissHint(); inertia = fly = null; ox -= PAN; req(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); dismissHint(); inertia = fly = null; oy += PAN; req(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); dismissHint(); inertia = fly = null; oy -= PAN; req(); }
   else if (e.key === '+' || e.key === '=') { e.preventDefault(); inertia = fly = null; zoomAt(1.2, innerWidth / 2, innerHeight / 2); }
   else if (e.key === '-' || e.key === '_') { e.preventDefault(); inertia = fly = null; zoomAt(1 / 1.2, innerWidth / 2, innerHeight / 2); }
 });
@@ -718,7 +801,7 @@ addEventListener('keydown', e => {
    The bottom bar and the site-wide search are owned by the UI layer (web/src/scripts/chrome/*), not by this engine.
    They talk to the map only through window.mapApi (also delivered with the 'map:ready' event). */
 const mapApi = {
-  regions: REG.map(r => ({ id: r.id, name: r.name, color: r.color })),
+  regions: REG.map(r => ({ id: r.id, name: r.name, color: r.color, total: regionTopics.get(r.id)?.length ?? 0 })),
   meta: data.meta,
   flyToRegion: (id: string) => { const r = regById[id]; if (r) flyToRegion(r); },
   openTopic: (id: string) => openTopic(id, true),
@@ -739,6 +822,11 @@ const mapApi = {
     drawLinks();
     req();
   },
+  getRegionProgress: (id: string) => regionProgress(id),
+  clearLearned: () => clearLearned(),
+  getSelectedTopic: () => (selected && byId[selected])
+    ? { id: byId[selected].id, name: byId[selected].name, oneLiner: byId[selected].oneLiner }
+    : null,
 };
 (window as any).mapApi = mapApi;
 window.dispatchEvent(new CustomEvent('map:ready', { detail: mapApi }));

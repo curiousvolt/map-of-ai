@@ -1,5 +1,6 @@
 /* Site-wide topic search (top bar). Same on every page. */
 import map from '../../data/map.json';
+import { getRecent } from './progress';
 
 interface Topic { id: string; name: string; region: string; subTerms?: string[] }
 const regionName = new Map<string, string>((map.regions as { id: string; name: string }[]).map(r => [r.id, r.name]));
@@ -8,6 +9,7 @@ const topics = (map.topics as Topic[]).map(t => ({
   n: t.name.toLowerCase(), subs: (t.subTerms ?? []).map(s => s.toLowerCase()),
 }));
 type Item = typeof topics[number];
+const topicById = new Map<string, Item>(topics.map(t => [t.id, t]));
 
 function find(q: string): Item[] {
   q = q.trim().toLowerCase();
@@ -35,6 +37,7 @@ function init() {
   if (!root || !input || !list || !toggle || !bar) return;
 
   let results: Item[] = [];
+  let optionEls: HTMLLIElement[] = [];
   let active = -1;
 
   const isOpen = () => !list.hidden;
@@ -43,25 +46,37 @@ function init() {
     input!.removeAttribute('aria-activedescendant'); active = -1;
   }
   function setActive(i: number) {
-    const items = list!.children;
-    if (active >= 0 && items[active]) items[active].setAttribute('aria-selected', 'false');
+    if (active >= 0 && optionEls[active]) optionEls[active].setAttribute('aria-selected', 'false');
     active = i;
-    if (i >= 0 && items[i]) {
-      items[i].setAttribute('aria-selected', 'true');
-      input!.setAttribute('aria-activedescendant', (items[i] as HTMLElement).id);
-      (items[i] as HTMLElement).scrollIntoView({ block: 'nearest' });
+    if (i >= 0 && optionEls[i]) {
+      optionEls[i].setAttribute('aria-selected', 'true');
+      input!.setAttribute('aria-activedescendant', optionEls[i].id);
+      optionEls[i].scrollIntoView({ block: 'nearest' });
     } else input!.removeAttribute('aria-activedescendant');
   }
   function render() {
-    results = find(input!.value);
+    const q = input!.value.trim();
     list!.textContent = '';
+    optionEls = [];
     active = -1;
-    if (!input!.value.trim()) { close(); return; }
-    if (!results.length) {
-      const li = document.createElement('li');
-      li.className = 'none'; li.setAttribute('role', 'presentation'); li.textContent = 'No topics match';
-      list!.appendChild(li);
+
+    if (!q) {
+      results = getRecent().map(id => topicById.get(id)).filter((x): x is Item => !!x);
+      if (!results.length) { close(); return; }
+      const head = document.createElement('li');
+      head.className = 'r-head';
+      head.setAttribute('role', 'presentation');
+      head.textContent = 'Recently viewed';
+      list!.appendChild(head);
+    } else {
+      results = find(q);
+      if (!results.length) {
+        const li = document.createElement('li');
+        li.className = 'none'; li.setAttribute('role', 'presentation'); li.textContent = 'No topics match';
+        list!.appendChild(li);
+      }
     }
+
     results.forEach((t, i) => {
       const li = document.createElement('li');
       li.id = `q-opt-${i}`; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
@@ -71,10 +86,11 @@ function init() {
       li.addEventListener('mousedown', e => e.preventDefault());
       li.addEventListener('click', () => choose(i));
       li.addEventListener('mousemove', () => { if (active !== i) setActive(i); });
+      optionEls.push(li);
       list!.appendChild(li);
     });
     list!.hidden = false; input!.setAttribute('aria-expanded', 'true');
-    if (results.length) setActive(0);
+    if (q && results.length) setActive(0);
   }
   function choose(i: number) {
     const t = results[i]; if (!t) return;
@@ -90,10 +106,10 @@ function init() {
   function collapse() { bar!.classList.remove('searching'); toggle!.setAttribute('aria-expanded', 'false'); }
 
   input.addEventListener('input', render);
-  input.addEventListener('focus', () => { if (input.value.trim()) render(); });
+  input.addEventListener('focus', render);
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen()) render(); else if (results.length) setActive((active + 1) % results.length); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); if (isOpen() && results.length) setActive((active - 1 + results.length) % results.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (isOpen() && results.length) setActive(active <= 0 ? results.length - 1 : active - 1); }
     else if (e.key === 'Enter') { if (isOpen() && active >= 0) { e.preventDefault(); choose(active); } }
     else if (e.key === 'Escape') {
       if (isOpen()) { e.preventDefault(); close(); }

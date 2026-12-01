@@ -1,5 +1,9 @@
-/* Map-page bottom bar: zoom −/+/fit, scale note, Regions & Map settings popovers. Appends into #bottom (hot.ts adds its own button there). */
-interface Region { id: string; name: string; color: string }
+/* Map-page bottom bar: zoom −/+/fit, scale note, Regions & Map settings popovers, and shortcuts "?" button.
+   Appends into #bottom (hot.ts adds its own button there). */
+import { LEARNED_EVENT } from './progress';
+import { openShortcuts } from './shortcuts';
+
+interface Region { id: string; name: string; color: string; total?: number }
 interface MapSettings {
   showTopicNames: boolean; showSectionNames: boolean; rearrangeIcons: boolean;
   spreadFocus: boolean; reduceMotion: boolean;
@@ -10,6 +14,8 @@ interface Api {
   getSettings(): MapSettings;
   setSetting<K extends keyof MapSettings>(key: K, val: MapSettings[K]): void;
   resetLayout(): void;
+  getRegionProgress(id: string): { done: number; total: number };
+  clearLearned(): void;
 }
 
 let built = false;
@@ -38,7 +44,7 @@ function build(api: Api) {
 
   const mob = matchMedia('(max-width:640px)');
   const closers: Array<(refocus: boolean) => void> = [];
-  function wirePopover(btn: HTMLButtonElement, menu: HTMLElement, wrapEl: HTMLElement, itemSel: string) {
+  function wirePopover(btn: HTMLButtonElement, menu: HTMLElement, wrapEl: HTMLElement, itemSel: string, onOpen?: () => void) {
     const syncParent = () => {
       if (mob.matches) { if (menu.parentElement !== document.body) document.body.appendChild(menu); }
       else if (menu.parentElement !== wrapEl) wrapEl.appendChild(menu);
@@ -52,6 +58,7 @@ function build(api: Api) {
     };
     const open = () => {
       for (const c of closers) if (c !== close) c(false);
+      onOpen?.();
       syncParent();
       menu.hidden = false; btn.setAttribute('aria-expanded', 'true');
       items()[0]?.focus();
@@ -81,16 +88,28 @@ function build(api: Api) {
   const menu = document.createElement('div');
   menu.className = 'rg-menu glass'; menu.id = 'rg-menu'; menu.hidden = true;
   menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Fly to a region');
-  const closeRg = wirePopover(rbtn, menu, wrap, '.rg-item');
+
+  const progEls = new Map<string, HTMLElement>();
+  const syncRegionProgress = () => {
+    for (const [id, el] of progEls) {
+      const { done, total } = api.getRegionProgress(id);
+      el.textContent = `${done}/${total}`;
+    }
+  };
+  const closeRg = wirePopover(rbtn, menu, wrap, '.rg-item', syncRegionProgress);
   for (const r of api.regions) {
     const it = document.createElement('button');
     it.type = 'button'; it.setAttribute('role', 'menuitem'); it.tabIndex = -1; it.className = 'rg-item';
     const dot = document.createElement('i'); dot.className = 'dot'; dot.style.background = r.color;
     const nm = document.createElement('span'); nm.textContent = r.name;
-    it.append(dot, nm);
+    const prog = document.createElement('span'); prog.className = 'rg-prog';
+    progEls.set(r.id, prog);
+    it.append(dot, nm, prog);
     it.onclick = () => { closeRg(false); api.flyToRegion(r.id); };
     menu.appendChild(it);
   }
+  syncRegionProgress();
+  window.addEventListener(LEARNED_EVENT, syncRegionProgress);
   wrap.append(rbtn, menu);
 
   const sWrap = document.createElement('div');
@@ -137,12 +156,29 @@ function build(api: Api) {
       closeSt(false);
     }
   };
-  smenu.appendChild(resetBtn);
+  const clearLearnedBtn = document.createElement('button');
+  clearLearnedBtn.type = 'button'; clearLearnedBtn.setAttribute('role', 'menuitem'); clearLearnedBtn.tabIndex = -1;
+  clearLearnedBtn.className = 'st-item st-danger';
+  clearLearnedBtn.textContent = 'Clear learned progress';
+  clearLearnedBtn.onclick = () => {
+    if (confirm('Clear all learned progress?')) {
+      api.clearLearned();
+      closeSt(false);
+    }
+  };
+  smenu.append(resetBtn, clearLearnedBtn);
   sWrap.append(sbtn, smenu);
+
+  const helpBtn = mk('zb help-btn', 'Keyboard shortcuts', '?');
+  helpBtn.id = 'help-btn';
+  helpBtn.onclick = () => {
+    for (const c of closers) c(false);
+    openShortcuts();
+  };
 
   // Our controls go first; anything already in #bottom (e.g. the hot button) stays after them.
   const first = bar.firstChild;
-  for (const el of [out, inn, fit, sep(), note, sep(), wrap, sep(), sWrap, sep()]) bar.insertBefore(el, first);
+  for (const el of [out, inn, fit, sep(), note, sep(), wrap, sep(), sWrap, helpBtn, sep()]) bar.insertBefore(el, first);
   bar.classList.add('ready');
 }
 

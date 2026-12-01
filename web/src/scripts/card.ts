@@ -10,6 +10,14 @@ export type CardTopic = {
   sources?: string[]; connections: { to: string; relation: string }[];
 };
 
+export type CardMeta = {
+  learned: boolean;
+  regionDone: number;
+  regionTotal: number;
+  prev?: { id: string; name: string };
+  next?: { id: string; name: string };
+};
+
 const esc = (x: string) => x.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -35,14 +43,43 @@ const STYLE = `
 
 let conn: { h: HTMLElement | null; box: HTMLElement } | null = null;
 
-export function fillCard(t: CardTopic, regionName: string, nameOf: (id: string) => string | undefined, iconHtml: string) {
+export function updateCardProgress(regionName: string, learned: boolean, regionDone: number, regionTotal: number) {
+  $('creg').textContent = `${regionName} · ${regionDone} of ${regionTotal} learned`;
+  const btn = document.getElementById('clearn');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(learned));
+    btn.textContent = learned ? '✓ Learned' : '✓ Mark as learned';
+  }
+}
+
+export function fillCard(
+  t: CardTopic,
+  regionName: string,
+  nameOf: (id: string) => string | undefined,
+  iconHtml: string,
+  meta?: CardMeta,
+) {
   if (!document.getElementById('card-style')) {
     const s = document.createElement('style'); s.id = 'card-style'; s.textContent = STYLE; document.head.appendChild(s);
   }
   $('cic').innerHTML = iconHtml;
-  $('creg').textContent = regionName;
+  if (meta) updateCardProgress(regionName, meta.learned, meta.regionDone, meta.regionTotal);
+  else $('creg').textContent = regionName;
   $('ct').textContent = t.name;
   $('cone').textContent = t.oneLiner;
+
+  const prevBtn = document.getElementById('cprev') as HTMLButtonElement | null;
+  if (prevBtn && meta?.prev) {
+    prevBtn.dataset.go = meta.prev.id;
+    prevBtn.title = meta.prev.name;
+    prevBtn.setAttribute('aria-label', `Previous topic: ${meta.prev.name}`);
+  }
+  const nextBtn = document.getElementById('cnext') as HTMLButtonElement | null;
+  if (nextBtn && meta?.next) {
+    nextBtn.dataset.go = meta.next.id;
+    nextBtn.title = meta.next.name;
+    nextBtn.setAttribute('aria-label', `Next topic: ${meta.next.name}`);
+  }
 
   const h = (title: string) => `<h3>${title}</h3>`;
   const sec = (title: string, body?: string | null) => (body ? `<div class="csec">${h(title)}<p>${esc(body)}</p></div>` : '');
