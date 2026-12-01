@@ -41,7 +41,7 @@
    ],
    "source": {
     "label": "McCulloch & Pitts 1943",
-    "url": null
+    "url": "https://doi.org/10.1007/BF02478259"
    }
   },
   {
@@ -63,7 +63,7 @@
    ],
    "source": {
     "label": "Turing 1950",
-    "url": null
+    "url": "https://doi.org/10.1093/mind/LIX.236.433"
    }
   },
   {
@@ -85,7 +85,7 @@
    ],
    "source": {
     "label": "McCarthy et al. 1955",
-    "url": null
+    "url": "http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf"
    }
   },
   {
@@ -107,7 +107,7 @@
    ],
    "source": {
     "label": "Rosenblatt 1958",
-    "url": null
+    "url": "https://doi.org/10.1037/h0042519"
    }
   },
   {
@@ -116,7 +116,7 @@
    "title": "The first AI winter",
    "when": "Perceptrons (1969) · the Lighthill report (1973)",
    "before": "Big promises: human-level AI within a generation.",
-   "after": "Funding dried up after reports showed the methods couldn't scale to real problems.",
+   "after": "Funding shrank, first in the UK after the Lighthill report and then in the US, as reviews showed the methods couldn't scale to real problems.",
    "why": "Single-layer networks had proven limits, and rule-based programs exploded in complexity.",
    "wait": null,
    "negative": true,
@@ -129,7 +129,7 @@
    ],
    "source": {
     "label": "Minsky & Papert 1969; Lighthill 1973",
-    "url": null
+    "url": "https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm"
    }
   },
   {
@@ -137,7 +137,7 @@
    "year": "1986",
    "title": "Networks learn from their mistakes",
    "when": "Rumelhart, Hinton & Williams · backpropagation",
-   "before": "Only single-layer networks could be trained.",
+   "before": "There was no well-known way to train networks with more than one layer.",
    "after": "Networks with many layers learn by passing each mistake backwards and nudging every connection.",
    "why": "The maths existed since 1970, but this paper showed it working and made it famous.",
    "wait": "Idea 1970 → famous 1986 · 16 years",
@@ -151,7 +151,7 @@
    ],
    "source": {
     "label": "Nature, 1986",
-    "url": null
+    "url": "https://www.nature.com/articles/323533a0"
    }
   },
   {
@@ -173,7 +173,7 @@
    ],
    "source": {
     "label": "LeCun et al. 1989",
-    "url": null
+    "url": "https://doi.org/10.1162/neco.1989.1.4.541"
    }
   },
   {
@@ -197,7 +197,7 @@
    ],
    "source": {
     "label": "IBM 1997",
-    "url": null
+    "url": "https://www.ibm.com/history/deep-blue"
    }
   },
   {
@@ -219,7 +219,7 @@
    ],
    "source": {
     "label": "Deng et al. 2009",
-    "url": null
+    "url": "https://doi.org/10.1109/CVPR.2009.5206848"
    }
   },
   {
@@ -243,7 +243,7 @@
    ],
    "source": {
     "label": "Krizhevsky et al. 2012",
-    "url": null
+    "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
    }
   },
   {
@@ -251,7 +251,7 @@
    "year": "2014",
    "title": "Machines that imagine",
    "when": "Ian Goodfellow · GANs",
-   "before": "AI could recognise things, not create them.",
+   "before": "AI could recognise things, but its attempts at making new images were crude.",
    "after": "Two networks compete: one forges images, the other spots fakes, until the fakes look real.",
    "why": "Deep networks had just become trainable at scale.",
    "wait": null,
@@ -265,7 +265,7 @@
    ],
    "source": {
     "label": "Goodfellow et al. 2014",
-    "url": null
+    "url": "https://arxiv.org/abs/1406.2661"
    }
   },
   {
@@ -286,8 +286,8 @@
     "Reinforcement learning"
    ],
    "source": {
-    "label": "Silver et al. 2016",
-    "url": null
+    "label": "DeepMind, AlphaGo (2016); Silver et al. 2016",
+    "url": "https://deepmind.google/research/alphago/"
    }
   },
   {
@@ -311,16 +311,16 @@
    ],
    "source": {
     "label": "Vaswani et al. 2017",
-    "url": null
+    "url": "https://arxiv.org/abs/1706.03762"
    }
   },
   {
    "era": "transformer",
    "year": "2019",
-   "title": "\"Too dangerous to release\"",
+   "title": "The model that was held back",
    "when": "OpenAI · GPT-2",
    "before": "AI research was published openly by default.",
-   "after": "A lab held back its model over misuse fears, starting today's debate on how to release powerful AI.",
+   "after": "OpenAI held back the full model at first, then released it in stages over nine months, starting today's debate on how to release powerful AI.",
    "why": "Generated text had become convincing enough to worry about.",
    "wait": null,
    "negative": false,
@@ -333,7 +333,7 @@
    ],
    "source": {
     "label": "OpenAI 2019",
-    "url": null
+    "url": "https://openai.com/index/better-language-models/"
    }
   },
   {
@@ -357,7 +357,7 @@
    ],
    "source": {
     "label": "Kaplan et al. 2020; Brown et al. 2020",
-    "url": null
+    "url": "https://arxiv.org/abs/2001.08361"
    }
   },
   {
@@ -379,7 +379,7 @@
    ],
    "source": {
     "label": "Jumper et al. 2021",
-    "url": null
+    "url": "https://deepmind.google/discover/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/"
    }
   },
   {
@@ -387,8 +387,8 @@
    "year": "2022",
    "title": "Pictures from a sentence",
    "when": "DALL·E 2 · Stable Diffusion",
-   "before": "Generated images were blurry curiosities.",
-   "after": "Type a sentence, get a striking image. Stable Diffusion's open release put it on everyone's laptop.",
+   "before": "AI could make realistic faces, but couldn't draw what you asked for in words.",
+   "after": "Type a sentence, get a striking image. Stable Diffusion's open release let anyone with a decent graphics card run it at home.",
    "why": "Diffusion (an idea from 2015) plus CLIP linking text and images, and enough compute.",
    "wait": "Idea 2015 → breakthrough 2022 · 7 years",
    "negative": false,
@@ -401,7 +401,7 @@
    ],
    "source": {
     "label": "Ramesh et al. 2022; Rombach et al. 2022",
-    "url": null
+    "url": "https://openai.com/index/dall-e-2/"
    }
   },
   {
@@ -409,8 +409,8 @@
    "year": "2022",
    "title": "AI goes mainstream",
    "when": "OpenAI releases ChatGPT · 30 Nov 2022",
-   "before": "Powerful language models existed, but only researchers used them.",
-   "after": "Anyone could talk to AI in plain language. It became one of the fastest-adopted products ever.",
+   "before": "Powerful language models existed, but mostly developers and researchers used them.",
+   "after": "Anyone could talk to AI in plain language. It became one of the fastest-growing apps ever, by most outside estimates.",
    "why": "A large model, trained with human feedback to be helpful (RLHF), in a simple chat window.",
    "wait": "Human-feedback idea 2017 → ChatGPT 2022 · 5 years",
    "negative": false,
@@ -424,8 +424,8 @@
     "RLHF"
    ],
    "source": {
-    "label": "Ouyang et al. 2022",
-    "url": null
+    "label": "OpenAI 2022 (ChatGPT); Ouyang et al. 2022",
+    "url": "https://openai.com/index/chatgpt/"
    }
   },
   {
@@ -434,7 +434,7 @@
    "title": "Models pass human exams",
    "when": "GPT-4",
    "before": "AI was a clever text predictor.",
-   "after": "A model scored around the top 10% on a simulated bar exam and could read images too.",
+   "after": "OpenAI reported a score around the top 10% on a simulated bar exam (later independent checks put it nearer the top 30-40%). It could also accept images.",
    "why": "Scale plus careful post-training, and natively combining text and images.",
    "wait": null,
    "negative": false,
@@ -449,16 +449,16 @@
    ],
    "source": {
     "label": "OpenAI 2023",
-    "url": null
+    "url": "https://cdn.openai.com/papers/gpt-4.pdf"
    }
   },
   {
    "era": "frontier",
    "year": "2023",
    "title": "Open models for everyone",
-   "when": "Meta's LLaMA and the open-weights wave",
+   "when": "Meta's LLaMA and Llama 2, and the open-weights wave",
    "before": "The best models lived behind company APIs.",
-   "after": "Anyone could download a capable model, run it and fine-tune it, sparking a huge open community.",
+   "after": "Anyone could download a capable model, run it and fine-tune it (first by leak, then officially), sparking a huge open community.",
    "why": "Training recipes were well known, and smaller models trained on more data turned out strong.",
    "wait": null,
    "negative": false,
@@ -473,16 +473,16 @@
    ],
    "source": {
     "label": "Touvron et al. 2023",
-    "url": null
+    "url": "https://arxiv.org/abs/2302.13971"
    }
   },
   {
    "era": "frontier",
    "year": "2024",
    "title": "AI wins Nobel Prizes",
-   "when": "Physics: Hopfield & Hinton · Chemistry: Hassabis & Jumper",
+   "when": "Physics: Hopfield & Hinton · Chemistry: Baker, with Hassabis & Jumper",
    "before": "AI was seen as an engineering tool.",
-   "after": "Science's top prize recognised neural networks and AlphaFold as foundational to science.",
+   "after": "Science's top prize honoured neural networks (physics) and AlphaFold plus protein design (chemistry).",
    "why": "Decades of work became impossible to ignore once AlphaFold transformed biology.",
    "wait": null,
    "negative": false,
@@ -495,7 +495,7 @@
    ],
    "source": {
     "label": "Nobel Prize 2024",
-    "url": null
+    "url": "https://www.nobelprize.org/prizes/physics/2024/press-release/"
    }
   },
   {
@@ -505,7 +505,7 @@
    "when": "OpenAI o1",
    "before": "Models answered instantly and often slipped on hard maths or code.",
    "after": "Models work through problems step by step first; thinking longer makes them smarter.",
-   "why": "Reinforcement learning on problems with checkable answers (maths, code).",
+   "why": "Reinforcement learning taught the model to produce a long chain of thought before answering (OpenAI has not published the full recipe).",
    "wait": "Idea 2022 → breakthrough 2024 · 2 years",
    "negative": false,
    "art": "think",
@@ -519,7 +519,7 @@
    ],
    "source": {
     "label": "OpenAI 2024",
-    "url": null
+    "url": "https://openai.com/index/learning-to-reason-with-llms/"
    }
   },
   {
@@ -528,7 +528,7 @@
    "title": "Open reasoning shakes the market",
    "when": "DeepSeek-R1",
    "before": "Frontier reasoning seemed to need the biggest budgets.",
-   "after": "An open-weights model matched top reasoning models, and AI chip stocks fell sharply in a day.",
+   "after": "DeepSeek released an open-weights model it said matched OpenAI's o1 on maths and coding tests. On 27 Jan 2025 Nvidia lost about $590 billion in value in one day, a Wall Street record.",
    "why": "Reinforcement learning with verifiable rewards worked even on a smaller budget.",
    "wait": null,
    "negative": false,
@@ -542,8 +542,8 @@
     "Reasoning models"
    ],
    "source": {
-    "label": "DeepSeek 2025",
-    "url": null
+    "label": "DeepSeek 2025; Reuters 27 Jan 2025",
+    "url": "https://arxiv.org/abs/2501.12948"
    }
   },
   {
@@ -567,7 +567,7 @@
    ],
    "source": {
     "label": "Anthropic 2024 (MCP)",
-    "url": null
+    "url": "https://www.anthropic.com/news/model-context-protocol"
    }
   },
   {
@@ -577,7 +577,7 @@
    "when": "The inference era · YC Paper Club",
    "before": "Progress meant training a bigger model.",
    "after": "Much of the gain now comes from the system around the model (tools, memory, context) and from spending more compute when answering.",
-   "why": "Serving models now uses far more compute than training them: YC Paper Club cites about six FLOPs of serving per training FLOP each year.",
+   "why": "Serving is where much of the compute goes: a YC Paper Club estimate (based on DeepSeek-V3 numbers) puts it at about six FLOPs of serving per training FLOP, per model, per year.",
    "wait": null,
    "negative": false,
    "art": "harness",
@@ -590,8 +590,8 @@
     "Inference"
    ],
    "source": {
-    "label": "YC Paper Club 2026",
-    "url": null
+    "label": "YC Paper Club 2026; Anthropic 2025 (agent harnesses)",
+    "url": "https://www.ycombinator.com/library/g5-why-inference-matters-12x-more-than-training"
    }
   }
  ]
