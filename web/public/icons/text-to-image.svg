@@ -1,0 +1,22 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="prompt-card">
+<path id="Vector" d="M169 105H37C30.3726 105 25 110.373 25 117V273C25 279.627 30.3726 285 37 285H169C175.627 285 181 279.627 181 273V117C181 110.373 175.627 105 169 105Z" fill="#FFF6E0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M46 134H130" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#9B72CF"/>
+<path id="Vector_3" d="M46 157H157M46 174H146M46 191H157M46 218H157M46 235H138M46 252H112" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#9B72CF"/>
+</g>
+<g id="generation-arrow">
+<path id="Vector_4" d="M196 184H233V170L263 195L233 220V206H196V184Z" fill="#9B72CF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="framed-painting">
+<path id="Vector_5" d="M477 80H288C282.477 80 278 84.4772 278 90V300C278 305.523 282.477 310 288 310H477C482.523 310 487 305.523 487 300V90C487 84.4772 482.523 80 477 80Z" fill="#FFD23F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<g id="painting-scene">
+<path id="Vector_6" d="M470 97H295V293H470V97Z" fill="#3FA7D6"/>
+<path id="Vector_7" d="M432 153C442.493 153 451 144.493 451 134C451 123.507 442.493 115 432 115C421.507 115 413 123.507 413 134C413 144.493 421.507 153 432 153Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M295 220L347 151L406 226L439 184L470 221V293H295V220Z" fill="#F28C9B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_9" d="M295 264L333 225L362 251L407 198L470 270V293H295V264Z" fill="#F28C9B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M297 97H468C469.105 97 470 97.8954 470 99V291C470 292.105 469.105 293 468 293H297C295.895 293 295 292.105 295 291V99C295 97.8954 295.895 97 297 97Z" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

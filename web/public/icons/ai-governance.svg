@@ -1,0 +1,59 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="courthouse">
+<path id="Vector" d="M52 145H274V307H52V145Z" fill="#4E5D6C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M143 307V252C143 231 183 231 183 252V307H143Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M163 248V307" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<g id="column-one">
+<path id="Vector_4" d="M64 164H89V291H64V164Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M58 151H95V168H58V151ZM58 288H95V305H58V288Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="column-two">
+<path id="Vector_6" d="M122 164H147V291H122V164Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M116 151H153V168H116V151ZM116 288H153V305H116V288Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="column-three">
+<path id="Vector_8" d="M180 164H205V291H180V164Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_9" d="M174 151H211V168H174V151ZM174 288H211V305H174V288Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="column-four">
+<path id="Vector_10" d="M238 164H263V291H238V164Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M232 151H269V168H232V151ZM232 288H269V305H232V288Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="pediment">
+<path id="Vector_12" d="M35 137L163 58L291 137H35Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_13" d="M77 125L163 73L249 125H77Z" fill="#4E5D6C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_14" d="M163 116C169.627 116 175 110.627 175 104C175 97.3726 169.627 92 163 92C156.373 92 151 97.3726 151 104C151 110.627 156.373 116 163 116Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M288 137H38C36.3431 137 35 138.343 35 140V151C35 152.657 36.3431 154 38 154H288C289.657 154 291 152.657 291 151V140C291 138.343 289.657 137 288 137Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="courthouse-steps">
+<path id="Vector_16" d="M47 305H279V321H47V305Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_17" d="M290 321H36C34.3431 321 33 322.343 33 324V335C33 336.657 34.3431 338 36 338H290C291.657 338 293 336.657 293 335V324C293 322.343 291.657 321 290 321Z" fill="#4E5D6C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+<g id="gavel">
+<g id="gavel-mallet">
+<path id="Vector_18" d="M367.7 120.758L383.288 111.758L424.886 177.808C430.386 187.335 409.602 199.335 404.102 189.808L367.7 120.758Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_19" d="M387.344 74.7776L333.65 105.778C331.259 107.158 330.44 110.216 331.82 112.608L343.82 133.392C345.201 135.784 348.259 136.603 350.65 135.222L404.344 104.222C406.735 102.842 407.555 99.7838 406.174 97.3923L394.174 76.6077C392.793 74.2162 389.735 73.3969 387.344 74.7776Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_20" d="M330.15 99.7154L323.222 103.715C321.309 104.82 320.653 107.266 321.758 109.179L341.758 143.821C342.862 145.734 345.309 146.389 347.222 145.285L354.15 141.285C356.063 140.18 356.719 137.734 355.614 135.821L335.614 101.179C334.51 99.2663 332.063 98.6108 330.15 99.7154Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_21" d="M390.775 64.7154L383.847 68.7154C381.934 69.82 381.278 72.2663 382.383 74.1795L402.383 108.821C403.487 110.734 405.934 111.389 407.847 110.285L414.775 106.285C416.688 105.18 417.344 102.734 416.239 100.821L396.239 66.1795C395.135 64.2663 392.688 63.6108 390.775 64.7154Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="gavel-block">
+<path id="Vector_22" d="M350 204C350 199 355 195 361 195H451C457 195 462 199 462 204V215H350V204Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_23" d="M468 213H344C341.791 213 340 214.791 340 217V221C340 223.209 341.791 225 344 225H468C470.209 225 472 223.209 472 221V217C472 214.791 470.209 213 468 213Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+<g id="rulebook">
+<path id="Vector_24" d="M337 249H471V338H337C330 338 325 333 325 326V261C325 254 330 249 337 249Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_25" d="M341 329H464" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_26" d="M338 241H472V320H338C331 320 325 324 325 330V253C325 246 330 241 338 241Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_27" d="M341 242V319" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<g id="scales-emblem">
+<path id="Vector_28" d="M406 261V304M393 305H419M379 270H433" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_29" d="M406 265C408.761 265 411 262.761 411 260C411 257.239 408.761 255 406 255C403.239 255 401 257.239 401 260C401 262.761 403.239 265 406 265Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_30" d="M373 288L382 271L391 288M421 288L430 271L439 288" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_31" d="M371 288H393C392 302 372 302 371 288ZM419 288H441C440 302 420 302 419 288Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="detailed-mountain-card">
+<path id="Vector" d="M248 78H34C27.3726 78 22 83.3726 22 90V294C22 300.627 27.3726 306 34 306H248C254.627 306 260 300.627 260 294V90C260 83.3726 254.627 78 248 78Z" fill="#3FA7D6"/>
+<g id="Clip path group">
+<mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="22" y="78" width="238" height="228">
+<g id="large-card-clip">
+<path id="Vector_2" d="M248 78H34C27.3726 78 22 83.3726 22 90V294C22 300.627 27.3726 306 34 306H248C254.627 306 260 300.627 260 294V90C260 83.3726 254.627 78 248 78Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="mountain-landscape">
+<path id="Vector_3" d="M63 132C71.2843 132 78 125.284 78 117C78 108.716 71.2843 102 63 102C54.7157 102 48 108.716 48 117C48 125.284 54.7157 132 63 132Z" fill="#B8C4CC" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M13 259L92 153L121 192L151 137L242 265L13 259Z" fill="#B8C4CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M92 153L87 191L102 207M151 137L144 180L159 199" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M60 280L171 116L273 280H60Z" fill="#59CD90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M136 168L171 116L205 171L186 161L174 178L158 160L146 177L136 168Z" fill="#B8C4CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M174 178L160 213L172 232M199 198L215 224" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_9" d="M12 258C42.6667 238.667 76 237.333 112 254C148 270.667 200.667 268.333 270 247V316H12V258Z" fill="#59CD90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M171 252C145 263 153 270 175 277C199 285 191 298 172 310H110C149 292 153 285 140 279C123 270 140 259 158 252H171Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M49 279L55 269L61 279M82 290L87 282L92 290M222 280L228 269L234 280" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+<path id="Vector_12" d="M34 78H248C254.627 78 260 83.3726 260 90V294C260 300.627 254.627 306 248 306H34C27.3726 306 22 300.627 22 294V90C22 83.3726 27.3726 78 34 78Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="compression-funnel-arrow">
+<path id="Vector_13" d="M276 137L334 177V161L376 194L334 227V211L276 251V137Z" fill="#B8C4CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_14" d="M288 166L315 184M288 222L315 204" stroke-width="4" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="compact-four-by-four-card">
+<g id="Clip path group_2">
+<mask id="mask1_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="390" y="144" width="100" height="100">
+<g id="pixel-card-clip">
+<path id="Vector_15" d="M484 144H396C392.686 144 390 146.686 390 150V238C390 241.314 392.686 244 396 244H484C487.314 244 490 241.314 490 238V150C490 146.686 487.314 144 484 144Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask1_0_1)">
+<g id="pixel-colors">
+<path id="Vector_16" d="M490 144H390V244H490V144Z" fill="#3FA7D6"/>
+<path id="Vector_17" d="M440 144H465V169H440V144Z" fill="#B8C4CC"/>
+<path id="Vector_18" d="M415 169H440V194H415V169Z" fill="#B8C4CC"/>
+<path id="Vector_19" d="M440 169H465V194H440V169Z" fill="#59CD90"/>
+<path id="Vector_20" d="M390 194H415V219H390V194Z" fill="#B8C4CC"/>
+<path id="Vector_21" d="M415 194H490V219H415V194Z" fill="#59CD90"/>
+<path id="Vector_22" d="M390 219H440V244H390V219Z" fill="#59CD90"/>
+<path id="Vector_23" d="M465 219H490V244H465V219Z" fill="#59CD90"/>
+</g>
+</g>
+</g>
+<g id="pixel-grid">
+<path id="Vector_24" d="M415 145V243M440 145V243M465 145V243M391 169H489M391 194H489M391 219H489" stroke-width="2" stroke-linecap="round" stroke="#1D1D1B"/>
+<path id="Vector_25" d="M396 144H484C487.314 144 490 146.686 490 150V238C490 241.314 487.314 244 484 244H396C392.686 244 390 241.314 390 238V150C390 146.686 392.686 144 396 144Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

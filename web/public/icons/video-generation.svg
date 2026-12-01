@@ -1,0 +1,54 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="front-panel">
+<path id="Vector" d="M416 211H100C91.7157 211 85 217.716 85 226V416C85 424.284 91.7157 431 100 431H416C424.284 431 431 424.284 431 416V226C431 217.716 424.284 211 416 211Z" fill="#4E5D6C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="fixed-clapper-bar">
+<path id="Vector_2" d="M423 211H93C88.5817 211 85 214.582 85 219V257C85 261.418 88.5817 265 93 265H423C427.418 265 431 261.418 431 257V219C431 214.582 427.418 211 423 211Z" fill="#FFD23F"/>
+<g id="Clip path group">
+<mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="85" y="211" width="346" height="54">
+<g id="lower-bar-clip">
+<path id="Vector_3" d="M423 211H93C88.5817 211 85 214.582 85 219V257C85 261.418 88.5817 265 93 265H423C427.418 265 431 261.418 431 257V219C431 214.582 427.418 211 423 211Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="Group">
+<path id="Vector_4" d="M113 211H154L186 265H145L113 211Z" fill="#4E5D6C"/>
+<path id="Vector_5" d="M207 211H248L280 265H239L207 211Z" fill="#4E5D6C"/>
+<path id="Vector_6" d="M301 211H342L374 265H333L301 211Z" fill="#4E5D6C"/>
+<path id="Vector_7" d="M395 211H436L468 265H427L395 211Z" fill="#4E5D6C"/>
+</g>
+</g>
+</g>
+<path id="Vector_8" d="M93 211H423C427.418 211 431 214.582 431 219V257C431 261.418 427.418 265 423 265H93C88.5817 265 85 261.418 85 257V219C85 214.582 88.5817 211 93 211Z" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="raised-clapper-bar">
+<path id="Vector_9" d="M406.984 80.3858L91.6901 170.795C87.443 172.013 84.9873 176.443 86.2051 180.69L96.6793 217.218C97.8972 221.465 102.327 223.921 106.575 222.703L421.868 132.294C426.115 131.076 428.571 126.646 427.353 122.399L416.879 85.8708C415.661 81.6237 411.231 79.168 406.984 80.3858Z" fill="#FFD23F"/>
+<g id="Clip path group_2">
+<mask id="mask1_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="85" y="80" width="343" height="144">
+<g id="upper-bar-clip">
+<path id="Vector_10" d="M406.984 80.3858L91.6901 170.795C87.443 172.013 84.9873 176.443 86.2051 180.69L96.6793 217.218C97.8972 221.465 102.327 223.921 106.575 222.703L421.868 132.294C426.115 131.076 428.571 126.646 427.353 122.399L416.879 85.8708C415.661 81.6237 411.231 79.168 406.984 80.3858Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask1_0_1)">
+<g id="Group_2">
+<path id="Vector_11" d="M139.753 157.013L179.164 145.712L163.288 206.44L123.877 217.742L139.753 157.013Z" fill="#4E5D6C"/>
+<path id="Vector_12" d="M230.112 131.103L269.524 119.802L253.648 180.531L214.236 191.832L230.112 131.103Z" fill="#4E5D6C"/>
+<path id="Vector_13" d="M320.471 105.193L359.883 93.8921L344.007 154.621L304.595 165.922L320.471 105.193Z" fill="#4E5D6C"/>
+<path id="Vector_14" d="M410.827 79.2833L450.239 67.9822L434.363 128.711L394.951 140.012L410.827 79.2833Z" fill="#4E5D6C"/>
+</g>
+</g>
+</g>
+<path id="Vector_15" d="M91.6901 170.795L406.984 80.3858C411.231 79.168 415.661 81.6237 416.879 85.8708L427.353 122.399C428.571 126.646 426.115 131.076 421.868 132.294L106.575 222.703C102.327 223.921 97.8972 221.465 96.6793 217.218L86.2051 180.69C84.9873 176.443 87.443 172.013 91.6901 170.795Z" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="hinge">
+<path id="Vector_16" d="M108 232C115.732 232 122 225.732 122 218C122 210.268 115.732 204 108 204C100.268 204 94 210.268 94 218C94 225.732 100.268 232 108 232Z" fill="#FFD23F" stroke-width="7" stroke="#1D1D1B"/>
+</g>
+<g id="play-button">
+<path id="Vector_17" d="M216 298C212.667 296 211 297.333 211 302V392C211 396.667 213 397.667 217 395L286 352C290.667 349.333 290.667 346.667 286 344L216 298Z" fill="#9B72CF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="sparkle-star">
+<path id="Vector_18" d="M363 288L370 307L389 314L370 321L363 340L356 321L337 314L356 307L363 288Z" fill="#F28C9B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="bullseye">
+<path id="Vector" d="M382 203C422.317 203 455 170.317 455 130C455 89.6832 422.317 57 382 57C341.683 57 309 89.6832 309 130C309 170.317 341.683 203 382 203Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M382 183C411.271 183 435 159.271 435 130C435 100.729 411.271 77 382 77C352.729 77 329 100.729 329 130C329 159.271 352.729 183 382 183Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M382 163C400.225 163 415 148.225 415 130C415 111.775 400.225 97 382 97C363.775 97 349 111.775 349 130C349 148.225 363.775 163 382 163Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M382 143C389.18 143 395 137.18 395 130C395 122.82 389.18 117 382 117C374.82 117 369 122.82 369 130C369 137.18 374.82 143 382 143Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="target-flag">
+<path id="Vector_5" d="M382 34C409 17 433 51 464 32V77C433 96 409 62 382 79V34Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M382 29V130" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="compass">
+<path id="Vector_7" d="M164 349C227.513 349 279 297.513 279 234C279 170.487 227.513 119 164 119C100.487 119 49 170.487 49 234C49 297.513 100.487 349 164 349Z" fill="#FFF6E0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M164 330C217.019 330 260 287.019 260 234C260 180.981 217.019 138 164 138C110.981 138 68 180.981 68 234C68 287.019 110.981 330 164 330Z" fill="#FFF6E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<g id="dial-marks">
+<path id="Vector_9" d="M164 150V167M248 234H231M164 318V301M80 234H97" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M105 175L113 183M223 175L215 183M223 293L215 285M105 293L113 285" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="needle">
+<path id="Vector_11" d="M72 278L155 215L173 253L72 278Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M256 190L173 253L155 215L256 190Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_13" d="M164 246C170.627 246 176 240.627 176 234C176 227.373 170.627 222 164 222C157.373 222 152 227.373 152 234C152 240.627 157.373 246 164 246Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

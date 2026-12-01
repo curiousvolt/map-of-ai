@@ -1,0 +1,36 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="shield">
+<path id="Vector" d="M256 56C211 85 151 103 88 108V254C88 343 151 410 256 456C361 410 424 343 424 254V108C361 103 301 85 256 56Z" fill="#4E5D6C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M256 87C211 112 166 126 116 133V254C116 328 168 386 256 425C344 386 396 328 396 254V133C346 126 301 112 256 87Z" fill="#3FA7D6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="magnifier-handle">
+<path id="Vector_3" d="M337 293L361 270L454 370C461 378 461 387 453 395L445 402C438 409 428 408 421 400L337 293Z" fill="#4E5D6C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M352 309L376 286L394 305L370 328L352 309Z" fill="#FFD23F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="magnifying-glass">
+<path id="Vector_5" d="M273 336C334.856 336 385 285.856 385 224C385 162.144 334.856 112 273 112C211.144 112 161 162.144 161 224C161 285.856 211.144 336 273 336Z" fill="#FFD23F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M273 318C324.915 318 367 275.915 367 224C367 172.085 324.915 130 273 130C221.085 130 179 172.085 179 224C179 275.915 221.085 318 273 318Z" fill="#3FA7D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="bug">
+<g id="bug-legs">
+<path id="Vector_7" d="M239 211L217 196L209 181M234 235H208L196 245M240 259L219 274L215 289" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M307 211L329 196L337 181M312 235H338L350 245M306 259L327 274L331 289" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="bug-head">
+<path id="Vector_9" d="M261 179L250 159M285 179L296 159" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M249 161C251.761 161 254 158.761 254 156C254 153.239 251.761 151 249 151C246.239 151 244 153.239 244 156C244 158.761 246.239 161 249 161Z" fill="#1D1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M297 161C299.761 161 302 158.761 302 156C302 153.239 299.761 151 297 151C294.239 151 292 153.239 292 156C292 158.761 294.239 161 297 161Z" fill="#1D1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M273 213C286.807 213 298 202.703 298 190C298 177.297 286.807 167 273 167C259.193 167 248 177.297 248 190C248 202.703 259.193 213 273 213Z" fill="#EE4B3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="bug-wings">
+<path id="Vector_13" d="M273 202C250 193 232 209 232 237C232 269 249 289 273 289C297 289 314 269 314 237C314 209 296 193 273 202Z" fill="#EE4B3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_14" d="M273 204V285" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M252 233C255.866 233 259 229.866 259 226C259 222.134 255.866 219 252 219C248.134 219 245 222.134 245 226C245 229.866 248.134 233 252 233Z" fill="#1D1D1B"/>
+<path id="Vector_16" d="M294 233C297.866 233 301 229.866 301 226C301 222.134 297.866 219 294 219C290.134 219 287 222.134 287 226C287 229.866 290.134 233 294 233Z" fill="#1D1D1B"/>
+<path id="Vector_17" d="M254 266C258.418 266 262 262.418 262 258C262 253.582 258.418 250 254 250C249.582 250 246 253.582 246 258C246 262.418 249.582 266 254 266Z" fill="#1D1D1B"/>
+<path id="Vector_18" d="M292 266C296.418 266 300 262.418 300 258C300 253.582 296.418 250 292 250C287.582 250 284 253.582 284 258C284 262.418 287.582 266 292 266Z" fill="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>
