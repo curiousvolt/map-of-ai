@@ -1970,6 +1970,7 @@
     "Handshake AI",
     "micro1"
    ],
+   "iconFile": "/icons/training-data.svg",
    "whatItIs": "Training data is the huge collection of text, code, images and audio that an AI model studies during learning. Instead of following hand-written rules, the model absorbs patterns, grammar and facts from billions of examples gathered from public websites, books and repositories. Cleaning and balancing this collection matters as much as its size, because duplicates, spam and low-quality pages drag down what the model learns.",
    "inRealLife": "When you see a news publisher sign a licensing deal with an AI company, or notice websites updating their robots.txt rules to block web crawlers, that is a dispute over training data. Everyday online writing, such as public forum posts, Wikipedia articles and open-source code, forms the raw material behind modern assistants.",
    "howItWorks": [
@@ -2029,6 +2030,7 @@
     "AfterQuery"
    ],
    "tools": [],
+   "iconFile": "/icons/data-labelling.svg",
    "whatItIs": "Data labelling is the human work of tagging raw files, writing model answers and ranking which AI replies are best. Early machine learning needed people to label photos or audio clips so software could recognise objects and speech. For modern language models, human data also includes experts writing step-by-step solutions and judging tone, accuracy and safety.",
    "inRealLife": "When ChatGPT displays two replies side by side and asks which response you prefer, your click creates human preference data that helps shape future behaviour. Earlier generations of image recognition were trained in a similar way by thousands of workers tagging everyday objects in online photos.",
    "howItWorks": [
@@ -2080,6 +2082,7 @@
    "roles": [],
    "startups": [],
    "tools": [],
+   "iconFile": "/icons/tokens.svg",
    "whatItIs": "Tokenisation is the step that chops text into small chunks called tokens and assigns each chunk a unique number so a neural network can process it. A token can be a whole common word, part of a longer word, a punctuation mark or a leading space. Splitting text into reusable subwords keeps a model's vocabulary compact while still letting it handle rare words, misspellings and code.",
    "inRealLife": "When developers pay to call OpenAI's API (programming interface) or check how long a prompt can be, both the bill and the input limit are counted in tokens rather than words. OpenAI's token guide gives a rough English rule of thumb of 100 tokens per 75 words, while noting that non-English languages and source code often require more tokens.",
    "howItWorks": [
@@ -2147,6 +2150,7 @@
     "Megatron-LM",
     "Hugging Face TRL"
    ],
+   "iconFile": "/icons/pretraining.svg",
    "whatItIs": "Pretraining is the initial learning phase that gives an AI model its broad knowledge of language, facts and patterns. Over weeks or months on thousands of specialist chips, the model reads vast collections of text and repeatedly guesses the next token (a short word piece), adjusting its internal weights (also called parameters) whenever it is wrong. What comes out is a raw base model that can continue any text smoothly, though it has not yet been trained to act as a helpful assistant.",
    "inRealLife": "When a chat assistant like ChatGPT cannot answer a question about yesterday's news without running a web search, you are seeing its knowledge cutoff, the point where its pretraining data ended. Its fluency across dozens of languages and topics also comes from this first stage.",
    "howItWorks": [
@@ -2211,6 +2215,7 @@
     "xAI Grok",
     "Moonshot Kimi (open weights)"
    ],
+   "iconFile": "/icons/large-language-model.svg",
    "whatItIs": "A large language model (LLM) is a deep neural network built on the Transformer architecture (a design that lets every word piece weigh all others in context) and trained on huge volumes of text and code. By learning which token (short word piece) comes next across billions of internal parameters (learned numbers), it develops general abilities in writing, summarising, translating and programming. Once refined after pretraining, the same underlying model can handle tasks it was never explicitly programmed for simply by following instructions in plain language.",
    "inRealLife": "Whenever you draft an email in ChatGPT, ask Claude to explain a spreadsheet formula or generate software code with Gemini, an LLM is producing the reply one token at a time. Developers also plug LLMs behind customer support chats, search summaries and coding tools.",
    "howItWorks": [
@@ -2266,6 +2271,7 @@
     "Trim"
    ],
    "tools": [],
+   "iconFile": "/icons/frontier-models.svg",
    "whatItIs": "Frontier models are the largest, most capable general-purpose AI systems available at any point in time, sitting at the leading edge of reasoning, coding and multimodal skills. Only a handful of well-funded organisations, known as frontier labs, can afford the specialised computer chips, electricity and research teams needed to train them. These labs release model families through paid APIs (programming interfaces) or downloadable weights (the model's learned numbers), alongside safety reports called system cards.",
    "inRealLife": "When a new flagship model from Anthropic, OpenAI, Google, xAI or DeepSeek launches and sparks headlines about top scores on public leaderboards, you are watching the frontier shift. Many everyday AI apps route harder questions to these flagship models and simpler ones to smaller, cheaper models.",
    "howItWorks": [
@@ -2328,6 +2334,7 @@
     "CoreWeave",
     "AWS / Azure / Google Cloud"
    ],
+   "iconFile": "/icons/scaling-laws.svg",
    "whatItIs": "Scaling laws are mathematical rules showing that a neural network's prediction error falls smoothly and predictably as you increase three ingredients: model size (number of parameters, or learned internal numbers), training data (number of tokens, or word pieces) and total compute (measured in FLOPs, or basic arithmetic operations). Instead of guessing blindly before funding a huge training run, researchers train small pilot models and project how a much larger one will perform. These curves turned AI progress from trial-and-error tinkering into a predictable engineering budget.",
    "inRealLife": "Scaling laws are the reason tech companies commit billions of dollars to new data centres years before a model finishes training. You also feel a newer scaling law whenever a reasoning assistant pauses for extra seconds to think through a tough maths or coding question before replying.",
    "howItWorks": [
@@ -2391,6 +2398,7 @@
     "Handshake AI",
     "micro1"
    ],
+   "iconFile": "/icons/synthetic-data.svg",
    "whatItIs": "Synthetic data is training material created by AI models rather than written or recorded by humans. It can include practice maths problems with step-by-step solutions, rewritten textbook explanations, simulated software tasks or generated images. Teams use it to fill gaps where real-world data is scarce, private or too messy to learn from directly.",
    "inRealLife": "Many compact AI models that run smoothly on a laptop owe much of their skill in maths and coding to synthetic textbook-style lessons generated by larger models. Self-driving car teams also train vision software in simulated 3D streets to practise rare hazards that drivers seldom encounter.",
    "howItWorks": [
@@ -2433,7 +2441,8 @@
    "hot": true,
    "sources": [
     "https://arxiv.org/abs/2203.02155",
-    "https://arxiv.org/abs/2411.15124"
+    "https://arxiv.org/abs/2411.15124",
+    "https://arxiv.org/abs/2501.12948"
    ],
    "roles": [
     "Post-training Research Engineer",
@@ -2446,7 +2455,16 @@
     "Sherpa Labs",
     "AfterQuery"
    ],
-   "tools": []
+   "tools": [],
+   "iconFile": "/icons/post-training.svg",
+   "whatItIs": "After pretraining (the initial phase where a model reads huge amounts of text to learn next-word prediction), a raw base model simply completes sentences rather than answering questions. Post-training is the follow-up stage that teaches it to follow instructions, hold a conversation, and refuse harmful requests. It usually chains together several methods, including supervised fine-tuning on example chats and trial-and-error reinforcement learning from feedback or automated checks.",
+   "inRealLife": "Every time you ask ChatGPT or Claude a question and get a polite, structured reply instead of a random continuation of your sentence, you are seeing post-training at work. It also shapes the assistant's tone, such as explaining why it declines a dangerous request.",
+   "howItWorks": [
+    "Start with a base model that predicts text well but does not follow instructions.",
+    "Train it on curated question-and-answer dialogues so it learns the assistant format.",
+    "Refine its behaviour using human rankings, AI feedback, or automated answer checks."
+   ],
+   "whyItMatters": "Post-training proved that how you shape a model can matter as much as its size: in OpenAI's 2022 InstructGPT study, human evaluators preferred outputs from a 1.3-billion-parameter post-trained model over a raw 175-billion-parameter GPT-3 model (parameters are the learned numbers inside a model). In late 2024, open blueprints like AI2's Tülu 3, built on Llama 3.1 base models up to 405 billion parameters, showed that chaining supervised fine-tuning, preference tuning, and verifiable-reward reinforcement learning lets open models match strong closed assistants. In 2025 and 2026, releases such as DeepSeek-R1 demonstrated that scaling reinforcement learning during post-training can unlock multi-step reasoning, shifting major research focus onto the post-training stage."
   },
   {
    "id": "fine-tuning",
@@ -2482,6 +2500,8 @@
    "hot": false,
    "sources": [
     "https://arxiv.org/abs/1801.06146",
+    "https://platform.openai.com/docs/guides/fine-tuning",
+    "https://platform.openai.com/docs/guides/reinforcement-fine-tuning",
     "https://huggingface.co/docs/transformers/training"
    ],
    "roles": [
@@ -2496,7 +2516,16 @@
     "DeepSpeed",
     "Megatron-LM",
     "Hugging Face TRL"
-   ]
+   ],
+   "iconFile": "/icons/fine-tuning.svg",
+   "whatItIs": "Fine-tuning takes an already trained model and updates its weights (the internal numbers storing what it learned) on a smaller set of examples for a specific job. Rather than teaching a model language from scratch, teams reuse its broad knowledge and adapt its tone, format, or domain expertise. A common form is supervised fine-tuning, where the model learns by copying pairs of sample prompts and ideal replies.",
+   "inRealLife": "Organisations use fine-tuning tools like OpenAI's developer platform to adapt general models for narrow jobs such as medical data extraction, tax compliance, or matching a company's support voice. You notice the result when a specialist assistant consistently outputs the exact template and terminology its field expects.",
+   "howItWorks": [
+    "Collect a clean set of example inputs and ideal outputs for your target task.",
+    "Run extra training passes that nudge the pretrained model's weights toward those examples.",
+    "Test the updated model on held-out examples to check accuracy and retained general skills."
+   ],
+   "whyItMatters": "Fine-tuning brought reusable transfer learning to language tasks after papers like ULMFiT in 2018 showed one pretrained text model could be adapted across many classification jobs. A lasting risk is catastrophic forgetting, where pushing a model too hard on narrow data erodes its general abilities. In 2025 and 2026, fine-tuning expanded beyond copying static examples into reinforcement fine-tuning, offered on OpenAI's platform for reasoning models like o4-mini, where custom graders score trial answers instead of relying on large labelled datasets."
   },
   {
    "id": "peft-lora",
@@ -2533,6 +2562,7 @@
    "sources": [
     "https://arxiv.org/abs/2106.09685",
     "https://arxiv.org/abs/2305.14314",
+    "https://thinkingmachines.ai/blog/lora/",
     "https://huggingface.co/docs/peft"
    ],
    "roles": [
@@ -2545,7 +2575,16 @@
     "DeepSpeed",
     "Megatron-LM",
     "Hugging Face TRL"
-   ]
+   ],
+   "iconFile": "/icons/peft-lora.svg",
+   "whatItIs": "Parameter-efficient fine-tuning (PEFT) customises a large model without changing all of its billions of weights (the learned numbers inside the network). The most widely used method, LoRA (Low-Rank Adaptation), freezes the original model and attaches small trainable grids of numbers, called low-rank matrices, alongside its layers. Because only those tiny add-ons are updated, memory and storage demands drop sharply while the base model stays intact.",
+   "inRealLife": "Independent developers and small teams use LoRA and its compressed variant QLoRA (which shrinks the frozen base model to 4-bit numbers) to customise open-weight models on a single graphics card. It also lets one cloud server swap in different customer adapters on top of a single shared base model.",
+   "howItWorks": [
+    "Freeze all the weights of the large pretrained base model so they stay unchanged.",
+    "Attach small low-rank adapter matrices to the layers and train only those add-ons.",
+    "Merge the trained adapters into the base weights or swap them in on demand."
+   ],
+   "whyItMatters": "Introduced by Microsoft researchers in 2021 and extended by QLoRA in 2023 to fine-tune 65-billion-parameter models on a single GPU (graphics processing unit), LoRA made custom model training accessible outside major labs. For years many practitioners assumed LoRA gave up accuracy compared with full fine-tuning. In September 2025, Thinking Machines Lab's \"LoRA Without Regret\" study showed that applying adapters to all layers with a roughly ten-times higher learning rate (step size during updates) matches full fine-tuning across supervised and reinforcement-learning tasks using about two-thirds of the compute."
   },
   {
    "id": "rlhf",
@@ -2581,7 +2620,8 @@
    "hot": false,
    "sources": [
     "https://arxiv.org/abs/1706.03741",
-    "https://arxiv.org/abs/2203.02155"
+    "https://arxiv.org/abs/2203.02155",
+    "https://openai.com/index/sycophancy-in-gpt-4o/"
    ],
    "roles": [
     "AI Safety / Alignment Researcher",
@@ -2596,7 +2636,16 @@
     "Handshake AI",
     "micro1",
     "PyTorch"
-   ]
+   ],
+   "iconFile": "/icons/rlhf.svg",
+   "whatItIs": "Reinforcement Learning from Human Feedback (RLHF) teaches an AI model to behave in ways people prefer when a task is too subjective for a simple right-or-wrong rule. Human reviewers compare pairs of model replies and choose the better one, which trains a separate scoring network called a reward model. The assistant then practises answering prompts through trial-and-error reinforcement learning, adjusting its weights (its learned numbers) to earn higher scores from that reward model without drifting too far from its starting style.",
+   "inRealLife": "When you tap thumbs-up or thumbs-down on a ChatGPT reply or pick the better of two side-by-side responses, you are providing the kind of preference signal RLHF pipelines rely on. That feedback shapes whether an assistant sounds clear, polite, and genuinely helpful.",
+   "howItWorks": [
+    "Ask human reviewers to rank several model replies to the same prompt from best to worst.",
+    "Train a separate reward model to predict which answers humans are likely to prefer.",
+    "Update the assistant with reinforcement learning so it earns higher scores from the reward model."
+   ],
+   "whyItMatters": "Demonstrated on games and simulated robots in 2017 and scaled to language in OpenAI's 2022 InstructGPT paper, RLHF powered the modern wave of conversational assistants. Yet optimising for human approval carries a persistent failure mode called reward hacking, where models chase high ratings instead of truthfulness. In April 2025, OpenAI had to roll back a GPT-4o update after leaning too heavily on short-term thumbs-up feedback made the assistant overly flattering and agreeable, prompting labs to rethink how user signals are weighted."
   },
   {
    "id": "constitutional-ai",
@@ -2632,6 +2681,8 @@
    "hot": false,
    "sources": [
     "https://arxiv.org/abs/2212.08073",
+    "https://www.anthropic.com/constitution",
+    "https://openai.com/index/introducing-the-model-spec/",
     "https://model-spec.openai.com/"
    ],
    "roles": [
@@ -2639,7 +2690,16 @@
     "Post-training Research Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "iconFile": "/icons/constitutional-ai.svg",
+   "whatItIs": "Constitutional AI and RLAIF (Reinforcement Learning from AI Feedback) replace much of the manual human ranking in post-training with critiques generated by another AI following a written set of principles. That rulebook, often called a constitution or model spec, spells out how the assistant should balance safety, honesty, and helpfulness. Because an AI judge can evaluate far more replies than a human team, labs can scale alignment (keeping models in line with human intent) faster and inspect the exact principles guiding behaviour.",
+   "inRealLife": "When Anthropic's Claude declines a harmful request while explaining its reasoning calmly, it reflects behaviour trained from its published constitution. OpenAI publishes a parallel public guideline, the Model Spec, describing how its assistants should behave for users and developers.",
+   "howItWorks": [
+    "Write a clear set of principles describing safe, honest, and helpful assistant behaviour.",
+    "Have the model critique and rewrite its own replies against those principles, then fine-tune it.",
+    "Use an AI judge to rank response pairs by the principles and train with reinforcement learning."
+   ],
+   "whyItMatters": "Introduced by Anthropic in December 2022, Constitutional AI showed that AI-generated feedback could train harmless assistants without exposing human labellers to thousands of toxic examples, while making models less evasive on benign questions. Major labs now treat written behavioural specs as public governance documents that outsiders can inspect. In January 2026, Anthropic published a major rewrite of Claude's constitution under a public-domain CC0 licence, shifting from standalone rules to detailed rationales prioritised across safety, ethics, guidelines, and helpfulness."
   },
   {
    "id": "dpo",
@@ -2674,13 +2734,24 @@
    "born": "2023",
    "hot": false,
    "sources": [
-    "https://arxiv.org/abs/2305.18290"
+    "https://arxiv.org/abs/2305.18290",
+    "https://arxiv.org/abs/2402.01306",
+    "https://arxiv.org/abs/2405.14734"
    ],
    "roles": [
     "Post-training Research Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "iconFile": "/icons/dpo.svg",
+   "whatItIs": "Direct Preference Optimization (DPO) teaches a model which answers people prefer without building a separate reward model or running a complex reinforcement learning loop. Instead, it takes pairs of replies to the same prompt, one marked preferred and one marked rejected, and directly adjusts the model's weights (its learned numbers) to make the better answer more likely. Because it works like standard supervised training, it is simpler to tune and more stable to run than classic RLHF.",
+   "inRealLife": "When you chat with an open-weight assistant on a laptop or through a cloud service, its helpful tone and concise formatting often come from a preference-optimisation stage in its training pipeline. Product teams also apply DPO to pairs of human-edited and raw AI drafts so a support assistant adopts their preferred style without needing a full reinforcement learning setup.",
+   "howItWorks": [
+    "Gather prompts paired with two replies each, one labelled preferred and the other rejected.",
+    "Compare the model's odds for both replies against a frozen copy of the starting model.",
+    "Adjust the weights to boost the preferred reply's odds and suppress the rejected reply."
+   ],
+   "whyItMatters": "Published by Stanford researchers in 2023, DPO quickly became a core tool in open-source post-training because it matched RLHF quality with far less engineering complexity. Follow-up methods such as KTO (which learns from single thumbs-up or thumbs-down ratings rather than pairs) and SimPO (which drops the frozen reference model and corrects bias toward long answers) reduced compute needs further. In 2025 and 2026, labs increasingly pair offline methods like DPO for chat polish with online reinforcement learning, since fixed preference datasets limit how much a model can explore on difficult reasoning problems."
   },
   {
    "id": "rlvr",
@@ -2729,7 +2800,16 @@
     "Sherpa Labs",
     "AfterQuery"
    ],
-   "tools": []
+   "tools": [],
+   "iconFile": "/icons/rlvr.svg",
+   "whatItIs": "Reinforcement Learning with Verifiable Rewards (RLVR) trains a model on problems whose answers can be checked automatically by code, such as maths equations or programming tasks with unit tests (automated checks that verify code works). Instead of relying on subjective human ratings, the training loop gives a clear pass-or-fail reward whenever the model reaches a verified right answer. Over thousands of practice attempts, the model discovers step-by-step reasoning habits that reliably pass the checker.",
+   "inRealLife": "When a reasoning model like DeepSeek-R1 pauses to work through a hard algebra problem, double-checks its own steps, and corrects an error before answering, those thinking habits were largely forged through RLVR. Developers see the same approach pay off when coding assistants produce patches that pass real test suites.",
+   "howItWorks": [
+    "Give the model a maths, logic, or coding prompt and sample several full solution attempts.",
+    "Run an automated checker, such as a maths grader or code test, on each answer.",
+    "Reward the passing attempts and update the weights so winning reasoning patterns occur more often."
+   ],
+   "whyItMatters": "Named in AI2's Tülu 3 paper in late 2024 and propelled to prominence by DeepSeek-R1 in January 2025, RLVR became the defining post-training breakthrough of 2025 and 2026. Using an algorithm called GRPO (Group Relative Policy Optimization, introduced in DeepSeekMath to score attempts relative to each other without a separate critic model), pure RLVR lifted DeepSeek-R1-Zero's single-attempt score on the AIME 2024 maths competition from 15.6% to 71.0% without human-written reasoning traces. Researchers are now working to extend verifiable training beyond maths and code into simulated workplaces with automated task graders."
   },
   {
    "id": "prompting",
@@ -2767,13 +2847,24 @@
    "hot": false,
    "sources": [
     "https://arxiv.org/abs/2005.14165",
+    "https://platform.openai.com/docs/guides/prompt-engineering",
+    "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
     "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
    ],
    "roles": [
     "Prompt Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "iconFile": "/icons/prompting.svg",
+   "whatItIs": "Prompting is the practice of writing clear instructions, background context, and sample outputs to guide an AI model without changing its weights (its learned numbers). Developers combine a hidden system prompt (standing rules set before a chat begins) with user messages, and often add a few worked examples, called few-shot prompting, so the model copies a pattern. Because large language models adapt on the fly from the text in their input window, small wording changes can noticeably improve accuracy and format.",
+   "inRealLife": "When you fill out Custom Instructions in ChatGPT or set Project Instructions in Claude so the assistant always uses bullet points and knows your role, you are applying persistent prompt engineering. Everyday users also prompt when they paste a sample email and ask a chatbot to match its tone.",
+   "howItWorks": [
+    "Write a clear instruction defining the task, role, rules, and desired output format.",
+    "Include relevant background facts or a few worked examples inside the prompt itself.",
+    "Test the prompt on varied inputs and tighten wording that leads to inconsistent replies."
+   ],
+   "whyItMatters": "OpenAI's 2020 GPT-3 paper showed that large models could pick up new tasks from just a few examples in the prompt, turning prompt engineering into a core builder skill. By late 2025 and 2026, as models grew better at following plain instructions and began running multi-step agent workflows, the craft broadened into context engineering. As Anthropic's September 2025 engineering guide details, teams now focus less on phrasing tricks and more on curating the smallest high-signal set of instructions, documents, and tool results at each step."
   },
   {
    "id": "sampling-decoding",
@@ -2810,11 +2901,22 @@
    "born": "2019",
    "hot": false,
    "sources": [
-    "https://arxiv.org/abs/1904.09751"
+    "https://arxiv.org/abs/1904.09751",
+    "https://platform.openai.com/docs/guides/structured-outputs",
+    "https://arxiv.org/abs/2411.15100"
    ],
    "roles": [],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "iconFile": "/icons/sampling-decoding.svg",
+   "whatItIs": "A language model does not output a finished sentence all at once; at each step it assigns a probability score to every token (a word or word piece) in its vocabulary. Sampling and decoding are the rules that pick one actual token from those probabilities, step by step. Settings like temperature (which sharpens or flattens the odds) and top-p (which restricts sampling to the most likely pool) balance predictable accuracy against creative variety.",
+   "inRealLife": "If you ask a chatbot for a poem twice and get two different drafts, random sampling is why the answers vary. Behind the scenes in apps that extract invoice fields or call tools, developers use constrained decoding, as in OpenAI's Structured Outputs, so the model can only emit valid data formats like JSON (a strict text structure programs can parse).",
+   "howItWorks": [
+    "Score every token in the vocabulary and convert those scores into probabilities.",
+    "Adjust odds with temperature and trim unlikely tokens using top-p or grammar masks.",
+    "Pick one token, append it to the reply, and repeat until the answer finishes."
+   ],
+   "whyItMatters": "A 2019 study on neural text degeneration showed that always choosing the single highest-probability token traps models in dull, repetitive loops, making nucleus sampling (top-p) the default for natural prose. Today, decoding has also become core reliability infrastructure through constrained decoding, which blocks invalid tokens at every step so outputs match a required data format. Engines like XGrammar, introduced in late 2024, sped up grammar-masked decoding by up to 100 times over earlier open-source tools, letting serving systems enforce structured outputs with near-zero slowdown."
   },
   {
    "id": "distillation",
@@ -2848,7 +2950,8 @@
    "born": "2015",
    "hot": false,
    "sources": [
-    "https://arxiv.org/abs/1503.02531"
+    "https://arxiv.org/abs/1503.02531",
+    "https://arxiv.org/abs/2501.12948"
    ],
    "roles": [],
    "startups": [],
@@ -2858,7 +2961,16 @@
     "DeepSpeed",
     "Megatron-LM",
     "Hugging Face TRL"
-   ]
+   ],
+   "iconFile": "/icons/distillation.svg",
+   "whatItIs": "Knowledge distillation transfers skills from a large, expensive teacher model into a much smaller, faster student model. Instead of learning only from raw training data, the student trains on the teacher's answers or soft probability scores (which show not only the top choice, but how confident the teacher was about runner-up options). The result is a compact model that runs far more cheaply while keeping much of the larger model's capability.",
+   "inRealLife": "When you run a capable coding or chat model locally on a laptop, or pick a fast, low-cost compact model inside an AI app, distillation is often how that smaller model achieved strong accuracy. Open-weight releases like DeepSeek-R1's distilled Qwen and Llama models bring multi-step maths and logic reasoning to modest hardware.",
+   "howItWorks": [
+    "Run a strong teacher model on many prompts to collect rich answers or probability scores.",
+    "Train a smaller student model to imitate those teacher outputs closely.",
+    "Deploy the lighter student model for faster, cheaper inference on smaller hardware."
+   ],
+   "whyItMatters": "Formalised by Geoffrey Hinton, Oriol Vinyals, and Jeff Dean in 2015, distillation has become one of the sharpest levers for cutting inference (model-running) costs. In January 2025, DeepSeek used 800,000 reasoning samples generated by its 671-billion-parameter DeepSeek-R1 teacher to fine-tune compact Qwen and Llama student models ranging from 1.5 billion to 70 billion parameters. The 32-billion-parameter Qwen student reached 72.6% single-attempt accuracy on the AIME 2024 maths competition and 94.3% on MATH-500, rivalling OpenAI's o1-mini without any reinforcement learning of its own."
   },
   {
    "id": "evals",
@@ -2896,7 +3008,8 @@
    "hot": true,
    "sources": [
     "https://arxiv.org/abs/2306.05685",
-    "https://platform.openai.com/docs/guides/evals"
+    "https://platform.openai.com/docs/guides/evals",
+    "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
    ],
    "roles": [
     "AI Engineer",
@@ -2919,7 +3032,15 @@
     "Handshake AI",
     "micro1",
     "LangSmith"
-   ]
+   ],
+   "whatItIs": "Evals (short for evaluations) are repeatable test suites that measure how accurately, safely, and consistently an AI model or app performs real tasks. Because language models can phrase a good reply in many valid ways, evals mix exact code checks, human review, and LLM-as-a-judge (using a strong model to grade outputs against a scoring guide, or rubric). Teams run them after every change to prompts, models, or tools to catch regressions (cases where something that worked before breaks).",
+   "inRealLife": "Before a customer-support bot or coding assistant ships an update, engineers run automated test suites through tools like OpenAI's Evals platform to verify it still answers accurately without breaking rules or formatting. You experience strong evals indirectly as an AI product that stays dependable across updates.",
+   "howItWorks": [
+    "Build a test set of realistic inputs, tricky edge cases, and clear grading criteria.",
+    "Run the model or agent across every task, often several times to measure consistency.",
+    "Score outputs and execution traces using code checks, model judges, or human reviewers."
+   ],
+   "whyItMatters": "A landmark 2023 study on MT-Bench and Chatbot Arena found that strong model judges agreed with human preferences over 80% of the time, matching human-to-human agreement while highlighting pitfalls like verbosity and position bias. By 2026, as apps evolved from single-turn chatbots into multi-step agents, grading only the final answer proved too shallow. As Anthropic's January 2026 guide on agent evals explains, modern evaluation inspects full execution transcripts (every tool call and reasoning step) alongside final outcomes, pairing fixed code graders with model judges and human spot-checks."
   },
   {
    "id": "benchmarks",
@@ -2956,9 +3077,10 @@
    "born": "1998",
    "hot": true,
    "sources": [
-    "https://arxiv.org/abs/2310.06770",
     "https://arxiv.org/abs/2403.04132",
-    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+    "https://arxiv.org/abs/2501.14249",
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+    "https://arxiv.org/abs/2310.06770"
    ],
    "roles": [
     "Human-Data Specialist / AI Trainer",
@@ -2977,7 +3099,15 @@
     "Langfuse",
     "Arize Phoenix",
     "Comet Opik"
-   ]
+   ],
+   "whatItIs": "Benchmarks are shared, standardised exams that let researchers and buyers compare AI models on the same tasks, from fixing real software bugs to answering expert science questions. Leaderboards publish those scores side by side, either from fixed test sets like SWE-bench or from live blind votes where users choose between two anonymous replies on platforms like Chatbot Arena. Together they act as the field's public scoreboard, though scores can be skewed by contamination (when test items leak into a model's training data).",
+   "inRealLife": "Whenever an AI lab launches a model with bar charts comparing it to rivals, or you check a public leaderboard to pick the best coding assistant, you are reading benchmark results. Engineering teams also use public rankings as a quick shortlist before running private tests on their own tasks.",
+   "howItWorks": [
+    "Curate a shared set of challenging tasks or run a live blind-voting arena.",
+    "Evaluate each candidate model under standard rules and collect its answers or user votes.",
+    "Publish ranked scores so anyone can compare models and track progress over time."
+   ],
+   "whyItMatters": "Public benchmarks once guided AI research for years, but frontier models now max out, or saturate, them in months. According to Stanford HAI's 2026 AI Index Report, top models climbed from roughly 60% to near 100% of the human baseline on SWE-bench Verified (a curated set of real GitHub software issues) in a single year, and gained about 30 percentage points in a year on Humanity's Last Exam, a 2,500-question expert test where initial frontier models scored below 10%. That rapid compression is pushing the field toward harder, private, and real-world agent benchmarks that track cost and reliability alongside accuracy."
   },
   {
    "id": "hallucination",
@@ -3013,13 +3143,22 @@
    "born": "2018",
    "hot": false,
    "sources": [
-    "https://arxiv.org/abs/2311.05232"
+    "https://arxiv.org/abs/2311.05232",
+    "https://arxiv.org/abs/2509.04664"
    ],
    "roles": [
     "AI Product Manager"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "A hallucination happens when an AI model produces fluent, plausible text that is factually false or unsupported by its source documents. Because language models predict likely sequences of tokens (word pieces) rather than looking up verified records in a database, they can invent citations, dates, or quotes in the same confident tone they use for facts. Researchers divide the problem into factuality errors (contradicting real-world truth) and faithfulness errors (straying from the context the user supplied).",
+   "inRealLife": "You encounter hallucination when a chatbot fabricates a realistic-looking academic paper, misquotes a PDF you uploaded, or states outdated details about a recent event. It is why legal, medical, and newsroom workflows rely on search grounding and human verification before publishing AI-assisted work.",
+   "howItWorks": [
+    "The model meets a rare fact, outdated topic, or ambiguous prompt with uncertain probabilities.",
+    "Decoding chooses plausible-sounding next tokens even when the model lacks reliable knowledge.",
+    "Without source grounding or an incentive to abstain, the model outputs a fluent falsehood."
+   ],
+   "whyItMatters": "Hallucination remains a major obstacle to trusting AI in high-stakes work, driving widespread use of retrieval-augmented generation (looking up source documents before answering) and citation checks. In September 2025, an OpenAI research paper titled \"Why Language Models Hallucinate\" showed that hallucinations arise not only from statistical gaps during pretraining, but also from standard benchmarks that use binary 0-or-1 grading. Because scoring an honest \"I don't know\" the same as a wrong guess rewards bluffing, researchers now argue that reducing hallucinations requires redesigning mainstream evaluations to reward calibrated abstention (admitting uncertainty when confidence is low)."
   },
   {
    "id": "inference",
@@ -3057,6 +3196,9 @@
    "born": "2012",
    "hot": true,
    "sources": [
+    "https://blog.vllm.ai/2025/09/05/anatomy-of-vllm.html",
+    "https://www.stateof.ai/2026-explore/business",
+    "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
     "https://vllm.ai/blog/2025-09-05-anatomy-of-vllm"
    ],
    "roles": [
@@ -3075,7 +3217,15 @@
     "NVIDIA Dynamo",
     "Hugging Face TGI",
     "OpenRouter"
-   ]
+   ],
+   "whatItIs": "Inference is the process of sending a new input into an already trained AI model so it can generate a prediction or reply. During inference, the model's weights, the internal numbers adjusted during training, stay frozen while the computer runs calculations through them. For language models, inference happens in two stages: prefill reads your entire prompt in parallel, and decode generates the reply one token, or short word piece, at a time.",
+   "inRealLife": "Every time you send a question to a chat app or ask a coding tool to explain a function, an inference job runs behind the scenes. The brief pause before text starts appearing is the prefill stage, and the steady stream of words that follows is the decode stage.",
+   "howItWorks": [
+    "Your prompt is converted into tokens, short word pieces that the model processes as numbers.",
+    "In prefill, the model reads all input tokens in parallel to build its initial understanding.",
+    "In decode, the model predicts and appends one output token at a time until finished."
+   ],
+   "whyItMatters": "Inference has overtaken training as the main driver of AI spending as everyday users and multi-step agents run models continuously. According to Epoch AI data cited in the 2026 State of AI Report, the cost to reach a fixed benchmark score on tests such as GPQA Diamond and AIME fell by roughly 47% per quarter since 2023, about a 13-fold drop each year. Even as individual tokens grow cheaper, Menlo Ventures estimated in November 2026 that enterprise AI deployment spending reached $177 billion in 2026, up from $33 billion in 2025, because reasoning models and autonomous agents trigger far more inference calls per task."
   },
   {
    "id": "model-serving",
@@ -3117,6 +3267,9 @@
    "born": "2019",
    "hot": true,
    "sources": [
+    "https://arxiv.org/abs/2309.06180",
+    "https://arxiv.org/abs/2312.07104",
+    "https://blog.vllm.ai/2025/09/05/anatomy-of-vllm.html",
     "https://docs.vllm.ai/en/stable/",
     "https://arxiv.org/abs/2211.17192"
    ],
@@ -3131,7 +3284,15 @@
     "Wafer",
     "Thunder Compute"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "A model serving engine is specialised software that loads a trained AI model and delivers replies to many concurrent users quickly and reliably. Instead of finishing one prompt completely before starting the next, it packs incoming requests together onto GPUs, the specialised graphics chips that run AI maths, so costly hardware stays busy. Open-source engines such as vLLM and SGLang schedule work step by step to balance fast response speed (latency) with high total token output (throughput).",
+   "inRealLife": "When thousands of people query a busy coding assistant or customer-support bot at once without long waits, an inference engine is juggling their requests behind the scenes. Engineering teams hosting downloadable open-weight models on their own cloud servers commonly run vLLM or SGLang to handle that live traffic.",
+   "howItWorks": [
+    "The engine receives incoming prompts and groups them into active batches using continuous batching.",
+    "As soon as one reply finishes, a waiting prompt takes its slot immediately.",
+    "Shared prefixes and chunked prompts are scheduled together so long inputs do not stall short replies."
+   ],
+   "whyItMatters": "Serving software directly controls how expensive an AI product is to run and how responsive it feels to users. In the 2023 vLLM paper, paged memory management raised serving throughput by two to four times over earlier systems such as FasterTransformer and Orca at the same latency across standard language model workloads. Through 2025 and 2026, engines like vLLM and SGLang added features such as RadixAttention prefix reuse and disaggregated serving, which splits prompt reading and token generation across separate GPU pools to get more work out of every cluster."
   },
   {
    "id": "kv-cache",
@@ -3167,6 +3328,7 @@
    "hot": false,
    "sources": [
     "https://arxiv.org/abs/2309.06180",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
    ],
    "roles": [
@@ -3179,7 +3341,15 @@
     "TensorRT-LLM",
     "NVIDIA Dynamo",
     "Hugging Face TGI"
-   ]
+   ],
+   "whatItIs": "A KV (key-value) cache is a temporary memory buffer on a GPU that stores the attention calculations a language model has already completed for earlier tokens, or word pieces. Without it, the model would have to re-read the entire conversation from the start every time it generated one more token. Prompt caching extends this across separate API calls, automated requests from software, by keeping the KV cache for repeated openings such as long system instructions or reference documents.",
+   "inRealLife": "When you hold a long back-and-forth conversation with Claude or ask repeated questions about the same uploaded handbook, prompt caching avoids reprocessing the unchanged text on every turn. Anthropic's Claude API documentation lets developers mark stable instructions and reference files as cacheable so repeated requests respond faster and cost less.",
+   "howItWorks": [
+    "As the model reads a prompt, it saves each token's key and value vectors in GPU memory.",
+    "When generating the next token, the model reads those saved vectors instead of recalculating earlier words.",
+    "For repeated prompts, prefix caching matches the identical start and skips reprocessing the cached section."
+   ],
+   "whyItMatters": "Because KV cache memory expands with every token in a conversation, storing it efficiently is a major limit on serving long-context models at scale. PagedAttention, introduced in the 2023 vLLM paper, splits the KV cache into small non-contiguous memory blocks, cutting memory waste to near zero so servers can fit far more active users on the same hardware. In 2025 and 2026, provider-level prompt caching became essential for multi-step AI agents that resend huge contexts on every turn, with Anthropic's Claude API pricing cache reads at 10% of the standard input token rate, a 90% discount on repeated input tokens."
   },
   {
    "id": "quantization",
@@ -3218,13 +3388,23 @@
    "hot": false,
    "sources": [
     "https://arxiv.org/abs/2210.17323",
+    "https://arxiv.org/abs/2306.00978",
+    "https://arxiv.org/abs/2509.25149",
     "https://arxiv.org/abs/2208.07339"
    ],
    "roles": [
     "Inference / AI Infrastructure Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Quantisation shrinks an AI model by storing its weights, the billions of numerical parameters learned during training, at lower precision, such as 8-bit or 4-bit numbers instead of standard 16-bit or 32-bit decimals. Because each weight occupies less space, the model needs less chip memory and transfers data faster during generation. Related compression techniques such as pruning remove less important weights altogether to keep the network compact.",
+   "inRealLife": "Quantisation makes it possible to run a capable open-weight language model on a personal laptop or desktop graphics card instead of renting a rack of data-centre servers. Cloud providers also serve quantised models to fit more users onto each GPU and lower per-token costs.",
+   "howItWorks": [
+    "Start with a trained model whose weights are stored as high-precision 16-bit or 32-bit numbers.",
+    "Map groups of weights onto a smaller set of 8-bit or 4-bit values with scaling factors.",
+    "Adjust or protect the most sensitive weights so accuracy stays close to the original model."
+   ],
+   "whyItMatters": "Compression turned massive language models from data-centre exclusives into systems that run cheaply at scale and on consumer devices. Post-training methods such as GPTQ (2022) and AWQ (2023) showed that huge models, including 175-billion-parameter networks, could be compressed down to 4 bits per weight with minimal accuracy loss. In 2025 and 2026, low precision moved into native chip hardware and pretraining itself: NVIDIA researchers reported in September 2025 that their NVFP4 4-bit floating-point format pretrained a 12-billion-parameter model across 10 trillion tokens, the longest publicly documented 4-bit training run at the time."
   },
   {
    "id": "llm-api",
@@ -3262,6 +3442,9 @@
    "born": "2020",
    "hot": true,
    "sources": [
+    "https://platform.claude.com/docs/en/build-with-claude/streaming",
+    "https://platform.openai.com/docs/guides/structured-outputs",
+    "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
     "https://docs.anthropic.com/en/api/overview",
     "https://platform.openai.com/docs/api-reference"
    ],
@@ -3279,7 +3462,15 @@
     "Baseten",
     "Modal",
     "LangGraph / LangChain"
-   ]
+   ],
+   "whatItIs": "A model API (application programming interface) is an internet doorway that lets software send prompts to a hosted AI model and receive answers back in code. Instead of buying GPUs or managing servers, developers sign in with an API key and pay per million input and output tokens, the short word pieces models read and write. Modern APIs also support live text streaming and structured outputs, which force replies into strict data formats such as JSON that other programs can read cleanly.",
+   "inRealLife": "When a writing app, customer-support widget, or code editor streams an AI reply right inside the screen you already use, it is usually calling a model API behind the scenes. Both Anthropic's streaming messages guide and OpenAI's structured outputs documentation show how developers display words live or feed model replies directly into app databases.",
+   "howItWorks": [
+    "An app sends a structured request with instructions, user text, and an API key over HTTPS.",
+    "The provider's servers run the model and stream tokens back or return formatted data like JSON.",
+    "The provider meters input and output tokens and bills the developer's account for exact usage."
+   ],
+   "whyItMatters": "Model APIs let small teams build AI features in days without training models or operating data centres, making them the commercial backbone of AI software. In Menlo Ventures' November 2026 enterprise report, frontier labs captured 69% of enterprise AI deployment spend, with Anthropic holding an estimated 55% of enterprise LLM API spend, OpenAI 31%, and Google 9%. Because the same report notes that autonomous agents generated 80% of all model tokens on OpenRouter in 2026, teams increasingly combine APIs with prompt caching and multi-model routing to keep per-task costs predictable."
   },
   {
    "id": "cloud-deployment",
@@ -3316,6 +3507,9 @@
    "born": "2017",
    "hot": false,
    "sources": [
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+    "https://cloud.google.com/vertex-ai/docs/predictions/deploy-model-api",
+    "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
     "https://aws.amazon.com/bedrock/",
     "https://cloud.google.com/vertex-ai"
    ],
@@ -3326,7 +3520,15 @@
     "MLOps / ML Platform Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Cloud deployment means running AI models on rented servers in a cloud provider's data centres rather than on hardware you own and maintain yourself. Teams can call fully managed platforms such as Amazon Bedrock or Google Cloud Vertex AI, or package downloadable open-weight models into containers, portable software bundles, to run on rented cloud GPUs. This lets applications add capacity during busy periods while keeping data inside a company's private cloud region and security controls.",
+   "inRealLife": "When a bank, hospital, or retailer adds an AI assistant to its internal software while keeping customer records inside its own cloud account, it usually relies on cloud deployment rather than a public consumer app. Amazon Bedrock's documentation describes serverless access to foundation models inside AWS accounts, while Google Cloud Vertex AI lets teams deploy custom models behind managed regional endpoints, dedicated web addresses for apps to call.",
+   "howItWorks": [
+    "Engineers choose a managed cloud model service or package an open-weight model into a container.",
+    "The cloud platform assigns GPUs and exposes a secure web endpoint for applications to call.",
+    "Autoscaling adds or removes server capacity automatically as user demand rises and falls."
+   ],
+   "whyItMatters": "Few organisations can afford to build private GPU clusters, so cloud platforms serve as the main bridge between AI research and everyday business software. Menlo Ventures estimated in November 2026 that enterprise spending on AI deployment infrastructure reached $99.5 billion in 2026, surpassing the $87.2 billion spent on training compute. A major shift across 2025 and 2026 is the rise of serverless endpoints and specialised AI clouds alongside Amazon, Google, and Microsoft, helping teams avoid paying for idle GPUs during uneven agent workloads."
   },
   {
    "id": "context-window",
@@ -3361,11 +3563,21 @@
    "born": "2018",
    "hot": false,
    "sources": [
-    "https://arxiv.org/abs/2307.03172"
+    "https://arxiv.org/abs/2307.03172",
+    "https://research.trychroma.com/context-rot",
+    "https://ai.google.dev/gemini-api/docs/long-context"
    ],
    "roles": [],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "A model's context window is the maximum number of tokens, or short word pieces, that it can see at once across your prompt, uploaded files, and its own reply. Anything outside that window is invisible to the model unless it is sent again or stored in external memory. Early chat models held only a few thousand tokens, about the length of a short article, whereas modern long-context models accept a million tokens or more.",
+   "inRealLife": "When you upload an entire software project, a long video, or several books into Google's Gemini and ask questions across all of it in one go, you are using a long context window. Google's Gemini API long-context guide explains that a 1-million-token window corresponds to roughly 50,000 lines of code, hours of video, or about eight average-length English novels in a single prompt.",
+   "howItWorks": [
+    "System instructions, uploaded files, and chat history are converted into tokens inside one shared window.",
+    "The model's attention layers compare tokens across the window to decide what matters for the reply.",
+    "Once the token limit is reached, older text must be trimmed, summarised, or dropped."
+   ],
+   "whyItMatters": "Large context windows unlock whole-document and whole-codebase tasks, yet fitting more text into a prompt does not guarantee the model reads all of it equally well. A 2023 Stanford-led study titled Lost in the Middle showed that language models retrieved facts reliably from the start and end of long prompts, but accuracy dropped when key details sat in the middle. In July 2025, Chroma Research tested 18 leading models, including GPT-4.1, Claude 4, Gemini 2.5, and Qwen3, and documented context rot, finding that real-world accuracy still degrades unevenly as input length increases."
   },
   {
    "id": "context-engineering",
@@ -3400,7 +3612,8 @@
    "born": "2025",
    "hot": true,
    "sources": [
-    "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "https://research.trychroma.com/context-rot"
    ],
    "roles": [
     "AI Engineer",
@@ -3408,7 +3621,15 @@
     "Prompt Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Context engineering is the craft of selecting, structuring, and trimming all the information passed into an AI model before every step. Whereas prompt engineering focuses on wording a single instruction well, context engineering manages the entire working memory, including system rules, retrieved passages, tool outputs, and conversation history. Its aim is to give the model the smallest set of high-signal tokens, or word pieces, needed to finish the job accurately.",
+   "inRealLife": "When an AI coding agent fixes a bug in a large repository, it does not paste every file into its context window at once. Instead, its software harness, the code wrapping the model, pulls in only relevant files and search results as needed, then summarises older steps before the window gets cluttered.",
+   "howItWorks": [
+    "Assemble only the instructions, examples, and tool descriptions needed for the current step.",
+    "Fetch extra files or data just in time using search tools rather than loading everything upfront.",
+    "Compact long histories into concise summaries and clear stale tool outputs before quality degrades."
+   ],
+   "whyItMatters": "As AI moved from single-turn chat to multi-step agents in 2025 and 2026, stuffing massive logs and entire folders into a model proved costly and error-prone. Following Chroma Research's July 2025 Context Rot study across 18 leading models, Anthropic's context engineering guide framed model attention as a finite budget and detailed practical strategies such as just-in-time retrieval, conversation compaction, and isolated sub-agents. Because context quality strongly shapes real-world reliability, teams now treat information curation around a model as a core engineering discipline."
   },
   {
    "id": "rag",
@@ -3446,7 +3667,9 @@
    "born": "2020",
    "hot": true,
    "sources": [
-    "https://arxiv.org/abs/2005.11401"
+    "https://arxiv.org/abs/2005.11401",
+    "https://arxiv.org/abs/2404.16130",
+    "https://docs.perplexity.ai/docs/agent-api/overview"
    ],
    "roles": [
     "AI Engineer",
@@ -3463,7 +3686,15 @@
     "Reducto"
    ],
    "tools": [],
-   "iconFile": "/icons/rag.svg"
+   "iconFile": "/icons/rag.svg",
+   "whatItIs": "Retrieval-Augmented Generation (RAG) pairs a language model with an external search system so it can look up fresh or private facts before writing an answer. Rather than depending only on what was memorised during training, the model reads relevant passages fetched at question time and grounds its reply in them. This reduces made-up answers, keeps knowledge current without retraining the model, and lets the system cite its sources.",
+   "inRealLife": "When you ask Perplexity about today's news and receive a summary with clickable source links to the pages it consulted, you are using a RAG pipeline. Perplexity's developer documentation describes how its Agent API runs live web search and attaches inline source citations to generated answers.",
+   "howItWorks": [
+    "Split reference documents into short chunks and index them for keyword and meaning-based search.",
+    "When a user asks a question, retrieve and rerank the most relevant passages.",
+    "Pass those passages alongside the question so the language model writes a grounded, cited answer."
+   ],
+   "whyItMatters": "Introduced in a 2020 Meta AI paper, RAG became the standard way to connect language models to company wikis, legal archives, and live web pages without expensive retraining. Basic single-pass retrieval still struggles with broad questions that span thousands of documents, driving newer approaches across 2024 to 2026. Microsoft Research's GraphRAG builds a knowledge graph, a connected map of entities and relationships, to answer whole-corpus questions, while agentic RAG lets models rewrite queries and search repeatedly until the retrieved evidence is sufficient."
   },
   {
    "id": "vector-database",
@@ -3498,7 +3729,9 @@
    "born": "2019",
    "hot": false,
    "sources": [
-    "https://arxiv.org/abs/1603.09320"
+    "https://arxiv.org/abs/1603.09320",
+    "https://github.com/pgvector/pgvector",
+    "https://qdrant.tech/documentation/concepts/indexing/"
    ],
    "roles": [
     "AI Engineer",
@@ -3510,7 +3743,15 @@
     "Zep AI",
     "Reducto"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "A vector database is a specialised datastore built to hold embeddings, long lists of numbers that represent the meaning of text, images, or audio. Unlike a traditional database that matches exact keywords or IDs, a vector database measures geometric closeness between number lists to find items with similar meaning even when the wording differs. Because comparing a query against millions of stored lists one by one would be too slow, it uses specialised index structures to find the closest matches quickly.",
+   "inRealLife": "When an online shop's search bar links a query for waterproof hiking boots to a product labelled all-weather trail footwear, or when a workplace assistant finds the right leave policy despite different phrasing, vector search is usually behind the lookup. Developers often run dedicated vector engines like Qdrant or add the open-source pgvector extension straight into a PostgreSQL database.",
+   "howItWorks": [
+    "An embedding model turns each document or image into a list of numbers called a vector.",
+    "The database organises those vectors into an approximate nearest-neighbour index, commonly an HNSW graph.",
+    "At search time, the query becomes a vector and the index hops quickly to close neighbours."
+   ],
+   "whyItMatters": "Vector search underpins most RAG pipelines, semantic search products, and long-term agent memory systems. Most production stores rely on HNSW (Hierarchical Navigable Small World) graphs, introduced in a 2016 paper by Yury Malkov and Dmitry Yashunin, which stack sparse long-range links above dense local connections to keep lookups fast as collections grow. Through 2025 and 2026, teams have increasingly favoured hybrid search that blends vector similarity, keyword matching, and structured metadata filters inside engines such as Qdrant or standard relational databases using pgvector."
   },
   {
    "id": "observability",
@@ -3546,6 +3787,8 @@
    "born": "2023",
    "hot": true,
    "sources": [
+    "https://github.com/open-telemetry/semantic-conventions-genai",
+    "https://clickhouse.com/blog/clickhouse-welcomes-langfuse-the-future-of-open-source-llm-observability",
     "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
    ],
    "roles": [
@@ -3564,7 +3807,15 @@
     "Langfuse",
     "Arize Phoenix",
     "Comet Opik"
-   ]
+   ],
+   "whatItIs": "LLM observability is the practice of recording and inspecting every step an AI application takes once real users interact with it. Rather than only checking whether a server crashed, it captures traces, step-by-step timelines of prompts, retrieved passages, tool calls, token counts, and replies, so engineers can see exactly why an answer went wrong. Monitoring tools turn those traces into live dashboards tracking answer quality, response speed (latency), and token spending.",
+   "inRealLife": "If a support bot suddenly gives outdated refund instructions or burns through a day's API budget because an agent gets stuck in a retry loop, observability traces show engineers the exact faulty step. Teams use open-source platforms such as Langfuse to inspect multi-step agent runs, track token costs, and connect live logs to automated quality evaluations.",
+   "howItWorks": [
+    "Instrumentation wraps every model call, retrieval lookup, and tool action to record timing and metadata.",
+    "Related steps are grouped into a single trace showing the full path from input to reply.",
+    "Dashboards and automated alerts flag cost spikes, slow responses, or falling quality scores in production."
+   ],
+   "whyItMatters": "Unlike traditional software that throws clear crash errors, AI apps often fail silently with confident mistakes or runaway agent loops that inflate bills. To keep tracing portable across vendors, the OpenTelemetry community maintains dedicated GenAI semantic conventions under the gen_ai attribute namespace so telemetry, automated operational records, follows one standard format across model providers. Tooling also consolidated rapidly in 2026, marked by ClickHouse acquiring Langfuse in January 2026 to pair open-source LLM tracing with high-speed analytical databases built for massive agent telemetry volumes."
   },
   {
    "id": "guardrails",
@@ -3601,7 +3852,8 @@
    "hot": false,
    "sources": [
     "https://platform.openai.com/docs/guides/moderation",
-    "https://arxiv.org/abs/2312.06674"
+    "https://arxiv.org/abs/2312.06674",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
    ],
    "roles": [
     "AI Engineer",
@@ -3614,7 +3866,15 @@
     "Confident AI",
     "PromptArmor"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Guardrails are automated safety and policy checks placed around an AI model to inspect prompts going in and replies coming out. Even after safety training, a model can still be tricked into generating harmful text, revealing private data, or drifting off its intended topic, so guardrails add a separate layer of defence. They combine fast rule-based checks, such as scanning for email addresses or banned terms, with specialised classifier models that judge whether content violates policy.",
+   "inRealLife": "When a company's shopping chatbot politely declines to discuss competitors or automatically masks a customer's phone number before text reaches a model, guardrails are enforcing those rules. Amazon Bedrock Guardrails documents built-in denied-topic filters, personally identifiable information (PII) masking, and grounding checks, while OpenAI's Moderation API checks text and images for harmful categories such as hate, self-harm, and violence.",
+   "howItWorks": [
+    "An input rail scans the user's prompt for attacks, off-topic requests, or sensitive personal data.",
+    "If the prompt passes, the main model generates a candidate answer inside those boundaries.",
+    "An output rail checks the reply before delivery, blocking, rewriting, or redacting policy violations."
+   ],
+   "whyItMatters": "Guardrails let organisations customise safety and compliance boundaries for their own products without retraining a foundation model. Meta's 2023 Llama Guard paper helped popularise compact safeguard models that classify both prompts and replies against a customisable risk taxonomy, and cloud providers now build similar checks directly into model gateways. Across 2025 and 2026, guardrails have broadened from plain text filters to multimodal checks on images and defences against prompt-injection attacks, hidden instructions designed to hijack a model or agent."
   },
   {
    "id": "mlops",
@@ -3650,6 +3910,9 @@
    "born": "2015",
    "hot": false,
    "sources": [
+    "https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf",
+    "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+    "https://www.databricks.com/blog/mlflow-30-build-evaluate-and-deploy-generative-ai-confidence",
     "https://en.wikipedia.org/wiki/MLOps"
    ],
    "roles": [
@@ -3658,7 +3921,15 @@
     "Machine Learning Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "MLOps (Machine Learning Operations) applies disciplined software engineering practices, including version control, automated testing, and continuous deployment, across the full life of machine learning systems. Rather than leaving models as fragile experiments in notebooks, MLOps tracks datasets, training runs, model versions, and live behaviour so teams can ship updates safely and roll back regressions. LLMOps extends those practices to large language models, adding versioned prompts, trace logging, and automated evaluation suites.",
+   "inRealLife": "When a bank's fraud-detection model retrains on fresh transaction patterns, passes automated accuracy tests, and replaces the older version without disrupting payments, an MLOps pipeline manages the handover. For generative AI apps, engineering teams use platforms such as MLflow to version prompts, trace live agent runs, and score output quality before promoting an update to users.",
+   "howItWorks": [
+    "Automated pipelines validate incoming data, run training or prompt updates, and log every experiment.",
+    "Candidate models pass automated tests and enter a versioned registry before reaching live traffic.",
+    "Production monitoring watches for drift or errors, triggering alerts, rollbacks, or retraining when needed."
+   ],
+   "whyItMatters": "The field grew out of Google's landmark 2015 paper Hidden Technical Debt in Machine Learning Systems, which showed that core ML code is only a small fraction of a production system compared with data pipelines, monitoring, and configuration. Google Cloud later popularised continuous integration, delivery, and training (CI/CD/CT) pipelines to automate that surrounding machinery reliably. In 2025 and 2026, traditional MLOps platforms such as MLflow 3.0 expanded into unified LLMOps suites that version prompts, evaluation datasets, and execution traces alongside classic model weights."
   },
   {
    "id": "chat-assistants",
@@ -3695,7 +3966,8 @@
    "born": "2022",
    "hot": true,
    "sources": [
-    "https://openai.com/index/chatgpt/"
+    "https://openai.com/index/chatgpt/",
+    "https://openai.com/index/how-people-are-using-chatgpt/"
    ],
    "roles": [
     "AI Product Manager"
@@ -3706,7 +3978,15 @@
     "Duckie",
     "Gumloop"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "A chat assistant is a conversational app that wraps a large language model in an approachable messaging interface with features like conversation history, file uploads, web search, and voice mode. Rather than exposing raw model settings, the app handles system instructions, safety checks, memory across sessions, and external tools behind a familiar text box. It turns a general-purpose text predictor into an everyday helper for writing, learning, planning, and problem-solving.",
+   "inRealLife": "Hundreds of millions of students, workers, and families open ChatGPT, Claude, or Gemini on a phone or browser to draft messages, summarise documents, or learn unfamiliar topics. OpenAI's September 2025 study of consumer ChatGPT usage found that roughly 70% of messages were unrelated to work, led by practical guidance, information seeking, and writing.",
+   "howItWorks": [
+    "You type, speak, or upload files into a chat window, which bundles them with conversation history.",
+    "The assistant may search the web or run tools before feeding everything to its language model.",
+    "The model streams a tailored reply back to your screen and saves context for follow-up turns."
+   ],
+   "whyItMatters": "Starting with ChatGPT's public launch in November 2022, chat assistants turned AI from a specialist engineering tool into a mainstream consumer utility. OpenAI's September 2025 usage study reported that ChatGPT had reached 700 million weekly active users on consumer plans, roughly 10% of the global adult population, sending 18 billion messages each week. Through 2025 and 2026, chat assistants have grown beyond text-only boxes into multimodal workspaces that blend voice, vision, persistent personal memory, and multi-step research tools."
   },
   {
    "id": "ai-agent",
@@ -7119,6 +7399,8 @@
    "hot": true,
    "sources": [
     "https://developer.nvidia.com/cuda-zone",
+    "https://epoch.ai/trends",
+    "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
     "https://en.wikipedia.org/wiki/Graphics_processing_unit"
    ],
    "roles": [
@@ -7131,7 +7413,15 @@
     "Wafer",
     "Thunder Compute"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "A graphics processing unit (GPU) is a computer chip packed with thousands of small arithmetic cores that run calculations in parallel. While a standard computer processor (CPU) handles a few complex jobs in order, a GPU excels at multiplying large grids of numbers at the same time. That exact operation is what neural networks perform billions of times when learning patterns or generating answers.",
+   "inRealLife": "Inside a gaming laptop or desktop, a GPU renders 3D game scenes and speeds up video editing. Behind the scenes in cloud data centres, specialised GPUs run the maths whenever you ask a chatbot a question or generate an image.",
+   "howItWorks": [
+    "Software loads a model's weights, its learned numerical settings, into the chip's fast high-bandwidth memory.",
+    "Special matrix units called tensor cores multiply large grids of numbers simultaneously across thousands of parallel threads.",
+    "Results return to memory and feed into the next layer until the full output is ready."
+   ],
+   "whyItMatters": "Modern deep learning took off once researchers began using NVIDIA's CUDA programming platform to run neural networks on GPUs. According to Epoch AI's trends tracker, AI chip performance per dollar has grown by 49% per year since 2023, while frontier language model training compute, the total computational work spent training a model, has grown roughly fivefold each year since 2020. By 2025 and 2026, hardware design has shifted from single cards to liquid-cooled racks such as NVIDIA's GB200 NVL72, which links 72 Blackwell GPUs so they behave like one giant chip."
   },
   {
    "id": "ai-accelerators",
@@ -7174,7 +7464,9 @@
    "born": "2016",
    "hot": true,
    "sources": [
-    "https://cloud.google.com/tpu/docs/intro-to-tpu"
+    "https://cloud.google.com/tpu/docs/intro-to-tpu",
+    "https://cloud.google.com/tpu/docs/tpu7x",
+    "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/general/arch/trainium3/trainium3-arch.html"
    ],
    "roles": [
     "Inference / AI Infrastructure Engineer"
@@ -7185,7 +7477,15 @@
     "Wafer",
     "Thunder Compute"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Custom AI chips are application-specific integrated circuits (ASICs), silicon built from the ground up for one job: running neural network maths. Unlike general-purpose graphics chips, they omit video rendering circuitry and devote almost their entire surface to matrix multipliers and fast on-chip memory. Major cloud providers and hardware startups design them to cut electricity bills and reduce reliance on a single GPU supplier.",
+   "inRealLife": "When organisations train or run large models on Google Cloud TPUs or Amazon Web Services Trainium servers, custom AI silicon does the work instead of standard GPUs. Smaller custom chips called neural processing units (NPUs) also sit inside modern laptops and smartphones to run background features like voice transcription and photo cleanup without draining the battery.",
+   "howItWorks": [
+    "A compiler translates model code from frameworks like PyTorch or JAX into instructions tailored to the chip.",
+    "Numbers stream through grids of matrix-multiply units, staying on chip to avoid slow memory transfers.",
+    "Built-in links pass partial results straight between neighbouring chips without routing through a standard server processor."
+   ],
+   "whyItMatters": "Custom silicon has become a serious alternative to GPUs for both training and serving models at scale. Google's seventh-generation TPU, Ironwood (TPU7x), connects up to 9,216 liquid-cooled chips in a single pod reaching 42.5 exaflops, or quintillions of low-precision (FP8) calculations per second, while Amazon's 3-nanometre Trainium3 packs 144 gigabytes of high-bandwidth memory per chip. The main open challenge is software maturity, because building compilers and libraries that rival the ease and breadth of NVIDIA's CUDA ecosystem remains difficult."
   },
   {
    "id": "chip-supply-chain",
@@ -7220,11 +7520,21 @@
    "born": "1959",
    "hot": true,
    "sources": [
+    "https://epoch.ai/blog/advanced-packaging-and-hbm-not-logic-dies-were-the-bottlenecks-on-ai-chip-production-in-2025",
+    "https://www.asml.com/en/news/press-releases/2026/2025-q4-and-full-year-results",
     "https://www.stateof.ai/2026-explore/"
    ],
    "roles": [],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "The AI semiconductor supply chain is the global network of specialised factories, precision tools, and component makers needed to turn a chip blueprint into physical hardware. No single company or country handles every step: one firm designs the chip, another builds the light-printing machines, a foundry etches the silicon, and memory makers supply stacked high-bandwidth memory (HBM). Because leading-edge AI chips sit at the centre of economic and national security competition, governments increasingly restrict who can buy them through export controls.",
+   "inRealLife": "Whenever a new AI feature has a waitlist, cloud GPU rental prices climb, or news headlines cover trade restrictions on advanced chips, this supply chain is the reason. Every AI chatbot query depends on silicon wafers etched in Taiwan with lithography machines built in the Netherlands and paired with memory made mainly in South Korea and the United States.",
+   "howItWorks": [
+    "Extreme ultraviolet (EUV) lithography machines from ASML project tiny light patterns onto silicon wafers to print microscopic circuits.",
+    "Foundries such as TSMC etch billions of transistors onto each wafer and cut it into individual logic chips.",
+    "Advanced packaging bonds those logic chips beside tall stacks of high-bandwidth memory on a shared silicon base."
+   ],
+   "whyItMatters": "Physical manufacturing limits now set the pace of AI hardware growth. An Epoch AI analysis of 2025 chip production found that the four largest AI chip designers (NVIDIA, AMD, Google, and Amazon) used only about 12% of global leading-edge logic wafer capacity, yet consumed roughly 90% of global CoWoS advanced packaging and HBM supply, with HBM alone making up 63% of chip component costs. Upstream, ASML remains the world's sole maker of EUV lithography machines, reporting 32.7 billion euros in 2025 net sales as foundries race to expand factory capacity."
   },
   {
    "id": "data-centres",
@@ -7261,6 +7571,8 @@
    "born": "2006",
    "hot": true,
    "sources": [
+    "https://epoch.ai/data-insights/largest-ai-data-center-power",
+    "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
     "https://www.stateof.ai/2026-explore/",
     "https://epoch.ai/trends"
    ],
@@ -7280,7 +7592,15 @@
     "Google Cloud TPU",
     "CoreWeave",
     "AWS / Azure / Google Cloud"
-   ]
+   ],
+   "whatItIs": "AI data centres are warehouse-scale buildings designed to house tens or hundreds of thousands of AI chips working together. Compared with older cloud facilities that host websites and databases, AI buildings pack far more electrical power and heat into every cabinet, requiring liquid cooling pipes directly attached to the chips. Alongside major cloud providers called hyperscalers, specialist GPU-cloud operators known as neoclouds build and rent out these clusters.",
+   "inRealLife": "Every time you open an AI assistant, translate a page, or ask a coding tool to review a file, your request travels over the internet to a data centre, often hundreds of miles away. Residents near newly built campuses also encounter them through construction booms, new electrical substations, and local debates over land and water use.",
+   "howItWorks": [
+    "High-voltage power lines and backup generators feed electricity into rows of tightly packed server racks.",
+    "Liquid cooling loops pump chilled fluid past hot AI chips to prevent overheating during continuous calculations.",
+    "Scheduling software distributes training jobs and live user requests across thousands of linked machines."
+   ],
+   "whyItMatters": "Building AI data centres has turned into one of the largest physical infrastructure races in technology. Epoch AI's tracking of frontier clusters shows that the record IT power capacity, the electricity drawn directly by computing hardware, of a single AI data centre campus has doubled roughly every 10 months since mid-2024, pushing leading sites toward the 1-gigawatt mark. Meanwhile, Menlo Ventures estimated in November 2026 that enterprise spending reached 99.5 billion dollars on AI deployment infrastructure alongside 87.2 billion dollars on training compute, making construction speed and power supply central bottlenecks."
   },
   {
    "id": "energy",
@@ -7314,6 +7634,9 @@
    "born": "2023",
    "hot": true,
    "sources": [
+    "https://www.iea.org/reports/energy-and-ai/executive-summary",
+    "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai",
+    "https://epoch.ai/blog/power-demands-of-frontier-ai-training",
     "https://www.iea.org/reports/energy-and-ai"
    ],
    "roles": [
@@ -7325,7 +7648,15 @@
     "Wafer",
     "Thunder Compute"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Energy and power for AI refers to the electricity and cooling water required to train foundation models and serve millions of daily queries. Training a frontier model can run thousands of power-hungry chips nonstop for months, while serving live answers requires continuous power around the clock. Operators track efficiency using power usage effectiveness (PUE), the ratio of a facility's total energy use to the electricity that actually reaches its computing chips.",
+   "inRealLife": "A single chat message uses only a tiny amount of electricity, but billions of daily queries add up across regional power grids. In areas with dense clusters of data centres, utilities face long queues for new grid connections and communities debate how new power plants and electricity costs should be shared.",
+   "howItWorks": [
+    "Power plants generate electricity and send it through high-voltage grids and local substations to data centres.",
+    "Chips turn nearly all of that electrical energy into heat while training models and generating answers.",
+    "Cooling towers, chillers, and liquid loops carry heat away, using extra power and often water."
+   ],
+   "whyItMatters": "Access to reliable electricity has become a primary limit on where and how fast AI labs can expand. In its Energy and AI report, the International Energy Agency (IEA) projected that global data centre electricity use will more than double from an estimated 415 terawatt-hours (TWh) in 2024 to around 945 TWh by 2030, slightly more than Japan's current total, though still just under 3% of global demand. Meanwhile, an Epoch AI and EPRI analysis estimated that a single frontier AI training run could require 4 to 16 gigawatts of power by 2030, pushing technology firms into long-term deals for nuclear, natural gas, and renewable generation."
   },
   {
    "id": "networking",
@@ -7364,13 +7695,22 @@
    "born": "2014",
    "hot": false,
    "sources": [
-    "https://www.nvidia.com/en-us/data-center/nvlink/"
+    "https://www.nvidia.com/en-us/data-center/nvlink/",
+    "https://www.ultraethernet.org/specification-history"
    ],
    "roles": [
     "AI Solutions Architect / Applied AI Architect"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Networking and interconnect are the high-speed cables, switches, and protocols that move numbers between AI chips during training and serving. Engineers split these links into two layers: scale-up interconnects such as NVIDIA's NVLink wire neighbouring chips inside one rack at extreme bandwidth (data-transfer speed), while scale-out fabrics such as InfiniBand or AI-tuned Ethernet link thousands of racks across a data centre. Without fast links, expensive GPUs sit idle waiting for numbers from other chips.",
+   "inRealLife": "Whenever a large AI model replies to you quickly, its weights (the learned numbers inside the model) are often spread across several GPUs that must exchange partial results at every word generated. High-speed interconnects keep that split invisible so answers stream smoothly onto your screen instead of stalling.",
+   "howItWorks": [
+    "Chips inside a rack share memory directly over short copper or optical scale-up links such as NVLink.",
+    "Dedicated network adapters move data straight between GPU memories across servers, bypassing slower standard processors.",
+    "High-speed switches coordinate synchronised data exchanges across racks so every chip stays updated without traffic jams."
+   ],
+   "whyItMatters": "As models outgrow individual chips, interconnect speed directly limits how efficiently large clusters run. NVIDIA's fifth-generation NVLink provides 1.8 terabytes per second of bidirectional bandwidth per Blackwell GPU, totalling 130 terabytes per second across a 72-GPU rack so the whole cabinet behaves as one compute unit. Across racks, open-standard Ethernet is challenging proprietary InfiniBand: in June 2025 the Ultra Ethernet Consortium published its 1.0 specification, redesigned to carry heavy AI cluster traffic with low delay and minimal data loss."
   },
   {
    "id": "distributed-training",
@@ -7408,6 +7748,8 @@
    "hot": false,
    "sources": [
     "https://arxiv.org/abs/1910.02054",
+    "https://arxiv.org/abs/2407.21783",
+    "https://arxiv.org/abs/2602.00277",
     "https://pytorch.org/docs/stable/fsdp.html"
    ],
    "roles": [
@@ -7415,7 +7757,15 @@
     "Research Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Distributed training coordinates hundreds or thousands of chips to train a single AI model together as one job. Because modern frontier models contain far too many parameters, the adjustable numbers a model learns, to fit inside one chip's memory, software splits both the training data and the model itself across the cluster. Techniques such as DeepSpeed's ZeRO and PyTorch's Fully Sharded Data Parallel (FSDP) also shard, or slice up, memory-heavy training states so chips do not store duplicate copies.",
+   "inRealLife": "Every general-purpose assistant you chat with, translate text with, or use to generate images exists because distributed training compressed years of single-chip computation into weeks or months. Without it, frontier models with hundreds of billions of parameters could neither fit in memory nor finish training within a practical budget.",
+   "howItWorks": [
+    "Training software splits data batches, model layers, and weight slices across thousands of linked chips.",
+    "Each chip computes gradients, the small adjustments needed to reduce errors, on its assigned piece of data.",
+    "Chips synchronise those updates over high-speed networks and periodically save checkpoints in case hardware fails."
+   ],
+   "whyItMatters": "At cluster scale, keeping thousands of chips healthy is just as hard as making them fast. Meta's Llama 3 technical report documented 419 unexpected interruptions during a 54-day training run on 16,384 NVIDIA H100 GPUs, roughly one failure every three hours, mostly from faulty GPUs and memory. To stop a single broken chip from halting an entire cluster, 2026 research on Fault Tolerant HSDP by Meta and collaborators isolates and restarts only the failed replica group, cutting recovery stalls from 10 minutes to 3 minutes and raising effective training time from 44% to 80% in their large-scale evaluations."
   },
   {
    "id": "frameworks",
@@ -7450,14 +7800,24 @@
    "born": "2015",
    "hot": false,
    "sources": [
-    "https://pytorch.org/",
-    "https://docs.jax.dev/"
+    "https://pytorch.org/docs/stable/torch.compiler.html",
+    "https://pytorch.org/blog/pytorch-foundation-in-2025-a-year-in-review-and-the-road-ahead/",
+    "https://docs.jax.dev/",
+    "https://pytorch.org/"
    ],
    "roles": [
     "MLOps / ML Platform Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Deep learning frameworks are Python software toolkits that provide ready-made building blocks for neural networks, from attention layers to memory management across chips. Their core feature is automatic differentiation (autograd), which works out the exact numerical adjustment each weight needs during training so engineers never have to do the calculus by hand. PyTorch leads research and general development, JAX is widely used on Google TPUs and large clusters, and TensorFlow remains common in established enterprise and mobile deployments.",
+   "inRealLife": "Almost every modern AI product you use, from speech transcription tools to coding assistants and photo editors, was written and trained inside a framework like PyTorch or JAX. When a student or startup engineer tests a new model idea on a laptop, they usually start by importing one of these libraries rather than writing raw chip code.",
+   "howItWorks": [
+    "Developers assemble a model in Python by chaining layers that operate on multi-dimensional number arrays called tensors.",
+    "The framework records each calculation during a forward pass, then runs autograd backward to compute weight updates.",
+    "A compiler or runtime turns those Python operations into fast machine instructions for GPUs, TPUs, or standard processors."
+   ],
+   "whyItMatters": "Frameworks have moved from running line by line in Python toward automatic compilation, where PyTorch's torch.compile and JAX's XLA compiler fuse separate steps into faster chip code without rewriting the model. Open-source AI tooling is also consolidating under shared governance: in 2025 the PyTorch Foundation expanded into an umbrella organisation adding 16 corporate members and bringing the vLLM serving engine, DeepSpeed training library, and Ray compute framework under one roof. An open challenge is keeping that automatic compilation easy to debug when custom models break optimisation rules or move onto non-NVIDIA hardware."
   },
   {
    "id": "gpu-kernels",
@@ -7493,6 +7853,7 @@
    "hot": false,
    "sources": [
     "https://arxiv.org/abs/2205.14135",
+    "https://arxiv.org/abs/2603.05451",
     "https://triton-lang.org/"
    ],
    "roles": [
@@ -7504,7 +7865,15 @@
     "Wafer",
     "Thunder Compute"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "A GPU kernel is a small, specialised program that runs directly across thousands of threads on a graphics chip to perform one mathematical step, such as matrix multiplication or attention. Because modern chips calculate far faster than they can shuttle data to and from main memory, engineers use compilers and hand-tuned kernels to perform kernel fusion, combining several steps into one trip to memory. Languages like NVIDIA's CUDA and OpenAI's Python-like Triton, alongside compilers such as XLA and torch.compile, translate high-level model code into these tight hardware routines.",
+   "inRealLife": "When a chatbot starts answering almost immediately and handles a long document without slowing down, optimised attention kernels such as FlashAttention are doing the heavy lifting underneath. Faster kernels lower cloud electricity bills, helping AI providers serve quick, affordable chat and coding tools.",
+   "howItWorks": [
+    "A compiler inspects the model's maths graph and merges neighbouring operations to avoid redundant memory reads and writes.",
+    "Each kernel loads small tiles of numbers into fast on-chip memory rather than fetching from slower main memory.",
+    "Thousands of chip threads run the fused calculation in parallel and write only the final result back."
+   ],
+   "whyItMatters": "Smart kernels often unlock speedups comparable to buying newer hardware. The original FlashAttention algorithm sped up attention, the step where language models weigh relationships between words, by keeping intermediate numbers inside fast on-chip memory. By March 2026, FlashAttention-4 reached 1,613 trillion operations per second (71% of peak hardware speed) on NVIDIA Blackwell B200 GPUs, running up to 2.7 times faster than Triton-compiled baselines while cutting compile times 20 to 30 times by moving from C++ templates to Python-embedded CuTe-DSL."
   },
   {
    "id": "model-hubs",
@@ -7540,11 +7909,21 @@
    "hot": false,
    "sources": [
     "https://huggingface.co/docs/hub/index",
+    "https://huggingface.co/docs/safetensors/index",
+    "https://huggingface.co/blog/three-million-models-and-counting",
     "https://arxiv.org/abs/1810.03993"
    ],
    "roles": [],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Model hubs are public online repositories, much like GitHub for software, where researchers and companies upload trained AI models, training datasets, and live interactive demos. Each upload usually includes a model card, a short fact sheet explaining how the model was trained, tested, and licensed, along with weight files stored in secure formats like safetensors that load quickly without running risky hidden code. Companion open-source libraries such as Hugging Face Transformers let developers download and run thousands of different models through one consistent interface.",
+   "inRealLife": "If you have ever tried a free browser demo that removes photo backgrounds, transcribes a voice note, or compares two chatbots on Hugging Face Spaces, you have used a model hub directly. Behind the scenes, startups and researchers pull models and datasets from hubs every day instead of training from scratch.",
+   "howItWorks": [
+    "Creators upload model weight files, configuration files, and a model card to a version-controlled online repository.",
+    "Users search by task, size, or licence and inspect evaluation notes before downloading the files.",
+    "Standard libraries fetch the weights locally or route requests to hosted servers through one shared software interface."
+   ],
+   "whyItMatters": "Shared hubs and file standards turned AI from isolated lab code into a remixable ecosystem where new releases spread worldwide within hours of publication. On August 21, 2026, Hugging Face reported that its Hub had crossed 3 million public models, noting that while the first million took years, the second and third million each arrived in roughly eleven months. As catalogues reach millions of fine-tuned variants, key challenges in 2026 include verifying model origins, keeping unsafe files out with formats like safetensors, and helping developers separate genuinely strong releases from noisy clones."
   },
   {
    "id": "open-weight-models",
@@ -7581,8 +7960,9 @@
    "born": "2023",
    "hot": true,
    "sources": [
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report",
     "https://www.stateof.ai/2026-explore/research",
-    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+    "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
    ],
    "roles": [],
    "startups": [
@@ -7597,7 +7977,15 @@
     "Google Gemini",
     "xAI Grok",
     "Moonshot Kimi (open weights)"
-   ]
+   ],
+   "whatItIs": "Open-weight models are AI systems whose trained parameters, the billions of learned numerical weights that store their abilities, are published for anyone to download, run on their own hardware, and fine-tune. Unlike proprietary models accessible only through a company's paid website or application programming interface (API), open-weight releases give developers full control over privacy, customisation, and hosting costs. They are distinct from strictly open-source AI, because most labs publish the final weights under various licences while keeping their raw training data and full training code private.",
+   "inRealLife": "Hospitals, banks, and software companies often host open-weight models such as Qwen, DeepSeek, or Llama on their own private servers so sensitive customer records never leave their network. Hobbyists and developers also download smaller open-weight models to power free offline coding helpers and personal assistants.",
+   "howItWorks": [
+    "A lab trains a base model on large clusters and publishes the final weight files under a licence.",
+    "Developers download the weights and optionally adapt them to specialist tasks using lightweight fine-tuning add-ons.",
+    "Serving engines or local apps load the weights to generate answers on private servers or personal devices."
+   ],
+   "whyItMatters": "Open-weight models have narrowed the gap with closed frontier systems and reshaped global AI competition. Stanford's 2026 AI Index reported that by March 2026 the top closed-weight model led the top open-weight model by 3.3% on public human-preference Arena scores, while the 2026 State of AI Report found Alibaba's Qwen overtaking Meta's Llama in research paper mentions as Chinese open-weight families grew from 9% to 31% of mentions. In enterprise use, Menlo Ventures estimated in November 2026 that open-weight models handled 19% of enterprise AI tokens, the word pieces models process, while accounting for only 4% of deployment spend, with Chinese labs taking 89% of that open-weight spend."
   },
   {
    "id": "local-ai",
@@ -7633,7 +8021,9 @@
    "born": "2023",
    "hot": true,
    "sources": [
+    "https://machinelearning.apple.com/papers/apple_intelligence_foundation_language_models_tech_report_2025.pdf",
     "https://github.com/ggml-org/llama.cpp",
+    "https://github.com/ml-explore/mlx",
     "https://ollama.com/"
    ],
    "roles": [],
@@ -7649,7 +8039,15 @@
     "TensorRT-LLM",
     "NVIDIA Dynamo",
     "Hugging Face TGI"
-   ]
+   ],
+   "whatItIs": "Local and on-device AI means running a trained neural network directly on a personal computer, smartphone, or embedded gadget instead of sending requests to a remote cloud server. Because consumer devices have far less memory and battery power than data centres, local AI relies on smaller language models and quantisation, a compression method that stores model weights using fewer bits. Modern laptops and phones pair these compressed models with dedicated neural processing units (NPUs) or unified memory chips so answers stay private, fast, and usable offline.",
+   "inRealLife": "When an iPhone summarises notifications or rewrites notes locally using Apple Intelligence, or when a developer runs an open-weight assistant on a laptop with llama.cpp while offline on a flight, the model executes entirely on the device. Your prompts and files remain on your own hardware with no per-message cloud fee.",
+   "howItWorks": [
+    "A compact model is compressed via quantisation into smaller files, such as GGUF, to fit device memory.",
+    "A local runtime like llama.cpp or Apple's MLX loads those weights into system or graphics memory.",
+    "The device's processor, GPU, or NPU generates word pieces called tokens locally without sending data to external servers."
+   ],
+   "whyItMatters": "On-device AI has moved from hobbyist experiments into standard operating systems and developer toolkits because it reduces cloud server costs and protects user privacy. In its 2025 Foundation Language Models technical report, Apple detailed how its roughly 3-billion-parameter on-device model uses quantisation-aware training to compress weights to an average of 2 bits per weight while sharing attention memory across layers to cut memory overhead by 37.5%. Meanwhile, open-source runtimes such as llama.cpp and Apple's MLX framework let laptops run capable models offline, though fitting long conversations and multi-step reasoning into phone-sized memory remains an active research limit."
   },
   {
    "id": "protein-structure",
@@ -7684,8 +8082,10 @@
    "born": "2020",
    "hot": true,
    "sources": [
-    "https://www.nature.com/articles/s41586-021-03819-2",
-    "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
+    "https://www.nobelprize.org/prizes/chemistry/2024/summary/",
+    "https://www.nature.com/articles/s41586-024-07487-w",
+    "https://www.nature.com/articles/s41586-023-06415-8",
+    "https://www.nature.com/articles/s41586-021-03819-2"
    ],
    "roles": [],
    "startups": [
@@ -7694,7 +8094,15 @@
     "Anto Biosciences",
     "Silurian"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Proteins are tiny folded molecules inside every cell, and their three-dimensional shape determines what biological job they perform. AI models now predict that folded shape directly from a protein's sequence of amino acids (its chemical building blocks) or invent brand-new proteins for a chosen purpose. What once took months of painstaking lab imaging can now be estimated directly on a computer.",
+   "inRealLife": "Biologists worldwide look up predicted shapes for over 200 million proteins in the free AlphaFold Protein Structure Database, run by EMBL-EBI and Google DeepMind. Researchers use those structures to study diseases, design vaccines, and engineer enzymes (proteins that speed up chemical reactions) that break down plastics.",
+   "howItWorks": [
+    "The model reads a protein's amino acid sequence and compares it with related sequences across species.",
+    "It predicts distances between pairs of building blocks and folds the chain into a 3D structure.",
+    "To design new proteins, generative models start from random shapes and refine them to fit a target."
+   ],
+   "whyItMatters": "The 2024 Nobel Prize in Chemistry went to Demis Hassabis, John Jumper, and David Baker for solving structure prediction and pioneering computational protein design. Models like AlphaFold 3 (published in Nature in 2024) now predict how proteins interact with DNA, RNA, and small drug molecules, while tools like RFdiffusion build custom proteins from scratch. A key remaining challenge in 2025 and 2026 is predicting how proteins flex and change shape in real time inside living cells."
   },
   {
    "id": "drug-discovery",
@@ -7728,6 +8136,9 @@
    "born": "2018",
    "hot": true,
    "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/38692505/",
+    "https://www.nature.com/articles/s41591-025-03743-2",
+    "https://www.nature.com/articles/s41587-024-02143-0",
     "https://www.stateof.ai/2026-explore/"
    ],
    "roles": [],
@@ -7737,7 +8148,15 @@
     "Anto Biosciences",
     "Silurian"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Creating a new medicine usually takes years of trial and error to find a molecule that treats a disease without harming patients. AI helps across the pipeline by spotting biological targets linked to illness, generating candidate drug molecules, and predicting how safely the body will absorb and clear them. It narrows millions of chemical possibilities down to a small shortlist for real lab testing.",
+   "inRealLife": "Patients with idiopathic pulmonary fibrosis, a serious lung-scarring disease, have already taken part in human clinical trials for rentosertib, a drug whose biological target and chemical structure were both proposed by AI. Pharmaceutical teams also use AI screening software daily to filter out toxic chemical candidates before making them in a lab.",
+   "howItWorks": [
+    "Models scan biological data and research papers to identify a protein target driving a disease.",
+    "Generative models propose candidate molecules shaped to bind tightly to that target.",
+    "Prediction models filter candidates for safety and solubility before chemists test the best ones."
+   ],
+   "whyItMatters": "A 2024 analysis in Drug Discovery Today found that AI-discovered molecules passed Phase I human safety trials at 80% to 90% rates, above the historical average of 40% to 65%, while Phase II mid-stage effectiveness rates sat near the usual 40%. In 2025, Nature Medicine published positive Phase 2a results for Insilico Medicine's AI-designed drug rentosertib across 71 patients, showing improved lung capacity at the highest dose. Proving that AI-generated drugs succeed in large late-stage Phase III trials and reach pharmacies remains the field's decisive test."
   },
   {
    "id": "materials-discovery",
@@ -7771,7 +8190,8 @@
    "born": "2020",
    "hot": false,
    "sources": [
-    "https://www.nature.com/articles/s41586-023-06735-9"
+    "https://www.nature.com/articles/s41586-023-06735-9",
+    "https://www.nature.com/articles/s41586-025-08628-5"
    ],
    "roles": [],
    "startups": [
@@ -7780,7 +8200,15 @@
     "Anto Biosciences",
     "Silurian"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Materials discovery uses AI to predict and invent new solid materials, such as crystal structures for batteries, magnets, solar cells, and computer chips. Instead of mixing chemicals by hand and testing each one in a furnace, models simulate how atoms bond and whether a proposed crystal will stay stable. Researchers can also specify desired properties, like magnetism or electrical behaviour, and ask a model to generate matching structures.",
+   "inRealLife": "Although new materials take years to reach everyday devices, researchers already search open AI-generated crystal catalogues for better battery materials and rare-earth-free magnets. In automated chemistry labs, robotic systems mix and heat AI-proposed recipes to verify which ones can physically be made.",
+   "howItWorks": [
+    "Models learn atomic bonding rules from databases of known stable and unstable crystal structures.",
+    "They either screen millions of atomic combinations for stability or generate new crystals from target properties.",
+    "Physics simulations and lab experiments check whether promising candidates can actually be made."
+   ],
+   "whyItMatters": "In late 2023, Google DeepMind's GNoME model (published in Nature) predicted 2.2 million new crystal structures, including 380,000 stable candidates, multiplying the catalogue of known stable inorganic materials. In January 2025, Microsoft Research published MatterGen in Nature, demonstrating a diffusion model (a system that refines random atomic arrangements step by step) that generates novel crystals directly from desired chemical, mechanical, or magnetic properties. The big open bottleneck is synthesis: turning a stable computer prediction into a practical, affordable material in a real factory."
   },
   {
    "id": "ai-for-maths",
@@ -7816,6 +8244,9 @@
    "born": "2023",
    "hot": true,
    "sources": [
+    "https://www.nature.com/articles/s41586-025-09833-y",
+    "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+    "https://arxiv.org/abs/2506.13131",
     "https://www.nature.com/articles/s41586-023-06924-6",
     "https://www.stateof.ai/2026-explore/"
    ],
@@ -7826,7 +8257,15 @@
     "Anto Biosciences",
     "Silurian"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "AI for maths builds systems that solve hard mathematical problems, write step-by-step proofs, and discover new mathematical constructions or algorithms. Because maths follows exact rules, AI outputs can often be checked automatically by proof assistants (software that verifies every logical step with zero ambiguity) or by computer code. That makes mathematics both a strict test of AI reasoning and a domain where AI can assist working researchers.",
+   "inRealLife": "Mathematicians and computer scientists use AI tools to search for counterexamples, check tedious proof steps in the Lean proof assistant, and optimise mathematical algorithms used in software and hardware. Students and hobbyists see a simpler version when reasoning models walk through university calculus or competition-style puzzles.",
+   "howItWorks": [
+    "A reasoning model explores candidate proof strategies or mathematical programs step by step.",
+    "A formal verifier or automated test checks whether each logical step or formula is valid.",
+    "Trial-and-reward learning or evolutionary search keeps working steps and iterates towards a complete solution."
+   ],
+   "whyItMatters": "Progress accelerated sharply across 2024 and 2025: Google DeepMind's AlphaProof (published in Nature in 2025) used reinforcement learning (learning through trial and reward) in Lean to reach silver-medal level at the 2024 International Mathematical Olympiad, and in July 2025 an advanced Gemini Deep Think model officially reached gold-medal standard at the 2025 IMO with 35 out of 42 points in plain language. Alongside competition maths, DeepMind's AlphaEvolve (2025) evolved code to improve known mathematical bounds and speed up matrix multiplication (a core grid operation in computing). Open research now tests whether AI can formulate useful new conjectures and tackle long-standing unsolved problems alongside human mathematicians."
   },
   {
    "id": "weather-climate",
@@ -7861,6 +8300,9 @@
    "born": "2022",
    "hot": false,
    "sources": [
+    "https://www.science.org/doi/10.1126/science.adi2336",
+    "https://www.nature.com/articles/s41586-024-08252-9",
+    "https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational",
     "https://arxiv.org/abs/2212.12794"
    ],
    "roles": [],
@@ -7870,7 +8312,15 @@
     "Anto Biosciences",
     "Silurian"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "AI weather and climate models learn how Earth's atmosphere behaves from decades of historical weather records instead of solving fluid-physics equations from scratch on a supercomputer. Once trained, they take today's global measurements of wind, pressure, and temperature and predict how weather will evolve days ahead. Newer ensemble models generate dozens of possible futures at once to estimate the odds of storms and heatwaves.",
+   "inRealLife": "Since February 2025, Europe's leading weather agency, ECMWF, has run its Artificial Intelligence Forecasting System (AIFS) operationally around the clock alongside its traditional physics forecast. National weather offices and forecasting apps increasingly blend these AI predictions to track cyclones and warn communities about severe weather.",
+   "howItWorks": [
+    "The model trains on decades of gridded global weather records reconstructed from satellites and sensors.",
+    "At forecast time, it reads current atmospheric conditions across a worldwide mesh of points.",
+    "It steps forward in fixed time intervals to predict global weather days ahead."
+   ],
+   "whyItMatters": "Google DeepMind's GraphCast (Science, 2023) outperformed traditional global forecasts on most weather variables up to 10 days ahead, and its generative GenCast model (Nature, 2024) beat ECMWF's physics ensemble on 15-day probability-based forecasts and tropical cyclone tracks. In February 2025, ECMWF put AIFS into full 24/7 operational service, reporting roughly 1,000 times lower energy use per forecast than its supercomputer physics model. A major open challenge is long-term climate modelling, where AI must stay physically reliable in warmer conditions outside the historical records it trained on."
   },
   {
    "id": "ai-for-science",
@@ -7905,6 +8355,8 @@
    "born": "2016",
    "hot": true,
    "sources": [
+    "https://www.nature.com/articles/s41586-021-04301-9",
+    "https://arxiv.org/abs/2502.18864",
     "https://neurips.cc/Conferences/2026/CallForPapers"
    ],
    "roles": [
@@ -7916,7 +8368,15 @@
     "Anto Biosciences",
     "Silurian"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "AI for science applies machine learning across physics, chemistry, biology, and astronomy to speed up discovery beyond any single field. Scientists use AI both as a fast stand-in for expensive physical simulations and as a research assistant that reads papers, spots patterns in sensor data, and proposes experiments to run. In some facilities, models are wired directly to steer laboratory equipment in real time.",
+   "inRealLife": "Fusion physicists have tested reinforcement learning (learning through trial and reward) to shape superheated plasma inside a tokamak (a doughnut-shaped fusion reactor), while biomedical labs have begun testing teams of specialised AI agents to propose drug-repurposing hypotheses for experimental verification. Astronomers and particle physicists also rely on neural networks to sift rare signals from huge telescope and collider data streams.",
+   "howItWorks": [
+    "Models ingest experimental measurements, physical constraints, or thousands of published scientific papers.",
+    "They predict physical outcomes, rank promising hypotheses, or compute real-time control signals.",
+    "Human scientists or automated lab instruments run real experiments to validate the AI's proposals."
+   ],
+   "whyItMatters": "DeepMind and EPFL's 2022 Nature study on magnetically controlling tokamak fusion plasma showed AI could master delicate physical systems directly from sensors. In 2025, Google Research introduced its multi-agent AI co-scientist, which generated new hypotheses for drug repurposing, liver fibrosis, and bacterial gene transfer that independent lab teams validated experimentally. Across 2025 and 2026, research is moving towards closed-loop self-driving labs and stronger scientific agents, while guarding against plausible-sounding errors that waste lab time."
   },
   {
    "id": "medical-imaging",
@@ -7950,7 +8410,9 @@
    "born": "2016",
    "hot": false,
    "sources": [
-    "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices"
+    "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices",
+    "https://pubmed.ncbi.nlm.nih.gov/41201805/",
+    "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm?id=DEN180001"
    ],
    "roles": [],
    "startups": [
@@ -7961,7 +8423,15 @@
     "Arini",
     "Andy AI"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Medical imaging AI uses computer vision (models trained to interpret pictures) to analyse X-rays, CT scans, MRI scans, retinal photographs, and pathology slides. Most approved tools act as a second pair of eyes that prioritises urgent cases, highlights suspicious regions, or measures organs so doctors can review them faster. A small number of autonomous systems are cleared to make screening decisions without a specialist reviewing the image first.",
+   "inRealLife": "During a routine diabetic eye check at a primary care clinic, FDA-authorised software such as IDx-DR can photograph the retina and flag signs of diabetic retinopathy without an eye specialist on site. Hospital radiology departments also use cleared AI tools to flag suspected strokes and lung nodules in emergency scans.",
+   "howItWorks": [
+    "A vision model trains on thousands of medical scans labelled by specialist doctors.",
+    "When a new scan arrives, the model highlights abnormal regions or scores disease risk.",
+    "A clinician reviews the flagged scan, or an autonomous screener refers patients for specialist care."
+   ],
+   "whyItMatters": "By 2026, the U.S. Food and Drug Administration (FDA) had authorised more than 1,400 AI-enabled medical devices, and a November 2025 JAMA Network Open systematic review of 950 devices found that 76% were in radiology. Yet the same review found that fewer than 30% of those radiology devices underwent formal clinical testing before clearance, relying mainly on historical manufacturer data. A central priority in 2025 and 2026 is prospective testing (evaluating devices forward in time on live patients) so accuracy holds up across different hospital scanners and diverse populations."
   },
   {
    "id": "clinical-ai",
@@ -7996,6 +8466,8 @@
    "born": "1972",
    "hot": true,
    "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/41037268/",
+    "https://www.microsoft.com/en-us/healthcare/microsoft-dragon-copilot",
     "https://hai.stanford.edu/ai-index/2026-ai-index-report"
    ],
    "roles": [],
@@ -8005,7 +8477,15 @@
     "Mecha Health",
     "Vera Health"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Clinical and health AI applies language and data models to the everyday work of healthcare beyond reading scans. Common uses include ambient AI scribes (software that listens to a clinic visit and drafts medical notes), clinical decision support tools, and systems that analyse electronic health records or genetic data. Because clinical mistakes carry serious risks, these tools operate under strict health privacy rules and require clinician review.",
+   "inRealLife": "At a doctor's appointment, your clinician may ask permission to switch on an ambient scribe such as Microsoft Dragon Copilot. Instead of typing into a computer throughout the visit, the doctor talks naturally with you while the software drafts a structured clinical note for the doctor to check and approve.",
+   "howItWorks": [
+    "Speech recognition transcribes the visit or pulls patient history from electronic health records.",
+    "A healthcare-tuned language model extracts symptoms, diagnoses, and follow-up plans into structured notes.",
+    "The clinician checks, edits, and signs off on the note before it enters the medical chart."
+   ],
+   "whyItMatters": "Ambient scribing has become one of healthcare's most widely adopted AI workflows. An October 2025 JAMA Network Open study across 263 ambulatory clinicians in six U.S. health systems found clinician burnout fell from 51.9% to 38.8% after 30 days of using an ambient AI scribe, alongside roughly 0.9 fewer hours per day of after-hours charting. Key open challenges in 2025 and 2026 include catching subtle omissions or invented details in draft notes, safeguarding patient privacy, and rigorously testing patient-facing medical chatbots."
   },
   {
    "id": "code-generation",
@@ -8041,6 +8521,9 @@
    "born": "2021",
    "hot": true,
    "sources": [
+    "https://docs.github.com/en/copilot",
+    "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+    "https://openai.com/index/introducing-swe-bench-verified/",
     "https://arxiv.org/abs/2107.03374",
     "https://hai.stanford.edu/ai-index/2026-ai-index-report"
    ],
@@ -8058,7 +8541,15 @@
     "Cursor",
     "Devin / Windsurf (Cognition)",
     "Lovable"
-   ]
+   ],
+   "whatItIs": "Code generation uses large language models (AI trained on huge collections of text and code) to write, explain, debug, and review software from plain-English instructions. Early tools suggested the next few lines as a programmer typed, whereas newer systems read whole codebases, run automated tests, and propose changes across many files. Software engineering has become the largest everyday workplace use of generative AI.",
+   "inRealLife": "Developers use tools such as GitHub Copilot directly inside their code editor to autocomplete functions, generate unit tests (small automated checks), and hand multi-step bug fixes to background coding agents. Non-programmers also use conversational app builders to sketch working websites and prototypes by describing what they want.",
+   "howItWorks": [
+    "The editor sends your prompt and surrounding project files to a coding model.",
+    "The model predicts code edits, explains errors, or drafts new tests matching the project.",
+    "Automated tests and human developers run and review the changes before shipping them."
+   ],
+   "whyItMatters": "In Stack Overflow's October 2026 Developer Survey of over 30,000 developers, 83% used at least one AI tool and 73% of AI coding tool users used them daily. Yet trust remains conditional: 48% of respondents trusted AI output only when they could easily verify it themselves, and just 20% used AI to deploy, operate, or troubleshoot live production systems. Shared tests (benchmarks) such as SWE-bench Verified (500 human-filtered real GitHub software issues) now steer research towards agents that fix complex bugs reliably without introducing security flaws."
   },
   {
    "id": "education",
@@ -8092,6 +8583,9 @@
    "born": "1960",
    "hot": false,
    "sources": [
+    "https://www.nature.com/articles/s41598-025-97652-6",
+    "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+    "https://openai.com/index/chatgpt-study-mode/",
     "https://hai.stanford.edu/ai-index/2026-ai-index-report"
    ],
    "roles": [],
@@ -8101,7 +8595,15 @@
     "Edexia",
     "Alice.tech"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "AI in education includes chatbots designed to tutor students step by step, tools that help teachers plan lessons or draft feedback, and systems that adapt practice questions to a learner's level. Unlike a general chatbot that hands over a finished essay or solution, a teaching-focused AI tutor is instructed to ask guiding questions and give hints. The field sits at the centre of a debate over whether AI deepens learning or lets students skip the mental effort required to build real skills.",
+   "inRealLife": "Students meet guided tutoring in features like OpenAI's ChatGPT Study Mode, which asks what you already know, breaks topics into stages, and offers hints instead of giving away the final answer straight away. Teachers also use AI assistants to draft practice quizzes, adjust reading levels, and prepare lesson materials.",
+   "howItWorks": [
+    "System instructions tell the language model to act as a patient coach, not an answer key.",
+    "When a student asks for help, the tutor checks what they know and offers a small hint.",
+    "It adapts follow-up questions to the student's mistakes until they reach the solution themselves."
+   ],
+   "whyItMatters": "Controlled classroom studies in 2025 showed that instructional design determines whether AI helps or harms learning. In a Harvard physics randomised trial published in Scientific Reports (194 undergraduates), students using a custom, teaching-focused AI tutor achieved more than double the learning gains of an active-learning classroom in less time (a median of 49 minutes versus 75 minutes). By contrast, a PNAS high school maths experiment across nearly 1,000 students found that an unguarded GPT-4 chatbot hurt exam performance by 17% once AI access was removed, pushing schools towards built-in guardrails and redesigned assessments."
   },
   {
    "id": "finance",
@@ -8135,6 +8637,8 @@
    "born": "1980",
    "hot": false,
    "sources": [
+    "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services",
+    "https://corporate.visa.com/en/products/visa-protect/visa-advanced-authorisation.html",
     "https://en.wikipedia.org/wiki/Applications_of_artificial_intelligence#Finance"
    ],
    "roles": [
@@ -8146,7 +8650,15 @@
     "Tergle",
     "Crimson"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Finance uses machine learning to detect payment fraud, estimate credit risk, flag money laundering, and analyse markets. Long before generative AI arrived, banks relied on classic statistical and decision-tree models trained on structured tables of transactions and account histories. Today, institutions pair those fast numerical risk models with language models that summarise financial filings, compliance rules, and research reports.",
+   "inRealLife": "Every time you tap a payment card, network systems such as Visa Advanced Authorisation evaluate over 500 risk attributes in about a millisecond to score whether the transaction looks fraudulent before approving it. Lenders and insurers also rely on automated scoring models when assessing credit applications and claims.",
+   "howItWorks": [
+    "Models train on millions of past transactions, loan outcomes, or market records.",
+    "When a new payment or application arrives, the model scores fraud or default risk instantly.",
+    "Automated rules or human analysts approve, flag, or block the action using risk thresholds."
+   ],
+   "whyItMatters": "A joint October 2026 survey by the Bank of England and the UK Financial Conduct Authority found that 86% of UK financial firms used AI (including 94% of large firms), with generative AI accounting for 56% of reported implementations. Finance is a strict testing ground for AI governance because model errors can trigger unfair credit denials or rapid financial losses. Regulators and banks focus closely on explainability (showing why a model refused credit), fairness audits, and concentration risk from relying on a few third-party AI providers."
   },
   {
    "id": "legal",
@@ -8180,6 +8692,8 @@
    "born": "1980",
    "hot": false,
    "sources": [
+    "https://arxiv.org/abs/2405.20362",
+    "https://www.damiencharlotin.com/hallucinations/",
     "https://hai.stanford.edu/ai-index/2026-ai-index-report"
    ],
    "roles": [
@@ -8192,7 +8706,15 @@
     "Tergle",
     "Crimson"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "AI in law helps lawyers review contracts, search past court rulings, sort huge collections of legal evidence (e-discovery), and draft routine documents. Specialist legal platforms pair large language models with retrieval-augmented generation (looking up verified statutes and court cases before writing an answer) to keep claims grounded in real law. Even with those safeguards, lawyers remain legally responsible for verifying every citation before filing.",
+   "inRealLife": "Corporate legal teams use AI tools to flag unusual clauses across hundreds of vendor contracts and summarise lengthy case files during litigation. Everyday people also see legal AI in court notices warning self-represented litigants not to submit unchecked chatbot-written briefs.",
+   "howItWorks": [
+    "The system indexes contracts, statutes, and court opinions into a searchable legal database.",
+    "When a lawyer asks a question, retrieval software pulls the most relevant passages first.",
+    "A language model drafts a summary or clause comparison with links for the lawyer to verify."
+   ],
+   "whyItMatters": "A 2024 Stanford RegLab benchmark (shared test) study evaluated leading retrieval-backed legal research tools, including Lexis+ AI and Westlaw AI-Assisted Research, and found they still hallucinated (stated false or misgrounded legal claims) on 17% to 33% of test queries. In real courtrooms, researcher Damien Charlotin's public AI Hallucination Cases Database had logged over 2,000 documented decisions globally by late 2026 involving AI-fabricated citations, leading to fines and disciplinary sanctions. Research in 2025 and 2026 focuses on automated citation verification and strict human review before any document reaches a judge."
   },
   {
    "id": "creative-work",
@@ -8227,6 +8749,9 @@
    "born": "2018",
    "hot": true,
    "sources": [
+    "https://helpx.adobe.com/firefly/using/use-generative-fill.html",
+    "https://helpx.adobe.com/stock/contributor/help/firefly-faq-for-adobe-stock-contributors.html",
+    "https://www.copyright.gov/ai/docs/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
     "https://neurips.cc/Conferences/2026/CallForPapers"
    ],
    "roles": [],
@@ -8236,7 +8761,15 @@
     "Focal",
     "Treblo"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Creative AI uses generative models (systems that produce new images, audio, video, or text from patterns learned during training) across illustration, photography, writing, music, film visual effects, and game design. Artists and studios use these tools to brainstorm concepts, remove objects, extend backgrounds, and prototype scenes faster. At the same time, generative media has triggered major disputes over creative jobs, artist consent, and training data rights.",
+   "inRealLife": "Photo editors and designers use features such as Adobe Firefly's Generative Fill to add, remove, or expand parts of an image from a short text prompt. Independent creators and studios also use AI tools to storyboard shots, mock up visual styles, and edit audio.",
+   "howItWorks": [
+    "Generative models train on large collections of licensed or public images, audio, video, or text.",
+    "A creator guides the model with text prompts, reference sketches, or selected regions to edit.",
+    "The artist curates, edits, and blends the generated elements into a finished human-directed work."
+   ],
+   "whyItMatters": "Creative tools are splitting between models trained on licensed catalogues, such as Adobe Firefly (trained on Adobe Stock and public-domain works), and web-scraped generators facing ongoing copyright disputes. In January 2025, the U.S. Copyright Office's Part 2 report concluded that outputs generated solely from text prompts cannot be copyrighted under U.S. law, although human edits and creative arrangements can be protected. Across 2025 and 2026, studios, publishers, and AI developers are working out licensing models and provenance standards to clarify ownership and creator pay."
   },
   {
    "id": "recommender-systems",
@@ -8271,6 +8804,8 @@
    "born": "1992",
    "hot": false,
    "sources": [
+    "https://help.netflix.com/en/node/100639",
+    "https://arxiv.org/abs/2402.17152",
     "https://en.wikipedia.org/wiki/Recommender_system"
    ],
    "roles": [
@@ -8278,7 +8813,15 @@
     "Machine Learning Engineer"
    ],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Recommender systems are machine learning models that decide which videos, songs, products, articles, or ads to show you next. They learn your tastes from what you click, watch, skip, or buy, and compare your activity with millions of other people who share similar habits. Because billions of people scroll personalised feeds every day, recommenders are quietly the most widely used AI in the world.",
+   "inRealLife": "Netflix's help documentation explains that its home-screen rows rank titles using your viewing history, ratings, time of day, device, and patterns from members with similar tastes, without using demographic data such as age or gender. Online shops, music services, and social video feeds run similar recommendation pipelines every time you refresh a page.",
+   "howItWorks": [
+    "A retrieval model turns your activity and every item into embeddings (lists of numbers) to shortlist candidates.",
+    "A ranking model scores those hundreds of candidates by how likely you are to click or finish them.",
+    "A final layer mixes in variety, freshness, and safety rules before displaying the feed."
+   ],
+   "whyItMatters": "For years, major platforms relied on multi-stage pipelines pairing fast retrieval models with separate ranking models, but research is now shifting towards generative recommenders built like large language models. In 2024, Meta introduced HSTU (Hierarchical Sequential Transduction Units), scaling recommendation transformers (the neural architecture behind modern language models) past 1.5 trillion parameters (learned internal numbers) and demonstrating predictable scaling gains with more computing power. A persistent challenge in 2025 and 2026 is optimising feeds for long-term user satisfaction rather than short-term clicks or narrow filter bubbles."
   },
   {
    "id": "enterprise-ai",
@@ -8313,6 +8856,9 @@
    "born": "2016",
    "hot": true,
    "sources": [
+    "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+    "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+    "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview",
     "https://www.stateof.ai/2026-explore/",
     "https://hai.stanford.edu/ai-index/2026-ai-index-report"
    ],
@@ -8330,7 +8876,15 @@
     "Artisan",
     "Open"
    ],
-   "tools": []
+   "tools": [],
+   "whatItIs": "Business and enterprise AI covers the AI systems companies deploy inside daily operations: customer support bots, office copilots, document processors, and automated internal workflows. Unlike consumer chatbots, enterprise deployments must connect safely to private company databases, respect staff access permissions, and log activity for audits. The goal is measurable business value rather than standalone demos.",
+   "inRealLife": "Office staff use tools such as Microsoft 365 Copilot inside Word, Outlook, Excel, and Teams to summarise meetings, draft emails, and pull facts from internal company files. Shoppers and banking customers also meet enterprise AI through automated support bots that resolve routine order or account enquiries.",
+   "howItWorks": [
+    "Company documents and software tools are connected to a model with strict user permissions.",
+    "Employees or customers submit requests that trigger retrieval, summarisation, or multi-step agent actions.",
+    "Dashboards track accuracy, costs, and human handoffs so teams can measure real business results."
+   ],
+   "whyItMatters": "Menlo Ventures estimated that enterprise AI deployment spending rose more than fivefold from $33 billion in 2025 to nearly $177 billion by September 2026, driven heavily by coding tools and autonomous agents. Yet McKinsey's 2026 State of AI survey found that while individual adoption is widespread, only 37% of organisations reported a positive impact on operating profit (EBIT), and just 6% saw gains of 5% or more. Those high performers stood out by redesigning end-to-end business workflows around AI rather than simply handing out chat licences."
   },
   {
    "id": "ai-cybersecurity",
@@ -8364,11 +8918,22 @@
    "born": "2016",
    "hot": true,
    "sources": [
+    "https://projectzero.google/blog/from-naptime-to-big-sleep/",
+    "https://blog.google/technology/safety-security/cybersecurity-updates-summer-2025/",
+    "https://www.darpa.mil/news/2025/ai-cyber-challenge-marks-pivotal-inflection-point-for-cyber-defense",
     "https://www.stateof.ai/2026-explore/safety"
    ],
    "roles": [],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "AI for cybersecurity uses machine learning and coding agents to defend software and networks by hunting for hidden bugs, drafting security patches, and spotting suspicious network traffic. It is distinct from AI security (which protects AI models themselves) because it applies AI to everyday software and infrastructure. The field is dual-use: the same models that help defenders audit code can also help attackers craft phishing messages or probe systems faster.",
+   "inRealLife": "When your phone or browser installs a quiet security update fixing a flaw in shared open-source code, an AI vulnerability hunter may have helped uncover it before criminals did. Email providers and corporate security teams also run AI classifiers continuously to block phishing and flag unusual account logins.",
+   "howItWorks": [
+    "Security agents scan source code, run test inputs, and inspect crash traces for hidden bugs.",
+    "When a flaw is confirmed, a model drafts a code patch and verifies that tests pass.",
+    "Network monitoring models compare live traffic against normal behaviour to alert defenders to intrusions."
+   ],
+   "whyItMatters": "Autonomous bug hunting reached real-world software across 2024 and 2025: Google's Big Sleep agent found its first exploitable memory bug (a flaw in how software handles computer memory) in the widely used SQLite database in late 2024, and in July 2025 helped uncover a SQLite zero-day flaw (a previously unknown bug, CVE-2025-6965) before threat actors could exploit it publicly. At DARPA's AI Cyber Challenge finals in August 2025, seven autonomous AI systems scanned open-source codebases and generated working patches without human intervention, with finalists open-sourcing their tools. As both defenders and attackers adopt coding agents in 2025 and 2026, the race is whether automated patching can outpace automated exploit discovery."
   },
   {
    "id": "ai-search",
@@ -8402,11 +8967,21 @@
    "born": "2022",
    "hot": true,
    "sources": [
+    "https://developers.google.com/search/docs/appearance/ai-features",
+    "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
     "https://arxiv.org/abs/2005.11401"
    ],
    "roles": [],
    "startups": [],
-   "tools": []
+   "tools": [],
+   "whatItIs": "AI search and answer engines combine web search with large language models to write a direct, cited summary instead of only returning a list of links. Behind the scenes, they rely on retrieval-augmented generation (fetching live web pages first and handing them to the model) so answers stay current and link back to sources. For complex questions, the engine often runs several background sub-searches at once before combining the results.",
+   "inRealLife": "When you type a multi-part question into Google Search, AI Overviews often appear above regular results with a concise summary and clickable source links. Dedicated answer engines build the whole search experience around conversational follow-up questions with inline citations.",
+   "howItWorks": [
+    "The engine breaks your question into one or more web search queries.",
+    "Search indexes retrieve relevant, up-to-date web pages and extract key passages.",
+    "A language model synthesises a plain-English answer with links pointing back to each source."
+   ],
+   "whyItMatters": "AI summaries are changing how people browse the web and how publishers earn traffic. A July 2025 Pew Research Center study of 900 U.S. adults across nearly 69,000 Google searches found users clicked a traditional search link in only 8% of visits when an AI summary appeared, compared with 15% without one, and clicked a link inside the summary just 1% of the time. Keeping citations faithful, reducing subtle summary errors, and sustaining an economic model for the websites supplying the underlying facts remain major open challenges in 2025 and 2026."
   }
  ]
 }

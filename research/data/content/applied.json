@@ -31,7 +31,7 @@
   },
   "materials-discovery": {
     "whatItIs": "Materials discovery uses AI to predict and invent new solid materials, such as crystal structures for batteries, magnets, solar cells, and computer chips. Instead of mixing chemicals by hand and testing each one in a furnace, models simulate how atoms bond and whether a proposed crystal will stay stable. Researchers can also specify desired properties, like magnetism or electrical behaviour, and ask a model to generate matching structures.",
-    "inRealLife": "Although new materials take years to reach everyday devices, researchers already search open AI-generated crystal catalogues for better battery electrolytes and rare-earth-free magnets. In automated chemistry labs, robotic systems mix and heat AI-proposed recipes to verify which ones can physically be made.",
+    "inRealLife": "Although new materials take years to reach everyday devices, researchers already search open AI-generated crystal catalogues for better battery materials and rare-earth-free magnets. In automated chemistry labs, robotic systems mix and heat AI-proposed recipes to verify which ones can physically be made.",
     "howItWorks": [
       "Models learn atomic bonding rules from databases of known stable and unstable crystal structures.",
       "They either screen millions of atomic combinations for stability or generate new crystals from target properties.",
@@ -49,7 +49,7 @@
     "howItWorks": [
       "A reasoning model explores candidate proof strategies or mathematical programs step by step.",
       "A formal verifier or automated test checks whether each logical step or formula is valid.",
-      "Reinforcement learning or evolutionary search rewards working steps and iterates towards a complete solution."
+      "Trial-and-reward learning or evolutionary search keeps working steps and iterates towards a complete solution."
     ],
     "whyItMatters": "Progress accelerated sharply across 2024 and 2025: Google DeepMind's AlphaProof (published in Nature in 2025) used reinforcement learning (learning through trial and reward) in Lean to reach silver-medal level at the 2024 International Mathematical Olympiad, and in July 2025 an advanced Gemini Deep Think model officially reached gold-medal standard at the 2025 IMO with 35 out of 42 points in plain language. Alongside competition maths, DeepMind's AlphaEvolve (2025) evolved code to improve known mathematical bounds and speed up matrix multiplication (a core grid operation in computing). Open research now tests whether AI can formulate useful new conjectures and tackle long-standing unsolved problems alongside human mathematicians.",
     "sources": [
@@ -66,7 +66,7 @@
       "At forecast time, it reads current atmospheric conditions across a worldwide mesh of points.",
       "It steps forward in fixed time intervals to predict global weather days ahead."
     ],
-    "whyItMatters": "Google DeepMind's GraphCast (Science, 2023) outperformed traditional global forecasts on most weather variables up to 10 days ahead, and its generative GenCast model (Nature, 2024) beat ECMWF's physics ensemble on 15-day probabilistic forecasts and tropical cyclone tracks. In February 2025, ECMWF put AIFS into full 24/7 operational service, reporting roughly 1,000 times lower energy use per forecast than its supercomputer physics model. A major open challenge is long-term climate modelling, where AI must stay physically reliable in warmer conditions outside the historical records it trained on.",
+    "whyItMatters": "Google DeepMind's GraphCast (Science, 2023) outperformed traditional global forecasts on most weather variables up to 10 days ahead, and its generative GenCast model (Nature, 2024) beat ECMWF's physics ensemble on 15-day probability-based forecasts and tropical cyclone tracks. In February 2025, ECMWF put AIFS into full 24/7 operational service, reporting roughly 1,000 times lower energy use per forecast than its supercomputer physics model. A major open challenge is long-term climate modelling, where AI must stay physically reliable in warmer conditions outside the historical records it trained on.",
     "sources": [
       "https://www.science.org/doi/10.1126/science.adi2336",
       "https://www.nature.com/articles/s41586-024-08252-9",
@@ -75,7 +75,7 @@
   },
   "ai-for-science": {
     "whatItIs": "AI for science applies machine learning across physics, chemistry, biology, and astronomy to speed up discovery beyond any single field. Scientists use AI both as a fast stand-in for expensive physical simulations and as a research assistant that reads papers, spots patterns in sensor data, and proposes experiments to run. In some facilities, models are wired directly to steer laboratory equipment in real time.",
-    "inRealLife": "Fusion physicists have tested reinforcement learning (learning through trial and reward) to shape superheated plasma inside a tokamak (a doughnut-shaped fusion reactor), while biomedical labs have begun testing multi-agent AI assistants to propose drug-repurposing hypotheses for experimental verification. Astronomers and particle physicists also rely on neural networks to sift rare signals from huge telescope and collider data streams.",
+    "inRealLife": "Fusion physicists have tested reinforcement learning (learning through trial and reward) to shape superheated plasma inside a tokamak (a doughnut-shaped fusion reactor), while biomedical labs have begun testing teams of specialised AI agents to propose drug-repurposing hypotheses for experimental verification. Astronomers and particle physicists also rely on neural networks to sift rare signals from huge telescope and collider data streams.",
     "howItWorks": [
       "Models ingest experimental measurements, physical constraints, or thousands of published scientific papers.",
       "They predict physical outcomes, rank promising hypotheses, or compute real-time control signals.",
@@ -124,7 +124,7 @@
       "The model predicts code edits, explains errors, or drafts new tests matching the project.",
       "Automated tests and human developers run and review the changes before shipping them."
     ],
-    "whyItMatters": "In Stack Overflow's October 2026 Developer Survey of over 30,000 developers, 83% used at least one AI tool and 73% of AI coding tool users used them daily. Yet trust remains conditional: 48% of respondents trusted AI output only when they could easily verify it themselves, and just 20% used AI to deploy, operate, or troubleshoot live production systems. Benchmarks such as SWE-bench Verified (500 human-filtered real GitHub software issues) now steer research towards agents that fix complex bugs reliably without introducing security flaws.",
+    "whyItMatters": "In Stack Overflow's October 2026 Developer Survey of over 30,000 developers, 83% used at least one AI tool and 73% of AI coding tool users used them daily. Yet trust remains conditional: 48% of respondents trusted AI output only when they could easily verify it themselves, and just 20% used AI to deploy, operate, or troubleshoot live production systems. Shared tests (benchmarks) such as SWE-bench Verified (500 human-filtered real GitHub software issues) now steer research towards agents that fix complex bugs reliably without introducing security flaws.",
     "sources": [
       "https://docs.github.com/en/copilot",
       "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
@@ -168,7 +168,7 @@
       "When a lawyer asks a question, retrieval software pulls the most relevant passages first.",
       "A language model drafts a summary or clause comparison with links for the lawyer to verify."
     ],
-    "whyItMatters": "A 2024 Stanford RegLab benchmark study tested leading retrieval-backed legal research tools, including Lexis+ AI and Westlaw AI-Assisted Research, and found they still hallucinated (stated false or misgrounded legal claims) on 17% to 33% of test queries. In real courtrooms, researcher Damien Charlotin's public AI Hallucination Cases Database had logged over 2,000 documented decisions globally by late 2026 involving AI-fabricated citations, leading to fines and disciplinary sanctions. Research in 2025 and 2026 focuses on automated citation verification and strict human review before any document reaches a judge.",
+    "whyItMatters": "A 2024 Stanford RegLab benchmark (shared test) study evaluated leading retrieval-backed legal research tools, including Lexis+ AI and Westlaw AI-Assisted Research, and found they still hallucinated (stated false or misgrounded legal claims) on 17% to 33% of test queries. In real courtrooms, researcher Damien Charlotin's public AI Hallucination Cases Database had logged over 2,000 documented decisions globally by late 2026 involving AI-fabricated citations, leading to fines and disciplinary sanctions. Research in 2025 and 2026 focuses on automated citation verification and strict human review before any document reaches a judge.",
     "sources": [
       "https://arxiv.org/abs/2405.20362",
       "https://www.damiencharlotin.com/hallucinations/"
@@ -197,7 +197,7 @@
       "A ranking model scores those hundreds of candidates by how likely you are to click or finish them.",
       "A final layer mixes in variety, freshness, and safety rules before displaying the feed."
     ],
-    "whyItMatters": "For years, major platforms relied on multi-stage pipelines pairing fast retrieval models with separate ranking models, but research is now shifting towards generative recommenders built like large language models. In 2024, Meta introduced HSTU (Hierarchical Sequential Transduction Units), scaling recommendation transformers (the neural architecture behind modern language models) past 1.5 trillion parameters (learned internal numbers) and demonstrating predictable scaling gains with more compute. A persistent challenge in 2025 and 2026 is optimising feeds for long-term user satisfaction rather than short-term clicks or narrow filter bubbles.",
+    "whyItMatters": "For years, major platforms relied on multi-stage pipelines pairing fast retrieval models with separate ranking models, but research is now shifting towards generative recommenders built like large language models. In 2024, Meta introduced HSTU (Hierarchical Sequential Transduction Units), scaling recommendation transformers (the neural architecture behind modern language models) past 1.5 trillion parameters (learned internal numbers) and demonstrating predictable scaling gains with more computing power. A persistent challenge in 2025 and 2026 is optimising feeds for long-term user satisfaction rather than short-term clicks or narrow filter bubbles.",
     "sources": [
       "https://help.netflix.com/en/node/100639",
       "https://arxiv.org/abs/2402.17152"

@@ -49,3 +49,9 @@ rlvr | ok | node 9:1642 | 2+2=4 sheet, robotic stamper, check
 prompting | ok | node 9:1671 | note card into green robot; slot is on robot body not door
 sampling-decoding | ok | node 9:1704 | prize wheel + temperature gauge
 distillation | ok | node 9:1735 | big teacher robot, tiny student, lightbulb board
+evals | ok | node 9:1800 | clipboard checks + X, ruler, magnifier
+benchmarks | ok | node 9:1830 | bar-chart scoreboard over podium, no text
+hallucination | ok | node 9:1855 | robot + bubble with dashed ghost book and !
+inference | ok | node 9:1888 | ? card in, tick card out
+model-serving | ok | node 10:1913 | ticket rail with 4 tickets above server
+kv-cache | ok | node 10:1968 | filing cabinet drawer + chip
