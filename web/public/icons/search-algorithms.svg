@@ -1,0 +1,24 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="maze">
+<path id="Vector" d="M444 32H68C48.1177 32 32 48.1177 32 68V444C32 463.882 48.1177 480 68 480H444C463.882 480 480 463.882 480 444V68C480 48.1177 463.882 32 444 32Z" fill="#4E5D6C" stroke-width="5" stroke="#1D1D1B"/>
+<g id="corridor-outlines">
+<path id="Vector_2" d="M81 81H221V151M221 151H291M221 151H81M291 151H361V81H431V221M291 151V81M431 221V291H291V221H221M431 221H361M221 221H151V291M221 221V291M151 291V361H221V431H291M151 291H81M291 431H431V361H361M291 431V361M81 291V221M81 291V431H151" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="cream-corridors">
+<path id="Vector_3" d="M81 81H221V151M221 151H291M221 151H81M291 151H361V81H431V221M291 151V81M431 221V291H291V221H221M431 221H361M221 221H151V291M221 221V291M151 291V361H221V431H291M151 291H81M291 431H431V361H361M291 431V361M81 291V221M81 291V431H151" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+</g>
+</g>
+<g id="shortest-path">
+<path id="Vector_4" d="M81 81H221V151H361V81H431V291H291V221H151V361H221V431H431V361H361" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD23F" stroke-opacity="0.3"/>
+<path id="Vector_5" d="M81 81H221V151H361V81H431V291H291V221H151V361H221V431H431V361H361" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD23F"/>
+</g>
+<g id="start-dot">
+<path id="Vector_6" d="M81 92C87.0751 92 92 87.0751 92 81C92 74.9249 87.0751 70 81 70C74.9249 70 70 74.9249 70 81C70 87.0751 74.9249 92 81 92Z" fill="#3FA7D6" stroke-width="3.5" stroke="#1D1D1B"/>
+</g>
+<g id="finish-flag">
+<path id="Vector_7" d="M361 341L384 348L361 356V341Z" fill="#59CD90" stroke-width="3" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M361 340V373" stroke-width="3.5" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

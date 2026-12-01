@@ -143,7 +143,7 @@ const flyTo = (a: number, b: number, sc: number) => {
 };
 const flyToRegion = (r: Region) => {
   const ext = Math.max(r.w, r.h) * 2 * C;
-  flyTo(r.x + r.w / 2, r.y + r.h / 2, Math.min(1.4, (Math.min(innerWidth, innerHeight * 1.6) - 120) / ext));
+  flyTo(r.x + r.w / 2, r.y + r.h / 2, Math.min(1.4, Math.max(REF * 0.82, (Math.min(innerWidth, innerHeight * 1.6) - 120) / ext)));   // close enough that names show
 };
 const start = () => {
   fitAll();

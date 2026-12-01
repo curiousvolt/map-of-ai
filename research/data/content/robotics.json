@@ -1,0 +1,137 @@
+{
+  "robotics": {
+    "whatItIs": "Robotics is the field of building physical machines that sense their surroundings, decide what to do next, and move to carry out a task. Every robot combines sensors (like cameras or force detectors), actuators (motors and joints that produce motion), and control software that links the two in a continuous feedback loop. Unlike software-only AI, a robot has to handle gravity, friction, and unexpected bumps in real time.",
+    "inRealLife": "Industrial robot arms weld and paint car bodies on assembly lines, while collaborative robots, or cobots, such as Universal Robots' e-Series arms work beside factory staff with built-in wrist force and twist sensing and configurable safety stops. The same sense-decide-act loop also runs in automated warehouse carts and home robot vacuums.",
+    "howItWorks": [
+      "Sensors measure the robot's joint angles and surroundings, turning light, distance, or touch into numbers.",
+      "Control software calculates the gap between the robot's current state and its goal, choosing the next motion.",
+      "Motors and grippers execute that command, and sensors immediately report the result to repeat the loop."
+    ],
+    "whyItMatters": "Robotics is the physical foundation for every branch of embodied AI, from warehouse arms to humanoids. According to the International Federation of Robotics' September 2026 World Robotics report, global operational industrial robots reached 5 million units in 2025, with factories installing over 600,000 new units that year. The major shift in 2025 and 2026 is replacing rigid, hand-coded factory programs with learned AI controllers that adapt when parts move or tasks change.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Robotics",
+      "https://www.universal-robots.com/products/e-series/",
+      "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally"
+    ]
+  },
+  "manipulation": {
+    "whatItIs": "Robot manipulation is the skill of reaching for, gripping, and moving physical objects without dropping or crushing them. It feels effortless to people, yet soft fabrics, slippery bottles, and cluttered shelves behave in messy ways that are hard to predict with fixed equations. Modern manipulation pairs camera vision with tactile sensing (touch sensors that measure pressure and slip) and specialized or multi-fingered grippers.",
+    "inRealLife": "In Amazon's fulfillment centers, the Vulcan robot combines cameras with 3D force and twist sensors to feel its way into crowded fabric storage pods, gently nudging neighboring items aside to pick and stow products. On factory lines, robotic pick-and-place arms pack boxes and sort parts at high speed.",
+    "howItWorks": [
+      "Cameras and touch sensors locate the target object and measure how the gripper makes contact.",
+      "A control model chooses arm paths and grip forces suited to the object's shape and weight.",
+      "The arm adjusts its grip continuously as the object shifts, bends, or slides during the task."
+    ],
+    "whyItMatters": "Hands-on dexterity is often the bottleneck separating polished lab demos from useful everyday helpers. In 2024 and 2025, Physical Intelligence's pi0 and pi0.5 models showed that generalist robot models can fold laundry, clear tables, and complete 10-to-15-minute chores inside unseen real homes during company evaluations. Still, matching human speed, reliability, and gentle touch across thousands of unfamiliar tools and soft, flexible objects remains an active research frontier.",
+    "sources": [
+      "https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch",
+      "https://arxiv.org/abs/2410.24164",
+      "https://arxiv.org/abs/2504.16054"
+    ]
+  },
+  "locomotion": {
+    "whatItIs": "Legged locomotion is how robots with two or four legs stay upright, place their feet, and move across stairs, gravel, mud, or rubble. Unlike wheeled machines, legged robots have to balance continuously while choosing where each foot lands next. Modern walking controllers rely on proprioception (internal sensors that feel joint angles, tilt, and foot impacts) alongside cameras that scan the ground ahead.",
+    "inRealLife": "Four-legged robots such as Boston Dynamics' Spot climb stairs and walk across uneven terrain to run autonomous industrial inspections in factories, energy facilities, and construction sites. Their legs let them reach walkways and steps that wheeled carts cannot cross.",
+    "howItWorks": [
+      "Internal motion sensors and cameras track body tilt, joint angles, and upcoming steps or obstacles.",
+      "A learned walking controller updates joint angles and motor forces continuously as the robot moves.",
+      "When a foot slips or gets bumped, the controller reacts instantly to shift weight and recover balance."
+    ],
+    "whyItMatters": "In 2020, ETH Zurich researchers showed in Science Robotics that a four-legged ANYmal robot trained by reinforcement learning (trial-and-error training) in simulation could hike blind over real mud, snow, and rubble. By December 2025, training speed leaped forward when Amazon FAR researchers trained robust two-legged walking controllers for Unitree G1 and Booster T1 humanoids in 15 minutes on a single RTX 4090 graphics chip. Combining agile walking with delicate arm use while preserving battery life remains an open challenge.",
+    "sources": [
+      "https://bostondynamics.com/products/spot/",
+      "https://arxiv.org/abs/2010.11251",
+      "https://arxiv.org/abs/2512.01996"
+    ]
+  },
+  "humanoid-robots": {
+    "whatItIs": "Humanoid robots have a human-like body plan, with two legs, a torso, two arms, and hands or grippers. The goal is practical: homes, factories, and warehouses are already built around human-height shelves, doors, and stairs, so a human-shaped machine can work in them without rebuilding the space. Combining upright balance, careful grasping, and safe operation near people makes humanoids one of the hardest engineering problems in robotics.",
+    "inRealLife": "Most people still meet humanoids in videos or trade-show demos, though commercial deployments have started inside warehouses. By November 2025, Agility Robotics' Digit humanoid had moved more than 100,000 plastic totes between mobile carts and conveyors at a live GXO Logistics fulfillment center in Georgia.",
+    "howItWorks": [
+      "Onboard cameras and balance sensors build a live picture of the room, nearby people, and objects.",
+      "High-level AI models plan task steps while whole-body controllers keep legs, torso, and arms balanced.",
+      "Electric motors drive dozens of joints, trained using virtual simulations and demonstrations recorded by human operators."
+    ],
+    "whyItMatters": "Humanoids have become the flagship race in physical AI, attracting heavy investment across the United States and China. Crunchbase News reported that global robotics startup funding jumped to $9.9 billion in Q3 2026 alone, more than double Q3 2025, while open models like NVIDIA's Isaac GR00T N1 aim to give different humanoid bodies shared generalist brains. Even so, battery life, hardware cost, and reliable performance outside structured warehouses remain major hurdles before home humanoids become practical.",
+    "sources": [
+      "https://agilityrobotics.com/posts/digit-moves-over-100000-totes-in-commercial-deployment",
+      "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/",
+      "https://arxiv.org/abs/2503.14734"
+    ]
+  },
+  "self-driving": {
+    "whatItIs": "Autonomous vehicles and drones are cars, trucks, and flying craft that travel without a human steering or piloting them. They combine cameras, radar, and lidar (laser scanners that measure distance to surrounding objects) with software that spots hazards, predicts what other road users will do, and plans a safe path. Driving automation is graded on standard levels, from basic highway lane assistance up to fully driverless vehicles operating within mapped zones.",
+    "inRealLife": "Riders in cities including Phoenix, San Francisco, Los Angeles, Austin, and Atlanta hail driverless Waymo robotaxis from a smartphone app. In the air, Zipline's autonomous delivery drones have flown over one million commercial deliveries of medical supplies and everyday goods.",
+    "howItWorks": [
+      "Cameras, radar, and laser scanners detect lanes, signs, pedestrians, and nearby vehicles in real time.",
+      "Prediction and planning software forecasts how others might move and picks a smooth, safe trajectory.",
+      "Control systems turn that planned route into precise steering, throttle, braking, or flight commands."
+    ],
+    "whyItMatters": "Autonomous driving is one of the largest real-world tests of physical AI in safety-critical settings. Waymo reported serving more than 14 million rider-only trips in 2025 alone, and its Safety Impact Hub reports an 82% reduction in injury-causing crashes compared to human benchmarks across over 271 million rider-only miles through mid-2026. Research in 2025 and 2026 is also moving toward end-to-end driving models that learn driving straight from sensor data, while handling snow, work zones, and local regulations remains difficult.",
+    "sources": [
+      "https://waymo.com/blog/2025/12/2025-year-in-review",
+      "https://waymo.com/safety/impact/",
+      "https://www.zipline.com/blog/one-million-deliveries"
+    ]
+  },
+  "slam-navigation": {
+    "whatItIs": "Simultaneous Localization and Mapping, or SLAM, is the technique robots use to draw a map of an unfamiliar place while tracking their own position inside it at the same time. It solves a chicken-and-egg puzzle: a robot needs a map to know where it is, yet it needs to know where it is to draw an accurate map. Robots combine odometry (estimating movement from wheels or motion sensors) with visual or laser landmarks so small tracking errors do not pile up.",
+    "inRealLife": "Home robot vacuums such as iRobot's Roomba models with vSLAM (visual SLAM) use an onboard camera to spot visual landmarks like doors and furniture edges. That live floor map lets them clean in straight rows, return to their dock to recharge, and pick up where they left off.",
+    "howItWorks": [
+      "Motion sensors and wheel counters estimate how far the robot has moved since its last reading.",
+      "Cameras or laser scanners match landmarks like walls and corners to update the map and position.",
+      "When the robot revisits a familiar spot, it aligns old and new views to erase built-up errors."
+    ],
+    "whyItMatters": "Reliable mapping lets mobile robots, drones, and headsets navigate indoors where GPS signals cannot reach. Recent research pairs SLAM with 3D Gaussian Splatting (a fast way to represent scenes as millions of soft 3D color blobs): the 2024 SplaTAM system reported up to 2x better camera tracking and map quality than earlier neural SLAM baselines on standard indoor camera-and-depth datasets such as Replica and TUM-RGBD. By late 2025 and 2026, surveys and new systems focus on multi-robot collaborative mapping and keeping maps accurate when people and furniture move.",
+    "sources": [
+      "https://homesupport.irobot.com/s/article/1770",
+      "https://arxiv.org/abs/2312.02126",
+      "https://arxiv.org/abs/2510.23988"
+    ]
+  },
+  "imitation-learning": {
+    "whatItIs": "Imitation learning teaches a robot a new skill by showing it human examples instead of hand-coding joint movements or writing reward rules. A person demonstrates the task, often through teleoperation (steering the robot remotely with handheld controllers or leader arms), while recording camera views and motor commands. A neural network then learns to copy those recorded actions whenever it sees similar situations.",
+    "inRealLife": "Hobbyists, university labs, and startups use open-source tools like Hugging Face's LeRobot to record human demonstrations on low-cost tabletop robot arms and train them to grasp, push, or sort everyday objects. Major robotics companies use the same collect-and-copy workflow to teach factory and household skills.",
+    "howItWorks": [
+      "A human operator performs the task remotely while cameras and joint sensors record every moment.",
+      "A model trains on those pairs of camera views and motor commands to predict smooth action sequences.",
+      "At test time, the robot watches its live cameras and replays adapted actions to complete the task."
+    ],
+    "whyItMatters": "Imitation learning unlocked complex, hands-on robot skills that traditional programming could not express. A major milestone was Diffusion Policy (2023), which borrowed the noise-removal math of image generators to predict multi-step motions, outperforming prior baselines by an average of 46.9% across 11 tasks on four standard manipulation benchmarks (shared test suites). In 2025 and 2026, open libraries like LeRobot standardized sharing datasets and trained controllers, while models such as NVIDIA's GR00T N1 mix teleoperation with human videos and synthetic data to reduce manual data collection.",
+    "sources": [
+      "https://arxiv.org/abs/2303.04137",
+      "https://github.com/huggingface/lerobot",
+      "https://arxiv.org/abs/2503.14734"
+    ]
+  },
+  "sim-to-real": {
+    "whatItIs": "Simulation and sim-to-real transfer train a robot's AI controller inside a fast virtual physics world before copying it onto a physical machine. Virtual robots can run thousands of practice trials at once without breaking hardware, draining batteries, or risking injuries. Because simulators never match real friction, lighting, or sensor noise exactly, engineers use domain randomization (deliberately varying virtual colors, weights, and textures) so the real world feels like just another variation.",
+    "inRealLife": "Open-source physics tools like Google DeepMind's MuJoCo and NVIDIA's Isaac Lab run thousands of virtual robot arms, four-legged robots, and humanoids in parallel on graphics chips before any real robot powers on. Those virtual training runs sit behind walking and inspection robots deployed in factories, warehouses, and outdoor sites.",
+    "howItWorks": [
+      "Engineers build a virtual model of the robot and room inside a physics simulator.",
+      "Thousands of virtual copies practice the task in parallel while lighting, mass, and friction vary randomly.",
+      "The trained controller is copied onto the real robot without extra physical training."
+    ],
+    "whyItMatters": "In 2017, OpenAI and UC Berkeley researchers showed that domain randomization let a vision model trained purely on non-realistic simulated images locate real objects within 1.5 cm and guide a Fetch robot through 38 of 40 real grasping trials. By 2025 and 2026, NVIDIA, Google DeepMind, and Disney Research teamed up under the Linux Foundation to build Newton, an open-source, graphics-chip-accelerated (GPU-accelerated) physics engine integrated into Isaac Lab for complex contact and soft-object simulation. Closing the remaining reality gap (the mismatch between simulation and the real world) for squishy materials, cables, and subtle touch feedback is still a major open problem.",
+    "sources": [
+      "https://arxiv.org/abs/1703.06907",
+      "https://mujoco.org/",
+      "https://isaac-sim.github.io/IsaacLab/main/source/features/newton.html"
+    ]
+  },
+  "vla-models": {
+    "whatItIs": "Vision-Language-Action models, or VLAs, are large AI models that take live camera images and plain-language instructions as input and output motor commands for a robot. They start from pretrained vision-language models (AI systems already trained on massive web collections of images and text) and adapt them to control physical joints and grippers. Because they inherit general knowledge from the web, one VLA can follow unfamiliar commands instead of being programmed for a single fixed task.",
+    "inRealLife": "VLAs are moving from research labs into early whole-body and home-like tests: in July 2026, Google DeepMind demonstrated Gemini Robotics 2 controlling Apptronik's Apollo humanoid from feet to fingertips to walk, crouch, and tidy cluttered objects from spoken requests. Earlier, Physical Intelligence tested its pi0.5 model on mobile robots performing multi-step kitchen and bedroom chores inside unseen real homes.",
+    "howItWorks": [
+      "Cameras stream live video while a user gives a plain-language goal, such as clearing a table.",
+      "A vision-language backbone interprets what objects are present and plans what needs to happen next.",
+      "An action module turns those plans into continuous motor commands for the robot's arms or legs."
+    ],
+    "whyItMatters": "Google DeepMind's RT-2 (2023) kicked off the VLA wave by turning robot movements into text-like tokens (discrete action symbols) and roughly doubling success rates over prior baselines on unseen objects and environments across thousands of real robot trials. In 2025 and 2026, systems like pi0.5 and Gemini Robotics 2 pushed VLAs beyond fixed tabletop arms toward open-world home chores and whole-body humanoid control. Making these models fast enough for onboard robot chips and dependable enough for messy workplaces remains the central challenge.",
+    "sources": [
+      "https://arxiv.org/abs/2307.15818",
+      "https://arxiv.org/abs/2504.16054",
+      "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "cnn": {
+    "whatItIs": "A convolutional neural network (CNN) is a neural network designed for grid-shaped data such as photographs and medical scans. Instead of examining every pixel at once, it moves small learned filters, tiny grids of adjustable numbers called weights, across the image to spot local patterns like edges and textures. Deeper layers combine those simple shapes into larger parts such as eyes, wheels, or whole objects.",
+    "inRealLife": "When your iPhone finds faces to group people in the Photos app, Apple's research documentation explains that an on-device convolutional neural network detects those faces locally so your pictures stay private. Hospitals and camera systems also use CNNs to flag features in scans and track objects in live video.",
+    "howItWorks": [
+      "Slide small grids of learned weights across an image to spot local patterns such as edges and textures.",
+      "Shrink the resulting pattern maps so the network cares what is present rather than exact pixel positions.",
+      "Stack deeper layers to combine simple shapes into objects, then output a label or bounding box."
+    ],
+    "whyItMatters": "CNNs triggered the modern deep learning wave in 2012 when AlexNet achieved a 15.3% top-5 error rate on the ImageNet ILSVRC-2012 classification benchmark, far ahead of the 26.2% runner-up. Although Vision Transformers now lead the largest vision systems, modern CNNs such as ConvNeXt remain widely used where speed and low memory matter. In 2025, Meta's DINOv3 technical report distilled its 7-billion-parameter Vision Transformer teacher into four ConvNeXt CNN sizes so phones and smaller devices can reuse strong visual features.",
+    "sources": [
+      "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+      "https://machinelearning.apple.com/research/face-detection",
+      "https://arxiv.org/abs/2508.10104"
+    ]
+  },
+  "rnn-lstm": {
+    "whatItIs": "A recurrent neural network (RNN) processes ordered data, such as words in a sentence or frames of audio, one step at a time while carrying forward a running summary called a hidden state. Early RNNs struggled to recall details from many steps earlier because training signals shrank as they travelled backwards through time. Long Short-Term Memory (LSTM) networks, introduced in 1997, solved this by adding learned gates that choose what to store, update, or forget.",
+    "inRealLife": "LSTMs powered the 2016 neural overhaul of Google Translate, which Google Research documented as a production LSTM translation system serving real queries. Today, compact recurrent networks still suit continuous streaming tasks such as live sensor monitoring and low-power audio processing.",
+    "howItWorks": [
+      "Read one item in a sequence, such as a word or audio frame, alongside the previous memory.",
+      "Use learned gates in an LSTM cell to decide which old memories to keep and what to add.",
+      "Pass the updated memory to the next step and produce a prediction when needed."
+    ],
+    "whyItMatters": "LSTMs made neural translation, speech recognition, and early language modelling practical before Transformers took over by processing whole sequences in parallel during training. Because standard Transformers become slow and memory-heavy on very long inputs, researchers revisited recurrence in 2025 and 2026 to lower inference cost (the compute spent running a trained model). In 2025, Sepp Hochreiter's team released xLSTM 7B, a 7-billion-parameter recurrent language model that keeps memory usage constant as text grows and reached roughly 70% higher prompt-processing throughput than Codestral Mamba at 65,536 tokens in its paper's benchmarks.",
+    "sources": [
+      "https://direct.mit.edu/neco/article/9/8/1735/6109/Long-Short-Term-Memory",
+      "https://research.google/blog/a-neural-network-for-machine-translation-at-production-scale/",
+      "https://arxiv.org/abs/2503.13427"
+    ]
+  },
+  "attention": {
+    "whatItIs": "Attention is a scoring mechanism that lets a neural network weigh which parts of its input matter most for the current step. When reading text, each token (a short piece of text, roughly part of a word) compares itself with other tokens and pulls in more information from the strongest matches. Multi-head attention runs several of these scoring steps in parallel so different heads can track grammar, meaning, or links across paragraphs at the same time.",
+    "inRealLife": "When a translation system turns a long sentence into another language, attention aligns each output word with the right source words even when grammar reorders the sentence. Inside modern chat assistants, self-attention links a pronoun like 'it' back to the exact noun introduced paragraphs earlier.",
+    "howItWorks": [
+      "Turn each token into three lists of numbers: a query to ask, a key to match, and a value.",
+      "Compare a token's query with every key to score how strongly other tokens relate to it.",
+      "Blend all values using those scores so each token gathers context from the most relevant parts."
+    ],
+    "whyItMatters": "Introduced for neural machine translation in 2014 and placed at the centre of the 2017 Transformer, attention freed models from reading strictly one step at a time. Its biggest drawback is cost on long inputs, plus a quirk called attention sinks where early filler tokens soak up wasted score mass. A NeurIPS 2025 Best Paper from Alibaba's Qwen team showed that adding a simple gate after attention cut first-token attention-sink scores from 46.7% to 4.8% and improved training stability across 15-billion-parameter sparse models and 1.7-billion-parameter dense models.",
+    "sources": [
+      "https://arxiv.org/abs/1409.0473",
+      "https://arxiv.org/abs/2505.06708",
+      "https://blog.neurips.cc/2025/11/26/announcing-the-neurips-2025-best-paper-awards/"
+    ]
+  },
+  "transformer": {
+    "whatItIs": "The Transformer is a neural network architecture that processes an entire sequence of tokens (short pieces of text, image patches, or audio) in parallel instead of reading one step at a time. It stacks identical blocks made of self-attention, which mixes context across tokens, and a feed-forward layer, which refines each token's numbers independently. Position tags added to the input let the model still tell which token came first.",
+    "inRealLife": "When you chat with GPT-4, OpenAI's technical report documents it as a Transformer-style model trained to predict the next token in a document. The same underlying blueprint drives most modern chat assistants, code editors, translation tools, and multimodal systems.",
+    "howItWorks": [
+      "Turn input tokens into lists of numbers and tag each one with its position in the sequence.",
+      "Pass them through stacked layers where attention shares context and feed-forward networks refine each token.",
+      "Use the final layer's numbers to predict the next token or produce an answer."
+    ],
+    "whyItMatters": "Introduced in 2017 in 'Attention Is All You Need', the Transformer trained in 3.5 days on 8 NVIDIA P100 GPUs and reached 28.4 BLEU (a translation quality score) on the WMT 2014 English-to-German benchmark because GPUs could process every word at once. That hardware fit unlocked today's giant foundation models across language, code, vision, and biology. Rather than replacing the Transformer, much 2025 and 2026 research modifies its internals to shrink memory use, exemplified by DeepSeek's Multi-Head Latent Attention, which cut saved attention memory (the KV cache) by 93.3% in DeepSeek-V2.",
+    "sources": [
+      "https://arxiv.org/abs/1706.03762",
+      "https://arxiv.org/abs/2303.08774",
+      "https://arxiv.org/abs/2405.04434"
+    ]
+  },
+  "mixture-of-experts": {
+    "whatItIs": "Mixture of Experts (MoE) replaces one massive layer in a neural network with many smaller specialist sub-networks called experts. For each token (a short piece of text), a lightweight gate called a router picks only a few experts to run instead of activating the entire model. This splits how much knowledge a model can hold, counted in total parameters (learned weights), from how much compute it spends per token, counted in active parameters.",
+    "inRealLife": "When you send a prompt to DeepSeek-V3 or Alibaba's larger Qwen3 models, both technical reports document sparse MoE layers routing each token through only a slice of the network. That lets providers serve models with hundreds of billions of stored weights at the speed and energy cost of a much smaller model.",
+    "howItWorks": [
+      "A small router inspects each incoming token and scores which specialist sub-networks fit it best.",
+      "Only the top-scoring experts run their calculations, leaving the remaining experts idle.",
+      "Combine those active experts' outputs using their router scores and pass the result onward."
+    ],
+    "whyItMatters": "After Switch Transformers showed sparse routing could scale cleanly in 2021, MoE became the default blueprint for frontier open-weight models across 2025 and 2026. DeepSeek-V3 stores 671 billion total parameters while activating just 37 billion per token, and the 2025 Qwen3 family uses the same pattern in both its 235-billion flagship (22 billion active) and a compact 30-billion variant (3 billion active). Key open challenges are balancing work evenly across experts during training and fitting all stored weights into expensive GPU memory.",
+    "sources": [
+      "https://arxiv.org/abs/2101.03961",
+      "https://arxiv.org/abs/2412.19437",
+      "https://arxiv.org/abs/2505.09388"
+    ]
+  },
+  "state-space-models": {
+    "whatItIs": "State-space models (SSMs) and linear attention are sequence architectures that compress everything read so far into a compact, fixed-size running memory called a state. Instead of comparing every new token (short piece of text) against every earlier token as standard attention does, each step only updates that state so compute grows linearly with input length. Modern designs such as Mamba make state updates selective, letting the model retain key facts and ignore filler.",
+    "inRealLife": "Teams running assistants over long documents or codebases can deploy open hybrid state-space models such as IBM's Granite 4.0 family and NVIDIA's Nemotron-H, whose official releases document Mamba layers paired with attention. Keeping a compact running state helps cut GPU memory bills when models read huge files or generate long reasoning chains.",
+    "howItWorks": [
+      "Read each incoming token and use learned gates to choose what new information enters memory.",
+      "Update a compact, fixed-size state that summarises earlier context without storing every past token.",
+      "Use the updated state to predict the next token with constant memory per step."
+    ],
+    "whyItMatters": "Long contexts and multi-step reasoning push standard Transformers into steep memory and latency bottlenecks, making linear-scaling models a major 2025 and 2026 research direction. Pure SSMs still struggle with exact lookup over very long text, so the field has converged on hybrids that mix mostly Mamba layers with a small number of attention layers. In 2025, NVIDIA's 56-billion-parameter Nemotron-H hybrid replaced most self-attention layers with Mamba layers and matched or beat similarly sized open Transformer models such as Llama 3.1 and Qwen 2.5 while running up to 3 times faster at inference (generating replies).",
+    "sources": [
+      "https://arxiv.org/abs/2312.00752",
+      "https://arxiv.org/abs/2504.03624",
+      "https://github.com/ibm-granite/granite-4.0-language-models"
+    ]
+  },
+  "autoencoder": {
+    "whatItIs": "An autoencoder is a two-part neural network: an encoder compresses an input such as a photo into a short list of numbers, and a decoder rebuilds the original from that compressed code. That compact middle space is called a latent space, where core structure stays intact while redundant detail drops away. A variational autoencoder (VAE), introduced in 2013, makes this latent space smooth and probabilistic so sampling a new point generates plausible new data.",
+    "inRealLife": "When you generate an image with Stable Diffusion, the Latent Diffusion paper documents using an autoencoder to shrink images into a smaller latent grid first so generation does not have to run on every raw pixel. Autoencoders are also used to spot faults in industrial sensors and network logs when unusual readings fail to reconstruct cleanly.",
+    "howItWorks": [
+      "An encoder shrinks high-dimensional input, such as pixels, through a narrow bottleneck into a short code.",
+      "In a VAE, that bottleneck outputs a smooth probability distribution so nearby codes mean similar things.",
+      "A decoder rebuilds the input from the code, adjusting weights during training to cut reconstruction error."
+    ],
+    "whyItMatters": "Autoencoders made modern high-resolution image and video generation affordable: compressing images spatially by factors such as 4 to 8 in Latent Diffusion cut compute sharply compared to pixel-space diffusion. In 2025 and 2026, autoencoders also became a central microscope for AI safety, where sparse autoencoders separate tangled internal signals (activations) inside models into readable features. In 2026, Anthropic's interpretability team extended this line with Natural Language Autoencoders that translate a language model's internal activations directly into plain-English explanations.",
+    "sources": [
+      "https://arxiv.org/abs/1312.6114",
+      "https://arxiv.org/abs/2112.10752",
+      "https://transformer-circuits.pub/2026/nla/index.html"
+    ]
+  },
+  "gnn": {
+    "whatItIs": "A graph neural network (GNN) is a neural network built for connected data made of points called nodes and links between them called edges. Unlike image grids or lines of text, graphs can have any shape, making them a direct match for road networks, molecules, and recommendation webs. GNNs learn through message passing, where each node exchanges numerical summaries with its neighbours so every point reflects its surrounding structure.",
+    "inRealLife": "When you check an arrival time in Google Maps, Google DeepMind documented in 2020 that a Graph Neural Network models road segments as linked nodes to predict traffic ahead and cut inaccurate ETA predictions by up to 50% in cities including Berlin, Jakarta, São Paulo, and Tokyo. Similar graph models also power weather forecasts and molecular screening in laboratories.",
+    "howItWorks": [
+      "Represent each item as a node with numerical features and draw edges between connected items.",
+      "Run message-passing rounds where each node gathers and blends numbers from its direct neighbours.",
+      "Use the updated node or whole-graph numbers to predict properties, links, or future states."
+    ],
+    "whyItMatters": "GNNs have become core engines for scientific AI because physical systems are naturally graphs of interacting parts. Google DeepMind's GraphCast used a GNN to produce 10-day global weather forecasts in under one minute on a single Google TPU chip, beating the leading operational ECMWF HRES system on 90% of 1,380 verification targets. In 2025, Meta FAIR pushed atomic-scale GNNs further with UMA, an equivariant graph neural network (one that respects 3D rotations and shifts) trained on roughly 500 million 3D atomic structures and scaling to 1.4 billion learned parameters.",
+    "sources": [
+      "https://deepmind.google/discover/blog/traffic-prediction-with-advanced-graph-neural-networks/",
+      "https://www.science.org/doi/10.1126/science.adi2336",
+      "https://arxiv.org/abs/2506.23971"
+    ]
+  },
+  "embeddings": {
+    "whatItIs": "An embedding is a list of numbers, called a vector, that represents the meaning of a word, paragraph, image, or item as a point in geometric space. Models learn these coordinates from large datasets so related concepts sit close together while unrelated ones stay far apart. Finding similar items then becomes fast geometry: measure the distance or angle between their vectors.",
+    "inRealLife": "When you search a company wiki or ask an AI assistant about your own files, embeddings match your question to relevant passages by meaning rather than exact keywords. OpenAI's official embeddings documentation highlights this vector lookup as the core mechanism behind semantic search, recommendations, and document retrieval.",
+    "howItWorks": [
+      "Feed text, images, or items into an embedding model trained to group related examples together.",
+      "Output a fixed-length vector of numbers placing that item at a point in geometric space.",
+      "Measure distance or angle between vectors to find the closest semantic matches quickly."
+    ],
+    "whyItMatters": "Popularised by Word2Vec in 2013, embeddings underpin modern vector databases and Retrieval-Augmented Generation (looking up relevant documents before a model answers). Flexible compression techniques let teams shrink vectors on demand to cut storage costs; for example, OpenAI's text-embedding-3-large scores 64.6 on the MTEB text embedding benchmark at 3,072 numbers (dimensions) and can be shortened down to 256 without retraining. In 2025 and 2026, evaluation and training have pushed far beyond English text into multilingual and multimodal spaces, reflected by the 2025 MMTEB benchmark spanning over 500 quality-controlled tasks across more than 250 languages.",
+    "sources": [
+      "https://arxiv.org/abs/1301.3781",
+      "https://openai.com/index/new-embedding-models-and-api-updates/",
+      "https://arxiv.org/abs/2502.13595"
+    ]
+  },
+  "diffusion-language-models": {
+    "whatItIs": "A diffusion language model writes text by starting with a block of blank mask tokens (placeholder pieces of text) and repeatedly refining the whole passage in parallel until coherent wording appears. Standard large language models are autoregressive, meaning they generate strictly one token at a time from left to right. Diffusion language models adapt the gradual denoising idea from AI image generators so many tokens can be filled in together across several passes.",
+    "inRealLife": "Developers can use commercial diffusion language models such as Inception Labs' Mercury family, whose 2025 technical report documents parallel text and code generation built for fast coding assistants. Drafting blocks of text at once targets everyday tools like instant code autocomplete, live search agents, and responsive voice apps where waiting word by word feels sluggish.",
+    "howItWorks": [
+      "Start with a block of blank mask tokens alongside the user's prompt.",
+      "Predict probabilities for every masked position at once and fill in the most confident tokens.",
+      "Repeat several refinement rounds until the entire draft sharpens into clear text."
+    ],
+    "whyItMatters": "Diffusion language models emerged in 2025 and 2026 as the most credible speed-focused challenger to left-to-right text generation. In its 2025 technical report, Inception Labs measured Mercury Coder Mini at 1,109 tokens per second and Mercury Coder Small at 737 tokens per second on NVIDIA H100 GPUs. Major research questions still remain: an ICML 2026 Outstanding Paper, 'The Flexibility Trap', found that filling words in arbitrary order can hurt maths and coding reasoning by letting models skip hard early decisions, and reached 89.1% accuracy on the GSM8K maths benchmark by training with standard reinforcement learning while preserving parallel decoding at inference (when generating replies).",
+    "sources": [
+      "https://arxiv.org/abs/2506.17298",
+      "https://arxiv.org/abs/2601.15165",
+      "https://blog.icml.cc/2026/07/05/announcing-the-icml-2026-awards/"
+    ]
+  }
+}

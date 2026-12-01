@@ -1,0 +1,36 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="transfer-arrows">
+<path id="Vector" d="M86 171C99 119 157 119 170 171" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M157 162L170 171L176 156" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M214 171C227 119 285 119 298 171" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M285 162L298 171L304 156" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M342 171C355 119 413 119 426 171" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M413 162L426 171L432 156" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="box-one">
+<path id="Vector_7" d="M90 184H38C28.0589 184 20 192.059 20 202V258C20 267.941 28.0589 276 38 276H90C99.9411 276 108 267.941 108 258V202C108 192.059 99.9411 184 90 184Z" fill="#3FA7D6" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M46 205H82" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="box-two">
+<path id="Vector_9" d="M218 184H166C156.059 184 148 192.059 148 202V258C148 267.941 156.059 276 166 276H218C227.941 276 236 267.941 236 258V202C236 192.059 227.941 184 218 184Z" fill="#3FA7D6" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M174 205H210" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="box-three">
+<path id="Vector_11" d="M346 184H294C284.059 184 276 192.059 276 202V258C276 267.941 284.059 276 294 276H346C355.941 276 364 267.941 364 258V202C364 192.059 355.941 184 346 184Z" fill="#3FA7D6" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M302 205H338" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="box-four">
+<path id="Vector_13" d="M474 184H422C412.059 184 404 192.059 404 202V258C404 267.941 412.059 276 422 276H474C483.941 276 492 267.941 492 258V202C492 192.059 483.941 184 474 184Z" fill="#3FA7D6" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_14" d="M430 205H466" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="memory-glow">
+<path id="Vector_15" d="M256 78V66M229 86L222 76M283 86L290 76M212 102L201 97M300 102L311 97M207 123H197M305 123H315" stroke-width="6" stroke-linecap="round" stroke="#FFD23F"/>
+</g>
+<g id="memory-envelope">
+<path id="Vector_16" d="M285 101H227C223.134 101 220 104.134 220 108V143C220 146.866 223.134 150 227 150H285C288.866 150 292 146.866 292 143V108C292 104.134 288.866 101 285 101Z" fill="#FFD23F" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_17" d="M223 146L246 126M289 146L266 126" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_18" d="M222 106L250 128C254 131.333 258 131.333 262 128L290 106" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

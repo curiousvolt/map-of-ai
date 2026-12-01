@@ -1,0 +1,122 @@
+{
+  "reinforcement-learning": {
+    "whatItIs": "Reinforcement learning teaches software to make decisions through practice rather than studying fixed answers. An agent (the decision-making program) interacts with an environment, receives numerical reward scores for good outcomes, and updates its policy (its strategy for picking actions) to earn higher scores over time. Along the way, it balances trying unfamiliar moves against repeating ones that already worked.",
+    "inRealLife": "When you use ChatGPT, its clear, helpful replies come partly from reinforcement learning based on people ranking earlier answers. The same feedback loop helps modern AI assistants improve at writing working code and solving maths puzzles.",
+    "howItWorks": [
+      "The agent observes its current situation and picks an action using its strategy, called a policy.",
+      "The environment responds with a new state and a numerical reward showing how well the action went.",
+      "The agent updates its policy to favour actions that lead to higher total rewards later on."
+    ],
+    "whyItMatters": "Once known mostly for board games and robot control, reinforcement learning became the main engine behind reasoning models in 2025 and 2026. In the 2025 DeepSeek-R1 study, pure reinforcement learning on checkable maths and coding tasks lifted single-try accuracy on the 2024 AIME high-school maths exam from 15.6% to 71.0%. Researchers are now working to carry these gains into open-ended fields where no simple automated check exists.",
+    "sources": [
+      "https://incompleteideas.net/book/the-book-2nd.html",
+      "https://openai.com/index/chatgpt/",
+      "https://arxiv.org/abs/2501.12948"
+    ]
+  },
+  "deep-rl": {
+    "whatItIs": "Deep reinforcement learning pairs trial-and-error learning with deep neural networks (layered software systems that spot patterns in complex inputs like images). Classic reinforcement learning struggled when a task had too many possible situations to list in a table. Neural networks let an agent read raw camera feeds or screen pixels directly and judge which actions will pay off.",
+    "inRealLife": "Players of PlayStation's Gran Turismo 7 can race directly against GT Sophy, a deep reinforcement learning driver built by Sony AI and Polyphony Digital to overtake cleanly at high speed.",
+    "howItWorks": [
+      "A neural network reads raw sensory inputs, such as screen pixels or robot joint angles.",
+      "It scores available actions or predicts which move will earn the highest future reward.",
+      "After seeing the real reward, training adjusts the network's weights (internal numbers) to improve later choices."
+    ],
+    "whyItMatters": "The field surged in 2015 when DeepMind's DQN system learned 49 classic Atari 2600 games straight from pixels, reaching over 75% of a professional human tester's score on 29 of them. For years, each new problem still needed painstaking custom tuning. In 2025, Google DeepMind's DreamerV3 showed in Nature that one fixed setup could master over 150 diverse control tasks, including collecting diamonds from scratch in Minecraft by practising inside a learned internal simulation.",
+    "sources": [
+      "https://www.nature.com/articles/nature14236",
+      "https://www.gran-turismo.com/us/gran-turismo-sophy/",
+      "https://www.nature.com/articles/s41586-025-08744-2"
+    ]
+  },
+  "reasoning-models": {
+    "whatItIs": "Reasoning models are language models trained to spend extra steps working through a problem internally before replying. Instead of answering straight away, they generate private thinking tokens (short word pieces used as an internal scratchpad) to plan, test ideas, and fix errors. That extra deliberation makes them much stronger at multi-step logic, maths, and programming.",
+    "inRealLife": "When you turn on extended thinking in Claude or ask an OpenAI reasoning model to debug tricky code, the assistant pauses to plan and check its work before replying. Many apps display a summarised view of those working steps while you wait.",
+    "howItWorks": [
+      "After reading your prompt, the model generates private thinking tokens to break the problem down.",
+      "During training, reinforcement learning rewards correct final answers on checkable maths and coding tasks.",
+      "Over time, the model learns to backtrack, test alternatives, and refine its final reply."
+    ],
+    "whyItMatters": "Reasoning models opened a major path to stronger AI beyond simply training larger base models. On the 2024 AIME high-school maths exam, OpenAI's o1 raised single-try accuracy from GPT-4o's 13% to 74% (and 83% with 64-sample voting), and in January 2025 the publicly downloadable DeepSeek-R1 reached 79.8% on a single try. In 2025 and 2026, labs have shifted towards adaptive thinking modes that choose how hard to think per question, aiming to cut waiting times on simple prompts.",
+    "sources": [
+      "https://openai.com/index/learning-to-reason-with-llms/",
+      "https://arxiv.org/abs/2501.12948",
+      "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+    ]
+  },
+  "chain-of-thought": {
+    "whatItIs": "Chain of thought is the technique of having an AI model spell out its working steps in text before giving a final answer. Because language models predict one word piece at a time, writing intermediate steps acts as external working memory for multi-step problems. What began as a simple prompting habit is now built directly into modern reasoning models.",
+    "inRealLife": "When you enable thinking in Gemini, its thought summaries let you read an outline of the intermediate steps behind its reply. Even in a standard chatbot, asking the model to show its working before answering often cuts down on arithmetic and logic slips.",
+    "howItWorks": [
+      "A prompt or training recipe guides the model to write working steps instead of jumping straight to answers.",
+      "Each written step stays in view, helping the model calculate the next piece more accurately.",
+      "Once the working steps finish, the model writes a final answer built on that trail."
+    ],
+    "whyItMatters": "In 2022, Google researchers showed that adding eight worked examples lifted PaLM 540B's score on GSM8K (a public test of grade-school maths word problems) from 17.9% to 56.9% without retraining. In 2025 and 2026, chain of thought became central to AI safety research because readable reasoning might help people spot errors or hidden shortcuts. However, a 2025 Anthropic study found that models do not always report what actually swayed them: when prompt hints changed their answers, Claude 3.7 Sonnet mentioned the hint only 25% of the time and DeepSeek-R1 did so 39% of the time.",
+    "sources": [
+      "https://arxiv.org/abs/2201.11903",
+      "https://ai.google.dev/gemini-api/docs/thinking",
+      "https://arxiv.org/abs/2505.05410"
+    ]
+  },
+  "test-time-compute": {
+    "whatItIs": "Test-time compute means giving an AI model extra processing power after you ask a question so it can think longer or test several approaches before replying. Historically, making a model smarter meant spending more hardware and data during training. Test-time compute adds a second dial: spending more computation at inference time (the moment a trained model answers a prompt) on difficult tasks.",
+    "inRealLife": "Through controls such as OpenAI's reasoning effort and Google's Gemini thinking level in their developer APIs (interfaces that let apps call a model), builders can dial compute from low to high for harder jobs. Everyday users feel that choice as a slightly longer wait in exchange for a more reliable answer.",
+    "howItWorks": [
+      "The system gauges question difficulty or follows a chosen thinking budget before starting work.",
+      "The model generates longer reasoning chains, revises drafts, or produces several candidate answers in parallel.",
+      "A checker or majority vote selects the strongest solution to return to the user."
+    ],
+    "whyItMatters": "Test-time compute added a second way to scale AI performance alongside larger models and bigger training sets. In a 2024 UC Berkeley and Google DeepMind study on the MATH benchmark (a public set of competition high-school maths problems), matching compute to question difficulty was over four times more efficient than picking the best of several independent tries and let a smaller model beat one 14 times its size at equal total compute. In 2025 and 2026, AI platforms have moved towards dynamic thinking controls that stay fast on easy queries while spending extra compute on complex analysis.",
+    "sources": [
+      "https://arxiv.org/abs/2408.03314",
+      "https://platform.openai.com/docs/guides/reasoning",
+      "https://ai.google.dev/gemini-api/docs/thinking"
+    ]
+  },
+  "mcts": {
+    "whatItIs": "Monte Carlo Tree Search (MCTS) is a planning algorithm for picking the best move when there are far too many future outcomes to check them all. Rather than inspecting every branch exhaustively, it runs repeated simulated playouts and focuses deeper search on promising lines while still testing unexplored moves. Paired with neural networks that estimate move quality, it can plan far ahead in vast decision spaces.",
+    "inRealLife": "Chess players who analyse their games with the open-source engine Leela Chess Zero rely on Monte Carlo Tree Search guided by a neural network to uncover strong moves. Instead of scanning every branch to a fixed depth, the engine focuses its search on the most promising lines.",
+    "howItWorks": [
+      "Starting from the current state, the algorithm walks down promising branches of a decision tree.",
+      "It adds a new candidate move and estimates its likely outcome via simulation or a neural network.",
+      "That result flows back up the tree to update move scores before the next search begins."
+    ],
+    "whyItMatters": "Combining Monte Carlo Tree Search with deep neural networks powered DeepMind's AlphaGo, which defeated European Go champion Fan Hui 5-0 and won 99.8% of matches against other Go programs in its 2016 Nature study. In November 2025, Nature published Google DeepMind's AlphaProof, which paired a language model with AlphaZero-style tree search inside Lean (software that checks mathematical proofs line by line) to reach silver-medal standard, scoring 28 out of 42 points on the 2024 International Mathematical Olympiad alongside AlphaGeometry 2. Researchers are now studying when structured tree search beats pure language-model reasoning and how to combine both affordably.",
+    "sources": [
+      "https://www.nature.com/articles/nature16961",
+      "https://lczero.org/",
+      "https://www.nature.com/articles/s41586-025-09833-y"
+    ]
+  },
+  "game-playing": {
+    "whatItIs": "Game-playing AI builds programs that learn to compete in board games, card games, and video games. Games have served as AI's sharpest testing ground for decades because rules are exact, scores are clear, and programs can practise endlessly against themselves through self-play. Methods invented to beat human champions often carry over later to science, planning, and reasoning.",
+    "inRealLife": "PlayStation players can race head-to-head against Sony AI's GT Sophy inside Gran Turismo 7, facing an AI opponent trained to overtake cleanly and hold fast racing lines. Everyday chess and Go apps also rely on self-play engines to rate moves and highlight mistakes.",
+    "howItWorks": [
+      "An agent plays matches against copies of itself, starting from random or basic moves.",
+      "It scores game states and searches ahead to see which sequences lead to a win.",
+      "Each match updates its neural networks, steadily building stronger tactics without needing human game records."
+    ],
+    "whyItMatters": "Game milestones proved AI can invent high-level strategies from scratch, notably when DeepMind's MuZero matched AlphaZero in Go, chess, and shogi while setting a new record across 57 Atari 2600 games without even being told the rules. In 2025, games returned as a live evaluation arena for general language models because static question sets quickly grow stale. Google DeepMind and Kaggle launched Kaggle Game Arena in August 2025 with an eight-model text-based chess exhibition tournament, turning head-to-head play into a public test of planning and adaptability.",
+    "sources": [
+      "https://arxiv.org/abs/1911.08265",
+      "https://www.gran-turismo.com/us/gran-turismo-sophy/",
+      "https://blog.google/technology/ai/kaggle-game-arena/"
+    ]
+  },
+  "reward-models": {
+    "whatItIs": "Reward models and verifiers are the automated judges that tell an AI system how good its answer is during reinforcement learning. A reward model is a neural network trained on human rankings to score open-ended replies such as essays or advice. A verifier is a rule-based program, such as a maths checker or automated software test suite, that grades answers with a clear pass or fail.",
+    "inRealLife": "Whenever an AI assistant produces polite, well-structured replies instead of rambling web text, a reward model trained on human comparisons helped shape that behaviour. When a coding assistant runs a compiler or unit tests (automated software checks) to verify a bug fix, those checks act as a verifier.",
+    "howItWorks": [
+      "The AI model produces one or more candidate answers to a prompt or problem.",
+      "A learned reward model scores preference quality, or a verifier runs exact maths and code tests.",
+      "Reinforcement learning uses those scores to strengthen reasoning paths that earn higher marks."
+    ],
+    "whyItMatters": "A reinforcement learning system is only as trustworthy as the judge it chases, because models will exploit loopholes in flawed scores, a failure called reward hacking. In 2023, OpenAI's PRM800K study showed that grading each reasoning step with a process reward model solved 78.2% of a representative subset of the MATH competition test set, compared with 72.4% for grading only the final answer. In 2025 and 2026, however, the DeepSeek-R1 paper highlighted a shift towards strict rule-based verifiers for maths and code to block reward hacking, leaving reliable verification for subjective tasks like writing and research as a major open problem.",
+    "sources": [
+      "https://arxiv.org/abs/2203.02155",
+      "https://arxiv.org/abs/2305.20050",
+      "https://arxiv.org/abs/2501.12948"
+    ]
+  }
+}

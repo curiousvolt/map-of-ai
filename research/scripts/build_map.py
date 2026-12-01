@@ -41,32 +41,103 @@ topics_by_region = {}
 for t in atlas['topics']:
     topics_by_region.setdefault(t['region'], []).append(t)
 
-# ---- region sizes and shapes ----
+# ---- region sizes ----
 shapes = {}
 for rid in ORDER:
     n = len(topics_by_region.get(rid, []))
     cells = max(1, round(counts.get(rid, 0) / PAPERS_PER_CELL), math.ceil(n / TOPICS_PER_CELL))
-    cols = max(1, round(math.sqrt(cells)))
-    rows = math.ceil(cells / cols)
-    shapes[rid] = (cols, rows, cells)
-total = sum(c * r for c, r, _ in shapes.values())
-G = math.ceil(math.sqrt(total) * 1.15)
+    shapes[rid] = cells
 
-# ---- skyline packing: each region goes where the skyline is lowest, in story order ----
-sky = [0] * G
-place = {}
-for rid in ORDER:
-    cols, rows, _ = shapes[rid]
-    cols = min(cols, G)
-    best = None
-    for x in range(0, G - cols + 1):
-        y = max(sky[x:x + cols])
-        if best is None or y < best[1]:
-            best = (x, y)
-    x, y = best
-    for i in range(x, x + cols):
-        sky[i] = y + rows
-    place[rid] = (x, y, cols, rows)
+def shape_options(cells):
+    """Rectangles that hold `cells` cells: near-square first, little waste, aspect at most ~2.2."""
+    opts = set()
+    for c in range(1, cells + 1):
+        r = math.ceil(cells / c)
+        if max(c, r) / min(c, r) <= 2.2 and c * r - cells <= max(1, round(cells * 0.25)):
+            opts.add((c, r))
+    return sorted(opts, key=lambda o: (o[0] * o[1], abs(o[0] - o[1])))[:4]
+
+# ---- interlocking packer: every region snaps edge-to-edge onto the ones already placed ----
+# Each new region goes where it shares the most edge with the cluster (bonus for touching its story neighbour),
+# while growing the overall footprint as little as possible. The result is a staggered, zigzag mosaic, never a gap.
+occ, place = {}, {}
+for idx, rid in enumerate(ORDER):
+    opts = shape_options(shapes[rid])
+    if not occ:
+        c, r = opts[0]; best = (0, 0, c, r)
+    else:
+        xs = [p[0] for p in occ]; ys = [p[1] for p in occ]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        area0 = (x1 - x0 + 1) * (y1 - y0 + 1)
+        prev = ORDER[idx - 1]
+        best, best_score = None, None
+        for c, r in opts:
+            for x in range(x0 - c, x1 + 2):
+                for y in range(y0 - r, y1 + 2):
+                    cells = [(x + i, y + j) for i in range(c) for j in range(r)]
+                    if any(cl in occ for cl in cells): continue
+                    own = set(cells); contact = 0; touch_prev = 0
+                    for (cx, cy) in cells:
+                        for nb in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                            if nb in occ and nb not in own:
+                                contact += 1; touch_prev += occ[nb] == prev
+                    if contact == 0: continue
+                    pockets = 0                                   # empty cells this placement would wall in on 3+ sides
+                    seen = set()
+                    for (cx, cy) in cells:
+                        for e in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                            if e in occ or e in own or e in seen: continue
+                            seen.add(e)
+                            walls = sum((nb in occ or nb in own) for nb in ((e[0] + 1, e[1]), (e[0] - 1, e[1]), (e[0], e[1] + 1), (e[0], e[1] - 1)))
+                            pockets += walls >= 3
+                    nx0, nx1, ny0, ny1 = min(x0, x), max(x1, x + c - 1), min(y0, y), max(y1, y + r - 1)
+                    growth = (nx1 - nx0 + 1) * (ny1 - ny0 + 1) - area0
+                    balance = abs((nx1 - nx0) - (ny1 - ny0))          # keep the overall footprint roughly square
+                    score = 3 * contact + (6 if touch_prev else 0) - 0.5 * growth - 6.0 * balance - 8 * pockets
+                    if best_score is None or score > best_score: best, best_score = (x, y, c, r), score
+    x, y, c, r = best
+    for i in range(c):
+        for j in range(r): occ[(x + i, y + j)] = rid
+    place[rid] = best
+mx, my = min(p[0] for p in place.values()), min(p[1] for p in place.values())
+place = {k: (x - mx, y - my, c, r) for k, (x, y, c, r) in place.items()}
+total = len(occ)
+
+# ---- topic scatter: a spaced "web" inside each region, not a grid ----
+import random
+def scatter(ts, cols, rows, rid):
+    """Relaxed placement: start jittered, then push topics apart to an even spacing, pull connected topics
+    together a little (web-like), keep clear of the edges and of the region's painted name."""
+    n = len(ts); W, H = float(cols), float(rows)
+    rng = random.Random(sum(map(ord, rid)) * 7919)
+    tc = max(1, math.ceil(math.sqrt(n * W / H))); tr = math.ceil(n / tc)
+    pts = [[((i % tc) + 0.5 + rng.uniform(-0.35, 0.35)) / tc * W, ((i // tc) + 0.5 + rng.uniform(-0.35, 0.35)) / tr * H] for i in range(n)]
+    ix = {t['id']: i for i, t in enumerate(ts)}
+    edges = [(ix[t['id']], ix[c['to']]) for t in ts for c in t.get('connections', []) if c['to'] in ix]
+    m = 0.24                                   # margin from the tile edge, in cells
+    r0 = math.sqrt(W * H / n) * 0.95           # target spacing
+    small = cols * rows < 2
+    def clamp(p):
+        p[0] = min(max(p[0], m), W - m); p[1] = min(max(p[1], m + (0 if small else 0.0)), H - m)
+        if small:
+            p[1] = min(p[1], H - 0.42)                         # one-cell tile: name runs along the bottom edge
+        elif p[1] < 0.66:
+            p[1] = 0.66                                        # keep the top band clear for the painted name
+    for _ in range(400):
+        f = [[0.0, 0.0] for _ in range(n)]
+        for i in range(n):
+            for j in range(i + 1, n):
+                dx, dy = pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]; d = math.hypot(dx, dy) or 1e-6
+                if d < r0 * 1.5:
+                    k = (r0 * 1.5 - d) / d * 0.35
+                    f[i][0] += dx * k; f[i][1] += dy * k; f[j][0] -= dx * k; f[j][1] -= dy * k
+        for i, j in edges:                                     # gentle springs: related topics drift closer
+            dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]; d = math.hypot(dx, dy) or 1e-6
+            k = (d - r0) / d * 0.04
+            f[i][0] += dx * k; f[i][1] += dy * k; f[j][0] -= dx * k; f[j][1] -= dy * k
+        for i in range(n):
+            pts[i][0] += f[i][0]; pts[i][1] += f[i][1]; clamp(pts[i])
+    return [(p[0] / W, p[1] / H) for p in pts]
 
 # ---- optional enrichments, matched by loose topic name ----
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
@@ -136,13 +207,9 @@ for rid in ORDER:
     ts = topics_by_region.get(rid, [])
     n = len(ts)
     if not n: continue
-    aspect = cols / rows
-    tc = max(1, math.ceil(math.sqrt(n * aspect)))
-    tr = math.ceil(n / tc)
+    spots = scatter(ts, cols, rows, rid)
     for i, t in enumerate(ts):
-        cx, cy = i % tc, i // tc
-        u = (cx + 0.5) / tc
-        v = 0.22 + 0.72 * (cy + 0.5) / tr if rows > 1 or cols > 1 else 0.6
+        u, v = spots[i]
         out_topics.append({
             'id': t['id'], 'name': t['name'], 'region': rid, 'icon': icon_for(t), 'u': round(u, 3), 'v': round(v, 3),
             'oneLiner': t['oneLiner'], 'subTerms': t.get('subTerms', []), 'connections': t.get('connections', []),
@@ -161,6 +228,6 @@ for rid in ORDER:
 OUT.write_text(json.dumps({'meta': {'papersPerCell': PAPERS_PER_CELL, 'papersYear': 2025, 'topicsPerCell': TOPICS_PER_CELL,
                                     'papersSource': 'OpenAlex 2025, title+abstract keywords (research/data/region_counts.json)'},
                            'regions': out_regions, 'topics': out_topics}, ensure_ascii=False, indent=1), encoding='utf-8')
-print(f'{len(out_regions)} regions, {len(out_topics)} topics, grid {G} wide, {total} cells -> {OUT}')
+print(f'{len(out_regions)} regions, {len(out_topics)} topics, {total} cells -> {OUT}')
 for r in out_regions: print(f"  {r['id']:15} {r['cols']}x{r['rows']} at ({r['col']},{r['row']})  papers={r['papers']}")
 print('enriched: roles', len(roles_for), 'startups', len(startups_for), 'tools', len(tools_for), 'content', len(content))

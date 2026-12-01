@@ -1,0 +1,22 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="payoff-grid">
+<path id="Vector" d="M238 120H192C185.373 120 180 125.373 180 132V178C180 184.627 185.373 190 192 190H238C244.627 190 250 184.627 250 178V132C250 125.373 244.627 120 238 120Z" fill="#FFD23F" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M320 120H274C267.373 120 262 125.373 262 132V178C262 184.627 267.373 190 274 190H320C326.627 190 332 184.627 332 178V132C332 125.373 326.627 120 320 120Z" fill="#FFF6E0" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M238 202H192C185.373 202 180 207.373 180 214V260C180 266.627 185.373 272 192 272H238C244.627 272 250 266.627 250 260V214C250 207.373 244.627 202 238 202Z" fill="#FFF6E0" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M320 202H274C267.373 202 262 207.373 262 214V260C262 266.627 267.373 272 274 272H320C326.627 272 332 266.627 332 260V214C332 207.373 326.627 202 320 202Z" fill="#FFD23F" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="blue-pawn">
+<path id="Vector_5" d="M79 151H109V175C109 199 116 219 129 234L133 245H55L59 234C72 219 79 199 79 175V151Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M94 159C110.016 159 123 146.016 123 130C123 113.984 110.016 101 94 101C77.9837 101 65 113.984 65 130C65 146.016 77.9837 159 94 159Z" fill="#3FA7D6" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M114 163H74C69.5817 163 66 166.582 66 171C66 175.418 69.5817 179 74 179H114C118.418 179 122 175.418 122 171C122 166.582 118.418 163 114 163Z" fill="#3FA7D6" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M61.9992 237H125.999C131.999 237 136.999 241 138.999 247L142.999 259C144.999 266 140.999 272 133.999 272H53.9992C46.9992 272 42.9992 266 44.9992 259L48.9992 247C50.9992 241 55.9992 237 61.9992 237Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="red-pawn">
+<path id="Vector_9" d="M403 151H433V175C433 199 440 219 453 234L457 245H379L383 234C396 219 403 199 403 175V151Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M418 159C434.016 159 447 146.016 447 130C447 113.984 434.016 101 418 101C401.984 101 389 113.984 389 130C389 146.016 401.984 159 418 159Z" fill="#EE4B3E" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M438 163H398C393.582 163 390 166.582 390 171C390 175.418 393.582 179 398 179H438C442.418 179 446 175.418 446 171C446 166.582 442.418 163 438 163Z" fill="#EE4B3E" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M385.999 237H449.999C455.999 237 460.999 241 462.999 247L466.999 259C468.999 266 464.999 272 457.999 272H377.999C370.999 272 366.999 266 368.999 259L372.999 247C374.999 241 379.999 237 385.999 237Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="input-hidden-connections">
+<path id="Vector" d="M256 336L88 84L256 48M88 84L256 120M88 84L256 192M88 84L256 264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M256 336L88 156L256 48M88 156L256 120M88 156L256 192M88 156L256 264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M256 336L88 228L256 48M88 228L256 120M88 228L256 192M88 228L256 264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M256 336L88 300L256 48M88 300L256 120M88 300L256 192M88 300L256 264" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="hidden-output-connections">
+<path id="Vector_5" d="M424 288L256 48L424 96M256 48L424 192" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M424 288L256 120L424 96M256 120L424 192" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M424 288L256 192L424 96M256 192H424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M424 288L256 264L424 96M256 264L424 192" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_9" d="M424 288L256 336L424 96M256 336L424 192" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="input-node-1">
+<path id="Vector_10" d="M88 108C101.255 108 112 97.2548 112 84C112 70.7452 101.255 60 88 60C74.7452 60 64 70.7452 64 84C64 97.2548 74.7452 108 88 108Z" fill="#3FA7D6" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="input-node-2">
+<path id="Vector_11" d="M88 180C101.255 180 112 169.255 112 156C112 142.745 101.255 132 88 132C74.7452 132 64 142.745 64 156C64 169.255 74.7452 180 88 180Z" fill="#3FA7D6" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="input-node-3">
+<path id="Vector_12" d="M88 252C101.255 252 112 241.255 112 228C112 214.745 101.255 204 88 204C74.7452 204 64 214.745 64 228C64 241.255 74.7452 252 88 252Z" fill="#3FA7D6" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="input-node-4">
+<path id="Vector_13" d="M88 324C101.255 324 112 313.255 112 300C112 286.745 101.255 276 88 276C74.7452 276 64 286.745 64 300C64 313.255 74.7452 324 88 324Z" fill="#3FA7D6" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="hidden-node-1">
+<path id="Vector_14" d="M256 72C269.255 72 280 61.2548 280 48C280 34.7452 269.255 24 256 24C242.745 24 232 34.7452 232 48C232 61.2548 242.745 72 256 72Z" fill="#FFD23F" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="hidden-node-2">
+<path id="Vector_15" d="M256 144C269.255 144 280 133.255 280 120C280 106.745 269.255 96 256 96C242.745 96 232 106.745 232 120C232 133.255 242.745 144 256 144Z" fill="#FFD23F" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="hidden-node-3">
+<path id="Vector_16" d="M256 216C269.255 216 280 205.255 280 192C280 178.745 269.255 168 256 168C242.745 168 232 178.745 232 192C232 205.255 242.745 216 256 216Z" fill="#FFD23F" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="hidden-node-4">
+<path id="Vector_17" d="M256 288C269.255 288 280 277.255 280 264C280 250.745 269.255 240 256 240C242.745 240 232 250.745 232 264C232 277.255 242.745 288 256 288Z" fill="#FFD23F" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="hidden-node-5">
+<path id="Vector_18" d="M256 360C269.255 360 280 349.255 280 336C280 322.745 269.255 312 256 312C242.745 312 232 322.745 232 336C232 349.255 242.745 360 256 360Z" fill="#FFD23F" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="output-node-1">
+<path id="Vector_19" d="M424 120C437.255 120 448 109.255 448 96C448 82.7452 437.255 72 424 72C410.745 72 400 82.7452 400 96C400 109.255 410.745 120 424 120Z" fill="#59CD90" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="output-node-2">
+<path id="Vector_20" d="M424 216C437.255 216 448 205.255 448 192C448 178.745 437.255 168 424 168C410.745 168 400 178.745 400 192C400 205.255 410.745 216 424 216Z" fill="#59CD90" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+<g id="output-node-3">
+<path id="Vector_21" d="M424 312C437.255 312 448 301.255 448 288C448 274.745 437.255 264 424 264C410.745 264 400 274.745 400 288C400 301.255 410.745 312 424 312Z" fill="#59CD90" stroke-width="4.5" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

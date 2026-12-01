@@ -1,0 +1,44 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="monitor-stand">
+<path id="Vector" d="M181 260H265L275 295H171L181 260Z" fill="#FFF6E0" stroke-width="6" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M295 292H151C147.686 292 145 294.686 145 298V303C145 306.314 147.686 309 151 309H295C298.314 309 301 306.314 301 303V298C301 294.686 298.314 292 295 292Z" fill="#FFF6E0" stroke-width="6" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="computer-monitor">
+<path id="Vector_3" d="M357 36H87C77.0589 36 69 44.0589 69 54V253C69 262.941 77.0589 271 87 271H357C366.941 271 375 262.941 375 253V54C375 44.0589 366.941 36 357 36Z" fill="#FFF6E0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M339 57H105C97.268 57 91 63.268 91 71V217C91 224.732 97.268 231 105 231H339C346.732 231 353 224.732 353 217V71C353 63.268 346.732 57 339 57Z" fill="#1D1D1B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M334 67H110C105.029 67 101 71.0294 101 76V212C101 216.971 105.029 221 110 221H334C338.971 221 343 216.971 343 212V76C343 71.0294 338.971 67 334 67Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M96 249H130M143 249H157" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M331 257C334.866 257 338 253.866 338 250C338 246.134 334.866 243 331 243C327.134 243 324 246.134 324 250C324 253.866 327.134 257 331 257Z" fill="#59CD90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="screen-checklist">
+<path id="Vector_8" d="M120 105L129 114L145 95" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#59CD90"/>
+<path id="Vector_9" d="M313 97H168C165.239 97 163 99.2386 163 102V107C163 109.761 165.239 112 168 112H313C315.761 112 318 109.761 318 107V102C318 99.2386 315.761 97 313 97Z" fill="#59CD90"/>
+<path id="Vector_10" d="M120 146L129 155L145 136" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#59CD90"/>
+<path id="Vector_11" d="M288 138H168C165.239 138 163 140.239 163 143V148C163 150.761 165.239 153 168 153H288C290.761 153 293 150.761 293 148V143C293 140.239 290.761 138 288 138Z" fill="#59CD90"/>
+<path id="Vector_12" d="M120 187L129 196L145 177" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#59CD90"/>
+<path id="Vector_13" d="M304 179H168C165.239 179 163 181.239 163 184V189C163 191.761 165.239 194 168 194H304C306.761 194 309 191.761 309 189V184C309 181.239 306.761 179 304 179Z" fill="#59CD90"/>
+</g>
+<g id="keyboard">
+<path id="Vector_14" d="M83 316H349C353 316 356 318 358 322L373 346C376.333 352.667 374.333 356 367 356H65C57.6667 356 55.6667 352.667 59 346L74 322C76 318 79 316 83 316Z" fill="#FFF6E0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M90 328H107M122 328H139M154 328H171M186 328H203M218 328H235M250 328H267M282 328H299M314 328H335" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M82 343H108M123 343H140M155 343H275M290 343H307M322 343H348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="stethoscope">
+<g id="stethoscope-ear-tubes">
+<path id="Vector_17" d="M400 112L391 142V165C391 187 406 202 429 211C452 202 467 187 467 165V142L458 112" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_18" d="M400 112L391 142V165C391 187 406 202 429 211C452 202 467 187 467 165V142L458 112" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#3FA7D6"/>
+<path id="Vector_19" d="M396 102C400 100 403 101 405 105L410 117C411.333 121 410 124 406 126C402 128 399 127 397 123L392 111C390.667 107 392 104 396 102Z" fill="#FFF6E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_20" d="M462 102C458 100 455 101 453 105L448 117C446.667 121 448 124 452 126C456 128 459 127 461 123L466 111C467.333 107 466 104 462 102Z" fill="#FFF6E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="stethoscope-hose">
+<path id="Vector_21" d="M429 210V272C429 315 350 315 350 273" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_22" d="M429 210V272C429 315 350 315 350 273" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#3FA7D6"/>
+</g>
+<g id="stethoscope-chestpiece">
+<path id="Vector_23" d="M350 293C360.493 293 369 284.493 369 274C369 263.507 360.493 255 350 255C339.507 255 331 263.507 331 274C331 284.493 339.507 293 350 293Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_24" d="M350 284C355.523 284 360 279.523 360 274C360 268.477 355.523 264 350 264C344.477 264 340 268.477 340 274C340 279.523 344.477 284 350 284Z" fill="#FFF6E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>
