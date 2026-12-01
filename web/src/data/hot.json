@@ -1,0 +1,25 @@
+{
+  "updated": "2026-12",
+  "topics": [
+    {"id":"reasoning-models","why":"Models that think at length before answering are now the default frontier product, not a special mode.","source":"https://arxiv.org/abs/2501.12948"},
+    {"id":"rlvr","why":"Rewarding answers a program can check is the main recipe behind the latest jumps in maths and code.","source":"https://arxiv.org/abs/2411.15124"},
+    {"id":"test-time-compute","why":"Spending more computation while answering is now a second scaling axis next to bigger training runs.","source":"https://arxiv.org/abs/2408.03314"},
+    {"id":"ai-agent","why":"Models that act in a loop with tools are where most new products and funding are going.","source":"https://www.anthropic.com/engineering/building-effective-agents"},
+    {"id":"agent-harness","why":"The code around the model (loop, tools, memory, permissions) now decides how well an agent works on long tasks.","source":"https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"},
+    {"id":"coding-agents","why":"Agents that edit code, run tests and open pull requests have become everyday tools for programmers.","source":"https://hai.stanford.edu/ai-index/2026-ai-index-report"},
+    {"id":"mcp","why":"One open plug for connecting models to tools and data has been adopted across the industry.","source":"https://modelcontextprotocol.io/"},
+    {"id":"context-engineering","why":"Choosing exactly what the model sees at each step has replaced prompt wording as the key skill for agents.","source":"https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"},
+    {"id":"computer-use","why":"Agents that see a screen, click and type can now use ordinary software the way a person does.","source":"https://docs.anthropic.com/en/docs/agents-and-tools/computer-use"},
+    {"id":"agent-skills","why":"Folders of instructions an agent loads only when needed are becoming a shared format for teaching agents workflows.","source":"https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"},
+    {"id":"inference","why":"Reasoning and agents use far more tokens per task, so making answers cheap and fast is a top engineering race.","source":"https://vllm.ai/blog/2025-09-05-anatomy-of-vllm"},
+    {"id":"vla-models","why":"Single models that turn camera views and instructions into robot actions are driving a robotics boom.","source":"https://deepmind.google/models/gemini-robotics/"},
+    {"id":"humanoid-robots","why":"Human-shaped robots are moving from demos to early factory and warehouse pilots.","source":"https://www.stateof.ai/2026-explore/robotics"},
+    {"id":"world-models","why":"Models that simulate interactive worlds are being used for games, robot training and planning.","source":"https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/"},
+    {"id":"ai-for-science","why":"AI is being used as a lab partner that proposes and checks hypotheses in biology, chemistry and physics.","source":"https://www.stateof.ai/2026-explore/"},
+    {"id":"ai-for-maths","why":"AI now reaches olympiad level and is helping with real proofs and open problems.","source":"https://www.stateof.ai/2026-explore/"},
+    {"id":"video-generation","why":"Realistic video with sound from a text prompt is now good enough for real creative and ad work.","source":"https://openai.com/index/video-generation-models-as-world-simulators/"},
+    {"id":"open-weight-models","why":"Downloadable models from Qwen, DeepSeek and others sit close behind the closed frontier.","source":"https://hai.stanford.edu/ai-index/2026-ai-index-report"},
+    {"id":"interpretability","why":"Researchers can now trace features and circuits inside large models, which matters for safety.","source":"https://transformer-circuits.pub/2025/attribution-graphs/biology.html"},
+    {"id":"deep-research","why":"Agents that work for hours on reports, and increasingly on AI research itself, are a fast-growing use.","source":"https://www.stateof.ai/2026-explore/research"}
+  ]
+}
