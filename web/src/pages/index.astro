@@ -24,12 +24,15 @@ import Base from '../layouts/Base.astro';
 <script>import '../scripts/chrome/bottombar.ts';</script>
 <style is:global>
   html,body{height:100%;overflow:hidden}
-  #stage{position:fixed;inset:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #stage{position:fixed;inset:0;contain:strict;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,var(--sea-1),var(--sea-2));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   #stage.drag{cursor:grabbing}
-  #ground,#links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #ground,#links{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;contain:strict}
+  #ground,#titlelayer{transform:translateZ(0)}
   #links,#icons{pointer-events:none}
-  #titlelayer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:100000}   /* names above icons */
-  #icons{position:absolute;inset:0}
+  #titlelayer{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;contain:strict;pointer-events:none;z-index:100000}   /* names above icons */
+  #icons{position:absolute;inset:0;contain:layout style}
+  #stage.drag #ground,#stage.moving #ground{shape-rendering:optimizeSpeed}
+  #stage.drag #titlelayer,#stage.moving #titlelayer{text-rendering:optimizeSpeed}
   .tile{stroke-width:var(--tw,2px)}
   .gt{transition:opacity .3s}.focusing .gt{opacity:.4}
   .it{position:absolute;left:0;top:0;width:0;height:0;translate:0px 0px;transition:translate .4s var(--ease)}
@@ -37,7 +40,7 @@ import Base from '../layouts/Base.astro';
   .sh{position:absolute;left:-22px;top:-7px;width:44px;height:14px;border-radius:50%;background:#1d1d1b2e;transition:transform .4s var(--ease),opacity .3s}
   .sz{all:unset;position:absolute;left:-46px;top:-84px;width:92px;height:80px;pointer-events:auto;touch-action:none;cursor:pointer;transform-origin:50% 84px;transition:transform .4s var(--ease),opacity .3s}
   .fl{animation:bob 4s ease-in-out infinite}
-  #stage.drag .fl,#stage.moving .fl{animation-play-state:paused}   /* no bobbing while panning or zooming */
+  #stage.drag .fl,#stage.moving .fl,#stage.drag .hot,#stage.moving .hot{animation-play-state:paused}   /* no bobbing while panning or zooming */
   html,body{touch-action:none;overscroll-behavior:none}   /* map page only: no browser pinch-zoom fighting the map zoom */
   .lift{position:relative;transition:transform .4s var(--ease);text-align:center;transform-origin:50% 100%}
   .lift svg{width:52px;height:52px;display:block;margin:2px auto 0}
@@ -46,12 +49,12 @@ import Base from '../layouts/Base.astro';
   .cl{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);font:600 11.5px var(--ui);background:#1d1d1b;color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap;opacity:0;transition:opacity .3s}
   .it.linked .cl{opacity:1}
   .it.focus .fl,.it.linked .fl{animation:none}
-  .it.focus .lift,.it.linked .lift{transform:translate3d(0,7px,0)}
+  .it.focus .lift,.it.linked .lift{transform:translateY(7px)}
   .it.focus .lift svg{transform:scale(1.08);transform-origin:50% 100%}
   .it.focus .sh,.it.linked .sh{transform:scale(1.2);opacity:1;background:#1d1d1b40}
   .it.focus .lbl{background:var(--yellow)}
   .it.dim .sz{opacity:0;transform:scale(.6);pointer-events:none}.it.dim .sh{opacity:0}
-  @keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   .it:nth-child(3n+1) .fl{animation-delay:-1.3s}.it:nth-child(3n+2) .fl{animation-delay:-2.6s}
   .far .it:not(.focus):not(.linked) .lbl,.hide-labels .it:not(.focus):not(.linked) .lbl{opacity:0}
   .hide-titles #titlelayer{display:none}
@@ -94,8 +97,8 @@ import Base from '../layouts/Base.astro';
   @media (prefers-reduced-motion:reduce){.rg-menu,.st-menu{animation:none}.bottom button,.st-sw,.st-sw::after{transition:none}}
   .card{position:fixed;top:88px;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));border-radius:var(--r-panel);padding:24px;overflow:auto;z-index:21;
     background-image:linear-gradient(color-mix(in srgb,var(--tint,#fff) 45%,transparent),transparent 160px);
-    transform:translate3d(calc(100% + 24px),0,0);transition:transform .4s var(--ease)}
-  .card.open{transform:none}
+    transform:translate3d(calc(100% + 24px),0,0);visibility:hidden;pointer-events:none;transition:transform .4s var(--ease),visibility 0s linear .4s}
+  .card.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .4s var(--ease),visibility 0s}
   .card .ic svg{width:88px;height:88px}
   .card .ic img{width:136px;height:102px;object-fit:contain}
   .card .reg{font:600 12px var(--ui);opacity:.6;letter-spacing:.4px;text-transform:uppercase}
@@ -107,7 +110,10 @@ import Base from '../layouts/Base.astro';
   .card .btn{margin-top:18px}
   .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.7);cursor:pointer;font-size:15px}
   @media (max-width:640px){.card{top:auto;height:58%;width:auto;left:12px;right:12px;bottom:12px;padding:18px;box-shadow:0 8px 24px rgba(20,40,60,.14);transform:translate3d(0,calc(100% + 24px),0)}}
-  @media (prefers-reduced-motion:reduce){.fl{animation:none}.it,.lift,.sh,.card,.sz{transition:none}}
-  html.reduce-motion .fl{animation:none}
-  html.reduce-motion .it,html.reduce-motion .lift,html.reduce-motion .sh,html.reduce-motion .card,html.reduce-motion .sz,html.reduce-motion .rg-menu,html.reduce-motion .st-menu,html.reduce-motion .bottom button,html.reduce-motion .st-sw,html.reduce-motion .st-sw::after{transition:none;animation:none}
+  @media (pointer:coarse),(hover:none){.rg-menu,.st-menu{background-color:rgba(255,255,255,.96)}.fl{animation:none}}
+  html.coarse-ui .rg-menu,html.coarse-ui .st-menu{background-color:rgba(255,255,255,.96)}
+  html.coarse-ui .fl{animation:none}
+  @media (prefers-reduced-motion:reduce){.fl{animation:none}.it,.lift,.sh,.card,.card.open,.sz{transition:none}}
+  html.reduce-motion .fl,html.reduce-motion .hot{animation:none}
+  html.reduce-motion .it,html.reduce-motion .lift,html.reduce-motion .sh,html.reduce-motion .card,html.reduce-motion .card.open,html.reduce-motion .sz,html.reduce-motion .rg-menu,html.reduce-motion .st-menu,html.reduce-motion .bottom button,html.reduce-motion .st-sw,html.reduce-motion .st-sw::after{transition:none;animation:none}
 </style>

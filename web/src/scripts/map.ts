@@ -31,12 +31,12 @@ const T: Topic[] = (data.topics as any[]).map(t => {
 const byId: Record<string, Topic> = Object.fromEntries(T.map(t => [t.id, t]));
 
 const $ = (id: string) => document.getElementById(id)!;
-const stage = $('stage'), gm = $('gm'), icons = $('icons'), linkSvg = $('links');
+const stage = $('stage'), ground = $('ground'), gm = $('gm'), icons = $('icons'), linkSvg = $('links');
 let s = 1, ox = 0, oy = 0, fitS = 1;
 const P = (a: number, b: number): [number, number] => [(a - b) * C * s + ox, (a + b) * S * s + oy];
 const zoomFactor = () => Math.max(0.3, Math.min(1.4, s / REF));
 const esc = (x: string) => x.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-const iconHtml = (t: Topic) => (t as any).iconFile ? `<img src="${(t as any).iconFile}" alt="" />` : iconFor(t.icon);
+const iconHtml = (t: Topic) => (t as any).iconFile ? `<img src="${(t as any).iconFile}" alt="" draggable="false" />` : iconFor(t.icon);
 
 /* ---------- ground ---------- */
 const rr = (r: Region) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="${Math.min(44, r.w * 0.2)}"`;
@@ -59,12 +59,24 @@ for (const r of REG) {
 }
 
 /* ---------- icons ---------- */
-const its: [HTMLElement, Topic][] = T.map(t => {
-  const e = document.createElement('div'); e.className = 'it'; e.dataset.id = t.id;
-  e.innerHTML = `<div class="sh"></div><button class="sz" aria-label="${esc(t.name)}: ${esc(t.oneLiner)}"><div class="fl"><div class="lift"><span class="lbl">${esc(t.name)}</span>${iconHtml(t)}<span class="cl"></span></div></div></button>`;
-  icons.appendChild(e); return [e, t];
+type IconRec = {
+  el: HTMLElement; t: Topic; lbl: HTMLElement; cl: HTMLElement;
+  lblW: number; off: boolean; tf: string; tr: string; zi: number;
+};
+const its: IconRec[] = T.map(t => {
+  const el = document.createElement('div'); el.className = 'it'; el.dataset.id = t.id;
+  el.innerHTML = `<div class="sh"></div><button class="sz" aria-label="${esc(t.name)}: ${esc(t.oneLiner)}"><div class="fl"><div class="lift"><span class="lbl">${esc(t.name)}</span>${iconHtml(t)}<span class="cl"></span></div></div></button>`;
+  icons.appendChild(el);
+  return {
+    el, t,
+    lbl: el.querySelector('.lbl') as HTMLElement,
+    cl: el.querySelector('.cl') as HTMLElement,
+    lblW: 0, off: false, tf: '', tr: '0px 0px', zi: 0,
+  };
 });
-const elById = new Map(its.map(([e, t]) => [t.id, e]));
+const recById = new Map(its.map(r => [r.t.id, r]));
+const elById = new Map(its.map(r => [r.t.id, r.el]));
+document.fonts?.ready.then(() => { for (const r of its) r.lblW = 0; });
 
 /* ---------- learner settings & custom layout ---------- */
 const SETTINGS_KEY = 'mapofai:settings', LAYOUT_KEY = 'mapofai:layout';
@@ -149,11 +161,19 @@ function applySettingsClasses() {
 }
 applySettingsClasses();
 
+let spreadDirty = false, lastSpreadS = -1;
+const iconZIndex = (t: Topic, dy: number) => {
+  const lo = layoutOff.get(t.id);
+  const d = (t.a + (lo?.[0] ?? 0) + t.b + (lo?.[1] ?? 0)) * 0.5 + 1000 + (dy ? dy / (s || 1) : 0);
+  return Math.max(1, Math.min(90000, Math.round(d)));
+};
 function spreadFocus() {
   autoOff.clear();
+  spreadDirty = false;
   if (!settings.spreadFocus) return;
   const id = selected ?? hot, t = id ? byId[id] : null;
   if (!t) return;
+  lastSpreadS = s;
   const seen = new Set<string>([t.id]);
   const focusIds = [t.id];
   for (const c of t.connections) {
@@ -161,12 +181,18 @@ function spreadFocus() {
   }
   if (focusIds.length < 2) return;
   const z = zoomFactor();
-  const items = focusIds.map(fid => {
-    const u = byId[fid], el = elById.get(fid)!, [bx, by] = basePos(u), uo = userOff.get(fid);
-    const lbl = el.querySelector('.lbl') as HTMLElement, cl = el.querySelector('.cl') as HTMLElement;
-    const lblW = lbl.offsetWidth || 80;
-    const hasCl = fid !== id && !!cl.textContent;
-    const clW = hasCl ? (cl.offsetWidth || 70) : 0, clH = hasCl ? (cl.offsetHeight || 20) : 0;
+  // Read phase: batch all layout reads before any style writes; reuse cached label widths.
+  const dims = focusIds.map(fid => {
+    const rec = recById.get(fid)!;
+    if (!rec.lblW && !rec.off) rec.lblW = rec.lbl.offsetWidth;
+    const lblW = rec.lblW || 80;
+    const hasCl = fid !== id && !!rec.cl.textContent;
+    const clW = hasCl ? ((!rec.off && rec.cl.offsetWidth) || 70) : 0;
+    const clH = hasCl ? ((!rec.off && rec.cl.offsetHeight) || 20) : 0;
+    return { fid, lblW, clW, clH };
+  });
+  const items = dims.map(({ fid, lblW, clW, clH }) => {
+    const u = byId[fid], [bx, by] = basePos(u), uo = userOff.get(fid);
     const l = Math.min(-46, lblW > 92 ? -46 : -lblW / 2, -clW / 2) * z;
     const r = Math.max(46, lblW > 92 ? -46 + lblW : lblW / 2, clW / 2) * z;
     return {
@@ -210,92 +236,178 @@ function spreadFocus() {
   for (const it of items) { if (it.ax || it.ay) autoOff.set(it.id, [it.ax, it.ay]); }
 }
 function applyOffsets() {
-  for (const [e, t] of its) {
-    const [dx, dy] = getOff(t.id);
-    e.style.translate = dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : '0px 0px';
+  for (const r of its) {
+    const [dx, dy] = getOff(r.t.id);
+    const tr = dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : '0px 0px';
+    if (r.tr !== tr) { r.tr = tr; r.el.style.translate = tr; }
+    if (!r.off) {
+      const zi = iconZIndex(r.t, dy);
+      if (r.zi !== zi) { r.zi = zi; r.el.style.zIndex = String(zi); }
+    }
   }
 }
 
 /* ---------- render loop ---------- */
-let raf = 0, movingT = 0;
+let raf = 0, movingT = 0, isMoving = false, wantSettle = false;
 let fly: { s0: number; ox0: number; oy0: number; sc: number; ox1: number; oy1: number; t0: number; D: number } | null = null;
 let inertia: { vx: number; vy: number; t0: number; last: number } | null = null;
-const draw = () => {
-  const floor = `matrix(${C * s} ${S * s} ${-C * s} ${S * s} ${ox} ${oy})`;
-  gm.setAttribute('transform', floor); gt.setAttribute('transform', floor);
-  const z = zoomFactor();
-  const mob = innerWidth <= 640;
-  stage.style.setProperty('--tw', Math.max(mob ? 0.9 : 1, Math.min(mob ? 1.35 : 2.4, (mob ? 1.35 : 2.4) * s / REF)).toFixed(2) + 'px');
-  stage.classList.toggle('far', z < 0.8);   // zoomed out: icons only; names appear as you zoom in
-  if (selected ?? hot) spreadFocus();
-  else autoOff.clear();
-  // Tablet flicker fix: no per-icon GPU layers (2D translate, no will-change) and skip icons off screen,
-  // so zoomed-in large screens don't run out of graphics memory while dragging.
-  const W = innerWidth, H = innerHeight, m = 140 * z;
-  for (const [e, t] of its) {
-    const [x, y] = basePos(t), [dx, dy] = getOff(t.id);
-    const off = x + dx < -m || x + dx > W + m || y + dy < -m || y + dy > H + m * 0.5;
-    if (off) { if (e.style.display !== 'none') e.style.display = 'none'; continue; }
-    if (e.style.display) e.style.display = '';
-    e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${z.toFixed(3)})`;
-    e.style.translate = dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : '0px 0px';
-    e.style.zIndex = String(Math.round(y + dy));
+let drawnS = -1, drawnOx = NaN, drawnOy = NaN, lastTw = '', isFar: boolean | null = null;
+let iconZ = 0, iconZQuant = false, lastWheelZoom = 0, wheelZoomBurst = false;
+const quantZ = (z: number) => Math.max(0.3, Math.min(1.4, Math.round(z * 8) / 8));
+const exactZ = (z: number) => Math.max(0.3, Math.min(1.4, Math.round(z * 100) / 100));
+const isGestureActive = () => pts.size > 0 || fly !== null || inertia !== null;
+const isZoomingNow = () => pts.size >= 2 || fly !== null || (wheelZoomBurst && performance.now() - lastWheelZoom < 140);
+const setMoving = (on: boolean) => { if (isMoving !== on) { isMoving = on; stage.classList.toggle('moving', on); } };
+const requestSettle = () => { wantSettle = true; req(); };
+const draw = (settling = false) => {
+  const camMoved = s !== drawnS || ox !== drawnOx || oy !== drawnOy;
+  const sChanged = s !== drawnS;
+  if (camMoved) {
+    const a = +(C * s).toFixed(4), b = +(S * s).toFixed(4);
+    const floor = `matrix(${a} ${b} ${-a} ${b} ${ox.toFixed(1)} ${oy.toFixed(1)})`;
+    gm.setAttribute('transform', floor); gt.setAttribute('transform', floor);
+    drawnS = s; drawnOx = ox; drawnOy = oy;
   }
-  stage.classList.add('moving'); clearTimeout(movingT); movingT = window.setTimeout(() => stage.classList.remove('moving'), 220);
+  const z = zoomFactor();
+  if (sChanged) {
+    const mob = innerWidth <= 640;
+    const tw = Math.max(mob ? 0.9 : 1, Math.min(mob ? 1.35 : 2.4, (mob ? 1.35 : 2.4) * s / REF)).toFixed(2) + 'px';
+    if (tw !== lastTw) { lastTw = tw; ground.style.setProperty('--tw', tw); }
+    const nextFar = isFar === null ? z < 0.8 : isFar ? z < 0.84 : z < 0.76;
+    if (nextFar !== isFar) { isFar = nextFar; stage.classList.toggle('far', isFar); }
+    if (selected ?? hot) spreadDirty = true;
+    // Quantise icon scale during active zoom gestures to avoid per-frame SVG re-rasterisation;
+    // keep scale unchanged during pure pans and settle to exact z once the gesture ends.
+    if (!settling && isZoomingNow()) { iconZ = quantZ(z); iconZQuant = true; }
+    else { iconZ = exactZ(z); iconZQuant = false; }
+  } else if (settling && iconZQuant) {
+    iconZ = exactZ(z); iconZQuant = false;
+  } else if (!iconZ) {
+    iconZ = exactZ(z);
+  }
+  // Skip spreadFocus during active gestures to avoid forced synchronous layout per frame;
+  // recompute once when the gesture or animation settles.
+  if (settling && (selected ?? hot) && (spreadDirty || Math.abs(s - lastSpreadS) > 0.002)) {
+    spreadFocus();
+  } else if (!(selected ?? hot) && autoOff.size) {
+    autoOff.clear();
+  }
+  // Tablet flicker fix: viewport-cull with hysteresis, floor-depth zIndex (invariant under pan),
+  // and only write styles when cached values change.
+  const W = innerWidth, H = innerHeight, mIn = 180 * z, mOut = 220 * z, zs = iconZ.toFixed(2);
+  for (const r of its) {
+    const [x, y] = basePos(r.t), [dx, dy] = getOff(r.t.id);
+    const px = x + dx, py = y + dy, m = r.off ? mIn : mOut;
+    const off = px < -m || px > W + m || py < -m || py > H + m;
+    if (off) { if (!r.off) { r.off = true; r.el.style.display = 'none'; } continue; }
+    if (r.off) { r.off = false; r.el.style.display = ''; }
+    const tf = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${zs})`;
+    if (r.tf !== tf) { r.tf = tf; r.el.style.transform = tf; }
+    const tr = dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : '0px 0px';
+    if (r.tr !== tr) { r.tr = tr; r.el.style.translate = tr; }
+    const zi = iconZIndex(r.t, dy);
+    if (r.zi !== zi) { r.zi = zi; r.el.style.zIndex = String(zi); }
+  }
+  if (camMoved && !settling) {
+    setMoving(true);
+    clearTimeout(movingT);
+    movingT = window.setTimeout(() => {
+      if (isGestureActive()) return;
+      setMoving(false);
+      if (iconZQuant || ((selected ?? hot) && (spreadDirty || Math.abs(s - lastSpreadS) > 0.002))) requestSettle();
+    }, 220);
+  } else if (settling) {
+    clearTimeout(movingT);
+    setMoving(false);
+  }
   if (selected ?? hot) drawLines();
 };
 const frame = (now: number) => {
   raf = 0;
+  let justEnded = false;
   if (fly) {
     const p = Math.min(1, (now - fly.t0) / fly.D), e = 1 - Math.pow(1 - p, 3);
     s = fly.s0 + (fly.sc - fly.s0) * e;
     ox = fly.ox0 + (fly.ox1 - fly.ox0) * e;
     oy = fly.oy0 + (fly.oy1 - fly.oy0) * e;
-    if (p >= 1) fly = null;
+    if (p >= 1) { fly = null; justEnded = true; }
   } else if (inertia) {
     const dt = Math.min(32, Math.max(0, now - inertia.last));
     inertia.last = now;
     const elapsed = now - inertia.t0, D = 400;
     if (elapsed >= D) {
       inertia = null;
+      justEnded = true;
     } else {
       const decay = 1 - elapsed / D;
       ox += inertia.vx * dt * decay;
       oy += inertia.vy * dt * decay;
     }
   }
-  draw();
+  const settling = (wantSettle || justEnded) && !isGestureActive();
+  if (settling) wantSettle = false;
+  draw(settling);
   if (fly || inertia) req();
 };
 const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
 /* ---------- focus + links ---------- */
 let hot: string | null = null, selected: string | null = null, tIn = 0, tOut = 0;
+const linePool: [SVGLineElement, SVGLineElement][] = [];
+const mkLine = (stroke: string, opacity?: string) => {
+  const ln = document.createElementNS(SVGNS, 'line');
+  ln.setAttribute('stroke', stroke); ln.setAttribute('stroke-linecap', 'round');
+  if (opacity) ln.setAttribute('opacity', opacity);
+  return ln;
+};
 function drawLinks() {
   const id = selected ?? hot, t = id ? byId[id] : null;
   stage.classList.toggle('focusing', !!id);
-  for (const [e, u] of its) {
-    const on = !!id && u.id === id, lk = t?.connections.find(c => c.to === u.id);
-    e.classList.toggle('focus', on); e.classList.toggle('linked', !!lk); e.classList.toggle('dim', !!id && !on && !lk);
-    (e.querySelector('.cl') as HTMLElement).textContent = lk ? lk.relation : '';
+  for (const r of its) {
+    const on = !!id && r.t.id === id, lk = t?.connections.find(c => c.to === r.t.id);
+    r.el.classList.toggle('focus', on); r.el.classList.toggle('linked', !!lk); r.el.classList.toggle('dim', !!id && !on && !lk);
+    const rel = lk ? lk.relation : '';
+    if (r.cl.textContent !== rel) r.cl.textContent = rel;
   }
   if (id) spreadFocus();
-  else autoOff.clear();
+  else { autoOff.clear(); spreadDirty = false; }
   applyOffsets();
   drawLines();
 }
 function drawLines() {
   const id = selected ?? hot, t = id ? byId[id] : null;
-  if (!t) { linkSvg.innerHTML = ''; return; }
+  if (!t) {
+    for (const [h, d] of linePool) {
+      if (h.style.display !== 'none') { h.style.display = 'none'; d.style.display = 'none'; }
+    }
+    return;
+  }
+  const conns = t.connections.filter(c => byId[c.to]);
+  while (linePool.length < conns.length) {
+    const h = mkLine('#fff', '.7'), d = mkLine('#1d1d1b');
+    linkSvg.append(h, d); linePool.push([h, d]);
+  }
   const z = zoomFactor(), trim = 26 * Math.max(0.7, z), dot = Math.max(3, 4 * z), step = Math.max(9, 13 * z);
+  const hw = (dot + 5).toFixed(2), dw = dot.toFixed(2);
   const [x0, y0] = pos(t);
-  linkSvg.innerHTML = t.connections.filter(c => byId[c.to]).map(c => {
-    const u = byId[c.to], [x9, y9] = pos(u), dx = x9 - x0, dy = y9 - y0, L = Math.hypot(dx, dy) || 1;
-    const k = Math.min(trim, L * 0.35) / L, x1 = x0 + dx * k, y1 = y0 + dy * k, x2 = x9 - dx * k, y2 = y9 - dy * k;
-    const len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.round(len / step)), gap = len / n;
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="${dot + 5}" stroke-linecap="round" opacity=".7"/>
-            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d1d1b" stroke-width="${dot}" stroke-linecap="round" stroke-dasharray="0 ${gap.toFixed(3)}"/>`;
-  }).join('');
+  for (let i = 0; i < linePool.length; i++) {
+    const [h, d] = linePool[i];
+    if (i >= conns.length) {
+      if (h.style.display !== 'none') { h.style.display = 'none'; d.style.display = 'none'; }
+      continue;
+    }
+    const u = byId[conns[i].to], [x9, y9] = pos(u), dx = x9 - x0, dy = y9 - y0, L = Math.hypot(dx, dy) || 1;
+    const k = Math.min(trim, L * 0.35) / L;
+    const x1n = x0 + dx * k, y1n = y0 + dy * k, x2n = x9 - dx * k, y2n = y9 - dy * k;
+    const x1 = x1n.toFixed(1), y1 = y1n.toFixed(1), x2 = x2n.toFixed(1), y2 = y2n.toFixed(1);
+    const len = Math.hypot(x2n - x1n, y2n - y1n), n = Math.max(1, Math.round(len / step)), gap = len / n;
+    if (h.style.display) { h.style.display = ''; d.style.display = ''; }
+    h.setAttribute('x1', x1); h.setAttribute('y1', y1); h.setAttribute('x2', x2); h.setAttribute('y2', y2);
+    h.setAttribute('stroke-width', hw);
+    d.setAttribute('x1', x1); d.setAttribute('y1', y1); d.setAttribute('x2', x2); d.setAttribute('y2', y2);
+    d.setAttribute('stroke-width', dw);
+    d.setAttribute('stroke-dasharray', `0 ${gap.toFixed(3)}`);
+  }
 }
 icons.addEventListener('pointerover', e => {
   if (selected) return;
@@ -321,7 +433,7 @@ const bounds = () => {
 };
 const fitAll = () => {
   const W = innerWidth, H = innerHeight, [u0, u1, v0, v1] = bounds();
-  s = fitS = Math.min((W - 64) / (u1 - u0), (H - 170) / (v1 - v0));
+  s = fitS = Math.max(0.08, Math.min((W - 64) / (u1 - u0), (H - 170) / (v1 - v0)));
   ox = W / 2 - s * (u0 + u1) / 2; oy = (H + 20) / 2 - s * (v0 + v1) / 2; req();
 };
 const lookAt = (a: number, b: number, sc: number) => { s = sc; ox = innerWidth / 2 - (a - b) * C * s; oy = innerHeight / 2 + 30 - (a + b) * S * s; req(); };
@@ -330,7 +442,7 @@ const flyTo = (a: number, b: number, sc: number) => {
   inertia = null;
   const reduce = settings.reduceMotion;
   const ox1 = innerWidth / 2 - (a - b) * C * sc, oy1 = innerHeight / 2 + 30 - (a + b) * S * sc;
-  if (reduce) { fly = null; s = sc; ox = ox1; oy = oy1; req(); return; }
+  if (reduce) { fly = null; s = sc; ox = ox1; oy = oy1; requestSettle(); return; }
   fly = { s0: s, ox0: ox, oy0: oy, sc, ox1, oy1, t0: performance.now(), D: 650 };
   req();
 };
@@ -339,7 +451,7 @@ const flyToRegion = (r: Region) => {
   flyTo(r.x + r.w / 2, r.y + r.h / 2, Math.min(1.4, Math.max(REF * 0.82, (Math.min(innerWidth, innerHeight * 1.6) - 120) / ext)));   // close enough that names show
 };
 const start = () => {
-  fly = inertia = null;
+  fly = inertia = null; lastTw = '';
   fitAll();
   if (innerWidth < 700) { const r = REG[0]; lookAt(r.x + r.w * 0.65, r.y + r.h * 0.72, 0.62); }
   else if (innerHeight > innerWidth && s < 0.6) { const [u0, u1, v0, v1] = bounds(); lookAt(((u0 + u1) / 2 / C + (v0 + v1) / 2 / S) / 2, ((v0 + v1) / 2 / S - (u0 + u1) / 2 / C) / 2, 0.64); }
@@ -349,7 +461,14 @@ const start = () => {
 let lastW = innerWidth;
 start();
 addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; start(); } else req(); });
-const zoomAt = (f: number, cx: number, cy: number) => { const ns = Math.min(1.6, Math.max(fitS * 0.7, s * f)), k = ns / s; ox = cx - (cx - ox) * k; oy = cy - (cy - oy) * k; s = ns; req(); };
+const MIN_PINCH = 16;
+const zoomAt = (f: number, cx: number, cy: number) => {
+  if (!Number.isFinite(f) || f <= 0 || !Number.isFinite(cx) || !Number.isFinite(cy) || !Number.isFinite(s) || s <= 0) return;
+  const ns = Math.min(1.6, Math.max(Math.max(0.05, fitS * 0.7), s * f));
+  if (Math.abs(ns - s) < 1e-6) return;
+  const k = ns / s;
+  ox = cx - (cx - ox) * k; oy = cy - (cy - oy) * k; s = ns; req();
+};
 stage.addEventListener('wheel', e => {
   e.preventDefault();
   inertia = fly = null;
@@ -360,14 +479,24 @@ stage.addEventListener('wheel', e => {
   if (!e.ctrlKey && e.deltaMode === 0 && e.deltaX !== 0 && Math.abs(rawDy) < 60 && Math.abs(rawDx) < 60) {
     ox -= dx; oy -= dy; req();
   } else {
+    const now = performance.now();
+    wheelZoomBurst = now - lastWheelZoom < 140;
+    lastWheelZoom = now;
     zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.004 : 0.0015)), e.clientX, e.clientY);
   }
 }, { passive: false });
 /* drag to pan (with gentle inertia), pinch to zoom, or nudge a focused icon */
 const pts = new Map<number, [number, number]>();
-let last: number | null = null, down: [number, number] | null = null, dragged = false, suppressClick = false;
+let last: number | null = null, lastMid: [number, number] | null = null;
+let down: [number, number] | null = null, dragged = false, suppressClick = false, wasPinch = false;
 let vx = 0, vy = 0, lastMove = 0;
 let nudgeId: string | null = null, nudgeActive = false, nudgeTimer = 0;
+const pinchState = (): [number, number, number] | null => {
+  if (pts.size !== 2) return null;
+  const it = pts.values();
+  const p = it.next().value!, q = it.next().value!;
+  return [Math.hypot(p[0] - q[0], p[1] - q[1]), (p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+};
 const screenToFloor = (dx: number, dy: number): [number, number] => [
   (dx / (C * s) + dy / (S * s)) / 2,
   (dy / (S * s) - dx / (C * s)) / 2,
@@ -402,10 +531,11 @@ const activateNudge = (id: string) => {
 };
 stage.addEventListener('pointerdown', e => {
   if (e.button > 0) return;
+  if (e.pointerType === 'touch' || e.pointerType === 'pen') document.documentElement.classList.add('coarse-ui');
   suppressClick = false;
   inertia = fly = null;
   if (!pts.size) {
-    down = [e.clientX, e.clientY]; dragged = false; vx = 0; vy = 0; lastMove = performance.now();
+    down = [e.clientX, e.clientY]; dragged = false; wasPinch = false; vx = 0; vy = 0; lastMove = performance.now();
     endNudge();
     if (settings.rearrangeIcons || selected) {
       const it = (e.target as HTMLElement).closest('.it') as HTMLElement | null;
@@ -428,9 +558,12 @@ stage.addEventListener('pointerdown', e => {
     }
   } else {
     endNudge();
-    dragged = true; vx = 0; vy = 0;
+    dragged = true; wasPinch = true; vx = 0; vy = 0;
   }
   pts.set(e.pointerId, [e.clientX, e.clientY]);
+  const ps = pinchState();
+  if (ps) { last = ps[0] >= MIN_PINCH ? ps[0] : null; lastMid = [ps[1], ps[2]]; }
+  else { last = null; lastMid = null; }
   stage.classList.add('drag');
 });
 addEventListener('pointermove', e => {
@@ -461,7 +594,7 @@ addEventListener('pointermove', e => {
       req();
       return;
     }
-    ox += dx; oy += dy; req();
+    if (dx || dy) { ox += dx; oy += dy; req(); }
     const now = performance.now(), dt = now - lastMove;
     if (dt > 0) {
       const clampV = (v: number) => Math.max(-2.5, Math.min(2.5, v));
@@ -471,36 +604,63 @@ addEventListener('pointermove', e => {
     }
   } else if (pts.size === 2) {
     endNudge();
-    dragged = true;
-    const [p, q] = [...pts.values()], dist = Math.hypot(p[0] - q[0], p[1] - q[1]);
-    if (last) zoomAt(dist / last, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
-    last = dist;
+    dragged = true; wasPinch = true;
+    const [dist, mx, my] = pinchState()!;
+    let moved = false;
+    if (lastMid) {
+      const mdx = mx - lastMid[0], mdy = my - lastMid[1];
+      if (Math.abs(mdx) >= 0.25 || Math.abs(mdy) >= 0.25) { ox += mdx; oy += mdy; moved = true; }
+    }
+    lastMid = [mx, my];
+    if (dist >= MIN_PINCH) {
+      if (last !== null && last >= MIN_PINCH && Math.abs(dist - last) >= 0.5) {
+        zoomAt(Math.max(0.5, Math.min(2, dist / last)), mx, my);
+        last = dist;
+      } else if (last === null || last < MIN_PINCH) {
+        last = dist;
+      }
+    } else {
+      last = null;
+    }
+    if (moved) req();
   }
 });
 const up = (e: PointerEvent) => {
   if (!pts.has(e.pointerId)) return;
-  pts.delete(e.pointerId); last = null;
-  if (!pts.size) {
-    const wasNudge = nudgeActive;
-    endNudge();
-    stage.classList.remove('drag');
-    if (dragged) {
-      suppressClick = true;
-      setTimeout(() => { suppressClick = false; }, 0);
-      if (!wasNudge) {
-        const now = performance.now();
-        const reduce = settings.reduceMotion;
-        if (!reduce && now - lastMove < 80 && Math.hypot(vx, vy) > 0.05) {
-          inertia = { vx, vy, t0: now, last: now };
-          req();
-        }
+  pts.delete(e.pointerId);
+  const ps = pinchState();
+  if (ps) { last = ps[0] >= MIN_PINCH ? ps[0] : null; lastMid = [ps[1], ps[2]]; }
+  else { last = null; lastMid = null; }
+  if (pts.size) {
+    vx = 0; vy = 0; lastMove = performance.now();
+    return;
+  }
+  const wasNudge = nudgeActive, pinched = wasPinch;
+  endNudge();
+  stage.classList.remove('drag');
+  let startedInertia = false;
+  if (dragged) {
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 0);
+    if (!wasNudge && !pinched) {
+      const now = performance.now();
+      if (!settings.reduceMotion && now - lastMove < 80 && Math.hypot(vx, vy) > 0.05) {
+        inertia = { vx, vy, t0: now, last: now };
+        startedInertia = true;
+        req();
       }
     }
-    down = null; dragged = false; vx = 0; vy = 0;
   }
+  down = null; dragged = false; wasPinch = false; vx = 0; vy = 0;
+  if (wasNudge && (selected ?? hot)) spreadDirty = true;
+  if (!startedInertia && (isMoving || iconZQuant || spreadDirty)) requestSettle();
 };
 addEventListener('pointerup', up); addEventListener('pointercancel', up);
-addEventListener('blur', () => { endNudge(); pts.clear(); last = null; down = null; dragged = false; vx = 0; vy = 0; inertia = null; stage.classList.remove('drag'); });
+addEventListener('blur', () => {
+  endNudge(); pts.clear(); last = null; lastMid = null; down = null; dragged = false; wasPinch = false; vx = 0; vy = 0; inertia = null;
+  stage.classList.remove('drag');
+  if (isMoving || iconZQuant || spreadDirty) requestSettle();
+});
 stage.addEventListener('dblclick', e => e.preventDefault());
 stage.addEventListener('dragstart', e => e.preventDefault());
 
@@ -594,7 +754,7 @@ const find = (term: string) => {
 };
 
 /* ---------- "Hot right now" toggle (hot.ts, owner S7e): glow sits on the floating drawing ---------- */
-const iconEl = new Map(its.map(([e, t]) => [t.id, e.querySelector('.lift') as HTMLElement]));
+const iconEl = new Map(its.map(r => [r.t.id, r.el.querySelector('.lift') as HTMLElement]));
 initHot({ stage, getIconEl: id => iconEl.get(id), onToggle: on => track('hot_toggle', { on }) });
 
 /* ---------- deep links: /#t=<topic>  or  /?q=<name> ---------- */
