@@ -357,15 +357,19 @@ const isGestureActive = () => pts.size > 0 || fly !== null || inertia !== null;
 const setDragging = (on: boolean) => { if (isDragging !== on) { isDragging = on; stage.classList.toggle('drag', on); } };
 const setMoving = (on: boolean) => { if (isMoving !== on) { isMoving = on; stage.classList.toggle('moving', on); } };
 const cancelClearGesture = () => { if (clearGestureRaf) { cancelAnimationFrame(clearGestureRaf); clearGestureRaf = 0; } };
+let promotedS = -1;
 const setGesturing = (on: boolean) => {
   cancelClearGesture();
+  if (on && !isGesturing) promotedS = s;
   if (isGesturing !== on) { isGesturing = on; stage.classList.toggle('gesturing', on); }
 };
 const scheduleClearGesturing = () => {
   if (!isGesturing || clearGestureRaf) return;
   clearGestureRaf = requestAnimationFrame(() => {
     clearGestureRaf = 0;
-    if (!isGestureActive() && !settleT && !wantSettle) setGesturing(false);
+    // Stay promoted after pure pans: dropping will-change forces a full re-raster (a visible redraw).
+    // Only release it after a zoom, so the layer re-rasters crisply at the new scale.
+    if (!isGestureActive() && !settleT && !wantSettle && Math.abs(s - promotedS) > 1e-5) { setGesturing(false); promotedS = s; }
   });
 };
 function unCullAllIcons() {
@@ -388,7 +392,9 @@ function unCullAllIcons() {
 }
 const startGesture = () => { setGesturing(true); };
 const startZoomGesture = () => { setGesturing(true); unCullAllIcons(); };
-const needsFullLayout = () => !hasLayout || Math.abs(s - layS) > 1e-5 || Math.abs(ox - layOx) > 0.05 || Math.abs(oy - layOy) > 0.05 || layW !== innerWidth || layH !== innerHeight;
+// A pure pan never needs a full layout until it nears the edge of the 1-screen culling margin;
+// re-laying out after every drag made the map visibly "reload" on tablets.
+const needsFullLayout = () => !hasLayout || Math.abs(s - layS) > 1e-5 || Math.abs(ox - layOx) > layW * 0.6 || Math.abs(oy - layOy) > layH * 0.6 || layW !== innerWidth || layH !== innerHeight;
 const requestSettle = () => { clearTimeout(settleT); settleT = 0; wantSettle = true; req(); };
 const scheduleSettle = (ms = WHEEL_SETTLE_MS) => {
   clearTimeout(settleT);
@@ -486,7 +492,8 @@ const draw = (settling = false, pinchSettling = false) => {
   const camMoved = s !== worldS || ox !== worldOx || oy !== worldOy;
   const panMarginExceeded = hasLayout && !fly && !zoomUnculled && Math.abs(s - layS) < 1e-5 && isPanMarginExceeded();
 
-  if (!hasLayout || settling || pinchSettling || panMarginExceeded) {
+  // Settling only re-lays out when it is actually needed (zoom, resize, far pan); a plain drag stays as-is.
+  if (!hasLayout || ((settling || pinchSettling) && (needsFullLayout() || zoomUnculled)) || panMarginExceeded) {
     fullLayout();
   } else if (camMoved) {
     syncWorld();
