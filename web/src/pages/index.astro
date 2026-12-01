@@ -32,11 +32,13 @@ import Base from '../layouts/Base.astro';
   #icons{position:absolute;inset:0}
   .tile{stroke-width:var(--tw,2px)}
   .gt{transition:opacity .3s}.focusing .gt{opacity:.4}
-  .it{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;translate:0px 0px;transition:translate .4s var(--ease)}
+  .it{position:absolute;left:0;top:0;width:0;height:0;translate:0px 0px;transition:translate .4s var(--ease)}
   .it.nudging{transition:none}
   .sh{position:absolute;left:-22px;top:-7px;width:44px;height:14px;border-radius:50%;background:#1d1d1b2e;transition:transform .4s var(--ease),opacity .3s}
   .sz{all:unset;position:absolute;left:-46px;top:-84px;width:92px;height:80px;pointer-events:auto;touch-action:none;cursor:pointer;transform-origin:50% 84px;transition:transform .4s var(--ease),opacity .3s}
   .fl{animation:bob 4s ease-in-out infinite}
+  #stage.drag .fl,#stage.moving .fl{animation-play-state:paused}   /* no bobbing while panning or zooming */
+  html,body{touch-action:none;overscroll-behavior:none}   /* map page only: no browser pinch-zoom fighting the map zoom */
   .lift{position:relative;transition:transform .4s var(--ease);text-align:center;transform-origin:50% 100%}
   .lift svg{width:52px;height:52px;display:block;margin:2px auto 0}
   .lift img{width:88px;height:66px;object-fit:contain;display:block;margin:0 auto}
@@ -51,7 +53,10 @@ import Base from '../layouts/Base.astro';
   .it.dim .sz{opacity:0;transform:scale(.6);pointer-events:none}.it.dim .sh{opacity:0}
   @keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
   .it:nth-child(3n+1) .fl{animation-delay:-1.3s}.it:nth-child(3n+2) .fl{animation-delay:-2.6s}
-  .far .it:not(.focus):not(.linked) .lbl{opacity:0}
+  .far .it:not(.focus):not(.linked) .lbl,.hide-labels .it:not(.focus):not(.linked) .lbl{opacity:0}
+  .hide-titles #titlelayer{display:none}
+  .rearrange .it:not(.dim) .sz{outline:1.5px dashed rgba(29,29,27,.32);outline-offset:2px;border-radius:16px;cursor:grab}
+  .rearrange .it.nudging .sz{cursor:grabbing;outline-color:var(--ink)}
   .lbl{transition:opacity .25s}
   .bottom{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);border-radius:999px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:5px;gap:2px;width:max-content;max-width:calc(100% - 32px);z-index:20}
   .bottom > *{flex:none}
@@ -63,12 +68,19 @@ import Base from '../layouts/Base.astro';
   .bottom .sep{width:1px;height:22px;background:rgba(0,0,0,.12);margin:0 4px}
   .bottom .rg-btn .car{font-size:10px;opacity:.7}
   .bottom .hot-toggle{height:36px}
-  .rg-wrap{position:relative;display:flex}
-  .rg-menu{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:max-content;min-width:230px;max-width:min(320px,calc(100vw - 32px));max-height:min(60vh,440px);overflow:auto;padding:6px;border-radius:24px;background:rgba(255,255,255,.82);animation:rgpop .2s var(--ease)}
-  .rg-menu[hidden]{display:none}
-  .rg-menu .rg-item{border:0;background:none;font:600 13.5px var(--ui);border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--ink);width:100%;height:auto;padding:9px 14px;text-align:left;white-space:normal;transition:background .2s}
-  .rg-menu .rg-item:hover,.rg-menu .rg-item:focus-visible{background:var(--yellow)}
+  .rg-wrap,.st-wrap{position:relative;display:flex}
+  .rg-menu,.st-menu{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:max-content;min-width:230px;max-width:min(320px,calc(100vw - 32px));max-height:min(60vh,440px);overflow:auto;padding:6px;border-radius:24px;background:rgba(255,255,255,.82);animation:rgpop .2s var(--ease)}
+  .rg-menu[hidden],.st-menu[hidden]{display:none}
+  .rg-menu .rg-item,.st-menu .st-item{border:0;background:none;font:600 13.5px var(--ui);border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--ink);width:100%;height:auto;padding:9px 14px;text-align:left;white-space:normal;transition:background .2s}
+  .rg-menu .rg-item:hover,.rg-menu .rg-item:focus-visible,.st-menu .st-item:hover,.st-menu .st-item:focus-visible{background:var(--yellow)}
   .rg-item .dot{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+  .st-menu{min-width:265px}
+  .st-item{justify-content:space-between;gap:12px}
+  .st-sw{flex:none;width:32px;height:18px;border-radius:999px;background:rgba(29,29,27,.18);position:relative;transition:background .2s}
+  .st-sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .2s var(--ease)}
+  .st-item[aria-checked="true"] .st-sw{background:var(--ink)}
+  .st-item[aria-checked="true"] .st-sw::after{transform:translateX(14px)}
+  .st-reset{margin-top:4px;border-top:1px solid rgba(29,29,27,.08);border-radius:14px;justify-content:center;color:#9b2c2c}
   @keyframes rgpop{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
   @media (max-width:640px){
     .bottom{bottom:12px;padding:4px;gap:2px;flex-wrap:nowrap;max-width:calc(100% - 24px);border:1px solid rgba(29,29,27,.08);box-shadow:0 4px 16px rgba(20,40,60,.12)}
@@ -77,9 +89,9 @@ import Base from '../layouts/Base.astro';
     .bottom .zb{width:34px;font-size:18px;padding:0}
     .bottom .hot-toggle{width:34px;height:34px;padding:0;justify-content:center}
     .bottom .hot-toggle .hot-lbl{display:none}
-    .rg-menu{position:fixed;left:12px;right:12px;bottom:62px;width:auto;min-width:0;max-width:none;max-height:55vh;transform:none;animation:none;z-index:25;border-color:rgba(29,29,27,.08);box-shadow:0 8px 24px rgba(20,40,60,.14)}
+    .rg-menu,.st-menu{position:fixed;left:12px;right:12px;bottom:62px;width:auto;min-width:0;max-width:none;max-height:55vh;transform:none;animation:none;z-index:25;border-color:rgba(29,29,27,.08);box-shadow:0 8px 24px rgba(20,40,60,.14)}
   }
-  @media (prefers-reduced-motion:reduce){.rg-menu{animation:none}.bottom button{transition:none}}
+  @media (prefers-reduced-motion:reduce){.rg-menu,.st-menu{animation:none}.bottom button,.st-sw,.st-sw::after{transition:none}}
   .card{position:fixed;top:88px;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));border-radius:var(--r-panel);padding:24px;overflow:auto;z-index:21;
     background-image:linear-gradient(color-mix(in srgb,var(--tint,#fff) 45%,transparent),transparent 160px);
     transform:translate3d(calc(100% + 24px),0,0);transition:transform .4s var(--ease)}
@@ -96,4 +108,6 @@ import Base from '../layouts/Base.astro';
   .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.7);cursor:pointer;font-size:15px}
   @media (max-width:640px){.card{top:auto;height:58%;width:auto;left:12px;right:12px;bottom:12px;padding:18px;box-shadow:0 8px 24px rgba(20,40,60,.14);transform:translate3d(0,calc(100% + 24px),0)}}
   @media (prefers-reduced-motion:reduce){.fl{animation:none}.it,.lift,.sh,.card,.sz{transition:none}}
+  html.reduce-motion .fl{animation:none}
+  html.reduce-motion .it,html.reduce-motion .lift,html.reduce-motion .sh,html.reduce-motion .card,html.reduce-motion .sz,html.reduce-motion .rg-menu,html.reduce-motion .st-menu,html.reduce-motion .bottom button,html.reduce-motion .st-sw,html.reduce-motion .st-sw::after{transition:none;animation:none}
 </style>

@@ -54,3 +54,29 @@
 ### 3. Logical Verification (No Shell Commands Run)
 - **375px mobile scenario:** Selecting a topic whose connected topic sits adjacent triggers `spreadFocus()` over both icons' label + caption boxes, separating them along the minimum-penetration axis (up to `60px` each) so both `.lbl` labels and `.cl` captions remain readable. Long-pressing (`350ms`) and dragging one focused icon updates only that icon's `userOff` (pinned in `spreadFocus()`), while `drawLines()` tracks its displaced coordinates.
 - **Not run:** Per brief instructions, no shell commands, builds, or live browser tests were executed.
+
+---
+
+## Part 3
+
+### 1. Map Settings Popover (`web/src/scripts/chrome/bottombar.ts`, `web/src/pages/index.astro`, `web/src/styles/global.css`)
+- **`web/src/scripts/chrome/bottombar.ts` (`wirePopover`, `build`):**
+  - Extracted shared `wirePopover()` helper for both the Regions menu (`.rg-menu`) and the new Map settings menu (`.st-menu`) so opening one closes the other, both move to `document.body` on `(max-width: 640px)`, and both support `ArrowUp`/`ArrowDown`/`Home`/`End`/`Tab`/`Escape` and outside `pointerdown` dismissal.
+  - Added the `⚙` (`&#9881;`, `aria-label="Map settings"`) button `.st-btn.zb` after Regions in `#bottom`, opening `.st-menu.glass` with 5 `menuitemcheckbox` toggles and a `Reset layout` `menuitem` button (`confirm()` prompt before calling `api.resetLayout()`).
+- **`web/src/pages/index.astro` & `web/src/styles/global.css`:**
+  - Styled `.st-wrap`, `.st-menu`, `.st-item`, `.st-sw`, and `.st-reset` alongside `.rg-wrap`/`.rg-menu`, including mobile `position:fixed; left:12px; right:12px; bottom:62px` and `.st-menu` custom scrollbar support.
+  - Added `.hide-labels`, `.hide-titles`, `.rearrange` (subtle dashed outline on `.sz`), and `html.reduce-motion` rules (stopping `.fl` bob animation and UI transitions).
+
+### 2. Learner Settings, Persistent Floor-Unit Layout & Map API (`web/src/scripts/map.ts`)
+- **Settings persistence (`mapofai:settings`):** Added `loadSettings()` and `saveSettings()` wrapped in `try/catch`, defaulting `showTopicNames: true`, `showSectionNames: true`, `rearrangeIcons: false`, `spreadFocus: true`, and `reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches`.
+- **Show topic names / Show section names / Spread focus / Reduce motion:**
+  - `applySettingsClasses()` toggles `.hide-labels`, `.hide-titles`, `.rearrange` on `#stage` and `.reduce-motion` on `document.documentElement`.
+  - `spreadFocus()` exits early after clearing `autoOff` when `settings.spreadFocus` is false.
+  - `flyTo()` and drag `inertia` check `settings.reduceMotion`.
+- **Rearrange icons (`mapofai:layout`) & Reset layout:**
+  - Added `layoutOff` (`Map<string, [number, number]>`) with `loadLayout()` / `saveLayout()` in `try/catch`, `basePos(t)` adding floor-unit offsets `[da, db]` to `(t.a, t.b)`, and `screenToFloor(dx, dy)` converting screen drag deltas to floor units so rearranged positions survive zoom and pan and connections (`drawLines()`) follow automatically.
+  - Updated `pointerdown`, `pointermove`, `activateNudge`, and `endNudge` so when `rearrangeIcons` is on, any visible icon (`!dim`) can be dragged (mouse drag on desktop, 350ms long-press then drag on touch) regardless of selection, while preserving temporary `userOff` nudge behaviour when `rearrangeIcons` is off.
+  - Exposed `getSettings()`, `setSetting()`, and `resetLayout()` on `window.mapApi`.
+
+### 3. Verification (No Shell Commands Run)
+- **Not run:** Per brief instructions, no shell commands, type-checks, builds, or browser tests were executed.

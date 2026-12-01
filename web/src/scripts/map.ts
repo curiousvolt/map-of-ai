@@ -66,20 +66,92 @@ const its: [HTMLElement, Topic][] = T.map(t => {
 });
 const elById = new Map(its.map(([e, t]) => [t.id, e]));
 
+/* ---------- learner settings & custom layout ---------- */
+const SETTINGS_KEY = 'mapofai:settings', LAYOUT_KEY = 'mapofai:layout';
+type MapSettings = {
+  showTopicNames: boolean;
+  showSectionNames: boolean;
+  rearrangeIcons: boolean;
+  spreadFocus: boolean;
+  reduceMotion: boolean;
+};
+const defaultSettings = (): MapSettings => ({
+  showTopicNames: true,
+  showSectionNames: true,
+  rearrangeIcons: false,
+  spreadFocus: true,
+  reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+});
+function loadSettings(): MapSettings {
+  const def = defaultSettings();
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (!raw) return def;
+    const p = JSON.parse(raw);
+    if (!p || typeof p !== 'object') return def;
+    return {
+      showTopicNames: typeof p.showTopicNames === 'boolean' ? p.showTopicNames : def.showTopicNames,
+      showSectionNames: typeof p.showSectionNames === 'boolean' ? p.showSectionNames : def.showSectionNames,
+      rearrangeIcons: typeof p.rearrangeIcons === 'boolean' ? p.rearrangeIcons : def.rearrangeIcons,
+      spreadFocus: typeof p.spreadFocus === 'boolean' ? p.spreadFocus : def.spreadFocus,
+      reduceMotion: typeof p.reduceMotion === 'boolean' ? p.reduceMotion : def.reduceMotion,
+    };
+  } catch { return def; }
+}
+function saveSettings(st: MapSettings) {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(st)); } catch { /* ignore */ }
+}
+const layoutOff = new Map<string, [number, number]>();
+function loadLayout() {
+  try {
+    const raw = localStorage.getItem(LAYOUT_KEY);
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    if (!p || typeof p !== 'object') return;
+    for (const [id, v] of Object.entries(p)) {
+      if (byId[id] && Array.isArray(v) && v.length === 2 && Number.isFinite(v[0]) && Number.isFinite(v[1])) {
+        layoutOff.set(id, [v[0], v[1]]);
+      }
+    }
+  } catch { /* ignore */ }
+}
+function saveLayout() {
+  try {
+    const obj: Record<string, [number, number]> = {};
+    for (const [id, [da, db]] of layoutOff) obj[id] = [Math.round(da * 100) / 100, Math.round(db * 100) / 100];
+    localStorage.setItem(LAYOUT_KEY, JSON.stringify(obj));
+  } catch { /* ignore */ }
+}
+const settings: MapSettings = loadSettings();
+loadLayout();
+
 /* ---------- focus collision spread + manual nudge offsets ---------- */
 const MAX_AUTO = 60, MAX_NUDGE = 120, LONG_PRESS_MS = 350, COLLISION_PAD = 6;
 const autoOff = new Map<string, [number, number]>();
 const userOff = new Map<string, [number, number]>();
+const basePos = (t: Topic): [number, number] => {
+  const lo = layoutOff.get(t.id);
+  return P(t.a + (lo?.[0] ?? 0), t.b + (lo?.[1] ?? 0));
+};
 const getOff = (id: string): [number, number] => {
   const u = userOff.get(id), a = autoOff.get(id);
   return [(u?.[0] ?? 0) + (a?.[0] ?? 0), (u?.[1] ?? 0) + (a?.[1] ?? 0)];
 };
 const pos = (t: Topic): [number, number] => {
-  const [x, y] = P(t.a, t.b), [dx, dy] = getOff(t.id);
+  const [x, y] = basePos(t), [dx, dy] = getOff(t.id);
   return [x + dx, y + dy];
 };
+function applySettingsClasses() {
+  stage.classList.toggle('hide-labels', !settings.showTopicNames);
+  stage.classList.toggle('hide-titles', !settings.showSectionNames);
+  stage.classList.toggle('rearrange', settings.rearrangeIcons);
+  document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion);
+}
+applySettingsClasses();
+
 function spreadFocus() {
   autoOff.clear();
+  if (!settings.spreadFocus) return;
   const id = selected ?? hot, t = id ? byId[id] : null;
   if (!t) return;
   const seen = new Set<string>([t.id]);
@@ -90,7 +162,7 @@ function spreadFocus() {
   if (focusIds.length < 2) return;
   const z = zoomFactor();
   const items = focusIds.map(fid => {
-    const u = byId[fid], el = elById.get(fid)!, [bx, by] = P(u.a, u.b), uo = userOff.get(fid);
+    const u = byId[fid], el = elById.get(fid)!, [bx, by] = basePos(u), uo = userOff.get(fid);
     const lbl = el.querySelector('.lbl') as HTMLElement, cl = el.querySelector('.cl') as HTMLElement;
     const lblW = lbl.offsetWidth || 80;
     const hasCl = fid !== id && !!cl.textContent;
@@ -100,7 +172,7 @@ function spreadFocus() {
     return {
       id: fid, bx: bx + (uo?.[0] ?? 0), by: by + (uo?.[1] ?? 0),
       l, r, top: -78 * z, bot: (clH > 0 ? 12 + clH : 4) * z,
-      ax: 0, ay: 0, pinned: userOff.has(fid),
+      ax: 0, ay: 0, pinned: userOff.has(fid) || (nudgeActive && nudgeId === fid),
     };
   });
   const clampAuto = (it: { ax: number; ay: number }) => {
@@ -145,7 +217,7 @@ function applyOffsets() {
 }
 
 /* ---------- render loop ---------- */
-let raf = 0;
+let raf = 0, movingT = 0;
 let fly: { s0: number; ox0: number; oy0: number; sc: number; ox1: number; oy1: number; t0: number; D: number } | null = null;
 let inertia: { vx: number; vy: number; t0: number; last: number } | null = null;
 const draw = () => {
@@ -157,12 +229,19 @@ const draw = () => {
   stage.classList.toggle('far', z < 0.8);   // zoomed out: icons only; names appear as you zoom in
   if (selected ?? hot) spreadFocus();
   else autoOff.clear();
+  // Tablet flicker fix: no per-icon GPU layers (2D translate, no will-change) and skip icons off screen,
+  // so zoomed-in large screens don't run out of graphics memory while dragging.
+  const W = innerWidth, H = innerHeight, m = 140 * z;
   for (const [e, t] of its) {
-    const [x, y] = P(t.a, t.b), [dx, dy] = getOff(t.id);
-    e.style.transform = `translate3d(${x}px,${y}px,0) scale(${z})`;
+    const [x, y] = basePos(t), [dx, dy] = getOff(t.id);
+    const off = x + dx < -m || x + dx > W + m || y + dy < -m || y + dy > H + m * 0.5;
+    if (off) { if (e.style.display !== 'none') e.style.display = 'none'; continue; }
+    if (e.style.display) e.style.display = '';
+    e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${z.toFixed(3)})`;
     e.style.translate = dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : '0px 0px';
     e.style.zIndex = String(Math.round(y + dy));
   }
+  stage.classList.add('moving'); clearTimeout(movingT); movingT = window.setTimeout(() => stage.classList.remove('moving'), 220);
   if (selected ?? hot) drawLines();
 };
 const frame = (now: number) => {
@@ -249,7 +328,7 @@ const lookAt = (a: number, b: number, sc: number) => { s = sc; ox = innerWidth /
 /* smooth camera move */
 const flyTo = (a: number, b: number, sc: number) => {
   inertia = null;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = settings.reduceMotion;
   const ox1 = innerWidth / 2 - (a - b) * C * sc, oy1 = innerHeight / 2 + 30 - (a + b) * S * sc;
   if (reduce) { fly = null; s = sc; ox = ox1; oy = oy1; req(); return; }
   fly = { s0: s, ox0: ox, oy0: oy, sc, ox1, oy1, t0: performance.now(), D: 650 };
@@ -289,9 +368,14 @@ const pts = new Map<number, [number, number]>();
 let last: number | null = null, down: [number, number] | null = null, dragged = false, suppressClick = false;
 let vx = 0, vy = 0, lastMove = 0;
 let nudgeId: string | null = null, nudgeActive = false, nudgeTimer = 0;
+const screenToFloor = (dx: number, dy: number): [number, number] => [
+  (dx / (C * s) + dy / (S * s)) / 2,
+  (dy / (S * s) - dx / (C * s)) / 2,
+];
 const endNudge = () => {
   clearTimeout(nudgeTimer);
   nudgeTimer = 0;
+  if (nudgeActive && settings.rearrangeIcons) saveLayout();
   if (nudgeId) elById.get(nudgeId)?.classList.remove('nudging');
   nudgeId = null;
   nudgeActive = false;
@@ -302,11 +386,17 @@ const activateNudge = (id: string) => {
   elById.get(id)?.classList.add('nudging');
   const a = autoOff.get(id);
   if (a) {
-    const u = userOff.get(id) ?? [0, 0];
-    let ux = u[0] + a[0], uy = u[1] + a[1];
-    const len = Math.hypot(ux, uy);
-    if (len > MAX_NUDGE) { ux *= MAX_NUDGE / len; uy *= MAX_NUDGE / len; }
-    userOff.set(id, [ux, uy]);
+    if (settings.rearrangeIcons) {
+      const [da, db] = screenToFloor(a[0], a[1]);
+      const lo = layoutOff.get(id) ?? [0, 0];
+      layoutOff.set(id, [lo[0] + da, lo[1] + db]);
+    } else {
+      const u = userOff.get(id) ?? [0, 0];
+      let ux = u[0] + a[0], uy = u[1] + a[1];
+      const len = Math.hypot(ux, uy);
+      if (len > MAX_NUDGE) { ux *= MAX_NUDGE / len; uy *= MAX_NUDGE / len; }
+      userOff.set(id, [ux, uy]);
+    }
     autoOff.delete(id);
   }
 };
@@ -317,17 +407,20 @@ stage.addEventListener('pointerdown', e => {
   if (!pts.size) {
     down = [e.clientX, e.clientY]; dragged = false; vx = 0; vy = 0; lastMove = performance.now();
     endNudge();
-    if (selected) {
+    if (settings.rearrangeIcons || selected) {
       const it = (e.target as HTMLElement).closest('.it') as HTMLElement | null;
       const hitId = it?.dataset.id;
-      if (hitId && (it!.classList.contains('focus') || it!.classList.contains('linked'))) {
-        nudgeId = hitId;
+      const canDrag = settings.rearrangeIcons
+        ? !!hitId && !it!.classList.contains('dim')
+        : !!hitId && (it!.classList.contains('focus') || it!.classList.contains('linked'));
+      if (canDrag) {
+        nudgeId = hitId!;
         if (e.pointerType !== 'mouse') {
           nudgeTimer = window.setTimeout(() => {
             nudgeTimer = 0;
             if (nudgeId === hitId && pts.size === 1 && !dragged) {
               dragged = true;
-              activateNudge(hitId);
+              activateNudge(hitId!);
             }
           }, LONG_PRESS_MS);
         }
@@ -354,11 +447,17 @@ addEventListener('pointermove', e => {
       }
     }
     if (nudgeActive && nudgeId) {
-      const u = userOff.get(nudgeId) ?? [0, 0];
-      let ux = u[0] + dx, uy = u[1] + dy;
-      const len = Math.hypot(ux, uy);
-      if (len > MAX_NUDGE) { ux *= MAX_NUDGE / len; uy *= MAX_NUDGE / len; }
-      userOff.set(nudgeId, [ux, uy]);
+      if (settings.rearrangeIcons) {
+        const [da, db] = screenToFloor(dx, dy);
+        const lo = layoutOff.get(nudgeId) ?? [0, 0];
+        layoutOff.set(nudgeId, [lo[0] + da, lo[1] + db]);
+      } else {
+        const u = userOff.get(nudgeId) ?? [0, 0];
+        let ux = u[0] + dx, uy = u[1] + dy;
+        const len = Math.hypot(ux, uy);
+        if (len > MAX_NUDGE) { ux *= MAX_NUDGE / len; uy *= MAX_NUDGE / len; }
+        userOff.set(nudgeId, [ux, uy]);
+      }
       req();
       return;
     }
@@ -390,7 +489,7 @@ const up = (e: PointerEvent) => {
       setTimeout(() => { suppressClick = false; }, 0);
       if (!wasNudge) {
         const now = performance.now();
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reduce = settings.reduceMotion;
         if (!reduce && now - lastMove < 80 && Math.hypot(vx, vy) > 0.05) {
           inertia = { vx, vy, t0: now, last: now };
           req();
@@ -420,7 +519,10 @@ function openTopic(id: string, flyToTarget = false) {
   track('open_topic', { id: t.id });
   history.replaceState(null, '', `#t=${t.id}`);
   drawLinks();
-  if (flyToTarget) flyTo(t.a, t.b, Math.max(s, 1));
+  if (flyToTarget) {
+    const lo = layoutOff.get(t.id);
+    flyTo(t.a + (lo?.[0] ?? 0), t.b + (lo?.[1] ?? 0), Math.max(s, 1));
+  }
 }
 function closeTopic() {
   card.classList.remove('open'); card.setAttribute('aria-hidden', 'true');
@@ -463,6 +565,20 @@ const mapApi = {
   zoomIn: () => zoomAt(1.25, innerWidth / 2, innerHeight / 2),
   zoomOut: () => zoomAt(0.8, innerWidth / 2, innerHeight / 2),
   fitAll,
+  getSettings: () => ({ ...settings }),
+  setSetting: <K extends keyof MapSettings>(key: K, val: MapSettings[K]) => {
+    settings[key] = val;
+    saveSettings(settings);
+    applySettingsClasses();
+    if (key === 'spreadFocus') drawLinks();
+    else req();
+  },
+  resetLayout: () => {
+    layoutOff.clear();
+    try { localStorage.removeItem(LAYOUT_KEY); } catch { /* ignore */ }
+    drawLinks();
+    req();
+  },
 };
 (window as any).mapApi = mapApi;
 window.dispatchEvent(new CustomEvent('map:ready', { detail: mapApi }));
