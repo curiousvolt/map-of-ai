@@ -1,8 +1,11 @@
 ---
 import '../styles/global.css';
 import TopBar from '../components/TopBar.astro';
-interface Props { title: string; description: string; active?: 'map' | 'timeline' | 'topics' | null; bodyClass?: string; search?: boolean }
-const { title, description, active = null, bodyClass = '', search = false } = Astro.props;
+interface Props { title: string; description: string; active?: 'map' | 'timeline' | 'topics' | null; bodyClass?: string; search?: boolean; ogImage?: string }
+const { title, description, active = null, bodyClass = '', search = false, ogImage = '/og/home.png' } = Astro.props;
+// Absolute URLs need `site` in astro.config.mjs (placeholder https://mapof.ai until the real domain is chosen).
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL(ogImage, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +19,16 @@ const { title, description, active = null, bodyClass = '', search = false } = As
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:site_name" content="Map of AI" />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:image" content={ogUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet" />

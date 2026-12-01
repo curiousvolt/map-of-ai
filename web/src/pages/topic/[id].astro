@@ -17,7 +17,7 @@ const backlinks = data.topics.filter((x: any) => x.id !== t.id && x.connections?
 const steps: string[] = Array.isArray(t.howItWorks) ? t.howItWorks.filter(Boolean) : [];
 const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//i.test(s));
 ---
-<Base title={`${t.name} · Map of AI`} description={t.oneLiner} active={null} bodyClass="grid-bg">
+<Base title={`${t.name} · Map of AI`} description={t.oneLiner} active={null} bodyClass="grid-bg" ogImage={`/og/${t.id}.png`}>
   <main class="wrap">
     <article class="page glass" style={`--tint:${reg.color}`}>
       <div class="ic" set:html={t.iconFile ? `<img src="${t.iconFile}" alt="">` : iconFor(t.icon)} />
