@@ -37,14 +37,9 @@ const groups = regions
       <ul class="tp-list">
         {items.map(t => (
           <li class="tp-item" data-name={t.name.toLowerCase()} data-terms={(t.subTerms ?? []).join(' ').toLowerCase()}>
-            <div class="tp-main">
-              <h3><a href={`/topic/${t.id}`}>{t.name}</a>{t.hot && <span class="tp-hot" title="Hot topic: lots of current research"><Fragment set:html={FIRE_SVG} />Hot<span class="sr-only"> topic, lots of current research</span></span>}</h3>
-              <p>{t.oneLiner}</p>
-            </div>
-            <a class="chip tp-map" href={`/#t=${t.id}`} aria-label={`See ${t.name} on map`} title={`See ${t.name} on map`}>
-              <span class="tp-map-txt" aria-hidden="true">See on map</span>
-              <svg class="tp-map-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
-            </a>
+            <h3><a href={`/topic/${t.id}`}>{t.name}</a>{t.hot && <span class="tp-hot" title="Hot topic: lots of current research"><Fragment set:html={FIRE_SVG} />Hot<span class="sr-only"> topic, lots of current research</span></span>}</h3>
+            <a class="chip tp-map" href={`/#t=${t.id}`} aria-label={`See ${t.name} on map`} title={`See ${t.name} on map`}>See on map</a>
+            <p>{t.oneLiner}</p>
           </li>
         ))}
       </ul>
@@ -68,26 +63,23 @@ const groups = regions
 .tp-desc{font:15px/1.5 var(--ui);margin:0 0 6px;max-width:62ch}
 .tp-papers{font:600 13px var(--ui);margin:0 0 10px;color:#3d3d39}
 .tp-list{list-style:none;margin:0;padding:0}
-.tp-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(29,29,27,.14)}
-.tp-main{flex:1 1 auto;min-width:0}
-.tp-main h3{font:21px/1.25 var(--hand);margin:0 0 4px}
-.tp-main h3 a{display:inline-block;color:var(--ink);text-decoration:none;padding:2px 10px;margin:0 0 0 -10px;border-radius:999px;transition:background .15s var(--ease),box-shadow .15s var(--ease)}
-.tp-main h3 a::after{content:"\2192";display:inline-block;margin-left:6px;opacity:0;transform:translateX(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease)}
-.tp-main h3 a:hover,.tp-main h3 a:focus-visible{background:#fff;box-shadow:0 2px 8px rgba(20,40,60,.14)}
-.tp-main h3 a:hover::after,.tp-main h3 a:focus-visible::after{opacity:1;transform:none}
-.tp-main p{font:15px/1.45 var(--ui);margin:0;color:#45453f;overflow-wrap:anywhere}
+.tp-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:12px 0;border-top:1px solid rgba(29,29,27,.14)}
+.tp-item h3{font:21px/1.25 var(--hand);margin:0;min-width:0}
+.tp-item h3 a{position:relative;display:inline-block;color:var(--ink);text-decoration:none;padding:2px 24px 2px 10px;margin:0 0 0 -10px;border-radius:999px;transition:background .15s var(--ease),box-shadow .15s var(--ease)}
+/* hover arrow is absolutely placed so it never takes layout space or wraps under the name */
+.tp-item h3 a::after{content:"\2192";position:absolute;right:7px;top:50%;margin-top:-.65em;opacity:0;transform:translateX(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.tp-item h3 a:hover,.tp-item h3 a:focus-visible{background:#fff;box-shadow:0 2px 8px rgba(20,40,60,.14)}
+.tp-item h3 a:hover::after,.tp-item h3 a:focus-visible::after{opacity:1;transform:none}
+.tp-item p{grid-column:1 / -1;font:15px/1.45 var(--ui);margin:0;color:#45453f;overflow-wrap:anywhere}
 .tp-hot{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font:600 11px/1.2 var(--ui);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px 2px 6px;border-radius:999px;background:var(--yellow);vertical-align:middle}
 .tp-hot svg{width:13px;height:13px;flex:none}
-.tp-item .tp-map{flex:none;margin:0;white-space:nowrap}
-.tp-map-ic{display:none}
+.tp-item .tp-map{justify-self:end;margin:0;white-space:nowrap}
 @media (max-width:640px){
   .tp-head h1{font-size:36px}
   .tp-region{padding:18px 16px 10px}
-  .tp-item{gap:12px}
-  .tp-item .tp-map{width:36px;height:36px;padding:0;display:inline-grid;place-items:center}
-  .tp-map-txt{display:none}
-  .tp-map-ic{display:block}
+  .tp-item{column-gap:12px}
 }
+@media (hover:none){.tp-item h3 a{padding-right:10px}.tp-item h3 a::after{display:none}}   /* no hover arrow on touch screens */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -118,7 +110,13 @@ const groups = regions
         shown += n;
       }
       empty.hidden = shown !== 0;
-      status.textContent = shown === 0 ? 'No topics match.' : shown === total ? `Showing all ${total} topics.` : `Showing ${shown} of ${total} topics.`;
+      if (!term || shown === 0) {
+        status.hidden = true;
+        status.textContent = '';
+      } else {
+        status.hidden = false;
+        status.textContent = `Showing ${shown} of ${total} topics.`;
+      }
     }
 
     q.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(apply, 150); });

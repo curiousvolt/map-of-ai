@@ -1,20 +1,18 @@
 ---
 // JS-only controls: hidden until the script enhances the page, so the plain list works without JavaScript.
 ---
-<div class="tf glass" id="tf" role="search" aria-label="Filter topics" hidden>
-  <label class="tf-label" for="tf-q">Filter topics</label>
-  <input class="tf-input" id="tf-q" type="search" placeholder="Search by name or related term, e.g. attention" autocomplete="off" spellcheck="false" />
-  <p class="tf-status" id="tf-status" role="status" aria-live="polite"></p>
+<div class="tf" id="tf" role="search" aria-label="Search topics" hidden>
+  <input class="tf-input" id="tf-q" type="search" aria-label="Search topics" placeholder="Search by name or related term, e.g. attention" autocomplete="off" spellcheck="false" />
+  <p class="tf-status" id="tf-status" role="status" aria-live="polite" hidden></p>
   <p class="tf-empty" id="tf-empty" hidden>No topics match. <button type="button" class="tf-reset" id="tf-reset">Clear search</button></p>
 </div>
 
 <style is:global>
-.tf{border-radius:var(--r-panel);padding:18px 20px;margin:0 0 22px}
+.tf{margin:0 0 22px}
 .tf[hidden],.tf [hidden]{display:none}
-.tf-label{display:block;font:600 14px var(--ui);margin-bottom:6px}
 .tf-input{width:100%;font:16px var(--ui);color:var(--ink);padding:12px 18px;border-radius:999px;border:2px solid rgba(29,29,27,.35);background:rgba(255,255,255,.9)}
 .tf-input:focus-visible{border-color:var(--ink)}
-.tf-status{font:600 14px var(--ui);margin:12px 0 0}
+.tf-status{font:13px/1.4 var(--ui);color:#45453f;margin:8px 0 0}
 .tf-empty{margin:8px 0 0;font:15px var(--ui)}
 .tf-reset{font:600 14px var(--ui);color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 </style>
