@@ -46,9 +46,10 @@ import Base from '../layouts/Base.astro';
   html,body{height:100%;overflow:hidden}
   #stage{position:fixed;inset:0;contain:strict;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,var(--sea-1),var(--sea-2));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   #stage.drag{cursor:grabbing}
-  #ground,#titlelayer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;overflow:visible;pointer-events:none}
+  #ground,#titlelayer{position:absolute;left:0;top:0;transform-origin:0 0;overflow:visible;pointer-events:none}
   #ground{z-index:1}
-  #overlay{position:absolute;inset:0;transform-origin:0 0;will-change:transform;pointer-events:none;z-index:2}
+  #overlay{position:absolute;inset:0;transform-origin:0 0;pointer-events:none;z-index:2}
+  #stage.gesturing #ground,#stage.gesturing #titlelayer,#stage.gesturing #overlay{will-change:transform}
   #links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
   #icons{position:absolute;inset:0;contain:layout style;pointer-events:none;z-index:1}
   #titlelayer{z-index:3}   /* names above icons */

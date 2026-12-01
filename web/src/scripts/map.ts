@@ -80,8 +80,6 @@ const gx2 = Math.ceil((floorMaxX + GRID_PAD) / GRID) * GRID;
 const gy2 = Math.ceil((floorMaxY + GRID_PAD) / GRID) * GRID;
 const gw = gx2 - gx, gh = gy2 - gy;
 ground.setAttribute('viewBox', `${gx} ${gy} ${gw} ${gh}`);
-ground.setAttribute('width', String(gw));
-ground.setAttribute('height', String(gh));
 
 const gridSegs: string[] = [];
 for (let x = gx; x <= gx2; x += GRID) gridSegs.push(`M${x} ${gy}V${gy2}`);
@@ -96,8 +94,37 @@ gm.innerHTML =
 const tx0 = floorMinX - TITLE_PAD, ty0 = floorMinY - TITLE_PAD;
 const tw0 = (floorMaxX - floorMinX) + TITLE_PAD * 2, th0 = (floorMaxY - floorMinY) + TITLE_PAD * 2;
 titleSvg.setAttribute('viewBox', `${tx0} ${ty0} ${tw0} ${th0}`);
-titleSvg.setAttribute('width', String(tw0));
-titleSvg.setAttribute('height', String(th0));
+
+/* Bounded raster size for world SVG layers: intrinsic width/height track the baked on-screen scale,
+   clamped so neither side exceeds MAX_RASTER_PX device px. */
+const MAX_RASTER_PX = 8000;
+const groundMaxSide = Math.max(gw, gh);
+const titleMaxSide = Math.max(tw0, th0);
+let bakedGroundS = 0, bakedTitleS = 0, bakedDpr = 0;
+function bakeWorld(targetS: number) {
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const safeS = Number.isFinite(targetS) && targetS > 0 ? targetS : 0.25;
+  const nextGroundS = Math.max(1e-4, Math.min(safeS, MAX_RASTER_PX / (groundMaxSide * dpr)));
+  const nextTitleS = Math.max(1e-4, Math.min(safeS, MAX_RASTER_PX / (titleMaxSide * dpr)));
+  if (Math.abs(nextGroundS - bakedGroundS) > 1e-5 || dpr !== bakedDpr) {
+    bakedGroundS = nextGroundS;
+    ground.setAttribute('width', (gw * bakedGroundS).toFixed(3));
+    ground.setAttribute('height', (gh * bakedGroundS).toFixed(3));
+    worldS = -1;
+  }
+  if (Math.abs(nextTitleS - bakedTitleS) > 1e-5 || dpr !== bakedDpr) {
+    bakedTitleS = nextTitleS;
+    titleSvg.setAttribute('width', (tw0 * bakedTitleS).toFixed(3));
+    titleSvg.setAttribute('height', (th0 * bakedTitleS).toFixed(3));
+    worldS = -1;
+  }
+  bakedDpr = dpr;
+}
+// Initial bounded size so getBBox() below never forces a multi-thousand-px SVG layout box before start().
+ground.setAttribute('width', (gw * 0.25).toFixed(3));
+ground.setAttribute('height', (gh * 0.25).toFixed(3));
+titleSvg.setAttribute('width', (tw0 * 0.25).toFixed(3));
+titleSvg.setAttribute('height', (th0 * 0.25).toFixed(3));
 for (const r of REG) {
   let fs = 56 * Math.sqrt(r.cells / 16);
   const pad = Math.max(14, r.w * 0.07);
@@ -317,7 +344,10 @@ function applyOffsets() {
 }
 
 /* ---------- compositor-only render loop ---------- */
-let raf = 0, settleT = 0, movingT = 0, isMoving = false, isDragging = false, wantSettle = false;
+const WHEEL_SETTLE_MS = 120;
+let raf = 0, settleT = 0, movingT = 0, clearGestureRaf = 0;
+let isMoving = false, isDragging = false, isGesturing = false;
+let wantSettle = false, wantPinchSettle = false, zoomUnculled = false;
 let nudgeDirtyId: string | null = null;
 let fly: { s0: number; ox0: number; oy0: number; sc: number; ox1: number; oy1: number; t0: number; D: number } | null = null;
 let inertia: { vx: number; vy: number; t0: number; last: number } | null = null;
@@ -326,24 +356,67 @@ let layW = 0, layH = 0;
 const isGestureActive = () => pts.size > 0 || fly !== null || inertia !== null;
 const setDragging = (on: boolean) => { if (isDragging !== on) { isDragging = on; stage.classList.toggle('drag', on); } };
 const setMoving = (on: boolean) => { if (isMoving !== on) { isMoving = on; stage.classList.toggle('moving', on); } };
-const needsFullLayout = () => !hasLayout || Math.abs(s - layS) > 1e-5 || Math.abs(ox - layOx) > 0.05 || Math.abs(oy - layOy) > 0.05;
+const cancelClearGesture = () => { if (clearGestureRaf) { cancelAnimationFrame(clearGestureRaf); clearGestureRaf = 0; } };
+const setGesturing = (on: boolean) => {
+  cancelClearGesture();
+  if (isGesturing !== on) { isGesturing = on; stage.classList.toggle('gesturing', on); }
+};
+const scheduleClearGesturing = () => {
+  if (!isGesturing || clearGestureRaf) return;
+  clearGestureRaf = requestAnimationFrame(() => {
+    clearGestureRaf = 0;
+    if (!isGestureActive() && !settleT && !wantSettle) setGesturing(false);
+  });
+};
+function unCullAllIcons() {
+  if (zoomUnculled) return;
+  if (!hasLayout) fullLayout();
+  zoomUnculled = true;
+  const zs = zoomFactor(layS).toFixed(3);
+  for (const r of its) {
+    if (!r.off) continue;
+    const [x, y] = layBasePos(r.t), [dx, dy] = getOff(r.t.id);
+    r.off = false;
+    r.el.style.display = '';
+    const tf = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${zs})`;
+    if (r.tf !== tf) { r.tf = tf; r.el.style.transform = tf; }
+    const tr = dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : '0px 0px';
+    if (r.tr !== tr) { r.tr = tr; r.el.style.translate = tr; }
+    const zi = iconZIndex(r.t, dy);
+    if (r.zi !== zi) { r.zi = zi; r.el.style.zIndex = String(zi); }
+  }
+}
+const startGesture = () => { setGesturing(true); };
+const startZoomGesture = () => { setGesturing(true); unCullAllIcons(); };
+const needsFullLayout = () => !hasLayout || Math.abs(s - layS) > 1e-5 || Math.abs(ox - layOx) > 0.05 || Math.abs(oy - layOy) > 0.05 || layW !== innerWidth || layH !== innerHeight;
 const requestSettle = () => { clearTimeout(settleT); settleT = 0; wantSettle = true; req(); };
-const scheduleSettle = (ms = 160) => {
+const scheduleSettle = (ms = WHEEL_SETTLE_MS) => {
   clearTimeout(settleT);
   settleT = window.setTimeout(() => {
     settleT = 0;
     if (!isGestureActive()) requestSettle();
   }, ms);
 };
+const isPanMarginExceeded = () => {
+  const mx = Math.max(layW, 400), my = Math.max(layH, 400);
+  const dx = ox - layOx, dy = oy - layOy;
+  const pad = 140;
+  return dx > Math.min(mx * 0.75, mx - pad) ||
+    -dx > Math.min(mx * 0.75, layW + mx - innerWidth - pad) ||
+    dy > Math.min(my * 0.75, my - pad) ||
+    -dy > Math.min(my * 0.75, layH + my - innerHeight - pad);
+};
 
 function syncWorld() {
   if (s === worldS && ox === worldOx && oy === worldOy) return;
   const a = C * s, b = S * s;
-  const as = a.toFixed(5), bs = b.toFixed(5), nas = (-a).toFixed(5);
+  const rg = s / (bakedGroundS || s), rt = s / (bakedTitleS || s);
+  const ag = (C * rg).toFixed(5), bg = (S * rg).toFixed(5), nag = (-C * rg).toFixed(5);
+  const at = (C * rt).toFixed(5), bt = (S * rt).toFixed(5), nat = (-C * rt).toFixed(5);
   const gtx = ox + (gx - gy) * a, gty = oy + (gx + gy) * b;
   const ttx = ox + (tx0 - ty0) * a, tty = oy + (tx0 + ty0) * b;
-  ground.style.transform = `matrix(${as},${bs},${nas},${bs},${gtx.toFixed(2)},${gty.toFixed(2)})`;
-  titleSvg.style.transform = `matrix(${as},${bs},${nas},${bs},${ttx.toFixed(2)},${tty.toFixed(2)})`;
+  ground.style.transform = `matrix(${ag},${bg},${nag},${bg},${gtx.toFixed(2)},${gty.toFixed(2)})`;
+  titleSvg.style.transform = `matrix(${at},${bt},${nat},${bt},${ttx.toFixed(2)},${tty.toFixed(2)})`;
   worldS = s; worldOx = ox; worldOy = oy;
 }
 
@@ -363,7 +436,9 @@ function fullLayout() {
   const sChanged = !hasLayout || Math.abs(s - layS) > 1e-5;
   layS = s; layOx = ox; layOy = oy; hasLayout = true;
   layW = innerWidth; layH = innerHeight;
+  zoomUnculled = false;
 
+  bakeWorld(layS);
   syncWorld();
   syncOverlay();
 
@@ -407,14 +482,11 @@ function fullLayout() {
   if (focusId) drawLines();
 }
 
-const draw = (settling = false) => {
+const draw = (settling = false, pinchSettling = false) => {
   const camMoved = s !== worldS || ox !== worldOx || oy !== worldOy;
-  const panMarginExceeded = hasLayout && !fly && Math.abs(s - layS) < 1e-5 && (
-    Math.abs(ox - layOx) > Math.max(layW, 400) * 0.75 ||
-    Math.abs(oy - layOy) > Math.max(layH, 400) * 0.75
-  );
+  const panMarginExceeded = hasLayout && !fly && !zoomUnculled && Math.abs(s - layS) < 1e-5 && isPanMarginExceeded();
 
-  if (!hasLayout || settling || panMarginExceeded) {
+  if (!hasLayout || settling || pinchSettling || panMarginExceeded) {
     fullLayout();
   } else if (camMoved) {
     syncWorld();
@@ -437,6 +509,7 @@ const draw = (settling = false) => {
   } else if (settling) {
     clearTimeout(movingT);
     setMoving(false);
+    scheduleClearGesturing();
   }
 };
 const frame = (now: number) => {
@@ -462,8 +535,10 @@ const frame = (now: number) => {
     }
   }
   const settling = (wantSettle || justEnded) && !isGestureActive();
-  if (settling) wantSettle = false;
-  draw(settling);
+  if (settling) { wantSettle = false; wantPinchSettle = false; }
+  const pinchSettling = !settling && wantPinchSettle && pts.size === 1;
+  if (pinchSettling) wantPinchSettle = false;
+  draw(settling, pinchSettling);
   if (fly || inertia) req();
 };
 const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -478,6 +553,10 @@ const mkLine = (stroke: string, opacity?: string) => {
   return ln;
 };
 function drawLinks() {
+  if (!isGestureActive() && (needsFullLayout() || zoomUnculled)) {
+    fullLayout();
+    scheduleClearGesturing();
+  }
   const id = selected ?? hot, t = id ? byId[id] : null;
   stage.classList.toggle('focusing', !!id);
   const keep = new Set<string>();
@@ -570,6 +649,7 @@ const flyTo = (a: number, b: number, sc: number) => {
   const reduce = settings.reduceMotion;
   const ox1 = innerWidth / 2 - (a - b) * C * sc, oy1 = innerHeight / 2 + 30 - (a + b) * S * sc;
   if (reduce) { fly = null; s = sc; ox = ox1; oy = oy1; requestSettle(); return; }
+  startZoomGesture();
   fly = { s0: s, ox0: ox, oy0: oy, sc, ox1, oy1, t0: performance.now(), D: 650 };
   req();
 };
@@ -580,10 +660,12 @@ const flyToRegion = (r: Region) => {
 const start = () => {
   fly = inertia = null; lastTw = '';
   clearTimeout(settleT); settleT = 0;
+  wantSettle = false; wantPinchSettle = false;
   setFitAll();
   if (innerWidth < 700) { const r = REG[0]; setLookAt(r.x + r.w * 0.65, r.y + r.h * 0.72, 0.62); }
   else if (innerHeight > innerWidth && s < 0.6) { const [u0, u1, v0, v1] = bounds(); setLookAt(((u0 + u1) / 2 / C + (v0 + v1) / 2 / S) / 2, ((v0 + v1) / 2 / S - (u0 + u1) / 2 / C) / 2, 0.64); }
   fullLayout();
+  scheduleClearGesturing();
 };
 // Re-fit only when the width changes (rotation, window resize). On tablets and phones the address bar
 // shows and hides while dragging, which fires height-only resizes; re-fitting then made the map jump and flicker.
@@ -591,7 +673,7 @@ let lastW = innerWidth;
 start();
 addEventListener('resize', () => {
   if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; start(); }
-  else if (!isGestureActive()) scheduleSettle(160);
+  else if (!isGestureActive()) scheduleSettle(WHEEL_SETTLE_MS);
 });
 const MIN_PINCH = 16;
 const zoomAt = (f: number, cx: number, cy: number): boolean => {
@@ -611,9 +693,15 @@ stage.addEventListener('wheel', e => {
   const dy = Math.max(-120, Math.min(120, rawDy));
   if (!e.ctrlKey && e.deltaMode === 0 && e.deltaX !== 0 && Math.abs(rawDy) < 60 && Math.abs(rawDx) < 60) {
     dismissHint();
-    ox -= dx; oy -= dy; req(); scheduleSettle(160);
+    startGesture();
+    ox -= dx; oy -= dy; req(); scheduleSettle(WHEEL_SETTLE_MS);
   } else {
-    if (zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.004 : 0.0015)), e.clientX, e.clientY)) scheduleSettle(160);
+    if (zoomAt(Math.exp(-dy * (e.ctrlKey ? 0.004 : 0.0015)), e.clientX, e.clientY)) {
+      startZoomGesture();
+      scheduleSettle(WHEEL_SETTLE_MS);
+    } else if (isGesturing || zoomUnculled || needsFullLayout()) {
+      scheduleSettle(WHEEL_SETTLE_MS);
+    }
   }
 }, { passive: false });
 /* drag to pan (with gentle inertia), pinch to zoom, or nudge a focused icon */
@@ -693,6 +781,7 @@ stage.addEventListener('pointerdown', e => {
   } else {
     endNudge();
     dragged = true; wasPinch = true; vx = 0; vy = 0;
+    startZoomGesture();
   }
   pts.set(e.pointerId, [e.clientX, e.clientY]);
   const ps = pinchState();
@@ -730,7 +819,7 @@ addEventListener('pointermove', e => {
       req();
       return;
     }
-    if (dx || dy) { ox += dx; oy += dy; req(); }
+    if (dx || dy) { startGesture(); ox += dx; oy += dy; req(); }
     const now = performance.now(), dt = now - lastMove;
     if (dt > 0) {
       const clampV = (v: number) => Math.max(-2.5, Math.min(2.5, v));
@@ -742,6 +831,7 @@ addEventListener('pointermove', e => {
     endNudge();
     dragged = true; wasPinch = true;
     dismissHint();
+    startZoomGesture();
     const [dist, mx, my] = pinchState()!;
     let moved = false;
     if (lastMid) {
@@ -764,12 +854,17 @@ addEventListener('pointermove', e => {
 });
 const up = (e: PointerEvent) => {
   if (!pts.has(e.pointerId)) return;
+  const prevPtsSize = pts.size;
   pts.delete(e.pointerId);
   const ps = pinchState();
   if (ps) { last = ps[0] >= MIN_PINCH ? ps[0] : null; lastMid = [ps[1], ps[2]]; }
   else { last = null; lastMid = null; }
   if (pts.size) {
     vx = 0; vy = 0; lastMove = performance.now();
+    if (prevPtsSize >= 2 && pts.size === 1 && (wasPinch || zoomUnculled || Math.abs(s - layS) > 1e-5)) {
+      wantPinchSettle = true;
+      req();
+    }
     return;
   }
   const wasNudge = nudgeActive, pinched = wasPinch;
@@ -782,6 +877,7 @@ const up = (e: PointerEvent) => {
     if (!wasNudge && !pinched) {
       const now = performance.now();
       if (!settings.reduceMotion && now - lastMove < 80 && Math.hypot(vx, vy) > 0.05) {
+        startGesture();
         inertia = { vx, vy, t0: now, last: now };
         startedInertia = true;
         req();
@@ -790,13 +886,13 @@ const up = (e: PointerEvent) => {
   }
   down = null; dragged = false; wasPinch = false; vx = 0; vy = 0;
   if (wasNudge && (selected ?? hot)) spreadDirty = true;
-  if (!startedInertia && (isMoving || needsFullLayout() || spreadDirty)) requestSettle();
+  if (!startedInertia && (pinched || isMoving || isGesturing || zoomUnculled || needsFullLayout() || spreadDirty)) requestSettle();
 };
 addEventListener('pointerup', up); addEventListener('pointercancel', up);
 addEventListener('blur', () => {
   endNudge(); pts.clear(); last = null; lastMid = null; down = null; dragged = false; wasPinch = false; vx = 0; vy = 0; inertia = null;
   setDragging(false);
-  if (isMoving || needsFullLayout() || spreadDirty) requestSettle();
+  if (isMoving || isGesturing || zoomUnculled || needsFullLayout() || spreadDirty) requestSettle();
 });
 stage.addEventListener('dblclick', e => e.preventDefault());
 stage.addEventListener('dragstart', e => e.preventDefault());
@@ -839,6 +935,7 @@ function closeTopic() {
   clearTimeout(tIn); clearTimeout(tOut);
   history.replaceState(null, '', location.pathname);
   drawLinks();
+  if (!isGestureActive()) requestSettle();
 }
 attachSwipeToClose(card, cardScroll, closeTopic, {
   handle: cardHandle,
@@ -877,12 +974,20 @@ addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); mapApi.openTopic(regionNeighbors(byId[selected]).next.id); return; }
   }
   const PAN = 80;
-  if (e.key === 'ArrowLeft') { e.preventDefault(); dismissHint(); inertia = fly = null; ox += PAN; req(); scheduleSettle(160); }
-  else if (e.key === 'ArrowRight') { e.preventDefault(); dismissHint(); inertia = fly = null; ox -= PAN; req(); scheduleSettle(160); }
-  else if (e.key === 'ArrowUp') { e.preventDefault(); dismissHint(); inertia = fly = null; oy += PAN; req(); scheduleSettle(160); }
-  else if (e.key === 'ArrowDown') { e.preventDefault(); dismissHint(); inertia = fly = null; oy -= PAN; req(); scheduleSettle(160); }
-  else if (e.key === '+' || e.key === '=') { e.preventDefault(); inertia = fly = null; if (zoomAt(1.2, innerWidth / 2, innerHeight / 2)) scheduleSettle(160); }
-  else if (e.key === '-' || e.key === '_') { e.preventDefault(); inertia = fly = null; if (zoomAt(1 / 1.2, innerWidth / 2, innerHeight / 2)) scheduleSettle(160); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); dismissHint(); inertia = fly = null; startGesture(); ox += PAN; req(); scheduleSettle(WHEEL_SETTLE_MS); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); dismissHint(); inertia = fly = null; startGesture(); ox -= PAN; req(); scheduleSettle(WHEEL_SETTLE_MS); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); dismissHint(); inertia = fly = null; startGesture(); oy += PAN; req(); scheduleSettle(WHEEL_SETTLE_MS); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); dismissHint(); inertia = fly = null; startGesture(); oy -= PAN; req(); scheduleSettle(WHEEL_SETTLE_MS); }
+  else if (e.key === '+' || e.key === '=') {
+    e.preventDefault(); inertia = fly = null;
+    if (zoomAt(1.2, innerWidth / 2, innerHeight / 2)) { startZoomGesture(); scheduleSettle(WHEEL_SETTLE_MS); }
+    else if (isGesturing || zoomUnculled || needsFullLayout()) scheduleSettle(WHEEL_SETTLE_MS);
+  }
+  else if (e.key === '-' || e.key === '_') {
+    e.preventDefault(); inertia = fly = null;
+    if (zoomAt(1 / 1.2, innerWidth / 2, innerHeight / 2)) { startZoomGesture(); scheduleSettle(WHEEL_SETTLE_MS); }
+    else if (isGesturing || zoomUnculled || needsFullLayout()) scheduleSettle(WHEEL_SETTLE_MS);
+  }
 });
 
 /* ---------- public API for the page chrome ----------
@@ -893,8 +998,14 @@ const mapApi = {
   meta: data.meta,
   flyToRegion: (id: string) => { const r = regById[id]; if (r) flyToRegion(r); },
   openTopic: (id: string) => openTopic(id, true),
-  zoomIn: () => { if (zoomAt(1.25, innerWidth / 2, innerHeight / 2)) requestSettle(); },
-  zoomOut: () => { if (zoomAt(0.8, innerWidth / 2, innerHeight / 2)) requestSettle(); },
+  zoomIn: () => {
+    fly = inertia = null;
+    if (zoomAt(1.25, innerWidth / 2, innerHeight / 2) || isGesturing || zoomUnculled || needsFullLayout()) requestSettle();
+  },
+  zoomOut: () => {
+    fly = inertia = null;
+    if (zoomAt(0.8, innerWidth / 2, innerHeight / 2) || isGesturing || zoomUnculled || needsFullLayout()) requestSettle();
+  },
   fitAll,
   getSettings: () => ({ ...settings }),
   setSetting: <K extends keyof MapSettings>(key: K, val: MapSettings[K]) => {
