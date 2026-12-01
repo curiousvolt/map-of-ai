@@ -51,21 +51,22 @@ export const GET: APIRoute = async ({ params }) => {
   const grid = 'rgba(255,255,255,0.45)';
 
   const tree = h('div', {
-    width: 1200, height: 630, padding: 56, fontFamily: 'Patrick Hand',
+    position: 'relative', width: 1200, height: 630, fontFamily: 'Patrick Hand',
     backgroundColor: '#b9e0f2',
     backgroundImage: `linear-gradient(${grid} 1px, transparent 1px), linear-gradient(90deg, ${grid} 1px, transparent 1px)`,
     backgroundSize: '40px 40px, 40px 40px',
   }, h('div', {
-    flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%',
-    padding: '48px 56px', borderRadius: 28, backgroundColor: 'rgba(255,255,255,0.88)',
+    position: 'absolute', top: 56, left: 56, width: 1088, height: 518, boxSizing: 'border-box',
+    flexDirection: 'column', justifyContent: 'space-between',
+    padding: '36px 48px', borderRadius: 28, backgroundColor: 'rgba(255,255,255,0.88)',
     color: INK, border: `4px solid ${accent}`,
   }, [
-    h('div', { flexDirection: 'column' }, [
+    h('div', { flexDirection: 'column', width: '100%' }, [
       card.region
         ? h('div', { alignSelf: 'flex-start', alignItems: 'center', padding: '8px 22px', borderRadius: 999, backgroundColor: card.region.color, color: card.region.dark, fontSize: 28 }, card.region.name)
         : h('div', { height: 44 }),
-      h('div', { fontFamily: 'Patrick Hand SC', fontSize: fit(card.title), lineHeight: 1.05, marginTop: 24 }, card.title),
-      h('div', { fontSize: 36, lineHeight: 1.3, marginTop: 20, opacity: 0.85, maxWidth: 980 }, card.line),
+      h('div', { fontFamily: 'Patrick Hand SC', fontSize: fit(card.title), lineHeight: 1.05, marginTop: 20, width: '100%' }, card.title),
+      h('div', { fontSize: 36, lineHeight: 1.3, marginTop: 20, opacity: 0.85, maxWidth: 980, overflow: 'hidden' }, card.line),
     ]),
     h('div', { alignItems: 'center', justifyContent: 'space-between' }, [
       h('div', { alignItems: 'center', padding: '10px 26px', borderRadius: 999, backgroundColor: YELLOW, fontFamily: 'Patrick Hand SC', fontSize: 34 }, 'Map of AI'),
