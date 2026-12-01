@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import TopicFilter from '../components/topics/TopicFilter.astro';
+import map from '../data/map.json';
+
+const regions: any[] = map.regions;
+const topics: any[] = map.topics;
+const year = (map as any).meta?.papersYear ?? 2025;
+const fmt = (n: number) => new Intl.NumberFormat('en-US').format(Math.round(n));
+const groups = regions
+  .map(r => ({ r, items: topics.filter(t => t.region === r.id) }))
+  .filter(g => g.items.length);
+---
+<Base title="All topics, as a list · Map of AI" description="Every topic on the Map of AI as a plain, searchable list, grouped by region. Built for keyboards, screen readers and anyone who prefers text." active={null} bodyClass="grid-bg">
+<a class="skip" href="#content">Skip to topics</a>
+<main class="tp" id="content">
+  <header class="tp-head">
+    <h1>All topics</h1>
+    <p class="tp-lede">{topics.length} topics in {groups.length} regions of the map, as a list. Each links to its own page, or shows you where it sits on the map.</p>
+    <nav aria-label="Jump to a region" class="tp-jump">
+      <ul>
+        {groups.map(({ r }) => <li><a class="chip" href={`#region-${r.id}`} style={`--c:${r.dark}`}>{r.name}</a></li>)}
+      </ul>
+    </nav>
+  </header>
+
+  <TopicFilter regions={groups.map(({ r }) => r)} />
+
+  {groups.map(({ r, items }) => (
+    <section class="tp-region glass" id={`region-${r.id}`} aria-labelledby={`h-${r.id}`} data-region={r.id} style={`--c:${r.color};--d:${r.dark}`}>
+      <header>
+        <h2 id={`h-${r.id}`}>{r.name}</h2>
+        {r.description && <p class="tp-desc">{r.description}</p>}
+        <p class="tp-papers">≈ {fmt(r.papers)} research papers in {year}</p>
+      </header>
+      <ul class="tp-list">
+        {items.map(t => (
+          <li class="tp-item" data-name={t.name.toLowerCase()} data-terms={(t.subTerms ?? []).join(' ').toLowerCase()}>
+            <div class="tp-main">
+              <h3><a href={`/topic/${t.id}`}>{t.name}</a>{t.hot && <span class="tp-hot" title="Hot topic: lots of current research">Hot<span class="sr-only"> topic, lots of current research</span></span>}</h3>
+              <p>{t.oneLiner}</p>
+            </div>
+            <a class="tp-map" href={`/#t=${t.id}`}>See on map<span class="sr-only">: {t.name}</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</main>
+</Base>
+
+<style is:global>
+.skip{position:absolute;left:16px;top:-100px;z-index:50;background:var(--yellow);color:var(--ink);font:600 14px var(--ui);padding:10px 18px;border-radius:999px;text-decoration:none}
+.skip:focus{top:84px}
+.tp{width:min(820px,calc(100% - 32px));margin:0 auto;padding:96px 0 64px}
+.tp-head h1{font:clamp(34px,7vw,52px)/1.05 var(--hand);margin:0 0 10px}
+.tp-lede{font:17px/1.5 var(--ui);margin:0 0 14px;max-width:60ch}
+.tp-jump ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap}
+.tp-jump .chip{border:2px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--ink);padding:6px 12px}
+.tp-region{border-radius:var(--r-panel);padding:22px 22px 14px;margin:0 0 20px;border-left:10px solid var(--c);scroll-margin-top:90px}
+.tp-region[hidden],.tp-item[hidden]{display:none}
+.tp-region h2{font:clamp(24px,5vw,30px)/1.1 var(--hand);margin:0 0 6px;color:var(--d)}
+.tp-desc{font:15px/1.5 var(--ui);margin:0 0 6px;max-width:62ch}
+.tp-papers{font:600 13px var(--ui);margin:0 0 10px;color:#3d3d39}
+.tp-list{list-style:none;margin:0;padding:0}
+.tp-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(29,29,27,.14)}
+.tp-main{min-width:0}
+.tp-main h3{font:700 17px/1.3 var(--ui);margin:0 0 2px}
+.tp-main h3 a{text-decoration-thickness:2px;text-underline-offset:3px}
+.tp-main p{font:15px/1.45 var(--ui);margin:0;color:#2b2b28;overflow-wrap:anywhere}
+.tp-hot{display:inline-block;margin-left:8px;font:600 11px var(--ui);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--yellow);vertical-align:middle}
+.tp-map{flex:none;font:600 13px var(--ui);text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.8);border:2px solid rgba(29,29,27,.2);white-space:nowrap}
+.tp-map:hover{background:#fff;border-color:var(--ink)}
+@media (max-width:560px){
+  .tp-region{padding:18px 16px 10px;border-left-width:8px}
+  .tp-item{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<script>
+  const panel = document.getElementById('tf');
+  if (panel) {
+    panel.hidden = false;
+    const q = document.getElementById('tf-q') as HTMLInputElement;
+    const status = document.getElementById('tf-status')!;
+    const empty = document.getElementById('tf-empty')!;
+    const chips = Array.from(panel.querySelectorAll<HTMLButtonElement>('.tf-chip'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('.tp-region'));
+    const total = document.querySelectorAll('.tp-item').length;
+    let region = '';
+    let timer: number | undefined;
+
+    function apply() {
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+      for (const s of sections) {
+        const inRegion = !region || s.dataset.region === region;
+        let n = 0;
+        s.querySelectorAll<HTMLElement>('.tp-item').forEach(li => {
+          const hit = inRegion && (!term || li.dataset.name!.includes(term) || li.dataset.terms!.includes(term));
+          li.hidden = !hit;
+          if (hit) n++;
+        });
+        s.hidden = n === 0;
+        shown += n;
+      }
+      empty.hidden = shown !== 0;
+      status.textContent = shown === 0 ? 'No topics match.' : shown === total ? `Showing all ${total} topics.` : `Showing ${shown} of ${total} topics.`;
+    }
+
+    q.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(apply, 150); });
+    q.addEventListener('keydown', e => { if (e.key === 'Escape' && q.value) { q.value = ''; apply(); } });
+    chips.forEach(c => c.addEventListener('click', () => {
+      region = c.dataset.region || '';
+      chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+      apply();
+    }));
+    document.getElementById('tf-reset')!.addEventListener('click', () => {
+      q.value = ''; region = '';
+      chips.forEach(x => x.setAttribute('aria-pressed', String(!x.dataset.region)));
+      apply(); q.focus();
+    });
+  }
+</script>
