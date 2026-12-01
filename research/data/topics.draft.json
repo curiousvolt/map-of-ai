@@ -1,0 +1,5711 @@
+{
+ "regions": [
+  {
+   "id": "foundations",
+   "name": "Machine Learning Foundations",
+   "stage": "foundations",
+   "description": "The maths and core ideas every learning machine is built on: data, loss, gradients, generalisation and classic algorithms."
+  },
+  {
+   "id": "classical",
+   "name": "Classical & Symbolic AI",
+   "stage": "foundations",
+   "description": "AI before deep learning: search, logic, rules, planning and solvers. Still used inside modern systems."
+  },
+  {
+   "id": "architectures",
+   "name": "Model Architectures",
+   "stage": "research",
+   "description": "The shapes of neural networks (CNNs, RNNs, Transformers, MoE, SSMs) and the ideas inside them like attention and embeddings."
+  },
+  {
+   "id": "pretraining",
+   "name": "Data, Pretraining & Scale",
+   "stage": "research",
+   "description": "Creating a model: gathering data, turning it into tokens, training a huge base model and the laws of scale."
+  },
+  {
+   "id": "shaping",
+   "name": "Post-training & Evaluation",
+   "stage": "shaping",
+   "description": "Turning a raw base model into a helpful assistant (fine-tuning, RLHF, DPO, prompting) and measuring how good it is."
+  },
+  {
+   "id": "engineering",
+   "name": "AI Engineering & Production",
+   "stage": "engineering",
+   "description": "Running models for real users: inference, serving, APIs, cost, RAG, context engineering, monitoring and guardrails."
+  },
+  {
+   "id": "agents",
+   "name": "Agents",
+   "stage": "agentic",
+   "description": "Models that act: calling tools inside a harness, remembering, planning, coordinating with other agents and using computers."
+  },
+  {
+   "id": "perception",
+   "name": "Perception & Language Understanding",
+   "stage": "perception",
+   "description": "How AI sees, hears and reads: vision, speech, documents, classic NLP and multimodal models."
+  },
+  {
+   "id": "generation",
+   "name": "Generative Media & World Models",
+   "stage": "perception",
+   "description": "How AI makes images, video, 3D, music and whole interactive worlds."
+  },
+  {
+   "id": "reasoning",
+   "name": "Reasoning & Reinforcement Learning",
+   "stage": "reasoning",
+   "description": "Learning by trial and reward, searching ahead, playing games and thinking longer before answering."
+  },
+  {
+   "id": "robotics",
+   "name": "Robotics & Embodied AI",
+   "stage": "embodied",
+   "description": "AI with a body: arms, legs, cars and humanoids that sense and act in the physical world."
+  },
+  {
+   "id": "safety",
+   "name": "Safety, Security & Society",
+   "stage": "safety",
+   "description": "Making AI do what we intend, understanding its insides, defending it from attack, and the rules and ethics around it."
+  },
+  {
+   "id": "infrastructure",
+   "name": "Infrastructure & Compute",
+   "stage": "infrastructure",
+   "description": "The machinery: chips, data centres, power, networking, distributed training, frameworks and the open-weight ecosystem."
+  },
+  {
+   "id": "applied",
+   "name": "Applied AI",
+   "stage": "applied",
+   "description": "Where AI meets the world: science, health, code, education, finance, law, creative work and business."
+  }
+ ],
+ "topics": [
+  {
+   "id": "linear-algebra",
+   "name": "Linear Algebra",
+   "region": "foundations",
+   "oneLiner": "The maths of lists and grids of numbers; every neural network is mostly matrix multiplication.",
+   "subTerms": [
+    "vector",
+    "matrix",
+    "tensor",
+    "dot product",
+    "matrix multiplication",
+    "dimensions"
+   ],
+   "connections": [
+    {
+     "to": "neural-network",
+     "relation": "is the language of"
+    },
+    {
+     "to": "gpu",
+     "relation": "is computed fast on"
+    },
+    {
+     "to": "embeddings",
+     "relation": "describes"
+    }
+   ],
+   "yearBorn": 1850,
+   "iconIdea": "a grid of number tiles being multiplied by an arrow of tiles",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Linear_algebra"
+   ]
+  },
+  {
+   "id": "probability-statistics",
+   "name": "Probability & Statistics",
+   "region": "foundations",
+   "oneLiner": "The maths of uncertainty and data; models output probabilities and learn from samples.",
+   "subTerms": [
+    "probability distribution",
+    "Bayes' theorem",
+    "mean and variance",
+    "sampling",
+    "likelihood",
+    "uncertainty"
+   ],
+   "connections": [
+    {
+     "to": "probabilistic-models",
+     "relation": "underpins"
+    },
+    {
+     "to": "sampling-decoding",
+     "relation": "explains"
+    },
+    {
+     "to": "evals",
+     "relation": "keeps honest"
+    }
+   ],
+   "yearBorn": 1700,
+   "iconIdea": "a pair of dice beside a bell curve",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Probability_theory"
+   ]
+  },
+  {
+   "id": "information-theory",
+   "name": "Information Theory",
+   "region": "foundations",
+   "oneLiner": "Measuring information in bits; gives AI its most common training loss, cross-entropy.",
+   "subTerms": [
+    "entropy",
+    "cross-entropy",
+    "KL divergence",
+    "bits",
+    "compression",
+    "perplexity"
+   ],
+   "connections": [
+    {
+     "to": "pretraining",
+     "relation": "supplies the loss for"
+    },
+    {
+     "to": "optimisation",
+     "relation": "defines targets for"
+    },
+    {
+     "to": "tokens",
+     "relation": "measures"
+    }
+   ],
+   "yearBorn": 1948,
+   "iconIdea": "a stream of 0s and 1s flowing through a funnel",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Information_theory"
+   ]
+  },
+  {
+   "id": "optimisation",
+   "name": "Optimisation & Gradient Descent",
+   "region": "foundations",
+   "oneLiner": "How models learn: repeatedly nudging their numbers downhill to make the error smaller.",
+   "subTerms": [
+    "loss function",
+    "gradient",
+    "gradient descent",
+    "SGD",
+    "Adam",
+    "Muon",
+    "learning rate",
+    "hyperparameters",
+    "batch size",
+    "weight decay"
+   ],
+   "connections": [
+    {
+     "to": "backpropagation",
+     "relation": "uses gradients from"
+    },
+    {
+     "to": "neural-network",
+     "relation": "trains"
+    },
+    {
+     "to": "distributed-training",
+     "relation": "is scaled up by"
+    }
+   ],
+   "yearBorn": 1847,
+   "iconIdea": "a ball rolling down a hilly valley towards the lowest point",
+   "hot": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gradient_descent",
+    "https://arxiv.org/abs/1412.6980"
+   ]
+  },
+  {
+   "id": "learning-theory",
+   "name": "Learning Theory & Generalisation",
+   "region": "foundations",
+   "oneLiner": "Why a model that learned from examples also works on new ones, and when it fails.",
+   "subTerms": [
+    "generalisation",
+    "overfitting",
+    "underfitting",
+    "bias-variance trade-off",
+    "regularisation",
+    "PAC learning",
+    "double descent",
+    "grokking",
+    "memorisation"
+   ],
+   "connections": [
+    {
+     "to": "supervised-learning",
+     "relation": "explains"
+    },
+    {
+     "to": "scaling-laws",
+     "relation": "is extended by"
+    },
+    {
+     "to": "benchmarks",
+     "relation": "warns about"
+    }
+   ],
+   "yearBorn": 1984,
+   "iconIdea": "a curve threading neatly through dots versus a wiggly curve hitting every dot",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Statistical_learning_theory",
+    "https://arxiv.org/abs/1912.02292"
+   ]
+  },
+  {
+   "id": "supervised-learning",
+   "name": "Supervised Learning",
+   "region": "foundations",
+   "oneLiner": "Learning from labelled examples: show many photos tagged 'cat' and the model learns cats.",
+   "subTerms": [
+    "labels",
+    "classification",
+    "regression",
+    "training set",
+    "test set",
+    "validation set",
+    "cross-validation",
+    "accuracy"
+   ],
+   "connections": [
+    {
+     "to": "data-labelling",
+     "relation": "depends on"
+    },
+    {
+     "to": "classic-ml",
+     "relation": "is done by"
+    },
+    {
+     "to": "computer-vision",
+     "relation": "powered"
+    }
+   ],
+   "yearBorn": 1950,
+   "iconIdea": "a conveyor belt of photos each with a name tag",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Supervised_learning"
+   ]
+  },
+  {
+   "id": "unsupervised-learning",
+   "name": "Unsupervised Learning",
+   "region": "foundations",
+   "oneLiner": "Finding structure in data with no labels, such as grouping similar customers.",
+   "subTerms": [
+    "clustering",
+    "k-means",
+    "dimensionality reduction",
+    "PCA",
+    "t-SNE",
+    "anomaly detection"
+   ],
+   "connections": [
+    {
+     "to": "classic-ml",
+     "relation": "includes"
+    },
+    {
+     "to": "embeddings",
+     "relation": "visualises"
+    },
+    {
+     "to": "recommender-systems",
+     "relation": "helps"
+    }
+   ],
+   "yearBorn": 1950,
+   "iconIdea": "scattered dots sorting themselves into coloured clusters",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Unsupervised_learning"
+   ]
+  },
+  {
+   "id": "self-supervised-learning",
+   "name": "Self-supervised Learning",
+   "region": "foundations",
+   "oneLiner": "Learning by hiding part of the data and predicting it; how today's big models learn from raw text and images.",
+   "subTerms": [
+    "next-token prediction",
+    "masked modelling",
+    "contrastive learning",
+    "pretext task",
+    "representation learning"
+   ],
+   "connections": [
+    {
+     "to": "pretraining",
+     "relation": "is the recipe of"
+    },
+    {
+     "to": "multimodal-models",
+     "relation": "trains"
+    },
+    {
+     "to": "vision-transformer",
+     "relation": "trains"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a sentence with one word covered by a sticky note and a question mark",
+   "hot": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Self-supervised_learning",
+    "https://arxiv.org/abs/1810.04805"
+   ]
+  },
+  {
+   "id": "neural-network",
+   "name": "Neural Networks",
+   "region": "foundations",
+   "oneLiner": "Layers of simple number-crunching units, loosely inspired by brain cells, that learn by adjusting weights.",
+   "subTerms": [
+    "artificial neuron",
+    "perceptron",
+    "weights",
+    "parameters",
+    "bias",
+    "layers",
+    "activation function",
+    "ReLU",
+    "MLP",
+    "deep learning",
+    "dropout",
+    "normalisation"
+   ],
+   "connections": [
+    {
+     "to": "backpropagation",
+     "relation": "is trained by"
+    },
+    {
+     "to": "transformer",
+     "relation": "is the parent of"
+    },
+    {
+     "to": "gpu",
+     "relation": "runs on"
+    }
+   ],
+   "yearBorn": 1943,
+   "iconIdea": "three columns of circles joined by many lines",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)"
+   ]
+  },
+  {
+   "id": "backpropagation",
+   "name": "Backpropagation",
+   "region": "foundations",
+   "oneLiner": "The method that works out how much each weight caused the error, so all can be fixed at once.",
+   "subTerms": [
+    "chain rule",
+    "gradients",
+    "forward pass",
+    "backward pass",
+    "vanishing gradients",
+    "automatic differentiation"
+   ],
+   "connections": [
+    {
+     "to": "frameworks",
+     "relation": "is automated by"
+    },
+    {
+     "to": "optimisation",
+     "relation": "feeds"
+    }
+   ],
+   "yearBorn": 1986,
+   "iconIdea": "arrows flowing forward through a network, red arrows flowing back",
+   "hot": false,
+   "sources": [
+    "https://www.nature.com/articles/323533a0"
+   ]
+  },
+  {
+   "id": "classic-ml",
+   "name": "Classic ML Algorithms",
+   "region": "foundations",
+   "oneLiner": "Pre-deep-learning workhorses like decision trees and SVMs; still best for many table-of-numbers problems.",
+   "subTerms": [
+    "linear regression",
+    "logistic regression",
+    "decision tree",
+    "random forest",
+    "gradient boosting",
+    "XGBoost",
+    "support vector machine",
+    "kernel methods",
+    "k-nearest neighbours",
+    "naive Bayes",
+    "time-series forecasting",
+    "feature engineering"
+   ],
+   "connections": [
+    {
+     "to": "finance",
+     "relation": "powers"
+    },
+    {
+     "to": "recommender-systems",
+     "relation": "powers"
+    },
+    {
+     "to": "mlops",
+     "relation": "is deployed with"
+    }
+   ],
+   "yearBorn": 1960,
+   "iconIdea": "a branching decision tree beside a line splitting two groups of dots",
+   "hot": false,
+   "sources": [
+    "https://scikit-learn.org/stable/user_guide.html"
+   ]
+  },
+  {
+   "id": "probabilistic-models",
+   "name": "Probabilistic & Bayesian Models",
+   "region": "foundations",
+   "oneLiner": "Models that reason with explicit probabilities and update beliefs as new evidence arrives.",
+   "subTerms": [
+    "Bayesian networks",
+    "graphical models",
+    "hidden Markov models",
+    "MCMC",
+    "variational inference",
+    "Gaussian processes",
+    "uncertainty quantification"
+   ],
+   "connections": [
+    {
+     "to": "speech-recognition",
+     "relation": "once powered"
+    },
+    {
+     "to": "diffusion-models",
+     "relation": "inspired"
+    },
+    {
+     "to": "autoencoder",
+     "relation": "shapes"
+    }
+   ],
+   "yearBorn": 1985,
+   "iconIdea": "a small web of circles with probability bars attached",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Graphical_model"
+   ]
+  },
+  {
+   "id": "transfer-learning",
+   "name": "Transfer, Few-shot & Continual Learning",
+   "region": "foundations",
+   "oneLiner": "Reusing what a model learned on one task for another, and learning new things without forgetting old ones.",
+   "subTerms": [
+    "transfer learning",
+    "pretrain-then-fine-tune",
+    "meta-learning",
+    "few-shot learning",
+    "continual learning",
+    "catastrophic forgetting",
+    "domain adaptation"
+   ],
+   "connections": [
+    {
+     "to": "fine-tuning",
+     "relation": "is applied by"
+    },
+    {
+     "to": "pretraining",
+     "relation": "makes possible"
+    }
+   ],
+   "yearBorn": 1995,
+   "iconIdea": "a backpack of skills carried from one door to another",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Transfer_learning"
+   ]
+  },
+  {
+   "id": "causality",
+   "name": "Causal Inference",
+   "region": "foundations",
+   "oneLiner": "Telling cause from correlation, so a model knows what would happen if we changed something.",
+   "subTerms": [
+    "cause vs correlation",
+    "causal graphs",
+    "interventions",
+    "counterfactuals",
+    "confounders"
+   ],
+   "connections": [
+    {
+     "to": "probabilistic-models",
+     "relation": "extends"
+    },
+    {
+     "to": "clinical-ai",
+     "relation": "informs"
+    },
+    {
+     "to": "fairness-bias",
+     "relation": "helps diagnose"
+    }
+   ],
+   "yearBorn": 2000,
+   "iconIdea": "two dominoes, one tipping the other, with an arrow between them",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Causal_inference"
+   ]
+  },
+  {
+   "id": "ai-history-philosophy",
+   "name": "History & Philosophy of AI",
+   "region": "classical",
+   "oneLiner": "Where AI came from and what 'intelligence' means: Turing, Dartmouth, AI winters and the big debates.",
+   "subTerms": [
+    "Turing test",
+    "Dartmouth workshop (1956)",
+    "AI winters",
+    "symbolic vs connectionist",
+    "Chinese room",
+    "machine consciousness",
+    "model welfare",
+    "bitter lesson"
+   ],
+   "connections": [
+    {
+     "to": "agi-risk",
+     "relation": "frames"
+    },
+    {
+     "to": "expert-systems",
+     "relation": "tells the story of"
+    },
+    {
+     "to": "neural-network",
+     "relation": "recounts the rise of"
+    }
+   ],
+   "yearBorn": 1950,
+   "iconIdea": "a 1950s teletype terminal with a question on its paper roll",
+   "hot": false,
+   "sources": [
+    "https://academic.oup.com/mind/article/LIX/236/433/986238",
+    "https://en.wikipedia.org/wiki/History_of_artificial_intelligence"
+   ]
+  },
+  {
+   "id": "search-algorithms",
+   "name": "Search & Pathfinding",
+   "region": "classical",
+   "oneLiner": "Finding a route through a huge space of options, like a sat-nav or a chess program looking ahead.",
+   "subTerms": [
+    "breadth-first search",
+    "depth-first search",
+    "A* search",
+    "heuristics",
+    "minimax",
+    "alpha-beta pruning",
+    "state space"
+   ],
+   "connections": [
+    {
+     "to": "mcts",
+     "relation": "evolved into"
+    },
+    {
+     "to": "game-playing",
+     "relation": "powered"
+    },
+    {
+     "to": "automated-planning",
+     "relation": "is used by"
+    }
+   ],
+   "yearBorn": 1968,
+   "iconIdea": "a maze with one glowing shortest path",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/A*_search_algorithm"
+   ]
+  },
+  {
+   "id": "logic-knowledge",
+   "name": "Logic & Knowledge Representation",
+   "region": "classical",
+   "oneLiner": "Writing facts and rules in a precise language so a computer can reason with them.",
+   "subTerms": [
+    "propositional logic",
+    "first-order logic",
+    "ontologies",
+    "knowledge graphs",
+    "semantic web",
+    "common-sense reasoning",
+    "Prolog",
+    "neurosymbolic AI"
+   ],
+   "connections": [
+    {
+     "to": "expert-systems",
+     "relation": "is the core of"
+    },
+    {
+     "to": "rag",
+     "relation": "feeds knowledge graphs to"
+    },
+    {
+     "to": "theorem-proving",
+     "relation": "is checked by"
+    }
+   ],
+   "yearBorn": 1959,
+   "iconIdea": "a notebook of IF / THEN statements joined into a tree",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Knowledge_representation_and_reasoning"
+   ]
+  },
+  {
+   "id": "expert-systems",
+   "name": "Expert Systems",
+   "region": "classical",
+   "oneLiner": "1970s-80s programs that captured a human expert's rules to give advice, such as diagnosing infections.",
+   "subTerms": [
+    "if-then rules",
+    "inference engine",
+    "knowledge base",
+    "MYCIN",
+    "knowledge engineering"
+   ],
+   "connections": [
+    {
+     "to": "ai-history-philosophy",
+     "relation": "ended in a winter recorded by"
+    },
+    {
+     "to": "clinical-ai",
+     "relation": "pioneered"
+    }
+   ],
+   "yearBorn": 1972,
+   "iconIdea": "a beige 1980s computer showing a rule list and a doctor's stethoscope",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Expert_system"
+   ]
+  },
+  {
+   "id": "automated-planning",
+   "name": "Planning & Scheduling",
+   "region": "classical",
+   "oneLiner": "Working out a sequence of actions to reach a goal, like loading a factory or a Mars rover's day.",
+   "subTerms": [
+    "STRIPS",
+    "PDDL",
+    "scheduling",
+    "plan search",
+    "hierarchical planning"
+   ],
+   "connections": [
+    {
+     "to": "agent-planning",
+     "relation": "is the ancestor of"
+    },
+    {
+     "to": "robotics",
+     "relation": "directs"
+    },
+    {
+     "to": "search-algorithms",
+     "relation": "relies on"
+    }
+   ],
+   "yearBorn": 1971,
+   "iconIdea": "a to-do checklist with arrows ordering the steps towards a flag",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Automated_planning_and_scheduling"
+   ]
+  },
+  {
+   "id": "constraint-solving",
+   "name": "Constraint Satisfaction & Optimisation Solvers",
+   "region": "classical",
+   "oneLiner": "Programs that find answers satisfying many rules at once, from timetables to chip layouts.",
+   "subTerms": [
+    "SAT solvers",
+    "constraint satisfaction",
+    "integer programming",
+    "combinatorial optimisation",
+    "operations research"
+   ],
+   "connections": [
+    {
+     "to": "theorem-proving",
+     "relation": "supports"
+    },
+    {
+     "to": "automated-planning",
+     "relation": "solves"
+    },
+    {
+     "to": "chip-supply-chain",
+     "relation": "helps design chips for"
+    }
+   ],
+   "yearBorn": 1960,
+   "iconIdea": "a sudoku grid being filled in automatically",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Constraint_satisfaction_problem"
+   ]
+  },
+  {
+   "id": "theorem-proving",
+   "name": "Theorem Proving & Formal Verification",
+   "region": "classical",
+   "oneLiner": "Computers that check, or find, mathematical proofs step by step with no room for error.",
+   "subTerms": [
+    "proof assistant",
+    "Lean",
+    "Coq / Rocq",
+    "Isabelle",
+    "formal verification",
+    "automated theorem prover"
+   ],
+   "connections": [
+    {
+     "to": "ai-for-maths",
+     "relation": "checks the proofs of"
+    },
+    {
+     "to": "rlvr",
+     "relation": "provides rewards for"
+    },
+    {
+     "to": "logic-knowledge",
+     "relation": "builds on"
+    }
+   ],
+   "yearBorn": 1956,
+   "iconIdea": "a proof written on a chalkboard with green ticks beside every line",
+   "hot": true,
+   "sources": [
+    "https://lean-lang.org/",
+    "https://en.wikipedia.org/wiki/Automated_theorem_proving"
+   ]
+  },
+  {
+   "id": "evolutionary-computation",
+   "name": "Evolutionary Computation",
+   "region": "classical",
+   "oneLiner": "Solving problems by breeding and mutating candidate solutions, the way natural selection works.",
+   "subTerms": [
+    "genetic algorithms",
+    "mutation and crossover",
+    "fitness function",
+    "swarm intelligence",
+    "artificial life",
+    "neuroevolution"
+   ],
+   "connections": [
+    {
+     "to": "ai-for-maths",
+     "relation": "drives search in"
+    },
+    {
+     "to": "optimisation",
+     "relation": "is an alternative to"
+    }
+   ],
+   "yearBorn": 1975,
+   "iconIdea": "a family tree of little shapes, the fittest highlighted",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Evolutionary_computation"
+   ]
+  },
+  {
+   "id": "game-theory",
+   "name": "Game Theory & Mechanism Design",
+   "region": "classical",
+   "oneLiner": "The maths of strategic decisions between several players, used for auctions, negotiation and multi-agent AI.",
+   "subTerms": [
+    "Nash equilibrium",
+    "zero-sum games",
+    "mechanism design",
+    "auctions",
+    "cooperative games"
+   ],
+   "connections": [
+    {
+     "to": "multi-agent",
+     "relation": "models"
+    },
+    {
+     "to": "game-playing",
+     "relation": "underpins poker bots in"
+    },
+    {
+     "to": "gan",
+     "relation": "describes the contest in"
+    }
+   ],
+   "yearBorn": 1944,
+   "iconIdea": "a 2x2 grid of payoffs between two chess pawns facing each other",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Game_theory"
+   ]
+  },
+  {
+   "id": "cnn",
+   "name": "Convolutional Neural Networks (CNNs)",
+   "region": "architectures",
+   "oneLiner": "Networks that slide small pattern detectors across an image; the engine of the 2012 vision revolution.",
+   "subTerms": [
+    "convolution",
+    "filters / kernels",
+    "pooling",
+    "feature maps",
+    "LeNet",
+    "AlexNet",
+    "ResNet",
+    "residual connections",
+    "U-Net"
+   ],
+   "connections": [
+    {
+     "to": "computer-vision",
+     "relation": "powers"
+    },
+    {
+     "to": "gpu",
+     "relation": "was unlocked by"
+    },
+    {
+     "to": "diffusion-models",
+     "relation": "provides the U-Net for"
+    }
+   ],
+   "yearBorn": 1989,
+   "iconIdea": "a small square magnifier sliding across a photo grid",
+   "hot": false,
+   "sources": [
+    "https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks",
+    "https://arxiv.org/abs/1512.03385"
+   ]
+  },
+  {
+   "id": "rnn-lstm",
+   "name": "RNNs & LSTMs",
+   "region": "architectures",
+   "oneLiner": "Networks that read a sequence one step at a time, carrying a memory forward; the pre-Transformer language engine.",
+   "subTerms": [
+    "recurrence",
+    "hidden state",
+    "LSTM",
+    "GRU",
+    "sequence-to-sequence",
+    "vanishing gradients"
+   ],
+   "connections": [
+    {
+     "to": "transformer",
+     "relation": "was replaced by"
+    },
+    {
+     "to": "machine-translation",
+     "relation": "powered"
+    },
+    {
+     "to": "state-space-models",
+     "relation": "returns as"
+    }
+   ],
+   "yearBorn": 1997,
+   "iconIdea": "a chain of boxes passing a glowing note from one to the next",
+   "hot": false,
+   "sources": [
+    "https://www.bioinf.jku.at/publications/older/2604.pdf"
+   ]
+  },
+  {
+   "id": "attention",
+   "name": "Attention",
+   "region": "architectures",
+   "oneLiner": "A way for each word to look at every other word and decide which ones matter most to it.",
+   "subTerms": [
+    "self-attention",
+    "query / key / value",
+    "attention heads",
+    "multi-head attention",
+    "cross-attention",
+    "attention weights",
+    "FlashAttention",
+    "grouped-query attention",
+    "sparse attention"
+   ],
+   "connections": [
+    {
+     "to": "transformer",
+     "relation": "is the heart of"
+    },
+    {
+     "to": "kv-cache",
+     "relation": "creates the need for"
+    },
+    {
+     "to": "interpretability",
+     "relation": "is studied by"
+    }
+   ],
+   "yearBorn": 2014,
+   "iconIdea": "word tiles with curved lines of different thickness joining them",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1409.0473",
+    "https://arxiv.org/abs/1706.03762"
+   ]
+  },
+  {
+   "id": "transformer",
+   "name": "Transformer",
+   "region": "architectures",
+   "oneLiner": "The 2017 architecture behind nearly every modern AI model: stacked attention plus simple feed-forward layers.",
+   "subTerms": [
+    "encoder",
+    "decoder",
+    "decoder-only (GPT-style)",
+    "encoder-only (BERT-style)",
+    "positional encoding",
+    "RoPE",
+    "layer norm",
+    "feed-forward layer",
+    "residual stream"
+   ],
+   "connections": [
+    {
+     "to": "large-language-model",
+     "relation": "powers"
+    },
+    {
+     "to": "gpu",
+     "relation": "is trained on"
+    },
+    {
+     "to": "vision-transformer",
+     "relation": "was adapted into"
+    }
+   ],
+   "yearBorn": 2017,
+   "iconIdea": "a tall stack of identical blocks with word tiles entering the bottom",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/1706.03762"
+   ]
+  },
+  {
+   "id": "mixture-of-experts",
+   "name": "Mixture of Experts (MoE)",
+   "region": "architectures",
+   "oneLiner": "A model split into many specialist sub-networks, with a router sending each token to only a few.",
+   "subTerms": [
+    "experts",
+    "router / gating network",
+    "sparse activation",
+    "total vs active parameters",
+    "load balancing"
+   ],
+   "connections": [
+    {
+     "to": "transformer",
+     "relation": "extends"
+    },
+    {
+     "to": "inference",
+     "relation": "cuts the cost of"
+    },
+    {
+     "to": "open-weight-models",
+     "relation": "is common in"
+    }
+   ],
+   "yearBorn": 1991,
+   "iconIdea": "a receptionist directing tokens to one of several specialist desks",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/1701.06538",
+    "https://arxiv.org/abs/2101.03961"
+   ]
+  },
+  {
+   "id": "state-space-models",
+   "name": "State-Space Models & Linear Attention",
+   "region": "architectures",
+   "oneLiner": "Sequence models that keep a compact running memory, so cost grows slowly with very long inputs.",
+   "subTerms": [
+    "Mamba",
+    "S4",
+    "linear attention",
+    "RWKV",
+    "hybrid models",
+    "recurrent state"
+   ],
+   "connections": [
+    {
+     "to": "transformer",
+     "relation": "challenges"
+    },
+    {
+     "to": "context-window",
+     "relation": "stretches"
+    },
+    {
+     "to": "rnn-lstm",
+     "relation": "modernises"
+    }
+   ],
+   "yearBorn": 2021,
+   "iconIdea": "a long ribbon of text feeding a small fixed-size memory box",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2312.00752"
+   ]
+  },
+  {
+   "id": "autoencoder",
+   "name": "Autoencoders & VAEs",
+   "region": "architectures",
+   "oneLiner": "Networks that squeeze data into a small code and rebuild it, learning a compact 'latent space'.",
+   "subTerms": [
+    "encoder / decoder",
+    "latent space",
+    "bottleneck",
+    "variational autoencoder (VAE)",
+    "VQ-VAE",
+    "reconstruction loss"
+   ],
+   "connections": [
+    {
+     "to": "diffusion-models",
+     "relation": "supplies the latent space for"
+    },
+    {
+     "to": "interpretability",
+     "relation": "shares tools with"
+    },
+    {
+     "to": "generative-ai",
+     "relation": "was an early form of"
+    }
+   ],
+   "yearBorn": 2013,
+   "iconIdea": "an hourglass shape: a picture goes in wide, squeezes thin, comes out wide",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1312.6114"
+   ]
+  },
+  {
+   "id": "gnn",
+   "name": "Graph Neural Networks",
+   "region": "architectures",
+   "oneLiner": "Networks that work on connected data, such as molecules, social networks or road maps.",
+   "subTerms": [
+    "nodes and edges",
+    "message passing",
+    "geometric deep learning",
+    "equivariance",
+    "graph transformers"
+   ],
+   "connections": [
+    {
+     "to": "materials-discovery",
+     "relation": "powers"
+    },
+    {
+     "to": "weather-climate",
+     "relation": "powers"
+    },
+    {
+     "to": "drug-discovery",
+     "relation": "models molecules for"
+    }
+   ],
+   "yearBorn": 2009,
+   "iconIdea": "a molecule of balls and sticks with signals passing along the bonds",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2104.13478"
+   ]
+  },
+  {
+   "id": "embeddings",
+   "name": "Embeddings",
+   "region": "architectures",
+   "oneLiner": "Turning words, images or anything into lists of numbers, so similar things sit close together.",
+   "subTerms": [
+    "vector",
+    "embedding model",
+    "word2vec",
+    "semantic similarity",
+    "cosine similarity",
+    "latent space",
+    "dimensions"
+   ],
+   "connections": [
+    {
+     "to": "vector-database",
+     "relation": "is stored in"
+    },
+    {
+     "to": "rag",
+     "relation": "powers search in"
+    },
+    {
+     "to": "transformer",
+     "relation": "is the first layer of"
+    }
+   ],
+   "yearBorn": 2013,
+   "iconIdea": "words placed as dots on a map, 'king' and 'queen' near each other",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1301.3781"
+   ]
+  },
+  {
+   "id": "diffusion-language-models",
+   "name": "Diffusion Language Models",
+   "region": "architectures",
+   "oneLiner": "Language models that write a whole passage at once from noise and refine it, instead of word by word.",
+   "subTerms": [
+    "parallel decoding",
+    "masked diffusion",
+    "iterative refinement",
+    "non-autoregressive generation"
+   ],
+   "connections": [
+    {
+     "to": "diffusion-models",
+     "relation": "adapts"
+    },
+    {
+     "to": "large-language-model",
+     "relation": "is an alternative to"
+    },
+    {
+     "to": "inference",
+     "relation": "promises faster"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a blurry paragraph sharpening into readable text in several steps",
+   "hot": true,
+   "sources": [
+    "https://blog.icml.cc/2026/07/05/announcing-the-icml-2026-awards/"
+   ]
+  },
+  {
+   "id": "training-data",
+   "name": "Training Data",
+   "region": "pretraining",
+   "oneLiner": "The trillions of words, images and code that models learn from, mostly gathered from the web.",
+   "subTerms": [
+    "web crawl",
+    "Common Crawl",
+    "data curation",
+    "deduplication",
+    "quality filtering",
+    "data mixture",
+    "data contamination",
+    "data licensing"
+   ],
+   "connections": [
+    {
+     "to": "pretraining",
+     "relation": "fuels"
+    },
+    {
+     "to": "copyright",
+     "relation": "raises questions of"
+    },
+    {
+     "to": "privacy",
+     "relation": "contains risks to"
+    }
+   ],
+   "yearBorn": 2008,
+   "iconIdea": "a huge stack of books, web pages and photos poured into a hopper",
+   "hot": true,
+   "sources": [
+    "https://commoncrawl.org/",
+    "https://arxiv.org/abs/2406.17557"
+   ]
+  },
+  {
+   "id": "data-labelling",
+   "name": "Data Labelling & Human Data",
+   "region": "pretraining",
+   "oneLiner": "People tagging, ranking and writing examples so models can learn what 'good' looks like.",
+   "subTerms": [
+    "annotation",
+    "crowdsourcing",
+    "ImageNet",
+    "expert annotators",
+    "preference data",
+    "demonstrations",
+    "labelling platforms"
+   ],
+   "connections": [
+    {
+     "to": "supervised-learning",
+     "relation": "feeds"
+    },
+    {
+     "to": "rlhf",
+     "relation": "supplies rankings to"
+    },
+    {
+     "to": "benchmarks",
+     "relation": "builds"
+    }
+   ],
+   "yearBorn": 2009,
+   "iconIdea": "a person at a desk ticking boxes beside a stack of photos",
+   "hot": false,
+   "sources": [
+    "https://www.image-net.org/",
+    "https://en.wikipedia.org/wiki/ImageNet"
+   ]
+  },
+  {
+   "id": "tokens",
+   "name": "Tokens & Tokenisation",
+   "region": "pretraining",
+   "oneLiner": "Models read text as tokens, word pieces about four characters long; everything is counted and priced in them.",
+   "subTerms": [
+    "token",
+    "tokenizer",
+    "byte-pair encoding (BPE)",
+    "vocabulary",
+    "subwords",
+    "token count",
+    "special tokens"
+   ],
+   "connections": [
+    {
+     "to": "large-language-model",
+     "relation": "is read by"
+    },
+    {
+     "to": "llm-api",
+     "relation": "sets the price of"
+    },
+    {
+     "to": "context-window",
+     "relation": "fills"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a sentence chopped into coloured word-piece tiles",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1508.07909",
+    "https://platform.openai.com/tokenizer"
+   ]
+  },
+  {
+   "id": "pretraining",
+   "name": "Pretraining",
+   "region": "pretraining",
+   "oneLiner": "The first, most expensive stage: a model reads huge amounts of data predicting the next token, becoming a base model.",
+   "subTerms": [
+    "next-token prediction",
+    "base model",
+    "training run",
+    "loss curve",
+    "checkpoints",
+    "epochs",
+    "mid-training",
+    "continued pretraining",
+    "knowledge cutoff"
+   ],
+   "connections": [
+    {
+     "to": "training-data",
+     "relation": "consumes"
+    },
+    {
+     "to": "distributed-training",
+     "relation": "runs on"
+    },
+    {
+     "to": "post-training",
+     "relation": "is followed by"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a giant progress bar over a library being read by a robot",
+   "hot": true,
+   "sources": [
+    "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+    "https://arxiv.org/abs/2005.14165"
+   ]
+  },
+  {
+   "id": "large-language-model",
+   "name": "Large Language Models (LLMs)",
+   "region": "pretraining",
+   "oneLiner": "Huge Transformer models trained on text that can write, answer, translate and code.",
+   "subTerms": [
+    "GPT",
+    "Claude",
+    "Gemini",
+    "Llama",
+    "base model vs chat model",
+    "parameters",
+    "emergent abilities",
+    "in-context learning",
+    "small language models"
+   ],
+   "connections": [
+    {
+     "to": "chat-assistants",
+     "relation": "powers"
+    },
+    {
+     "to": "ai-agent",
+     "relation": "is the brain of"
+    },
+    {
+     "to": "transformer",
+     "relation": "is built on"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a tall stack of books with a speech bubble on top",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2005.14165",
+    "https://en.wikipedia.org/wiki/Large_language_model"
+   ]
+  },
+  {
+   "id": "frontier-models",
+   "name": "Frontier Models & Labs",
+   "region": "pretraining",
+   "oneLiner": "The most capable models at any moment and the handful of labs racing to build them.",
+   "subTerms": [
+    "frontier lab",
+    "model family",
+    "model release",
+    "system card",
+    "capability frontier",
+    "closed vs open models"
+   ],
+   "connections": [
+    {
+     "to": "frontier-safety",
+     "relation": "is governed by"
+    },
+    {
+     "to": "data-centres",
+     "relation": "demands"
+    },
+    {
+     "to": "benchmarks",
+     "relation": "is ranked by"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a podium with three trophies of different heights",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/",
+    "https://epoch.ai/trends"
+   ]
+  },
+  {
+   "id": "scaling-laws",
+   "name": "Scaling Laws",
+   "region": "pretraining",
+   "oneLiner": "The finding that models get predictably better as you add compute, data and parameters.",
+   "subTerms": [
+    "compute-optimal training",
+    "Chinchilla",
+    "FLOPs",
+    "parameters vs tokens",
+    "power laws",
+    "bitter lesson",
+    "training compute"
+   ],
+   "connections": [
+    {
+     "to": "pretraining",
+     "relation": "guides"
+    },
+    {
+     "to": "data-centres",
+     "relation": "drove building of"
+    },
+    {
+     "to": "test-time-compute",
+     "relation": "is extended by"
+    }
+   ],
+   "yearBorn": 2020,
+   "iconIdea": "a straight line climbing a log-scale chart with stacks of GPUs beneath it",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2001.08361",
+    "https://arxiv.org/abs/2203.15556"
+   ]
+  },
+  {
+   "id": "synthetic-data",
+   "name": "Synthetic Data",
+   "region": "pretraining",
+   "oneLiner": "Training data written or generated by AI models themselves, now a major ingredient.",
+   "subTerms": [
+    "model-generated data",
+    "self-instruct",
+    "data from stronger models",
+    "verified synthetic data",
+    "model collapse"
+   ],
+   "connections": [
+    {
+     "to": "training-data",
+     "relation": "supplements"
+    },
+    {
+     "to": "distillation",
+     "relation": "is how"
+    },
+    {
+     "to": "rlvr",
+     "relation": "is filtered by"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a robot printing pages that go back into a book stack",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2212.10560"
+   ]
+  },
+  {
+   "id": "post-training",
+   "name": "Post-training",
+   "region": "shaping",
+   "oneLiner": "Everything done after pretraining to turn a raw text-predictor into a helpful, safe assistant.",
+   "subTerms": [
+    "instruction tuning",
+    "chat template",
+    "assistant persona",
+    "character training",
+    "post-training pipeline"
+   ],
+   "connections": [
+    {
+     "to": "fine-tuning",
+     "relation": "includes"
+    },
+    {
+     "to": "rlhf",
+     "relation": "includes"
+    },
+    {
+     "to": "chat-assistants",
+     "relation": "produces"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a rough stone block being carved into a friendly robot figure",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2203.02155",
+    "https://arxiv.org/abs/2411.15124"
+   ]
+  },
+  {
+   "id": "fine-tuning",
+   "name": "Fine-tuning",
+   "region": "shaping",
+   "oneLiner": "Extra training on a smaller, focused dataset to specialise a model or teach it a style.",
+   "subTerms": [
+    "supervised fine-tuning (SFT)",
+    "instruction tuning",
+    "domain adaptation",
+    "full fine-tuning",
+    "catastrophic forgetting",
+    "fine-tuning API"
+   ],
+   "connections": [
+    {
+     "to": "peft-lora",
+     "relation": "is made cheap by"
+    },
+    {
+     "to": "transfer-learning",
+     "relation": "applies"
+    },
+    {
+     "to": "llm-api",
+     "relation": "is offered through"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a tuning fork beside a dial being turned a notch",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1801.06146",
+    "https://huggingface.co/docs/transformers/training"
+   ]
+  },
+  {
+   "id": "peft-lora",
+   "name": "LoRA & Efficient Fine-tuning",
+   "region": "shaping",
+   "oneLiner": "Fine-tuning by training a tiny add-on instead of the whole model; cheap enough for a single GPU.",
+   "subTerms": [
+    "LoRA",
+    "QLoRA",
+    "adapters",
+    "PEFT",
+    "low-rank matrices",
+    "prefix tuning"
+   ],
+   "connections": [
+    {
+     "to": "fine-tuning",
+     "relation": "speeds up"
+    },
+    {
+     "to": "quantization",
+     "relation": "combines with"
+    },
+    {
+     "to": "open-weight-models",
+     "relation": "customises"
+    }
+   ],
+   "yearBorn": 2021,
+   "iconIdea": "a small clip-on module attached to a big machine",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2106.09685",
+    "https://arxiv.org/abs/2305.14314",
+    "https://huggingface.co/docs/peft"
+   ]
+  },
+  {
+   "id": "rlhf",
+   "name": "RLHF (Reinforcement Learning from Human Feedback)",
+   "region": "shaping",
+   "oneLiner": "People rank model answers; a reward model learns their taste; the model is trained to please it.",
+   "subTerms": [
+    "reward model",
+    "human preferences",
+    "pairwise comparisons",
+    "PPO",
+    "InstructGPT",
+    "KL penalty"
+   ],
+   "connections": [
+    {
+     "to": "reinforcement-learning",
+     "relation": "applies"
+    },
+    {
+     "to": "data-labelling",
+     "relation": "needs"
+    },
+    {
+     "to": "ai-alignment",
+     "relation": "is a tool of"
+    }
+   ],
+   "yearBorn": 2017,
+   "iconIdea": "a thumbs up and thumbs down beside two answer cards",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1706.03741",
+    "https://arxiv.org/abs/2203.02155"
+   ]
+  },
+  {
+   "id": "constitutional-ai",
+   "name": "RLAIF & Constitutional AI",
+   "region": "shaping",
+   "oneLiner": "Using AI feedback guided by written principles, rather than only human rankings, to shape behaviour.",
+   "subTerms": [
+    "RLAIF",
+    "constitution",
+    "AI feedback",
+    "model spec",
+    "self-critique",
+    "character"
+   ],
+   "connections": [
+    {
+     "to": "rlhf",
+     "relation": "scales"
+    },
+    {
+     "to": "ai-alignment",
+     "relation": "serves"
+    },
+    {
+     "to": "guardrails",
+     "relation": "informs"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a scroll of rules beside a robot marking another robot's homework",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2212.08073",
+    "https://model-spec.openai.com/"
+   ]
+  },
+  {
+   "id": "dpo",
+   "name": "Preference Optimisation (DPO)",
+   "region": "shaping",
+   "oneLiner": "A simpler alternative to RLHF that learns directly from pairs of better and worse answers.",
+   "subTerms": [
+    "DPO",
+    "preference pairs",
+    "chosen vs rejected",
+    "KTO",
+    "ORPO",
+    "SimPO"
+   ],
+   "connections": [
+    {
+     "to": "rlhf",
+     "relation": "simplifies"
+    },
+    {
+     "to": "open-weight-models",
+     "relation": "is widely used for"
+    },
+    {
+     "to": "fine-tuning",
+     "relation": "is a kind of"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "two answer cards with a green arrow pointing to the better one",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2305.18290"
+   ]
+  },
+  {
+   "id": "rlvr",
+   "name": "RL with Verifiable Rewards (RLVR)",
+   "region": "shaping",
+   "oneLiner": "Training on problems whose answers a program can check, like maths and code, rewarding correct results.",
+   "subTerms": [
+    "verifiable rewards",
+    "GRPO",
+    "unit-test rewards",
+    "answer checking",
+    "RL environments",
+    "outcome rewards"
+   ],
+   "connections": [
+    {
+     "to": "reasoning-models",
+     "relation": "creates"
+    },
+    {
+     "to": "reinforcement-learning",
+     "relation": "applies"
+    },
+    {
+     "to": "sandboxes",
+     "relation": "runs inside"
+    }
+   ],
+   "yearBorn": 2024,
+   "iconIdea": "a maths answer sheet with an automatic green tick stamp",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2411.15124",
+    "https://arxiv.org/abs/2501.12948",
+    "https://arxiv.org/abs/2402.03300"
+   ]
+  },
+  {
+   "id": "prompting",
+   "name": "Prompting & Prompt Engineering",
+   "region": "shaping",
+   "oneLiner": "Steering a model with carefully written instructions and examples, no training needed.",
+   "subTerms": [
+    "prompt",
+    "system prompt",
+    "zero-shot",
+    "few-shot",
+    "in-context learning",
+    "role prompting",
+    "prompt templates",
+    "chain-of-thought prompting"
+   ],
+   "connections": [
+    {
+     "to": "context-engineering",
+     "relation": "grew into"
+    },
+    {
+     "to": "large-language-model",
+     "relation": "steers"
+    },
+    {
+     "to": "chain-of-thought",
+     "relation": "introduced"
+    }
+   ],
+   "yearBorn": 2020,
+   "iconIdea": "a note card with instructions slid under a robot's door",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2005.14165",
+    "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+   ]
+  },
+  {
+   "id": "sampling-decoding",
+   "name": "Sampling & Decoding",
+   "region": "shaping",
+   "oneLiner": "How a model picks each next token from its probabilities; temperature sets how adventurous it is.",
+   "subTerms": [
+    "temperature",
+    "top-p (nucleus)",
+    "top-k",
+    "greedy decoding",
+    "beam search",
+    "logits",
+    "softmax",
+    "structured / constrained decoding"
+   ],
+   "connections": [
+    {
+     "to": "inference",
+     "relation": "happens during"
+    },
+    {
+     "to": "hallucination",
+     "relation": "affects"
+    },
+    {
+     "to": "probability-statistics",
+     "relation": "applies"
+    }
+   ],
+   "yearBorn": 2019,
+   "iconIdea": "a spinning wheel of next-word options with a thermometer dial",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1904.09751"
+   ]
+  },
+  {
+   "id": "distillation",
+   "name": "Knowledge Distillation",
+   "region": "shaping",
+   "oneLiner": "Training a small 'student' model to copy a big 'teacher', keeping most skill at a fraction of the cost.",
+   "subTerms": [
+    "teacher model",
+    "student model",
+    "soft labels",
+    "small language models",
+    "model compression"
+   ],
+   "connections": [
+    {
+     "to": "local-ai",
+     "relation": "enables"
+    },
+    {
+     "to": "inference",
+     "relation": "cuts the cost of"
+    },
+    {
+     "to": "synthetic-data",
+     "relation": "uses"
+    }
+   ],
+   "yearBorn": 2015,
+   "iconIdea": "a big robot teaching a small robot at a blackboard",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1503.02531"
+   ]
+  },
+  {
+   "id": "evals",
+   "name": "Evals",
+   "region": "shaping",
+   "oneLiner": "Tests that measure whether a model or AI app is good enough for a job; the AI engineer's unit tests.",
+   "subTerms": [
+    "eval suite",
+    "golden dataset",
+    "LLM-as-a-judge",
+    "human evaluation",
+    "A/B testing",
+    "regression tests",
+    "agent evals",
+    "pass@k"
+   ],
+   "connections": [
+    {
+     "to": "benchmarks",
+     "relation": "includes"
+    },
+    {
+     "to": "observability",
+     "relation": "feeds"
+    },
+    {
+     "to": "frontier-safety",
+     "relation": "is the backbone of"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a clipboard checklist with a ruler and a magnifying glass",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2306.05685",
+    "https://platform.openai.com/docs/guides/evals"
+   ]
+  },
+  {
+   "id": "benchmarks",
+   "name": "Benchmarks & Leaderboards",
+   "region": "shaping",
+   "oneLiner": "Shared standard tests used to compare models; many now fill up within months.",
+   "subTerms": [
+    "MMLU",
+    "GPQA",
+    "SWE-bench",
+    "Humanity's Last Exam",
+    "ARC-AGI",
+    "LMArena",
+    "benchmark saturation",
+    "contamination"
+   ],
+   "connections": [
+    {
+     "to": "evals",
+     "relation": "is a public form of"
+    },
+    {
+     "to": "frontier-models",
+     "relation": "ranks"
+    },
+    {
+     "to": "data-labelling",
+     "relation": "is written by"
+    }
+   ],
+   "yearBorn": 1998,
+   "iconIdea": "a podium with a scoreboard and model names",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2310.06770",
+    "https://arxiv.org/abs/2403.04132",
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "hallucination",
+   "name": "Hallucination",
+   "region": "shaping",
+   "oneLiner": "When a model confidently states something false or made up, like a fake citation.",
+   "subTerms": [
+    "confabulation",
+    "factuality",
+    "grounding",
+    "calibration",
+    "citations",
+    "knowledge cutoff",
+    "sycophancy"
+   ],
+   "connections": [
+    {
+     "to": "rag",
+     "relation": "is reduced by"
+    },
+    {
+     "to": "evals",
+     "relation": "is measured by"
+    },
+    {
+     "to": "ai-alignment",
+     "relation": "is a symptom tracked by"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a robot speaking a bubble containing a book that doesn't exist",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2311.05232"
+   ]
+  },
+  {
+   "id": "inference",
+   "name": "Inference",
+   "region": "engineering",
+   "oneLiner": "Running a trained model to get an answer; every chat message is an inference job.",
+   "subTerms": [
+    "forward pass",
+    "prefill",
+    "decode",
+    "tokens per second",
+    "time to first token (TTFT)",
+    "latency",
+    "throughput",
+    "cost per token",
+    "inference compute"
+   ],
+   "connections": [
+    {
+     "to": "gpu",
+     "relation": "runs on"
+    },
+    {
+     "to": "model-serving",
+     "relation": "is managed by"
+    },
+    {
+     "to": "test-time-compute",
+     "relation": "spends more on"
+    }
+   ],
+   "yearBorn": 2012,
+   "iconIdea": "a question card going into a machine and an answer card coming out",
+   "hot": true,
+   "sources": [
+    "https://vllm.ai/blog/2025-09-05-anatomy-of-vllm"
+   ]
+  },
+  {
+   "id": "model-serving",
+   "name": "Model Serving & Inference Engines",
+   "region": "engineering",
+   "oneLiner": "Software that runs models for many users at once, packing requests together to keep GPUs busy.",
+   "subTerms": [
+    "vLLM",
+    "SGLang",
+    "TensorRT-LLM",
+    "continuous batching",
+    "chunked prefill",
+    "speculative decoding",
+    "disaggregated prefill/decode",
+    "autoscaling",
+    "load balancing"
+   ],
+   "connections": [
+    {
+     "to": "kv-cache",
+     "relation": "manages"
+    },
+    {
+     "to": "inference",
+     "relation": "optimises"
+    },
+    {
+     "to": "cloud-deployment",
+     "relation": "runs in"
+    },
+    {
+     "to": "gpu",
+     "relation": "keeps busy"
+    }
+   ],
+   "yearBorn": 2019,
+   "iconIdea": "a restaurant pass with many order tickets clipped to one rail",
+   "hot": true,
+   "sources": [
+    "https://docs.vllm.ai/en/stable/",
+    "https://arxiv.org/abs/2211.17192"
+   ]
+  },
+  {
+   "id": "kv-cache",
+   "name": "KV Cache & Prompt Caching",
+   "region": "engineering",
+   "oneLiner": "Saved attention notes from earlier tokens so the model doesn't recompute them, making long chats affordable.",
+   "subTerms": [
+    "key-value cache",
+    "PagedAttention",
+    "prefix caching",
+    "prompt caching",
+    "cache hit",
+    "KV cache memory"
+   ],
+   "connections": [
+    {
+     "to": "attention",
+     "relation": "stores results of"
+    },
+    {
+     "to": "model-serving",
+     "relation": "is managed by"
+    },
+    {
+     "to": "context-window",
+     "relation": "limits"
+    }
+   ],
+   "yearBorn": 2019,
+   "iconIdea": "a filing cabinet of index cards beside a GPU",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2309.06180",
+    "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+   ]
+  },
+  {
+   "id": "quantization",
+   "name": "Quantisation & Compression",
+   "region": "engineering",
+   "oneLiner": "Storing a model's numbers with fewer bits so it runs faster and fits on smaller hardware.",
+   "subTerms": [
+    "int8",
+    "int4",
+    "FP8",
+    "FP4",
+    "GGUF",
+    "GPTQ",
+    "AWQ",
+    "pruning",
+    "sparsity"
+   ],
+   "connections": [
+    {
+     "to": "local-ai",
+     "relation": "enables"
+    },
+    {
+     "to": "inference",
+     "relation": "speeds up"
+    },
+    {
+     "to": "gpu",
+     "relation": "exploits"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a large photo shrinking into a pixelated thumbnail that still looks the same",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2210.17323",
+    "https://arxiv.org/abs/2208.07339"
+   ]
+  },
+  {
+   "id": "llm-api",
+   "name": "Model APIs",
+   "region": "engineering",
+   "oneLiner": "Paying per token to call a model over the internet; how most AI apps are built.",
+   "subTerms": [
+    "API key",
+    "messages / chat completions API",
+    "streaming",
+    "rate limits",
+    "price per million tokens",
+    "batch API",
+    "structured outputs",
+    "model routing",
+    "AI gateway"
+   ],
+   "connections": [
+    {
+     "to": "chat-assistants",
+     "relation": "powers"
+    },
+    {
+     "to": "tokens",
+     "relation": "is priced in"
+    },
+    {
+     "to": "tool-use",
+     "relation": "exposes"
+    }
+   ],
+   "yearBorn": 2020,
+   "iconIdea": "a plug socket with a cloud behind it and a coin meter",
+   "hot": true,
+   "sources": [
+    "https://docs.anthropic.com/en/api/overview",
+    "https://platform.openai.com/docs/api-reference"
+   ]
+  },
+  {
+   "id": "cloud-deployment",
+   "name": "Cloud Deployment",
+   "region": "engineering",
+   "oneLiner": "Hosting models on rented cloud machines and AI platforms, scaling up when users arrive.",
+   "subTerms": [
+    "AWS Bedrock",
+    "Google Vertex AI",
+    "Azure AI Foundry",
+    "serverless GPUs",
+    "containers",
+    "Kubernetes",
+    "self-hosting",
+    "dedicated endpoints"
+   ],
+   "connections": [
+    {
+     "to": "data-centres",
+     "relation": "rents capacity from"
+    },
+    {
+     "to": "model-serving",
+     "relation": "hosts"
+    },
+    {
+     "to": "mlops",
+     "relation": "is automated by"
+    }
+   ],
+   "yearBorn": 2017,
+   "iconIdea": "a cloud with server racks inside and arrows to phones and laptops",
+   "hot": false,
+   "sources": [
+    "https://aws.amazon.com/bedrock/",
+    "https://cloud.google.com/vertex-ai"
+   ]
+  },
+  {
+   "id": "context-window",
+   "name": "Context Window",
+   "region": "engineering",
+   "oneLiner": "How many tokens a model can see at once, its working memory, from thousands to millions.",
+   "subTerms": [
+    "context length",
+    "long context",
+    "lost in the middle",
+    "needle in a haystack",
+    "context rot",
+    "1M-token context"
+   ],
+   "connections": [
+    {
+     "to": "context-engineering",
+     "relation": "is managed by"
+    },
+    {
+     "to": "kv-cache",
+     "relation": "is limited by"
+    },
+    {
+     "to": "tokens",
+     "relation": "is measured in"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a window frame showing only part of a long scroll of text",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2307.03172"
+   ]
+  },
+  {
+   "id": "context-engineering",
+   "name": "Context Engineering",
+   "region": "engineering",
+   "oneLiner": "Deciding exactly what goes into the model's context (instructions, documents, tool results, memory) for each step.",
+   "subTerms": [
+    "context curation",
+    "just-in-time retrieval",
+    "compaction",
+    "context rot",
+    "prompt assembly",
+    "few-shot examples"
+   ],
+   "connections": [
+    {
+     "to": "prompting",
+     "relation": "grew out of"
+    },
+    {
+     "to": "agent-harness",
+     "relation": "is done by"
+    },
+    {
+     "to": "rag",
+     "relation": "uses"
+    }
+   ],
+   "yearBorn": 2025,
+   "iconIdea": "a tray being packed with selected documents, tools and notes before it slides into a robot",
+   "hot": true,
+   "sources": [
+    "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+   ]
+  },
+  {
+   "id": "rag",
+   "name": "Retrieval-Augmented Generation (RAG)",
+   "region": "engineering",
+   "oneLiner": "Looking up relevant documents first and handing them to the model, so answers are grounded and current.",
+   "subTerms": [
+    "retriever",
+    "chunking",
+    "reranking",
+    "hybrid search",
+    "BM25",
+    "grounding",
+    "citations",
+    "GraphRAG",
+    "agentic search"
+   ],
+   "connections": [
+    {
+     "to": "vector-database",
+     "relation": "searches"
+    },
+    {
+     "to": "hallucination",
+     "relation": "reduces"
+    },
+    {
+     "to": "ai-search",
+     "relation": "powers"
+    }
+   ],
+   "yearBorn": 2020,
+   "iconIdea": "a librarian robot fetching a book and opening it beside the chat",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2005.11401"
+   ]
+  },
+  {
+   "id": "vector-database",
+   "name": "Vector Databases",
+   "region": "engineering",
+   "oneLiner": "Databases that store embeddings and quickly find the most similar ones to a query.",
+   "subTerms": [
+    "vector index",
+    "approximate nearest neighbour (ANN)",
+    "HNSW",
+    "similarity search",
+    "pgvector",
+    "metadata filtering"
+   ],
+   "connections": [
+    {
+     "to": "embeddings",
+     "relation": "stores"
+    },
+    {
+     "to": "rag",
+     "relation": "serves"
+    },
+    {
+     "to": "agent-memory",
+     "relation": "backs"
+    }
+   ],
+   "yearBorn": 2019,
+   "iconIdea": "a cabinet of drawers labelled with dots on a coordinate grid",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1603.09320"
+   ]
+  },
+  {
+   "id": "observability",
+   "name": "LLM Observability & Monitoring",
+   "region": "engineering",
+   "oneLiner": "Logging and tracing what an AI app actually does in production to catch errors, drift and cost spikes.",
+   "subTerms": [
+    "traces",
+    "spans",
+    "logging",
+    "drift",
+    "feedback signals",
+    "cost dashboards",
+    "online evals"
+   ],
+   "connections": [
+    {
+     "to": "evals",
+     "relation": "feeds"
+    },
+    {
+     "to": "mlops",
+     "relation": "is part of"
+    },
+    {
+     "to": "ai-agent",
+     "relation": "debugs"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a dashboard of gauges and line charts watching a robot at work",
+   "hot": true,
+   "sources": [
+    "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+   ]
+  },
+  {
+   "id": "guardrails",
+   "name": "Guardrails & Content Moderation",
+   "region": "engineering",
+   "oneLiner": "Checks around a model that block harmful inputs and outputs or keep it on-topic.",
+   "subTerms": [
+    "input filters",
+    "output filters",
+    "safety classifiers",
+    "content moderation",
+    "PII redaction",
+    "topic restrictions",
+    "refusals"
+   ],
+   "connections": [
+    {
+     "to": "ai-security",
+     "relation": "defends against"
+    },
+    {
+     "to": "constitutional-ai",
+     "relation": "complements"
+    },
+    {
+     "to": "chat-assistants",
+     "relation": "protects"
+    }
+   ],
+   "yearBorn": 2019,
+   "iconIdea": "a road with crash barriers on both sides and a robot driving between them",
+   "hot": false,
+   "sources": [
+    "https://platform.openai.com/docs/guides/moderation",
+    "https://arxiv.org/abs/2312.06674"
+   ]
+  },
+  {
+   "id": "mlops",
+   "name": "MLOps & LLMOps",
+   "region": "engineering",
+   "oneLiner": "The practices and tooling for training, versioning, deploying and updating models reliably.",
+   "subTerms": [
+    "experiment tracking",
+    "model registry",
+    "CI/CD for models",
+    "feature store",
+    "model versioning",
+    "rollback",
+    "data pipelines"
+   ],
+   "connections": [
+    {
+     "to": "cloud-deployment",
+     "relation": "automates"
+    },
+    {
+     "to": "classic-ml",
+     "relation": "deploys"
+    },
+    {
+     "to": "observability",
+     "relation": "includes"
+    }
+   ],
+   "yearBorn": 2015,
+   "iconIdea": "a looping conveyor belt: data, train, test, deploy, monitor",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/MLOps"
+   ]
+  },
+  {
+   "id": "chat-assistants",
+   "name": "Chat Assistants",
+   "region": "engineering",
+   "oneLiner": "Chat apps like ChatGPT, Claude and Gemini: how most people meet AI.",
+   "subTerms": [
+    "chatbot",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "conversation history",
+    "personalisation",
+    "AI companions",
+    "voice mode"
+   ],
+   "connections": [
+    {
+     "to": "large-language-model",
+     "relation": "is powered by"
+    },
+    {
+     "to": "post-training",
+     "relation": "is shaped by"
+    },
+    {
+     "to": "human-ai-interaction",
+     "relation": "is studied by"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a phone screen with alternating chat bubbles",
+   "hot": true,
+   "sources": [
+    "https://openai.com/index/chatgpt/"
+   ]
+  },
+  {
+   "id": "ai-agent",
+   "name": "AI Agents",
+   "region": "agents",
+   "oneLiner": "A model that works in a loop toward a goal: think, take an action, look at the result, repeat.",
+   "subTerms": [
+    "agent loop",
+    "agentic AI",
+    "autonomy",
+    "ReAct",
+    "observe-think-act",
+    "long-horizon tasks",
+    "human in the loop"
+   ],
+   "connections": [
+    {
+     "to": "tool-use",
+     "relation": "acts through"
+    },
+    {
+     "to": "agent-harness",
+     "relation": "runs inside"
+    },
+    {
+     "to": "large-language-model",
+     "relation": "is driven by"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a robot with a toolbelt walking a looping arrow path",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2210.03629",
+    "https://www.anthropic.com/engineering/building-effective-agents"
+   ]
+  },
+  {
+   "id": "tool-use",
+   "name": "Tool Use & Function Calling",
+   "region": "agents",
+   "oneLiner": "Letting a model call outside functions such as search, calculators or APIs by writing a structured request.",
+   "subTerms": [
+    "function calling",
+    "tool schema",
+    "tool call",
+    "tool result",
+    "JSON arguments",
+    "web search tool",
+    "code execution tool"
+   ],
+   "connections": [
+    {
+     "to": "mcp",
+     "relation": "is standardised by"
+    },
+    {
+     "to": "llm-api",
+     "relation": "is offered by"
+    },
+    {
+     "to": "ai-agent",
+     "relation": "empowers"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a robot hand picking a wrench from a pegboard of tools",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2302.04761",
+    "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+   ]
+  },
+  {
+   "id": "agent-harness",
+   "name": "Agent Harness & Scaffolding",
+   "region": "agents",
+   "oneLiner": "The software wrapped around a model (loop, tools, prompts, permissions, memory) that turns it into an agent.",
+   "subTerms": [
+    "harness",
+    "scaffolding",
+    "agent loop code",
+    "system prompt",
+    "tool definitions",
+    "permissions",
+    "compaction",
+    "Agent SDK",
+    "harness engineering"
+   ],
+   "connections": [
+    {
+     "to": "context-engineering",
+     "relation": "performs"
+    },
+    {
+     "to": "coding-agents",
+     "relation": "is the body of"
+    },
+    {
+     "to": "sandboxes",
+     "relation": "runs in"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a horse harness drawn as cables and gears strapped around a glowing chip",
+   "hot": true,
+   "sources": [
+    "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "https://www.stateof.ai/2026-explore/"
+   ]
+  },
+  {
+   "id": "mcp",
+   "name": "Model Context Protocol (MCP)",
+   "region": "agents",
+   "oneLiner": "An open standard plug that lets any AI app connect to tools and data sources the same way.",
+   "subTerms": [
+    "MCP server",
+    "MCP client",
+    "connectors",
+    "resources",
+    "prompts",
+    "Agentic AI Foundation"
+   ],
+   "connections": [
+    {
+     "to": "tool-use",
+     "relation": "standardises"
+    },
+    {
+     "to": "ai-security",
+     "relation": "widens the attack surface for"
+    },
+    {
+     "to": "agent-skills",
+     "relation": "complements"
+    }
+   ],
+   "yearBorn": 2024,
+   "iconIdea": "a universal plug adapter with many different cables coming out",
+   "hot": true,
+   "sources": [
+    "https://modelcontextprotocol.io/",
+    "https://www.anthropic.com/news/model-context-protocol"
+   ]
+  },
+  {
+   "id": "agent-memory",
+   "name": "Agent Memory",
+   "region": "agents",
+   "oneLiner": "Ways for agents to remember across steps and sessions: notes files, databases and summaries.",
+   "subTerms": [
+    "short-term memory",
+    "long-term memory",
+    "scratchpad",
+    "notes file",
+    "episodic memory",
+    "memory tool",
+    "user memory"
+   ],
+   "connections": [
+    {
+     "to": "context-window",
+     "relation": "works around"
+    },
+    {
+     "to": "vector-database",
+     "relation": "may use"
+    },
+    {
+     "to": "ai-agent",
+     "relation": "persists"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a notebook and a filing box clipped to a robot's back",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2304.03442"
+   ]
+  },
+  {
+   "id": "agent-planning",
+   "name": "Planning & Task Decomposition",
+   "region": "agents",
+   "oneLiner": "Breaking a big goal into steps, checking progress and adjusting the plan along the way.",
+   "subTerms": [
+    "task decomposition",
+    "plan-and-execute",
+    "reflection",
+    "self-critique",
+    "to-do lists",
+    "replanning"
+   ],
+   "connections": [
+    {
+     "to": "automated-planning",
+     "relation": "descends from"
+    },
+    {
+     "to": "reasoning-models",
+     "relation": "relies on"
+    },
+    {
+     "to": "multi-agent",
+     "relation": "assigns work in"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a whiteboard with a big goal split into sticky-note steps",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2303.11366"
+   ]
+  },
+  {
+   "id": "multi-agent",
+   "name": "Multi-agent Systems",
+   "region": "agents",
+   "oneLiner": "Several agents working together, such as an orchestrator handing tasks to specialist subagents.",
+   "subTerms": [
+    "orchestrator-worker",
+    "subagents",
+    "Agent2Agent (A2A) protocol",
+    "agent communication",
+    "debate",
+    "swarms"
+   ],
+   "connections": [
+    {
+     "to": "game-theory",
+     "relation": "is analysed by"
+    },
+    {
+     "to": "ai-agent",
+     "relation": "coordinates"
+    },
+    {
+     "to": "deep-research",
+     "relation": "powers"
+    }
+   ],
+   "yearBorn": 1980,
+   "iconIdea": "several small robots around a table passing cards to each other",
+   "hot": true,
+   "sources": [
+    "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "https://a2a-protocol.org/"
+   ]
+  },
+  {
+   "id": "computer-use",
+   "name": "Computer & Browser Use",
+   "region": "agents",
+   "oneLiner": "Agents that operate a computer like a person: looking at the screen, clicking and typing.",
+   "subTerms": [
+    "GUI agents",
+    "browser agents",
+    "screenshots",
+    "mouse and keyboard actions",
+    "OSWorld",
+    "web navigation"
+   ],
+   "connections": [
+    {
+     "to": "multimodal-models",
+     "relation": "depends on"
+    },
+    {
+     "to": "ai-security",
+     "relation": "is exposed to prompt injection studied in"
+    },
+    {
+     "to": "sandboxes",
+     "relation": "is contained by"
+    }
+   ],
+   "yearBorn": 2024,
+   "iconIdea": "a robot hand on a mouse in front of a monitor with a cursor",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2404.07972",
+    "https://docs.anthropic.com/en/docs/agents-and-tools/computer-use"
+   ]
+  },
+  {
+   "id": "coding-agents",
+   "name": "Coding Agents",
+   "region": "agents",
+   "oneLiner": "Agents that read a codebase, edit files, run tests and open pull requests on their own.",
+   "subTerms": [
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "SWE-agent",
+    "vibe coding",
+    "pull requests",
+    "terminal agents",
+    "background agents"
+   ],
+   "connections": [
+    {
+     "to": "code-generation",
+     "relation": "automates"
+    },
+    {
+     "to": "agent-harness",
+     "relation": "runs in"
+    },
+    {
+     "to": "benchmarks",
+     "relation": "is measured by SWE-bench in"
+    }
+   ],
+   "yearBorn": 2024,
+   "iconIdea": "a robot typing in a terminal window with a green 'tests passed' badge",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2405.15793",
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "sandboxes",
+   "name": "Sandboxes & Agent Environments",
+   "region": "agents",
+   "oneLiner": "Safe, isolated computers where agents can run code and act without harming real systems; also used as RL training worlds.",
+   "subTerms": [
+    "container",
+    "virtual machine",
+    "permissions",
+    "network isolation",
+    "RL environments",
+    "gym"
+   ],
+   "connections": [
+    {
+     "to": "ai-security",
+     "relation": "enforces"
+    },
+    {
+     "to": "rlvr",
+     "relation": "hosts training for"
+    },
+    {
+     "to": "coding-agents",
+     "relation": "contains"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a robot playing inside a walled sandbox with a lid",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/safety"
+   ]
+  },
+  {
+   "id": "agent-skills",
+   "name": "Agent Skills",
+   "region": "agents",
+   "oneLiner": "Folders of instructions and scripts an agent loads only when needed, teaching it a specific workflow.",
+   "subTerms": [
+    "SKILL.md",
+    "procedural knowledge",
+    "progressive disclosure",
+    "skill library"
+   ],
+   "connections": [
+    {
+     "to": "agent-harness",
+     "relation": "plugs into"
+    },
+    {
+     "to": "context-engineering",
+     "relation": "saves space for"
+    },
+    {
+     "to": "mcp",
+     "relation": "complements"
+    }
+   ],
+   "yearBorn": 2025,
+   "iconIdea": "a ring binder of how-to cards clipped onto a robot's belt",
+   "hot": true,
+   "sources": [
+    "https://agentskills.io/home",
+    "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"
+   ]
+  },
+  {
+   "id": "agent-frameworks",
+   "name": "Agent Frameworks & Workflows",
+   "region": "agents",
+   "oneLiner": "Libraries and patterns for wiring models, tools and steps together, from fixed workflows to free agents.",
+   "subTerms": [
+    "LangChain",
+    "LangGraph",
+    "LlamaIndex",
+    "OpenAI Agents SDK",
+    "Claude Agent SDK",
+    "prompt chaining",
+    "routing",
+    "workflow vs agent"
+   ],
+   "connections": [
+    {
+     "to": "agent-harness",
+     "relation": "provides"
+    },
+    {
+     "to": "rag",
+     "relation": "packages"
+    },
+    {
+     "to": "observability",
+     "relation": "integrates with"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a flowchart of boxes and arrows built from Lego bricks",
+   "hot": false,
+   "sources": [
+    "https://www.anthropic.com/engineering/building-effective-agents"
+   ]
+  },
+  {
+   "id": "deep-research",
+   "name": "Research Agents & Automated AI R&D",
+   "region": "agents",
+   "oneLiner": "Agents that browse, read and experiment for hours to produce reports, and increasingly do AI research itself.",
+   "subTerms": [
+    "deep research",
+    "web research agents",
+    "AI scientist",
+    "autoresearch",
+    "automated AI R&D",
+    "recursive self-improvement"
+   ],
+   "connections": [
+    {
+     "to": "ai-for-science",
+     "relation": "accelerates"
+    },
+    {
+     "to": "frontier-safety",
+     "relation": "is a key risk for"
+    },
+    {
+     "to": "rag",
+     "relation": "extends"
+    }
+   ],
+   "yearBorn": 2024,
+   "iconIdea": "a robot at a desk surrounded by open papers and a growing report",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/research"
+   ]
+  },
+  {
+   "id": "computer-vision",
+   "name": "Computer Vision",
+   "region": "perception",
+   "oneLiner": "Teaching computers to understand images and video: what is in them and where.",
+   "subTerms": [
+    "pixels",
+    "image classification",
+    "feature extraction",
+    "image recognition",
+    "data augmentation"
+   ],
+   "connections": [
+    {
+     "to": "cnn",
+     "relation": "is powered by"
+    },
+    {
+     "to": "robotics",
+     "relation": "gives eyes to"
+    },
+    {
+     "to": "medical-imaging",
+     "relation": "powers"
+    }
+   ],
+   "yearBorn": 1966,
+   "iconIdea": "a camera lens with a labelled box around a cat",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Computer_vision",
+    "https://www.image-net.org/"
+   ]
+  },
+  {
+   "id": "object-detection",
+   "name": "Detection & Segmentation",
+   "region": "perception",
+   "oneLiner": "Finding and outlining every object in a picture, down to the exact pixels.",
+   "subTerms": [
+    "bounding boxes",
+    "object detection",
+    "YOLO",
+    "semantic segmentation",
+    "instance segmentation",
+    "Segment Anything (SAM)",
+    "tracking"
+   ],
+   "connections": [
+    {
+     "to": "computer-vision",
+     "relation": "is part of"
+    },
+    {
+     "to": "self-driving",
+     "relation": "is essential to"
+    },
+    {
+     "to": "vision-transformer",
+     "relation": "uses"
+    }
+   ],
+   "yearBorn": 2001,
+   "iconIdea": "a street scene with coloured boxes around a car, a person and a dog",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1506.02640",
+    "https://arxiv.org/abs/2304.02643"
+   ]
+  },
+  {
+   "id": "vision-transformer",
+   "name": "Vision Transformers & Vision Foundation Models",
+   "region": "perception",
+   "oneLiner": "Transformers that read images as a grid of patches; the backbone of modern vision.",
+   "subTerms": [
+    "ViT",
+    "image patches",
+    "DINO",
+    "vision encoder",
+    "vision foundation model"
+   ],
+   "connections": [
+    {
+     "to": "transformer",
+     "relation": "adapts"
+    },
+    {
+     "to": "multimodal-models",
+     "relation": "provides eyes for"
+    },
+    {
+     "to": "self-supervised-learning",
+     "relation": "is trained by"
+    }
+   ],
+   "yearBorn": 2020,
+   "iconIdea": "a photo cut into square tiles lined up like word tiles",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2010.11929"
+   ]
+  },
+  {
+   "id": "ocr-documents",
+   "name": "OCR & Document Understanding",
+   "region": "perception",
+   "oneLiner": "Reading text, tables and forms from scans, photos and PDFs.",
+   "subTerms": [
+    "OCR",
+    "document parsing",
+    "layout analysis",
+    "handwriting recognition",
+    "table extraction",
+    "PDF parsing"
+   ],
+   "connections": [
+    {
+     "to": "rag",
+     "relation": "feeds documents to"
+    },
+    {
+     "to": "enterprise-ai",
+     "relation": "powers"
+    },
+    {
+     "to": "multimodal-models",
+     "relation": "is now done by"
+    }
+   ],
+   "yearBorn": 1974,
+   "iconIdea": "a scanned page with text lifting off it into neat lines",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Optical_character_recognition"
+   ]
+  },
+  {
+   "id": "video-understanding",
+   "name": "Video Understanding",
+   "region": "perception",
+   "oneLiner": "Making sense of what happens over time in video: actions, events and stories.",
+   "subTerms": [
+    "action recognition",
+    "temporal modelling",
+    "video question answering",
+    "video captioning"
+   ],
+   "connections": [
+    {
+     "to": "world-models",
+     "relation": "is a basis for"
+    },
+    {
+     "to": "multimodal-models",
+     "relation": "is extended by"
+    },
+    {
+     "to": "robotics",
+     "relation": "informs"
+    }
+   ],
+   "yearBorn": 2014,
+   "iconIdea": "a film strip with a speech bubble describing the action",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Video_content_analysis"
+   ]
+  },
+  {
+   "id": "3d-vision",
+   "name": "3D Vision & Reconstruction",
+   "region": "perception",
+   "oneLiner": "Recovering 3D shape and depth from photos, building digital copies of real places.",
+   "subTerms": [
+    "depth estimation",
+    "point clouds",
+    "NeRF",
+    "Gaussian splatting",
+    "multi-view reconstruction",
+    "structure from motion"
+   ],
+   "connections": [
+    {
+     "to": "3d-generation",
+     "relation": "enables"
+    },
+    {
+     "to": "slam-navigation",
+     "relation": "shares methods with"
+    },
+    {
+     "to": "self-driving",
+     "relation": "maps for"
+    }
+   ],
+   "yearBorn": 1980,
+   "iconIdea": "a small house appearing as a cloud of coloured dots from several camera angles",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2003.08934",
+    "https://arxiv.org/abs/2308.04079",
+    "https://cvpr.thecvf.com/Conferences/2026/News/Best_Papers"
+   ]
+  },
+  {
+   "id": "speech-recognition",
+   "name": "Speech & Audio Recognition",
+   "region": "perception",
+   "oneLiner": "Turning spoken audio into text and understanding sounds.",
+   "subTerms": [
+    "automatic speech recognition (ASR)",
+    "Whisper",
+    "transcription",
+    "speaker diarisation",
+    "audio classification",
+    "wake words"
+   ],
+   "connections": [
+    {
+     "to": "voice-ai",
+     "relation": "is the ears of"
+    },
+    {
+     "to": "transformer",
+     "relation": "is powered by"
+    },
+    {
+     "to": "probabilistic-models",
+     "relation": "was once powered by"
+    }
+   ],
+   "yearBorn": 1952,
+   "iconIdea": "a sound wave turning into a line of typed words",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2212.04356"
+   ]
+  },
+  {
+   "id": "voice-ai",
+   "name": "Voice AI & Speech Synthesis",
+   "region": "perception",
+   "oneLiner": "Machines that talk: text-to-speech, cloned voices and real-time spoken conversation.",
+   "subTerms": [
+    "text-to-speech (TTS)",
+    "voice cloning",
+    "speech-to-speech",
+    "real-time voice",
+    "voice agents",
+    "prosody"
+   ],
+   "connections": [
+    {
+     "to": "speech-recognition",
+     "relation": "pairs with"
+    },
+    {
+     "to": "deepfakes",
+     "relation": "enables"
+    },
+    {
+     "to": "chat-assistants",
+     "relation": "gives a voice to"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a speaker cone with a smiling sound wave coming out",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/1609.03499"
+   ]
+  },
+  {
+   "id": "multimodal-models",
+   "name": "Multimodal Models",
+   "region": "perception",
+   "oneLiner": "Models that take in and produce several kinds of data, such as text, images, audio and video, together.",
+   "subTerms": [
+    "vision-language model (VLM)",
+    "CLIP",
+    "image input",
+    "omni models",
+    "any-to-any",
+    "contrastive image-text learning"
+   ],
+   "connections": [
+    {
+     "to": "vla-models",
+     "relation": "is extended into"
+    },
+    {
+     "to": "computer-use",
+     "relation": "powers"
+    },
+    {
+     "to": "large-language-model",
+     "relation": "extends"
+    }
+   ],
+   "yearBorn": 2021,
+   "iconIdea": "an eye, an ear and a speech bubble connected to one brain",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2103.00020"
+   ]
+  },
+  {
+   "id": "nlp",
+   "name": "Natural Language Processing",
+   "region": "perception",
+   "oneLiner": "The field of getting computers to work with human language: tagging, parsing, sentiment and more.",
+   "subTerms": [
+    "tokenisation",
+    "part-of-speech tagging",
+    "parsing",
+    "named entity recognition",
+    "sentiment analysis",
+    "text classification",
+    "summarisation",
+    "question answering"
+   ],
+   "connections": [
+    {
+     "to": "large-language-model",
+     "relation": "was transformed by"
+    },
+    {
+     "to": "machine-translation",
+     "relation": "includes"
+    },
+    {
+     "to": "embeddings",
+     "relation": "uses"
+    }
+   ],
+   "yearBorn": 1950,
+   "iconIdea": "a sentence with labelled arrows under each word",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Natural_language_processing"
+   ]
+  },
+  {
+   "id": "machine-translation",
+   "name": "Machine Translation",
+   "region": "perception",
+   "oneLiner": "Translating between languages automatically; the task that gave birth to the Transformer.",
+   "subTerms": [
+    "neural machine translation",
+    "sequence-to-sequence",
+    "multilingual models",
+    "low-resource languages",
+    "speech translation"
+   ],
+   "connections": [
+    {
+     "to": "transformer",
+     "relation": "inspired"
+    },
+    {
+     "to": "rnn-lstm",
+     "relation": "was powered by"
+    },
+    {
+     "to": "nlp",
+     "relation": "is a task of"
+    }
+   ],
+   "yearBorn": 1954,
+   "iconIdea": "two speech bubbles in different alphabets joined by a two-way arrow",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1409.0473",
+    "https://arxiv.org/abs/1706.03762"
+   ]
+  },
+  {
+   "id": "face-recognition",
+   "name": "Face & Biometric Recognition",
+   "region": "perception",
+   "oneLiner": "Identifying people from faces, voices or fingerprints, useful and highly controversial.",
+   "subTerms": [
+    "face detection",
+    "face verification",
+    "biometrics",
+    "surveillance",
+    "emotion recognition"
+   ],
+   "connections": [
+    {
+     "to": "privacy",
+     "relation": "threatens"
+    },
+    {
+     "to": "fairness-bias",
+     "relation": "has shown bias studied in"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "is restricted by"
+    }
+   ],
+   "yearBorn": 1991,
+   "iconIdea": "a face with a dotted mesh over it and an ID badge",
+   "hot": false,
+   "sources": [
+    "https://artificialintelligenceact.eu/high-level-summary/"
+   ]
+  },
+  {
+   "id": "generative-ai",
+   "name": "Generative AI",
+   "region": "generation",
+   "oneLiner": "AI that creates new content (text, images, audio, video, code) rather than only classifying it.",
+   "subTerms": [
+    "generative model",
+    "prompt-to-content",
+    "sampling",
+    "creative AI"
+   ],
+   "connections": [
+    {
+     "to": "large-language-model",
+     "relation": "includes"
+    },
+    {
+     "to": "diffusion-models",
+     "relation": "includes"
+    },
+    {
+     "to": "creative-work",
+     "relation": "transforms"
+    }
+   ],
+   "yearBorn": 2014,
+   "iconIdea": "a magic paintbrush drawing a picture from a typed sentence",
+   "hot": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Generative_artificial_intelligence"
+   ]
+  },
+  {
+   "id": "gan",
+   "name": "GANs (Generative Adversarial Networks)",
+   "region": "generation",
+   "oneLiner": "Two networks in a contest: a forger makes fakes and a detective spots them, until fakes look real.",
+   "subTerms": [
+    "generator",
+    "discriminator",
+    "adversarial training",
+    "StyleGAN",
+    "mode collapse"
+   ],
+   "connections": [
+    {
+     "to": "deepfakes",
+     "relation": "first enabled"
+    },
+    {
+     "to": "diffusion-models",
+     "relation": "was largely replaced by"
+    },
+    {
+     "to": "game-theory",
+     "relation": "is framed by"
+    }
+   ],
+   "yearBorn": 2014,
+   "iconIdea": "a forger painting while a detective inspects with a magnifying glass",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1406.2661"
+   ]
+  },
+  {
+   "id": "diffusion-models",
+   "name": "Diffusion Models",
+   "region": "generation",
+   "oneLiner": "Models that learn to turn random noise into a picture by removing a little noise at a time.",
+   "subTerms": [
+    "noise schedule",
+    "denoising",
+    "latent diffusion",
+    "U-Net",
+    "diffusion transformer (DiT)",
+    "classifier-free guidance",
+    "sampling steps",
+    "flow matching"
+   ],
+   "connections": [
+    {
+     "to": "text-to-image",
+     "relation": "powers"
+    },
+    {
+     "to": "video-generation",
+     "relation": "powers"
+    },
+    {
+     "to": "autoencoder",
+     "relation": "works in the latent space of"
+    }
+   ],
+   "yearBorn": 2015,
+   "iconIdea": "a TV-static square gradually turning into a clear picture of a cat",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2006.11239",
+    "https://arxiv.org/abs/2112.10752",
+    "https://arxiv.org/abs/2210.02747"
+   ]
+  },
+  {
+   "id": "text-to-image",
+   "name": "Image Generation & Editing",
+   "region": "generation",
+   "oneLiner": "Creating and editing pictures from a text description.",
+   "subTerms": [
+    "text-to-image",
+    "Stable Diffusion",
+    "Midjourney",
+    "DALL-E",
+    "Imagen",
+    "inpainting",
+    "image editing",
+    "ControlNet",
+    "native image generation"
+   ],
+   "connections": [
+    {
+     "to": "diffusion-models",
+     "relation": "is powered by"
+    },
+    {
+     "to": "creative-work",
+     "relation": "serves"
+    },
+    {
+     "to": "copyright",
+     "relation": "is disputed under"
+    }
+   ],
+   "yearBorn": 2021,
+   "iconIdea": "a typed sentence on a card turning into a framed painting",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2112.10752"
+   ]
+  },
+  {
+   "id": "video-generation",
+   "name": "Video Generation",
+   "region": "generation",
+   "oneLiner": "Creating realistic video clips, with sound, from text or images.",
+   "subTerms": [
+    "text-to-video",
+    "image-to-video",
+    "Sora",
+    "Veo",
+    "temporal consistency",
+    "AI avatars",
+    "lip-sync"
+   ],
+   "connections": [
+    {
+     "to": "diffusion-models",
+     "relation": "is powered by"
+    },
+    {
+     "to": "world-models",
+     "relation": "grew into"
+    },
+    {
+     "to": "deepfakes",
+     "relation": "fuels"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a film clapperboard with a text prompt written on it",
+   "hot": true,
+   "sources": [
+    "https://openai.com/index/video-generation-models-as-world-simulators/"
+   ]
+  },
+  {
+   "id": "3d-generation",
+   "name": "3D & Scene Generation",
+   "region": "generation",
+   "oneLiner": "Generating 3D objects and scenes from text or photos for games, film and design.",
+   "subTerms": [
+    "text-to-3D",
+    "mesh generation",
+    "3D Gaussian splat generation",
+    "scene generation",
+    "texturing"
+   ],
+   "connections": [
+    {
+     "to": "3d-vision",
+     "relation": "builds on"
+    },
+    {
+     "to": "creative-work",
+     "relation": "serves"
+    },
+    {
+     "to": "sim-to-real",
+     "relation": "supplies worlds to"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a wireframe teapot materialising from a text card",
+   "hot": true,
+   "sources": [
+    "https://cvpr.thecvf.com/Conferences/2026/News/Best_Papers"
+   ]
+  },
+  {
+   "id": "music-audio-generation",
+   "name": "Music & Audio Generation",
+   "region": "generation",
+   "oneLiner": "Creating songs, sound effects and soundtracks from a text prompt.",
+   "subTerms": [
+    "text-to-music",
+    "sound effects",
+    "audio tokens",
+    "stem separation",
+    "music models"
+   ],
+   "connections": [
+    {
+     "to": "creative-work",
+     "relation": "transforms"
+    },
+    {
+     "to": "copyright",
+     "relation": "is disputed under"
+    },
+    {
+     "to": "voice-ai",
+     "relation": "shares methods with"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a music score with notes flowing out of a text card",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2306.05284"
+   ]
+  },
+  {
+   "id": "world-models",
+   "name": "World Models",
+   "region": "generation",
+   "oneLiner": "Models that learn how the world behaves well enough to simulate it, generating interactive worlds you can explore.",
+   "subTerms": [
+    "interactive environments",
+    "video-as-simulator",
+    "Genie 3",
+    "JEPA",
+    "model-based prediction",
+    "physical understanding"
+   ],
+   "connections": [
+    {
+     "to": "robotics",
+     "relation": "trains"
+    },
+    {
+     "to": "reinforcement-learning",
+     "relation": "imagines in for"
+    },
+    {
+     "to": "video-generation",
+     "relation": "extends"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a small globe inside a snow globe with a game controller beside it",
+   "hot": true,
+   "sources": [
+    "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+    "https://arxiv.org/abs/1803.10122",
+    "https://arxiv.org/abs/2506.09985"
+   ]
+  },
+  {
+   "id": "reinforcement-learning",
+   "name": "Reinforcement Learning",
+   "region": "reasoning",
+   "oneLiner": "Learning by trial and error: try actions, collect rewards, do more of what worked.",
+   "subTerms": [
+    "agent",
+    "environment",
+    "reward",
+    "policy",
+    "value function",
+    "exploration vs exploitation",
+    "Markov decision process",
+    "Q-learning",
+    "policy gradient",
+    "PPO",
+    "multi-armed bandits"
+   ],
+   "connections": [
+    {
+     "to": "game-playing",
+     "relation": "powers"
+    },
+    {
+     "to": "rlhf",
+     "relation": "is applied in"
+    },
+    {
+     "to": "robotics",
+     "relation": "trains"
+    }
+   ],
+   "yearBorn": 1989,
+   "iconIdea": "a dog doing a trick and getting a treat",
+   "hot": true,
+   "sources": [
+    "http://incompleteideas.net/book/the-book-2nd.html"
+   ]
+  },
+  {
+   "id": "deep-rl",
+   "name": "Deep Reinforcement Learning",
+   "region": "reasoning",
+   "oneLiner": "Reinforcement learning with neural networks, which learned to play Atari games from pixels.",
+   "subTerms": [
+    "DQN",
+    "Atari",
+    "actor-critic",
+    "model-based RL",
+    "offline RL",
+    "self-play"
+   ],
+   "connections": [
+    {
+     "to": "reinforcement-learning",
+     "relation": "scales up"
+    },
+    {
+     "to": "game-playing",
+     "relation": "achieved"
+    },
+    {
+     "to": "neural-network",
+     "relation": "uses"
+    }
+   ],
+   "yearBorn": 2013,
+   "iconIdea": "an old arcade joystick wired to a neural network",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1312.5602"
+   ]
+  },
+  {
+   "id": "reasoning-models",
+   "name": "Reasoning Models",
+   "region": "reasoning",
+   "oneLiner": "Models trained to think step by step at length before answering, much stronger at maths, science and code.",
+   "subTerms": [
+    "o1 / o3",
+    "DeepSeek-R1",
+    "extended thinking",
+    "thinking tokens",
+    "reasoning traces",
+    "reasoning effort"
+   ],
+   "connections": [
+    {
+     "to": "rlvr",
+     "relation": "is trained by"
+    },
+    {
+     "to": "test-time-compute",
+     "relation": "uses"
+    },
+    {
+     "to": "ai-for-maths",
+     "relation": "drives progress in"
+    }
+   ],
+   "yearBorn": 2024,
+   "iconIdea": "a robot with a thought bubble full of numbered steps",
+   "hot": true,
+   "sources": [
+    "https://openai.com/index/learning-to-reason-with-llms/",
+    "https://arxiv.org/abs/2501.12948"
+   ]
+  },
+  {
+   "id": "chain-of-thought",
+   "name": "Chain of Thought",
+   "region": "reasoning",
+   "oneLiner": "Writing out intermediate steps before the final answer, which makes models solve harder problems.",
+   "subTerms": [
+    "step-by-step reasoning",
+    "scratchpad",
+    "CoT faithfulness",
+    "CoT monitoring"
+   ],
+   "connections": [
+    {
+     "to": "reasoning-models",
+     "relation": "is trained into"
+    },
+    {
+     "to": "ai-control",
+     "relation": "is read by"
+    },
+    {
+     "to": "prompting",
+     "relation": "began as"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a staircase of small notes leading to an answer box",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2201.11903"
+   ]
+  },
+  {
+   "id": "test-time-compute",
+   "name": "Test-time Compute",
+   "region": "reasoning",
+   "oneLiner": "Making answers better by letting the model spend more computation while answering, not just during training.",
+   "subTerms": [
+    "thinking budget",
+    "best-of-N",
+    "self-consistency",
+    "majority voting",
+    "parallel thinking",
+    "inference-time scaling"
+   ],
+   "connections": [
+    {
+     "to": "inference",
+     "relation": "increases the cost of"
+    },
+    {
+     "to": "scaling-laws",
+     "relation": "adds a new axis to"
+    },
+    {
+     "to": "mcts",
+     "relation": "borrows from"
+    }
+   ],
+   "yearBorn": 2024,
+   "iconIdea": "a stopwatch beside a dial turned up to 'think longer'",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2408.03314"
+   ]
+  },
+  {
+   "id": "mcts",
+   "name": "Monte Carlo Tree Search",
+   "region": "reasoning",
+   "oneLiner": "Looking ahead by playing out many random future moves and favouring the most promising branches.",
+   "subTerms": [
+    "tree search",
+    "rollouts",
+    "UCT",
+    "value network",
+    "policy network"
+   ],
+   "connections": [
+    {
+     "to": "game-playing",
+     "relation": "powered AlphaGo in"
+    },
+    {
+     "to": "search-algorithms",
+     "relation": "descends from"
+    },
+    {
+     "to": "reasoning-models",
+     "relation": "inspires search in"
+    }
+   ],
+   "yearBorn": 2006,
+   "iconIdea": "a branching tree with some branches glowing brighter",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Monte_Carlo_tree_search"
+   ]
+  },
+  {
+   "id": "game-playing",
+   "name": "Game-playing AI",
+   "region": "reasoning",
+   "oneLiner": "AI that mastered chess, Go, poker and video games, often by playing against itself.",
+   "subTerms": [
+    "Deep Blue",
+    "AlphaGo",
+    "AlphaZero",
+    "MuZero",
+    "AlphaStar",
+    "Pluribus (poker)",
+    "self-play"
+   ],
+   "connections": [
+    {
+     "to": "reinforcement-learning",
+     "relation": "showcased"
+    },
+    {
+     "to": "mcts",
+     "relation": "uses"
+    },
+    {
+     "to": "ai-history-philosophy",
+     "relation": "marks turning points in"
+    }
+   ],
+   "yearBorn": 1997,
+   "iconIdea": "a Go board with a robot hand placing a stone",
+   "hot": false,
+   "sources": [
+    "https://www.nature.com/articles/nature16961",
+    "https://arxiv.org/abs/1911.08265"
+   ]
+  },
+  {
+   "id": "reward-models",
+   "name": "Reward Models & Verifiers",
+   "region": "reasoning",
+   "oneLiner": "Models or programs that score answers, providing the signal that RL training chases.",
+   "subTerms": [
+    "reward model",
+    "verifier",
+    "process reward model",
+    "outcome reward",
+    "reward hacking",
+    "LLM judge"
+   ],
+   "connections": [
+    {
+     "to": "rlhf",
+     "relation": "is central to"
+    },
+    {
+     "to": "rlvr",
+     "relation": "provides checks for"
+    },
+    {
+     "to": "ai-alignment",
+     "relation": "can be gamed, a problem for"
+    }
+   ],
+   "yearBorn": 2017,
+   "iconIdea": "a judge's scorecard held up beside a robot's answer",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2305.20050"
+   ]
+  },
+  {
+   "id": "robotics",
+   "name": "Robotics Basics",
+   "region": "robotics",
+   "oneLiner": "Machines with sensors, motors and control software that act in the physical world.",
+   "subTerms": [
+    "sensors",
+    "actuators",
+    "kinematics",
+    "control loops",
+    "PID control",
+    "end effector",
+    "human-robot interaction",
+    "cobots"
+   ],
+   "connections": [
+    {
+     "to": "computer-vision",
+     "relation": "sees through"
+    },
+    {
+     "to": "reinforcement-learning",
+     "relation": "learns with"
+    },
+    {
+     "to": "automated-planning",
+     "relation": "is directed by"
+    }
+   ],
+   "yearBorn": 1961,
+   "iconIdea": "an industrial robot arm on a base with a camera on top",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Robotics",
+    "https://arxiv.org/list/cs.RO/recent"
+   ]
+  },
+  {
+   "id": "manipulation",
+   "name": "Robot Manipulation",
+   "region": "robotics",
+   "oneLiner": "Robots grasping and handling objects: folding laundry, picking parts, using tools.",
+   "subTerms": [
+    "grasping",
+    "dexterous hands",
+    "pick-and-place",
+    "tactile sensing",
+    "bimanual manipulation"
+   ],
+   "connections": [
+    {
+     "to": "imitation-learning",
+     "relation": "is learned by"
+    },
+    {
+     "to": "vla-models",
+     "relation": "is driven by"
+    },
+    {
+     "to": "robotics",
+     "relation": "is a core skill of"
+    },
+    {
+     "to": "multimodal-models",
+     "relation": "is guided by"
+    }
+   ],
+   "yearBorn": 1961,
+   "iconIdea": "a robot hand gently folding a T-shirt",
+   "hot": true,
+   "sources": [
+    "https://www.physicalintelligence.company/blog/pi0"
+   ]
+  },
+  {
+   "id": "locomotion",
+   "name": "Legged Locomotion",
+   "region": "robotics",
+   "oneLiner": "Robots walking, running and balancing on legs over rough ground.",
+   "subTerms": [
+    "walking",
+    "quadrupeds",
+    "balance",
+    "legged robots",
+    "whole-body control"
+   ],
+   "connections": [
+    {
+     "to": "sim-to-real",
+     "relation": "is trained by"
+    },
+    {
+     "to": "humanoid-robots",
+     "relation": "enables"
+    },
+    {
+     "to": "reinforcement-learning",
+     "relation": "is learned with"
+    }
+   ],
+   "yearBorn": 1980,
+   "iconIdea": "a four-legged robot dog trotting over rocks",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2010.11251"
+   ]
+  },
+  {
+   "id": "humanoid-robots",
+   "name": "Humanoid Robots",
+   "region": "robotics",
+   "oneLiner": "Human-shaped robots designed to work in spaces built for people.",
+   "subTerms": [
+    "humanoid",
+    "general-purpose robot",
+    "teleoperation",
+    "whole-body control",
+    "robot fleets"
+   ],
+   "connections": [
+    {
+     "to": "vla-models",
+     "relation": "is controlled by"
+    },
+    {
+     "to": "locomotion",
+     "relation": "needs"
+    },
+    {
+     "to": "manipulation",
+     "relation": "needs"
+    },
+    {
+     "to": "world-models",
+     "relation": "is trained in"
+    },
+    {
+     "to": "societal-impact",
+     "relation": "could reshape labour in"
+    }
+   ],
+   "yearBorn": 1973,
+   "iconIdea": "a humanoid robot carrying a box in a warehouse",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/robotics"
+   ]
+  },
+  {
+   "id": "self-driving",
+   "name": "Autonomous Vehicles & Drones",
+   "region": "robotics",
+   "oneLiner": "Cars, trucks and drones that drive or fly themselves.",
+   "subTerms": [
+    "self-driving car",
+    "robotaxi",
+    "lidar",
+    "radar",
+    "perception-planning-control",
+    "end-to-end driving",
+    "drones",
+    "levels of autonomy"
+   ],
+   "connections": [
+    {
+     "to": "object-detection",
+     "relation": "depends on"
+    },
+    {
+     "to": "slam-navigation",
+     "relation": "uses"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "is regulated by"
+    }
+   ],
+   "yearBorn": 1986,
+   "iconIdea": "a car with radar rings around it on a road",
+   "hot": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Self-driving_car"
+   ]
+  },
+  {
+   "id": "slam-navigation",
+   "name": "Navigation & Mapping (SLAM)",
+   "region": "robotics",
+   "oneLiner": "How a robot builds a map of a new place while keeping track of where it is.",
+   "subTerms": [
+    "SLAM",
+    "localisation",
+    "mapping",
+    "path planning",
+    "odometry"
+   ],
+   "connections": [
+    {
+     "to": "3d-vision",
+     "relation": "shares methods with"
+    },
+    {
+     "to": "search-algorithms",
+     "relation": "plans paths with"
+    },
+    {
+     "to": "self-driving",
+     "relation": "is used by"
+    }
+   ],
+   "yearBorn": 1986,
+   "iconIdea": "a robot vacuum drawing a floor plan as it moves",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping"
+   ]
+  },
+  {
+   "id": "imitation-learning",
+   "name": "Imitation Learning",
+   "region": "robotics",
+   "oneLiner": "Robots learning by copying demonstrations, from people teleoperating them or from videos.",
+   "subTerms": [
+    "demonstrations",
+    "behaviour cloning",
+    "teleoperation",
+    "learning from video",
+    "diffusion policy"
+   ],
+   "connections": [
+    {
+     "to": "vla-models",
+     "relation": "trains"
+    },
+    {
+     "to": "manipulation",
+     "relation": "teaches"
+    },
+    {
+     "to": "supervised-learning",
+     "relation": "is a kind of"
+    }
+   ],
+   "yearBorn": 1989,
+   "iconIdea": "a person moving a controller while a robot copies the motion",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2303.04137"
+   ]
+  },
+  {
+   "id": "sim-to-real",
+   "name": "Simulation & Sim-to-Real",
+   "region": "robotics",
+   "oneLiner": "Training robots in fast virtual worlds, then transferring the skills to real machines.",
+   "subTerms": [
+    "physics simulator",
+    "MuJoCo",
+    "Isaac Sim",
+    "domain randomisation",
+    "digital twin",
+    "reality gap"
+   ],
+   "connections": [
+    {
+     "to": "world-models",
+     "relation": "is boosted by"
+    },
+    {
+     "to": "locomotion",
+     "relation": "trains"
+    },
+    {
+     "to": "gpu",
+     "relation": "runs on"
+    }
+   ],
+   "yearBorn": 2017,
+   "iconIdea": "a robot stepping out of a computer screen into a real room",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1703.06907",
+    "https://mujoco.org/"
+   ]
+  },
+  {
+   "id": "vla-models",
+   "name": "Robot Foundation Models (VLAs)",
+   "region": "robotics",
+   "oneLiner": "Big models that turn camera images and spoken instructions directly into robot actions.",
+   "subTerms": [
+    "vision-language-action (VLA)",
+    "RT-2",
+    "pi-zero",
+    "Gemini Robotics",
+    "embodied reasoning",
+    "cross-embodiment"
+   ],
+   "connections": [
+    {
+     "to": "multimodal-models",
+     "relation": "extends"
+    },
+    {
+     "to": "humanoid-robots",
+     "relation": "controls"
+    },
+    {
+     "to": "imitation-learning",
+     "relation": "is trained by"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a robot arm with a speech bubble 'pick up the apple' and an eye icon",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2307.15818",
+    "https://deepmind.google/models/gemini-robotics/"
+   ]
+  },
+  {
+   "id": "ai-alignment",
+   "name": "AI Alignment",
+   "region": "safety",
+   "oneLiner": "Making AI systems pursue the goals their designers and users actually intend, even as they get more capable.",
+   "subTerms": [
+    "outer alignment",
+    "inner alignment",
+    "specification gaming",
+    "reward hacking",
+    "goal misgeneralisation",
+    "scalable oversight",
+    "sycophancy",
+    "deceptive alignment"
+   ],
+   "connections": [
+    {
+     "to": "rlhf",
+     "relation": "uses"
+    },
+    {
+     "to": "interpretability",
+     "relation": "is checked by"
+    },
+    {
+     "to": "agi-risk",
+     "relation": "addresses"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a compass needle lining up with a target flag",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/1606.06565",
+    "https://aaai.org/conference/aaai/aaai-26/affiliated-events/"
+   ]
+  },
+  {
+   "id": "interpretability",
+   "name": "Interpretability",
+   "region": "safety",
+   "oneLiner": "Looking inside a model to understand how it works, finding the features and circuits behind its answers.",
+   "subTerms": [
+    "mechanistic interpretability",
+    "features",
+    "circuits",
+    "sparse autoencoders",
+    "superposition",
+    "probes",
+    "attribution graphs",
+    "explainable AI (XAI)",
+    "SHAP",
+    "saliency maps"
+   ],
+   "connections": [
+    {
+     "to": "ai-alignment",
+     "relation": "verifies"
+    },
+    {
+     "to": "attention",
+     "relation": "studies"
+    },
+    {
+     "to": "autoencoder",
+     "relation": "borrows sparse autoencoders from"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a magnifying glass over a glowing network revealing labelled parts",
+   "hot": true,
+   "sources": [
+    "https://transformer-circuits.pub/2024/scaling-monosemanticity/",
+    "https://transformer-circuits.pub/2025/attribution-graphs/biology.html"
+   ]
+  },
+  {
+   "id": "ai-control",
+   "name": "AI Control & Monitoring",
+   "region": "safety",
+   "oneLiner": "Keeping AI safe even if it might be misaligned: watching its reasoning and limiting what it can do.",
+   "subTerms": [
+    "CoT monitoring",
+    "untrusted models",
+    "trusted monitoring",
+    "sabotage evaluations",
+    "audit logs",
+    "oversight"
+   ],
+   "connections": [
+    {
+     "to": "chain-of-thought",
+     "relation": "monitors"
+    },
+    {
+     "to": "sandboxes",
+     "relation": "relies on"
+    },
+    {
+     "to": "ai-agent",
+     "relation": "constrains"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a control room with a supervisor watching a robot on a screen",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2312.06942",
+    "https://www.stateof.ai/2026-explore/safety"
+   ]
+  },
+  {
+   "id": "frontier-safety",
+   "name": "Frontier Safety & Dangerous-capability Evals",
+   "region": "safety",
+   "oneLiner": "Testing the most powerful models for risks like bioweapons help, cyberattacks or escaping control before release.",
+   "subTerms": [
+    "dangerous-capability evaluations",
+    "responsible scaling policy",
+    "frontier safety framework",
+    "red teaming",
+    "bio / cyber / autonomy evals",
+    "AI safety institutes",
+    "system cards"
+   ],
+   "connections": [
+    {
+     "to": "evals",
+     "relation": "is built on"
+    },
+    {
+     "to": "frontier-models",
+     "relation": "tests"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "informs"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a lab test bench with a robot behind glass and warning labels",
+   "hot": true,
+   "sources": [
+    "https://www.anthropic.com/responsible-scaling-policy",
+    "https://www.stateof.ai/2026-explore/safety"
+   ]
+  },
+  {
+   "id": "ai-security",
+   "name": "AI Security: Jailbreaks & Prompt Injection",
+   "region": "safety",
+   "oneLiner": "Attacks on AI systems: tricking models into breaking rules, hiding commands in data, or poisoning training.",
+   "subTerms": [
+    "jailbreak",
+    "prompt injection",
+    "data poisoning",
+    "adversarial examples",
+    "backdoors",
+    "model theft",
+    "red teaming"
+   ],
+   "connections": [
+    {
+     "to": "guardrails",
+     "relation": "is countered by"
+    },
+    {
+     "to": "computer-use",
+     "relation": "threatens"
+    },
+    {
+     "to": "mcp",
+     "relation": "targets"
+    }
+   ],
+   "yearBorn": 2013,
+   "iconIdea": "a padlock on a robot with a sneaky note slipped into its document stack",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/1312.6199",
+    "https://arxiv.org/abs/2302.12173",
+    "https://arxiv.org/abs/2307.15043"
+   ]
+  },
+  {
+   "id": "fairness-bias",
+   "name": "Fairness & Bias",
+   "region": "safety",
+   "oneLiner": "Making sure AI doesn't treat people unfairly because of patterns in its training data.",
+   "subTerms": [
+    "algorithmic bias",
+    "disparate impact",
+    "fairness metrics",
+    "debiasing",
+    "representation harms",
+    "audits"
+   ],
+   "connections": [
+    {
+     "to": "training-data",
+     "relation": "inherits bias from"
+    },
+    {
+     "to": "finance",
+     "relation": "matters in credit decisions in"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "is required by"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a balance scale with different figures on each pan",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1908.09635",
+    "https://fairmlbook.org/"
+   ]
+  },
+  {
+   "id": "privacy",
+   "name": "Privacy & Data Protection",
+   "region": "safety",
+   "oneLiner": "Protecting personal information used to train or fed into AI systems.",
+   "subTerms": [
+    "differential privacy",
+    "federated learning",
+    "training-data extraction",
+    "machine unlearning",
+    "GDPR",
+    "PII",
+    "on-device processing"
+   ],
+   "connections": [
+    {
+     "to": "training-data",
+     "relation": "is a risk in"
+    },
+    {
+     "to": "local-ai",
+     "relation": "is helped by"
+    },
+    {
+     "to": "face-recognition",
+     "relation": "is threatened by"
+    }
+   ],
+   "yearBorn": 2006,
+   "iconIdea": "a closed envelope with a shield and a keyhole",
+   "hot": false,
+   "sources": [
+    "https://www.microsoft.com/en-us/research/publication/differential-privacy/",
+    "https://arxiv.org/abs/1602.05629"
+   ]
+  },
+  {
+   "id": "ai-governance",
+   "name": "AI Governance & Regulation",
+   "region": "safety",
+   "oneLiner": "Laws, standards and institutions that set rules for building and using AI.",
+   "subTerms": [
+    "EU AI Act",
+    "GPAI Code of Practice",
+    "high-risk AI systems",
+    "compute thresholds",
+    "NIST AI RMF",
+    "ISO/IEC 42001",
+    "export controls",
+    "model cards"
+   ],
+   "connections": [
+    {
+     "to": "frontier-models",
+     "relation": "regulates"
+    },
+    {
+     "to": "chip-supply-chain",
+     "relation": "controls via export rules"
+    },
+    {
+     "to": "copyright",
+     "relation": "decides"
+    }
+   ],
+   "yearBorn": 2019,
+   "iconIdea": "a government building with a gavel and a robot holding a rulebook",
+   "hot": true,
+   "sources": [
+    "https://artificialintelligenceact.eu/high-level-summary/",
+    "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+    "https://www.stateof.ai/2026-explore/"
+   ]
+  },
+  {
+   "id": "copyright",
+   "name": "Copyright & Data Rights",
+   "region": "safety",
+   "oneLiner": "Who owns the data AI learns from and the content it makes; the subject of many lawsuits.",
+   "subTerms": [
+    "fair use",
+    "training-data licensing",
+    "opt-outs",
+    "robots.txt",
+    "lawsuits",
+    "attribution"
+   ],
+   "connections": [
+    {
+     "to": "training-data",
+     "relation": "governs use of"
+    },
+    {
+     "to": "creative-work",
+     "relation": "affects"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "is shaped by"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a copyright symbol stamped on a book being fed into a robot",
+   "hot": false,
+   "sources": [
+    "https://www.copyright.gov/ai/"
+   ]
+  },
+  {
+   "id": "deepfakes",
+   "name": "Deepfakes & Content Provenance",
+   "region": "safety",
+   "oneLiner": "Realistic fake images, voices and videos, and the tools for labelling and detecting AI content.",
+   "subTerms": [
+    "deepfake",
+    "misinformation",
+    "watermarking",
+    "SynthID",
+    "C2PA",
+    "content credentials",
+    "detection"
+   ],
+   "connections": [
+    {
+     "to": "video-generation",
+     "relation": "is produced by"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "is regulated by"
+    },
+    {
+     "to": "voice-ai",
+     "relation": "is produced by"
+    }
+   ],
+   "yearBorn": 2017,
+   "iconIdea": "two identical faces, one with a small watermark tag",
+   "hot": false,
+   "sources": [
+    "https://c2pa.org/",
+    "https://deepmind.google/science/synthid/"
+   ]
+  },
+  {
+   "id": "societal-impact",
+   "name": "AI & Society: Work, Economy & Ethics",
+   "region": "safety",
+   "oneLiner": "How AI changes jobs, the economy, power and daily life, and the ethical questions that raises.",
+   "subTerms": [
+    "jobs and automation",
+    "productivity",
+    "AI adoption",
+    "environmental footprint",
+    "concentration of power",
+    "AI ethics",
+    "accountability"
+   ],
+   "connections": [
+    {
+     "to": "energy",
+     "relation": "has costs measured in"
+    },
+    {
+     "to": "enterprise-ai",
+     "relation": "is driven by"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "is debated in"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a town square of people with a robot among them and a balance scale",
+   "hot": true,
+   "sources": [
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "human-ai-interaction",
+   "name": "Human-AI Interaction",
+   "region": "safety",
+   "oneLiner": "How people use, trust and rely on AI, and designing systems that keep humans in control.",
+   "subTerms": [
+    "trust and overreliance",
+    "explanations",
+    "human in the loop",
+    "AI companions",
+    "UX for AI",
+    "multi-turn reliability"
+   ],
+   "connections": [
+    {
+     "to": "chat-assistants",
+     "relation": "studies"
+    },
+    {
+     "to": "ai-alignment",
+     "relation": "informs"
+    },
+    {
+     "to": "education",
+     "relation": "shapes"
+    }
+   ],
+   "yearBorn": 1990,
+   "iconIdea": "a person and a robot shaking hands across a desk",
+   "hot": false,
+   "sources": [
+    "https://blog.iclr.cc/2026/04/23/announcing-the-iclr-2026-outstanding-papers/",
+    "https://en.wikipedia.org/wiki/Human%E2%80%93computer_interaction"
+   ]
+  },
+  {
+   "id": "agi-risk",
+   "name": "AGI, Superintelligence & Catastrophic Risk",
+   "region": "safety",
+   "oneLiner": "Debates over AI matching or surpassing humans across the board, when that might happen and how to keep it safe.",
+   "subTerms": [
+    "AGI",
+    "superintelligence",
+    "timelines",
+    "loss of control",
+    "existential risk",
+    "intelligence explosion"
+   ],
+   "connections": [
+    {
+     "to": "ai-alignment",
+     "relation": "motivates"
+    },
+    {
+     "to": "deep-research",
+     "relation": "is linked to recursive improvement in"
+    },
+    {
+     "to": "ai-history-philosophy",
+     "relation": "continues"
+    }
+   ],
+   "yearBorn": 2000,
+   "iconIdea": "a fork in a road under a big question mark in the sky",
+   "hot": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Artificial_general_intelligence",
+    "https://www.stateof.ai/2026-explore/"
+   ]
+  },
+  {
+   "id": "gpu",
+   "name": "GPUs",
+   "region": "infrastructure",
+   "oneLiner": "Graphics chips repurposed to do thousands of calculations at once; the engine of modern AI.",
+   "subTerms": [
+    "NVIDIA H100 / B200 / GB300",
+    "tensor cores",
+    "CUDA",
+    "HBM memory",
+    "FLOPS",
+    "bf16 / FP8",
+    "GPU memory"
+   ],
+   "connections": [
+    {
+     "to": "distributed-training",
+     "relation": "is connected for"
+    },
+    {
+     "to": "data-centres",
+     "relation": "fills"
+    },
+    {
+     "to": "inference",
+     "relation": "runs"
+    }
+   ],
+   "yearBorn": 2007,
+   "iconIdea": "a graphics card with a fan and gold connector pins",
+   "hot": true,
+   "sources": [
+    "https://developer.nvidia.com/cuda-zone",
+    "https://en.wikipedia.org/wiki/Graphics_processing_unit"
+   ]
+  },
+  {
+   "id": "ai-accelerators",
+   "name": "TPUs & Custom AI Chips",
+   "region": "infrastructure",
+   "oneLiner": "Chips designed only for AI maths, such as Google's TPUs, Amazon's Trainium and inference chips.",
+   "subTerms": [
+    "TPU",
+    "Trainium / Inferentia",
+    "ASIC",
+    "NPU",
+    "wafer-scale chips",
+    "inference chips"
+   ],
+   "connections": [
+    {
+     "to": "gpu",
+     "relation": "competes with"
+    },
+    {
+     "to": "data-centres",
+     "relation": "fills"
+    },
+    {
+     "to": "frameworks",
+     "relation": "is programmed via"
+    },
+    {
+     "to": "inference",
+     "relation": "serves cheaply"
+    },
+    {
+     "to": "pretraining",
+     "relation": "trains models in"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a square chip covered in a grid of tiny matrix-multiply tiles",
+   "hot": true,
+   "sources": [
+    "https://cloud.google.com/tpu/docs/intro-to-tpu"
+   ]
+  },
+  {
+   "id": "chip-supply-chain",
+   "name": "Chips & Semiconductor Supply Chain",
+   "region": "infrastructure",
+   "oneLiner": "How AI chips are made: a few companies, ultra-precise machines and scarce memory, all geopolitically sensitive.",
+   "subTerms": [
+    "TSMC",
+    "EUV lithography",
+    "ASML",
+    "HBM supply",
+    "advanced packaging",
+    "export controls"
+   ],
+   "connections": [
+    {
+     "to": "gpu",
+     "relation": "manufactures"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "is controlled by"
+    },
+    {
+     "to": "ai-accelerators",
+     "relation": "manufactures"
+    }
+   ],
+   "yearBorn": 1959,
+   "iconIdea": "a silicon wafer covered in tiny chips beside a lithography machine",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/"
+   ]
+  },
+  {
+   "id": "data-centres",
+   "name": "Data Centres",
+   "region": "infrastructure",
+   "oneLiner": "Giant buildings full of GPU racks, cooling and power where models are trained and served.",
+   "subTerms": [
+    "server racks",
+    "liquid cooling",
+    "gigawatt campuses",
+    "AI factory",
+    "hyperscalers",
+    "neoclouds",
+    "GPU rental",
+    "colocation"
+   ],
+   "connections": [
+    {
+     "to": "energy",
+     "relation": "consumes"
+    },
+    {
+     "to": "networking",
+     "relation": "is wired by"
+    },
+    {
+     "to": "pretraining",
+     "relation": "hosts"
+    }
+   ],
+   "yearBorn": 2006,
+   "iconIdea": "a long building of server racks with cooling pipes on the roof",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/",
+    "https://epoch.ai/trends"
+   ]
+  },
+  {
+   "id": "energy",
+   "name": "Energy & Power for AI",
+   "region": "infrastructure",
+   "oneLiner": "Electricity to run AI data centres, now a major constraint and a climate concern.",
+   "subTerms": [
+    "power demand",
+    "grid connections",
+    "nuclear and gas deals",
+    "power usage effectiveness (PUE)",
+    "water use"
+   ],
+   "connections": [
+    {
+     "to": "data-centres",
+     "relation": "powers"
+    },
+    {
+     "to": "societal-impact",
+     "relation": "adds environmental cost to"
+    },
+    {
+     "to": "weather-climate",
+     "relation": "is weighed against"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a power station with cables running to a server building",
+   "hot": true,
+   "sources": [
+    "https://www.iea.org/reports/energy-and-ai"
+   ]
+  },
+  {
+   "id": "networking",
+   "name": "Networking & Interconnect",
+   "region": "infrastructure",
+   "oneLiner": "Super-fast links between chips and racks so thousands of GPUs can act like one giant computer.",
+   "subTerms": [
+    "NVLink",
+    "InfiniBand",
+    "Ethernet for AI",
+    "scale-up vs scale-out",
+    "bandwidth",
+    "optical interconnect"
+   ],
+   "connections": [
+    {
+     "to": "distributed-training",
+     "relation": "enables"
+    },
+    {
+     "to": "gpu",
+     "relation": "connects"
+    },
+    {
+     "to": "data-centres",
+     "relation": "wires"
+    },
+    {
+     "to": "model-serving",
+     "relation": "links multi-GPU"
+    }
+   ],
+   "yearBorn": 2014,
+   "iconIdea": "bundles of glowing cables between server racks",
+   "hot": false,
+   "sources": [
+    "https://www.nvidia.com/en-us/data-center/nvlink/"
+   ]
+  },
+  {
+   "id": "distributed-training",
+   "name": "Distributed Training",
+   "region": "infrastructure",
+   "oneLiner": "Splitting one training run across thousands of chips, so huge models finish in weeks instead of centuries.",
+   "subTerms": [
+    "data parallelism",
+    "tensor parallelism",
+    "pipeline parallelism",
+    "FSDP / ZeRO",
+    "sharding",
+    "mixed precision",
+    "fault tolerance",
+    "checkpointing"
+   ],
+   "connections": [
+    {
+     "to": "pretraining",
+     "relation": "makes possible"
+    },
+    {
+     "to": "networking",
+     "relation": "depends on"
+    },
+    {
+     "to": "frameworks",
+     "relation": "is built into"
+    }
+   ],
+   "yearBorn": 2012,
+   "iconIdea": "one big puzzle being assembled by many GPUs at once",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1910.02054",
+    "https://pytorch.org/docs/stable/fsdp.html"
+   ]
+  },
+  {
+   "id": "frameworks",
+   "name": "Deep Learning Frameworks",
+   "region": "infrastructure",
+   "oneLiner": "Software libraries such as PyTorch and JAX that let researchers build and train models in a few lines of code.",
+   "subTerms": [
+    "PyTorch",
+    "JAX",
+    "TensorFlow",
+    "Keras",
+    "autograd",
+    "eager vs compiled"
+   ],
+   "connections": [
+    {
+     "to": "backpropagation",
+     "relation": "automates"
+    },
+    {
+     "to": "gpu-kernels",
+     "relation": "compiles to"
+    },
+    {
+     "to": "model-hubs",
+     "relation": "publishes to"
+    }
+   ],
+   "yearBorn": 2015,
+   "iconIdea": "a toolbox with a flame (PyTorch-like) and gears",
+   "hot": false,
+   "sources": [
+    "https://pytorch.org/",
+    "https://docs.jax.dev/"
+   ]
+  },
+  {
+   "id": "gpu-kernels",
+   "name": "GPU Kernels & Compilers",
+   "region": "infrastructure",
+   "oneLiner": "Low-level code that squeezes maximum speed from chips for operations like attention.",
+   "subTerms": [
+    "CUDA kernels",
+    "Triton",
+    "FlashAttention",
+    "XLA",
+    "torch.compile",
+    "kernel fusion"
+   ],
+   "connections": [
+    {
+     "to": "attention",
+     "relation": "speeds up"
+    },
+    {
+     "to": "gpu",
+     "relation": "programs"
+    },
+    {
+     "to": "inference",
+     "relation": "accelerates"
+    }
+   ],
+   "yearBorn": 2007,
+   "iconIdea": "a tiny engine block being tuned with a wrench on a chip",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2205.14135",
+    "https://triton-lang.org/"
+   ]
+  },
+  {
+   "id": "model-hubs",
+   "name": "Model Hubs & Open-source Tooling",
+   "region": "infrastructure",
+   "oneLiner": "Online libraries like Hugging Face where millions of models and datasets are shared and downloaded.",
+   "subTerms": [
+    "Hugging Face Hub",
+    "Transformers library",
+    "datasets",
+    "model cards",
+    "safetensors",
+    "Spaces"
+   ],
+   "connections": [
+    {
+     "to": "open-weight-models",
+     "relation": "distributes"
+    },
+    {
+     "to": "frameworks",
+     "relation": "builds on"
+    },
+    {
+     "to": "fine-tuning",
+     "relation": "supports"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a library shelf of labelled model boxes with a smiley-face sign",
+   "hot": false,
+   "sources": [
+    "https://huggingface.co/docs/hub/index",
+    "https://arxiv.org/abs/1810.03993"
+   ]
+  },
+  {
+   "id": "open-weight-models",
+   "name": "Open-weight Models",
+   "region": "infrastructure",
+   "oneLiner": "Models whose weights anyone can download, run and modify, such as Llama, Qwen, DeepSeek and Mistral.",
+   "subTerms": [
+    "open weights vs open source",
+    "Llama",
+    "Qwen",
+    "DeepSeek",
+    "Mistral",
+    "Gemma",
+    "gpt-oss",
+    "model licences"
+   ],
+   "connections": [
+    {
+     "to": "local-ai",
+     "relation": "runs as"
+    },
+    {
+     "to": "peft-lora",
+     "relation": "is customised with"
+    },
+    {
+     "to": "frontier-models",
+     "relation": "closely trails"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "an open box of weights (dumbbell discs) with a download arrow",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/research",
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "local-ai",
+   "name": "Local & On-device AI",
+   "region": "infrastructure",
+   "oneLiner": "Running models on your own laptop or phone, privately and offline.",
+   "subTerms": [
+    "on-device AI",
+    "edge AI",
+    "llama.cpp",
+    "Ollama",
+    "MLX",
+    "NPU",
+    "small language models"
+   ],
+   "connections": [
+    {
+     "to": "quantization",
+     "relation": "depends on"
+    },
+    {
+     "to": "privacy",
+     "relation": "protects"
+    },
+    {
+     "to": "open-weight-models",
+     "relation": "runs"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a laptop and phone each with a small robot inside the screen",
+   "hot": true,
+   "sources": [
+    "https://github.com/ggml-org/llama.cpp",
+    "https://ollama.com/"
+   ]
+  },
+  {
+   "id": "protein-structure",
+   "name": "Protein Structure & Design",
+   "region": "applied",
+   "oneLiner": "Predicting the 3D shape of proteins from their sequence, and designing new ones; won the 2024 Chemistry Nobel.",
+   "subTerms": [
+    "AlphaFold",
+    "protein folding",
+    "protein design",
+    "RFdiffusion",
+    "structure prediction",
+    "Nobel Prize 2024"
+   ],
+   "connections": [
+    {
+     "to": "drug-discovery",
+     "relation": "accelerates"
+    },
+    {
+     "to": "transformer",
+     "relation": "is powered by"
+    },
+    {
+     "to": "diffusion-models",
+     "relation": "designs with"
+    }
+   ],
+   "yearBorn": 2020,
+   "iconIdea": "a curly ribbon protein structure in rainbow colours",
+   "hot": true,
+   "sources": [
+    "https://www.nature.com/articles/s41586-021-03819-2",
+    "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
+   ]
+  },
+  {
+   "id": "drug-discovery",
+   "name": "Drug Discovery",
+   "region": "applied",
+   "oneLiner": "Using AI to find and design new medicines faster, with AI-designed drugs now in late clinical trials.",
+   "subTerms": [
+    "virtual screening",
+    "molecule generation",
+    "target discovery",
+    "clinical trials",
+    "ADMET prediction"
+   ],
+   "connections": [
+    {
+     "to": "clinical-ai",
+     "relation": "feeds"
+    },
+    {
+     "to": "gnn",
+     "relation": "uses"
+    },
+    {
+     "to": "protein-structure",
+     "relation": "builds on"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a pill capsule beside a molecule model and a test tube",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/"
+   ]
+  },
+  {
+   "id": "materials-discovery",
+   "name": "Materials Discovery",
+   "region": "applied",
+   "oneLiner": "Using AI to propose and test new materials for batteries, solar cells and chips.",
+   "subTerms": [
+    "crystal structure prediction",
+    "GNoME",
+    "self-driving labs",
+    "catalysts",
+    "materials simulation"
+   ],
+   "connections": [
+    {
+     "to": "gnn",
+     "relation": "uses"
+    },
+    {
+     "to": "ai-for-science",
+     "relation": "is a branch of"
+    },
+    {
+     "to": "energy",
+     "relation": "could improve"
+    }
+   ],
+   "yearBorn": 2020,
+   "iconIdea": "a glowing crystal lattice in a lab flask",
+   "hot": false,
+   "sources": [
+    "https://www.nature.com/articles/s41586-023-06735-9"
+   ]
+  },
+  {
+   "id": "ai-for-maths",
+   "name": "AI for Maths",
+   "region": "applied",
+   "oneLiner": "AI that solves olympiad problems, proves theorems and helps discover new mathematics.",
+   "subTerms": [
+    "AlphaProof",
+    "AlphaGeometry",
+    "IMO gold medal",
+    "Lean proofs",
+    "FunSearch",
+    "AlphaEvolve",
+    "open problems"
+   ],
+   "connections": [
+    {
+     "to": "theorem-proving",
+     "relation": "uses"
+    },
+    {
+     "to": "reasoning-models",
+     "relation": "is driven by"
+    },
+    {
+     "to": "evolutionary-computation",
+     "relation": "uses"
+    }
+   ],
+   "yearBorn": 2023,
+   "iconIdea": "a chalkboard of equations with a robot hand holding chalk",
+   "hot": true,
+   "sources": [
+    "https://www.nature.com/articles/s41586-023-06924-6",
+    "https://www.stateof.ai/2026-explore/"
+   ]
+  },
+  {
+   "id": "weather-climate",
+   "name": "Weather & Climate",
+   "region": "applied",
+   "oneLiner": "AI weather models that forecast faster and often more accurately than traditional supercomputer simulations.",
+   "subTerms": [
+    "GraphCast",
+    "GenCast",
+    "weather forecasting",
+    "climate modelling",
+    "nowcasting",
+    "extreme events"
+   ],
+   "connections": [
+    {
+     "to": "gnn",
+     "relation": "is powered by"
+    },
+    {
+     "to": "ai-for-science",
+     "relation": "is a branch of"
+    },
+    {
+     "to": "diffusion-models",
+     "relation": "uses"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a globe with swirling cloud bands and a thermometer",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/2212.12794"
+   ]
+  },
+  {
+   "id": "ai-for-science",
+   "name": "AI for Science",
+   "region": "applied",
+   "oneLiner": "AI as a lab partner across physics, chemistry, biology and astronomy: simulating, analysing and proposing experiments.",
+   "subTerms": [
+    "scientific machine learning",
+    "physics-informed networks",
+    "fusion plasma control",
+    "particle physics",
+    "astronomy",
+    "self-driving labs"
+   ],
+   "connections": [
+    {
+     "to": "deep-research",
+     "relation": "is accelerated by"
+    },
+    {
+     "to": "protein-structure",
+     "relation": "includes"
+    },
+    {
+     "to": "gnn",
+     "relation": "uses"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a microscope, telescope and atom symbol arranged around a robot",
+   "hot": true,
+   "sources": [
+    "https://neurips.cc/Conferences/2026/CallForPapers"
+   ]
+  },
+  {
+   "id": "medical-imaging",
+   "name": "Medical Imaging & Diagnosis",
+   "region": "applied",
+   "oneLiner": "AI reading X-rays, scans and slides to spot disease, used in hundreds of approved medical devices.",
+   "subTerms": [
+    "radiology AI",
+    "pathology",
+    "retinal scans",
+    "FDA-cleared devices",
+    "screening"
+   ],
+   "connections": [
+    {
+     "to": "computer-vision",
+     "relation": "applies"
+    },
+    {
+     "to": "clinical-ai",
+     "relation": "is part of"
+    },
+    {
+     "to": "fairness-bias",
+     "relation": "must check for"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "an X-ray of a chest with a highlighted box",
+   "hot": false,
+   "sources": [
+    "https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices"
+   ]
+  },
+  {
+   "id": "clinical-ai",
+   "name": "Clinical & Health AI",
+   "region": "applied",
+   "oneLiner": "AI helping doctors and patients: note-taking scribes, triage, medical Q&A and genomics.",
+   "subTerms": [
+    "ambient AI scribes",
+    "clinical decision support",
+    "medical chatbots",
+    "triage",
+    "genomics",
+    "electronic health records"
+   ],
+   "connections": [
+    {
+     "to": "large-language-model",
+     "relation": "is powered by"
+    },
+    {
+     "to": "privacy",
+     "relation": "is constrained by"
+    },
+    {
+     "to": "drug-discovery",
+     "relation": "links to"
+    }
+   ],
+   "yearBorn": 1972,
+   "iconIdea": "a stethoscope wrapped around a tablet showing a chat",
+   "hot": true,
+   "sources": [
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "code-generation",
+   "name": "Code Generation & Software Engineering",
+   "region": "applied",
+   "oneLiner": "AI writing, explaining, reviewing and fixing code; one of the biggest real uses of AI.",
+   "subTerms": [
+    "code completion",
+    "GitHub Copilot",
+    "code review",
+    "vibe coding",
+    "SWE-bench",
+    "test generation",
+    "code models"
+   ],
+   "connections": [
+    {
+     "to": "coding-agents",
+     "relation": "is automated by"
+    },
+    {
+     "to": "rlvr",
+     "relation": "is trained with"
+    },
+    {
+     "to": "large-language-model",
+     "relation": "is powered by"
+    }
+   ],
+   "yearBorn": 2021,
+   "iconIdea": "a code editor window with lines appearing next to a cursor",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2107.03374",
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "education",
+   "name": "AI in Education",
+   "region": "applied",
+   "oneLiner": "AI tutors, study helpers and grading tools, and the debate about cheating and learning.",
+   "subTerms": [
+    "AI tutors",
+    "personalised learning",
+    "homework help",
+    "academic integrity",
+    "AI literacy"
+   ],
+   "connections": [
+    {
+     "to": "chat-assistants",
+     "relation": "is delivered by"
+    },
+    {
+     "to": "human-ai-interaction",
+     "relation": "raises questions of"
+    },
+    {
+     "to": "societal-impact",
+     "relation": "is part of"
+    }
+   ],
+   "yearBorn": 1960,
+   "iconIdea": "a graduation cap on a laptop with a chat bubble",
+   "hot": false,
+   "sources": [
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "finance",
+   "name": "AI in Finance",
+   "region": "applied",
+   "oneLiner": "Fraud detection, credit scoring, trading and risk models; finance was an early heavy user of ML.",
+   "subTerms": [
+    "fraud detection",
+    "credit scoring",
+    "algorithmic trading",
+    "risk modelling",
+    "anti-money laundering"
+   ],
+   "connections": [
+    {
+     "to": "classic-ml",
+     "relation": "is powered by"
+    },
+    {
+     "to": "fairness-bias",
+     "relation": "must address"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "is regulated by"
+    }
+   ],
+   "yearBorn": 1980,
+   "iconIdea": "a coin stack beside a line chart and a shield",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Applications_of_artificial_intelligence#Finance"
+   ]
+  },
+  {
+   "id": "legal",
+   "name": "AI in Law",
+   "region": "applied",
+   "oneLiner": "AI for contract review, legal research and drafting, and the hazards of invented case citations.",
+   "subTerms": [
+    "contract review",
+    "legal research",
+    "e-discovery",
+    "legal drafting",
+    "fake citations"
+   ],
+   "connections": [
+    {
+     "to": "rag",
+     "relation": "is powered by"
+    },
+    {
+     "to": "hallucination",
+     "relation": "is endangered by"
+    },
+    {
+     "to": "ai-governance",
+     "relation": "overlaps"
+    }
+   ],
+   "yearBorn": 1980,
+   "iconIdea": "a gavel resting on a stack of documents with a magnifying glass",
+   "hot": false,
+   "sources": [
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "creative-work",
+   "name": "Creative Work & Media",
+   "region": "applied",
+   "oneLiner": "AI in art, writing, film, music, design and games, as a tool and as a disruption.",
+   "subTerms": [
+    "AI art",
+    "AI-assisted writing",
+    "film and VFX",
+    "game development",
+    "design tools",
+    "creator economy"
+   ],
+   "connections": [
+    {
+     "to": "text-to-image",
+     "relation": "uses"
+    },
+    {
+     "to": "copyright",
+     "relation": "is shaped by"
+    },
+    {
+     "to": "generative-ai",
+     "relation": "is transformed by"
+    }
+   ],
+   "yearBorn": 2018,
+   "iconIdea": "a painter's palette with a robot brush and a film reel",
+   "hot": true,
+   "sources": [
+    "https://neurips.cc/Conferences/2026/CallForPapers"
+   ]
+  },
+  {
+   "id": "recommender-systems",
+   "name": "Recommender Systems",
+   "region": "applied",
+   "oneLiner": "The AI behind feeds, shopping suggestions and ads, quietly the most widely used AI of all.",
+   "subTerms": [
+    "collaborative filtering",
+    "ranking",
+    "personalisation",
+    "feeds",
+    "ad targeting",
+    "two-tower models"
+   ],
+   "connections": [
+    {
+     "to": "embeddings",
+     "relation": "uses"
+    },
+    {
+     "to": "classic-ml",
+     "relation": "is powered by"
+    },
+    {
+     "to": "societal-impact",
+     "relation": "shapes"
+    }
+   ],
+   "yearBorn": 1992,
+   "iconIdea": "a phone feed with thumbs-up icons and a 'you might like' arrow",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Recommender_system"
+   ]
+  },
+  {
+   "id": "enterprise-ai",
+   "name": "Business & Enterprise AI",
+   "region": "applied",
+   "oneLiner": "AI inside companies: customer support bots, document processing, analytics and office copilots.",
+   "subTerms": [
+    "customer support bots",
+    "office copilots",
+    "workflow automation",
+    "forward-deployed engineers",
+    "AI adoption",
+    "ROI"
+   ],
+   "connections": [
+    {
+     "to": "rag",
+     "relation": "is powered by"
+    },
+    {
+     "to": "ai-agent",
+     "relation": "is increasingly done by"
+    },
+    {
+     "to": "societal-impact",
+     "relation": "changes work in"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "an office desk with a robot assistant answering a headset call",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/",
+    "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+   ]
+  },
+  {
+   "id": "ai-cybersecurity",
+   "name": "AI for Cybersecurity",
+   "region": "applied",
+   "oneLiner": "AI finding software vulnerabilities and detecting attacks, and attackers using AI too.",
+   "subTerms": [
+    "vulnerability discovery",
+    "threat detection",
+    "malware analysis",
+    "automated patching",
+    "AI-enabled attacks"
+   ],
+   "connections": [
+    {
+     "to": "ai-security",
+     "relation": "is distinct from but linked to"
+    },
+    {
+     "to": "coding-agents",
+     "relation": "is done by"
+    },
+    {
+     "to": "frontier-safety",
+     "relation": "is evaluated by"
+    }
+   ],
+   "yearBorn": 2016,
+   "iconIdea": "a shield with a bug under a magnifying glass",
+   "hot": true,
+   "sources": [
+    "https://www.stateof.ai/2026-explore/safety"
+   ]
+  },
+  {
+   "id": "ai-search",
+   "name": "AI Search & Answer Engines",
+   "region": "applied",
+   "oneLiner": "Search that answers questions directly with cited summaries instead of a list of links.",
+   "subTerms": [
+    "answer engines",
+    "AI Overviews",
+    "Perplexity",
+    "search grounding",
+    "citations"
+   ],
+   "connections": [
+    {
+     "to": "rag",
+     "relation": "is powered by"
+    },
+    {
+     "to": "large-language-model",
+     "relation": "is powered by"
+    },
+    {
+     "to": "copyright",
+     "relation": "raises questions of"
+    }
+   ],
+   "yearBorn": 2022,
+   "iconIdea": "a search bar with an answer card and citation tags underneath",
+   "hot": true,
+   "sources": [
+    "https://arxiv.org/abs/2005.11401"
+   ]
+  }
+ ]
+}

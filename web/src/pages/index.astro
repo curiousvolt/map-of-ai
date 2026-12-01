@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Map of AI" description="An illustrated, explorable map of the whole field of AI: research, building, jobs and startups." active="map" search={true}>
+  <main id="stage" aria-label="Map of AI">
+    <svg id="ground" aria-hidden="true"><g id="gm"></g></svg>
+    <svg id="links" aria-hidden="true"></svg>
+    <div id="icons"></div>
+  </main>
+  <nav class="bottom glass" id="bottom" aria-label="Regions and zoom"></nav>
+  <aside class="card glass" id="card" aria-hidden="true" aria-live="polite">
+    <button class="x" id="cx" aria-label="Close">✕</button>
+    <div class="ic" id="cic"></div>
+    <div class="reg" id="creg"></div>
+    <h2 id="ct"></h2>
+    <p class="one" id="cone"></p>
+    <div id="cbody"></div>
+    <h3>Connected to</h3><div id="crel"></div>
+    <p><a class="btn" id="cmore" href="/">Open full page</a></p>
+  </aside>
+</Base>
+<script>import '../scripts/map.ts';</script>
+<style is:global>
+  html,body{height:100%;overflow:hidden}
+  #stage{position:fixed;inset:0;cursor:grab;touch-action:none}
+  #stage.drag{cursor:grabbing}
+  #ground,#links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #links,#icons{pointer-events:none}
+  #icons{position:absolute;inset:0}
+  .tile{stroke-width:var(--tw,2px)}
+  .gt{transition:opacity .3s}.focusing .gt{opacity:.4}
+  .it{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+  .sh{position:absolute;left:-22px;top:-7px;width:44px;height:14px;border-radius:50%;background:#1d1d1b2e;transition:transform .4s var(--ease),opacity .3s}
+  .sz{all:unset;position:absolute;left:-46px;top:-84px;width:92px;height:80px;pointer-events:auto;cursor:pointer;transform-origin:50% 84px;transition:transform .4s var(--ease),opacity .3s}
+  .fl{animation:bob 4s ease-in-out infinite}
+  .lift{position:relative;transition:transform .4s var(--ease);text-align:center;transform-origin:50% 100%}
+  .lift svg,.lift img{width:52px;height:52px;display:block;margin:2px auto 0}
+  .lbl{display:inline-block;font:15px/1.15 var(--hand);padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.78);white-space:nowrap}
+  .cl{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);font:600 11.5px var(--ui);background:#1d1d1b;color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap;opacity:0;transition:opacity .3s}
+  .it.linked .cl{opacity:1}
+  .it.focus .fl,.it.linked .fl{animation:none}
+  .it.focus .lift,.it.linked .lift{transform:translate3d(0,7px,0)}
+  .it.focus .lift svg{transform:scale(1.08);transform-origin:50% 100%}
+  .it.focus .sh,.it.linked .sh{transform:scale(1.2);opacity:1;background:#1d1d1b40}
+  .it.focus .lbl{background:var(--yellow)}
+  .it.dim .sz{opacity:0;transform:scale(.6);pointer-events:none}.it.dim .sh{opacity:0}
+  @keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+  .it:nth-child(3n+1) .fl{animation-delay:-1.3s}.it:nth-child(3n+2) .fl{animation-delay:-2.6s}
+  .far .it:not(.focus):not(.linked) .lbl{opacity:0}
+  .lbl{transition:opacity .25s}
+  .bottom{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);border-radius:999px;display:flex;align-items:center;padding:6px;gap:4px;max-width:min(980px,calc(100% - 32px));z-index:20;overflow-x:auto;scrollbar-width:none}
+  .bottom::-webkit-scrollbar{display:none}
+  .bottom > *{flex:none}
+  .bottom button,.bottom span{border:0;background:none;font:600 13px var(--ui);padding:8px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink);white-space:nowrap}
+  .bottom button:hover{background:rgba(255,255,255,.7)}
+  .bottom .zb{width:36px;height:36px;justify-content:center;font-size:18px;padding:0}
+  .bottom i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
+  .bottom .note{font-weight:500;opacity:.7;cursor:default}
+  .sep{width:1px;height:22px;background:rgba(0,0,0,.12);margin:0 4px}
+  .card{position:fixed;top:88px;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));border-radius:var(--r-panel);padding:24px;overflow:auto;z-index:21;
+    background-image:linear-gradient(color-mix(in srgb,var(--tint,#fff) 45%,transparent),transparent 160px);
+    transform:translate3d(calc(100% + 24px),0,0);transition:transform .4s var(--ease)}
+  .card.open{transform:none}
+  .card .ic svg,.card .ic img{width:88px;height:88px}
+  .card .reg{font:600 12px var(--ui);opacity:.6;letter-spacing:.4px;text-transform:uppercase}
+  .card h2{font:30px var(--hand);margin:2px 0 2px}
+  .card .one{margin:0 0 12px;font-size:15px;opacity:.8;line-height:1.45}
+  .card h3{font:17px var(--hand);margin:16px 0 4px}
+  .card p{margin:0 0 4px;font-size:14.5px;line-height:1.5}
+  .card button.chip{border:0;cursor:pointer;font:600 12px var(--ui)}
+  .card .btn{margin-top:18px}
+  .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.7);cursor:pointer;font-size:15px}
+  @media (max-width:900px){.bottom .rg{display:none}.bottom .sep:first-of-type{display:none}}
+  @media (max-width:640px){.card{top:auto;height:58%;width:auto;left:16px;transform:translate3d(0,calc(100% + 24px),0)}}
+  @media (prefers-reduced-motion:reduce){.fl{animation:none}.lift,.sh,.card,.sz{transition:none}}
+</style>

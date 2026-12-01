@@ -1,0 +1,49 @@
+---
+/* One static page per topic: shareable, search-engine friendly, and links back into the map at that topic. */
+import Base from '../../layouts/Base.astro';
+import data from '../../data/map.json';
+import { iconFor } from '../../data/icons';
+
+export function getStaticPaths() {
+  return data.topics.map(t => ({ params: { id: t.id } }));
+}
+const { id } = Astro.params;
+const t: any = data.topics.find(x => x.id === id)!;
+const reg = data.regions.find(r => r.id === t.region)!;
+const byId = Object.fromEntries(data.topics.map(x => [x.id, x]));
+const links = (t.connections ?? []).filter((c: any) => byId[c.to]);
+const backlinks = data.topics.filter((x: any) => x.id !== t.id && x.connections?.some((c: any) => c.to === t.id));
+---
+<Base title={`${t.name} · Map of AI`} description={t.oneLiner} active={null} bodyClass="grid-bg">
+  <main class="wrap">
+    <article class="page glass" style={`--tint:${reg.color}`}>
+      <div class="ic" set:html={t.iconFile ? `<img src="${t.iconFile}" alt="">` : iconFor(t.icon)} />
+      <div class="reg">{reg.name}</div>
+      <h1>{t.name}</h1>
+      <p class="one">{t.oneLiner}</p>
+      {t.inRealLife && <><h2>In real life</h2><p>{t.inRealLife}</p></>}
+      {t.howItWorks && <><h2>How it works</h2><p>{t.howItWorks}</p></>}
+      {t.born && <><h2>Born / took off</h2><p>{t.born}</p></>}
+      {t.subTerms?.length > 0 && <><h2>Key terms</h2><div>{t.subTerms.map((r: string) => <span class="chip">{r}</span>)}</div></>}
+      {t.roles?.length > 0 && <><h2>Who works on this</h2><div>{t.roles.map((r: string) => <span class="chip">{r}</span>)}</div></>}
+      {t.tools?.length > 0 && <><h2>Tools people use</h2><div>{t.tools.map((r: string) => <span class="chip">{r}</span>)}</div></>}
+      {t.startups?.length > 0 && <><h2>Startups here</h2><div>{t.startups.map((r: string) => <span class="chip">{r}</span>)}</div></>}
+      {links.length > 0 && <><h2>Connected to</h2><div>{links.map((c: any) => <a class="chip" href={`/topic/${c.to}`}>{c.relation} · {byId[c.to].name}</a>)}</div></>}
+      {backlinks.length > 0 && <><h2>Builds on this</h2><div>{backlinks.map((x: any) => <a class="chip" href={`/topic/${x.id}`}>{x.name}</a>)}</div></>}
+      {t.sources?.length > 0 && <><h2>Go deeper</h2><ul>{t.sources.map((s: string) => <li><a href={s} rel="noopener">{s}</a></li>)}</ul></>}
+      <p class="cta"><a class="btn" href={`/#t=${t.id}`}>See it on the map →</a></p>
+    </article>
+  </main>
+</Base>
+<style>
+  .wrap{max-width:720px;margin:0 auto;padding:110px 16px 60px}
+  .page{border-radius:var(--r-panel);padding:32px;background-image:linear-gradient(color-mix(in srgb,var(--tint) 50%,transparent),transparent 220px)}
+  .ic :global(svg),.ic :global(img){width:110px;height:110px}
+  .reg{font:600 12px var(--ui);opacity:.6;letter-spacing:.4px;text-transform:uppercase}
+  h1{font:44px/1.05 var(--hand);margin:4px 0 8px}
+  .one{font-size:18px;line-height:1.5;opacity:.85;margin:0 0 8px}
+  h2{font:20px var(--hand);margin:22px 0 6px}
+  p{font-size:16px;line-height:1.6;margin:0}
+  .cta{margin-top:28px}
+  @media (max-width:640px){.page{padding:22px}h1{font-size:36px}}
+</style>

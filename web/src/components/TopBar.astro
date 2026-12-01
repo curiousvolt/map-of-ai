@@ -1,0 +1,28 @@
+---
+interface Props { active: 'map' | 'timeline' | null; search?: boolean }
+const { active, search = false } = Astro.props;
+---
+<header class="top glass">
+  <a class="brand" href="/">MAP OF AI</a>
+  <nav class="seg" aria-label="Sections">
+    <a href="/" class={active === 'map' ? 'on' : ''} aria-current={active === 'map' ? 'page' : undefined}>Map</a>
+    <a href="/timeline" class={active === 'timeline' ? 'on' : ''} aria-current={active === 'timeline' ? 'page' : undefined}>Timeline</a>
+  </nav>
+  <div class="top-right">
+    {search && (
+      <div class="search">
+        <label class="sr-only" for="q">Search topics</label>
+        <input id="q" type="search" placeholder="Search topics…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-results" />
+        <ul id="q-results" class="results glass" role="listbox" hidden></ul>
+      </div>
+    )}
+  </div>
+</header>
+<style>
+  .search input{width:min(230px,100%);border:0;background:rgba(255,255,255,.6);border-radius:999px;padding:11px 18px;font:14px var(--ui);outline:none}
+  .results{position:absolute;right:0;top:calc(100% + 10px);width:min(300px,80vw);max-height:60vh;overflow:auto;list-style:none;margin:0;padding:6px;border-radius:22px}
+  .results :global(li){padding:9px 12px;border-radius:14px;cursor:pointer;font:14px var(--ui);display:flex;justify-content:space-between;gap:10px}
+  .results :global(li small){opacity:.6}
+  .results :global(li[aria-selected="true"]),.results :global(li:hover){background:rgba(255,255,255,.75)}
+  @media (max-width:640px){.search{display:none}}
+</style>
