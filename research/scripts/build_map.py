@@ -110,6 +110,18 @@ def icon_for(t):
         if any(w in s for w in words): return key
     return 'dot'
 
+# ---- card content written by the content agents: research/data/content/<anything>.json ----
+# Format: {"<topic-id>": {"whatItIs": "...", "inRealLife": "...", "howItWorks": ["step", ...], "whyItMatters": "...",
+#                        "sources": ["url", ...]}}   Unknown topic ids are reported and skipped.
+content = {}
+CD = D / 'content'
+if CD.exists():
+    known_ids = {t['id'] for t in atlas['topics']}
+    for f in sorted(CD.glob('*.json')):
+        for tid, fields in json.loads(f.read_text(encoding='utf-8')).items():
+            if tid in known_ids: content[tid] = fields
+            else: print(f'  ! {f.name}: unknown topic id {tid!r} skipped')
+
 out_regions, out_topics = [], []
 for rid in ORDER:
     r = regions[rid]; x, y, cols, rows = place[rid]; col, dark = PALETTE[rid]
@@ -133,10 +145,14 @@ for rid in ORDER:
             'startups': list(dict.fromkeys(startups_for.get(t['id'], [])))[:6],
             'tools': list(dict.fromkeys(tools_for.get(t['id'], [])))[:6],
         })
+        c = content.get(t['id'], {})
+        for k in ('whatItIs', 'inRealLife', 'howItWorks', 'whyItMatters'):
+            if c.get(k): out_topics[-1][k] = c[k]
+        if c.get('sources'): out_topics[-1]['sources'] = list(dict.fromkeys(c['sources'] + out_topics[-1]['sources']))[:5]
 
 OUT.write_text(json.dumps({'meta': {'papersPerCell': PAPERS_PER_CELL, 'papersYear': 2025, 'topicsPerCell': TOPICS_PER_CELL,
                                     'papersSource': 'OpenAlex 2025, title+abstract keywords (research/data/region_counts.json)'},
                            'regions': out_regions, 'topics': out_topics}, ensure_ascii=False, indent=1), encoding='utf-8')
 print(f'{len(out_regions)} regions, {len(out_topics)} topics, grid {G} wide, {total} cells -> {OUT}')
 for r in out_regions: print(f"  {r['id']:15} {r['cols']}x{r['rows']} at ({r['col']},{r['row']})  papers={r['papers']}")
-print('enriched: roles', len(roles_for), 'startups', len(startups_for), 'tools', len(tools_for))
+print('enriched: roles', len(roles_for), 'startups', len(startups_for), 'tools', len(tools_for), 'content', len(content))

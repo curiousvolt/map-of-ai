@@ -6,6 +6,7 @@
    and evenly dotted straight lines (drawn in screen space) link them. */
 import data from '../data/map.json';
 import { iconFor } from '../data/icons';
+import { fillCard } from './card';
 
 type Region = (typeof data.regions)[number] & { x: number; y: number; w: number; h: number; cells: number };
 type Conn = { to: string; relation: string };
@@ -167,17 +168,7 @@ function openTopic(id: string, fly = false) {
   sel = hot = t.id;
   const reg = regById[t.region];
   card.style.setProperty('--tint', reg.color);
-  $('cic').innerHTML = iconHtml(t);
-  $('creg').textContent = reg.name;
-  $('ct').textContent = t.name;
-  $('cone').textContent = t.oneLiner;
-  const sec = (title: string, body?: string) => body ? `<h3>${title}</h3><p>${esc(body)}</p>` : '';
-  const chips = (title: string, list?: string[]) => list?.length ? `<h3>${title}</h3>${list.map(x => `<span class="chip">${esc(x)}</span>`).join('')}` : '';
-  const x = t as any;
-  $('cbody').innerHTML = sec('In real life', t.inRealLife) + sec('How it works', t.howItWorks) + sec('Born', t.born) +
-    chips('Key terms', x.subTerms?.slice(0, 10)) + chips('Who works on this', t.roles) + chips('Tools people use', x.tools) + chips('Startups here', x.startups);
-  $('crel').innerHTML = t.connections.filter(c => byId[c.to]).map(c => `<button class="chip" data-go="${c.to}">${esc(c.relation)} · ${esc(byId[c.to].name)}</button>`).join('');
-  ($('cmore') as HTMLAnchorElement).href = `/topic/${t.id}`;
+  fillCard(t as any, reg.name, id => byId[id]?.name, iconHtml(t));   // card layout lives in card.ts (owner: S7a)
   card.classList.add('open'); card.setAttribute('aria-hidden', 'false');
   history.replaceState(null, '', `#t=${t.id}`);
   drawLinks();
