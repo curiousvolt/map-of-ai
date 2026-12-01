@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import data from '../../data/map.json';
 import { iconFor } from '../../data/icons';
+import { domainOf } from '../../scripts/card';
 
 export function getStaticPaths() {
   return data.topics.map(t => ({ params: { id: t.id } }));
@@ -13,6 +14,8 @@ const reg = data.regions.find(r => r.id === t.region)!;
 const byId = Object.fromEntries(data.topics.map(x => [x.id, x]));
 const links = (t.connections ?? []).filter((c: any) => byId[c.to]);
 const backlinks = data.topics.filter((x: any) => x.id !== t.id && x.connections?.some((c: any) => c.to === t.id));
+const steps: string[] = Array.isArray(t.howItWorks) ? t.howItWorks.filter(Boolean) : [];
+const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//i.test(s));
 ---
 <Base title={`${t.name} · Map of AI`} description={t.oneLiner} active={null} bodyClass="grid-bg">
   <main class="wrap">
@@ -21,16 +24,22 @@ const backlinks = data.topics.filter((x: any) => x.id !== t.id && x.connections?
       <div class="reg">{reg.name}</div>
       <h1>{t.name}</h1>
       <p class="one">{t.oneLiner}</p>
-      {t.inRealLife && <><h2>In real life</h2><p>{t.inRealLife}</p></>}
-      {t.howItWorks && <><h2>How it works</h2><p>{t.howItWorks}</p></>}
-      {t.born && <><h2>Born / took off</h2><p>{t.born}</p></>}
-      {t.subTerms?.length > 0 && <><h2>Key terms</h2><div>{t.subTerms.map((r: string) => <span class="chip">{r}</span>)}</div></>}
-      {t.roles?.length > 0 && <><h2>Who works on this</h2><div>{t.roles.map((r: string) => <span class="chip">{r}</span>)}</div></>}
-      {t.tools?.length > 0 && <><h2>Tools people use</h2><div>{t.tools.map((r: string) => <span class="chip">{r}</span>)}</div></>}
-      {t.startups?.length > 0 && <><h2>Startups here</h2><div>{t.startups.map((r: string) => <span class="chip">{r}</span>)}</div></>}
-      {links.length > 0 && <><h2>Connected to</h2><div>{links.map((c: any) => <a class="chip" href={`/topic/${c.to}`}>{c.relation} · {byId[c.to].name}</a>)}</div></>}
-      {backlinks.length > 0 && <><h2>Builds on this</h2><div>{backlinks.map((x: any) => <a class="chip" href={`/topic/${x.id}`}>{x.name}</a>)}</div></>}
-      {t.sources?.length > 0 && <><h2>Go deeper</h2><ul>{t.sources.map((s: string) => <li><a href={s} rel="noopener">{s}</a></li>)}</ul></>}
+      {t.whatItIs && <section><h2>What it is</h2><p>{t.whatItIs}</p></section>}
+      {t.inRealLife && <section><h2>In real life</h2><p>{t.inRealLife}</p></section>}
+      {t.howItWorks && (steps.length > 0 || typeof t.howItWorks === 'string') && <section><h2>How it works</h2>
+        {Array.isArray(t.howItWorks)
+          ? <ol class="steps">{steps.map((s: string) => <li><span>{s}</span></li>)}</ol>
+          : <p>{t.howItWorks}</p>}
+      </section>}
+      {t.whyItMatters && <section><h2>Why it matters</h2><p>{t.whyItMatters}</p></section>}
+      {links.length > 0 && <section><h2>Connected to</h2><ul class="chips">{links.map((c: any) => <li><a class="chip" href={`/topic/${c.to}`}>{c.relation} · {byId[c.to].name}</a></li>)}</ul></section>}
+      {t.subTerms?.length > 0 && <section><h2>Key terms</h2><ul class="chips">{t.subTerms.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul></section>}
+      {t.roles?.length > 0 && <section><h2>Who works on this</h2><ul class="chips">{t.roles.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul></section>}
+      {t.tools?.length > 0 && <section><h2>Tools people use</h2><ul class="chips">{t.tools.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul></section>}
+      {t.startups?.length > 0 && <section><h2>Startups here</h2><ul class="chips">{t.startups.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul></section>}
+      {sources.length > 0 && <section><h2>Go deeper</h2><ul class="src">{sources.map((s: string) => <li><a href={s} target="_blank" rel="noopener noreferrer">{domainOf(s)} <span aria-hidden="true">↗</span></a></li>)}</ul></section>}
+      {t.born && <section><h2>Born</h2><p>{t.born}</p></section>}
+      {backlinks.length > 0 && <section class="builds"><h2>Builds on this</h2><ul class="chips">{backlinks.map((x: any) => <li><a class="chip" href={`/topic/${x.id}`}>{x.name}</a></li>)}</ul></section>}
       <p class="cta"><a class="btn" href={`/#t=${t.id}`}>See it on the map →</a></p>
     </article>
   </main>
@@ -44,6 +53,14 @@ const backlinks = data.topics.filter((x: any) => x.id !== t.id && x.connections?
   .one{font-size:18px;line-height:1.5;opacity:.85;margin:0 0 8px}
   h2{font:20px var(--hand);margin:22px 0 6px}
   p{font-size:16px;line-height:1.6;margin:0}
+  ul.chips,ul.src{list-style:none;margin:0;padding:0}
+  ul.chips li{display:inline}
+  ul.src li{margin:0 0 6px}
+  ul.src a{display:inline-flex;gap:6px;font:600 14px var(--ui);color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.7)}
+  ul.src a:hover{background:#fff}
+  ol.steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+  ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:16px;line-height:1.55}
+  ol.steps li::before{content:counter(s);flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--yellow);font:700 14px/28px var(--ui);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
   .cta{margin-top:28px}
   @media (max-width:640px){.page{padding:22px}h1{font-size:36px}}
 </style>
