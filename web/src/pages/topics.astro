@@ -11,7 +11,7 @@ const groups = regions
   .map(r => ({ r, items: topics.filter(t => t.region === r.id) }))
   .filter(g => g.items.length);
 ---
-<Base title="All topics, as a list · Map of AI" description="Every topic on the Map of AI as a plain, searchable list, grouped by region. Built for keyboards, screen readers and anyone who prefers text." active={null} bodyClass="grid-bg">
+<Base title="All topics, as a list · Map of AI" description="Every topic on the Map of AI as a plain, searchable list, grouped by region. Built for keyboards, screen readers and anyone who prefers text." active="topics" bodyClass="grid-bg">
 <a class="skip" href="#content">Skip to topics</a>
 <main class="tp" id="content">
   <header class="tp-head">
@@ -87,6 +87,7 @@ const groups = regions
   const panel = document.getElementById('tf');
   if (panel) {
     panel.hidden = false;
+    document.querySelector(".tp-jump")?.setAttribute("hidden", "");   // the filter chips replace the no-JS jump row
     const q = document.getElementById('tf-q') as HTMLInputElement;
     const status = document.getElementById('tf-status')!;
     const empty = document.getElementById('tf-empty')!;
