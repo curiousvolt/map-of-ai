@@ -1,0 +1,72 @@
+{
+  "ai-agent": {
+    "whatItIs": "An AI agent is a language model given a goal and permission to take multiple steps on its own until the job is done. Unlike a basic chatbot that answers once and stops, an agent can use software, check what happened, and change its next move when something goes wrong. Many agents pause for a person's approval before risky actions such as sending money or deleting files.",
+    "whyItMatters": "Agents have turned AI from a tool you chat with into software that completes multi-step work on its own. Menlo Ventures' 2026 enterprise report found that agent-driven traffic made up 80% of all tokens (the small chunks of text models read and write) on OpenRouter, a gateway where developers use hundreds of models. METR's 2025 study found that the length of software tasks frontier models complete with 50% reliability has doubled roughly every seven months, and keeping agents dependable, affordable and safe on hour-long runs is still the field's central challenge."
+  },
+  "tool-use": {
+    "inRealLife": "When you ask ChatGPT for today's weather or a live flight price, it can call a web search or data service behind the scenes. Data-analysis features in chat assistants also use tool calling to run Python code, so calculations are exact rather than guessed.",
+    "sources": [
+      "https://arxiv.org/abs/2302.04761",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "https://gorilla.cs.berkeley.edu/leaderboard.html"
+    ]
+  },
+  "agent-harness": {
+    "whyItMatters": "In 2025–2026, builders realized that the harness can matter as much as the model. In a controlled study reported in the State of AI Report 2026, the open model GLM-5.1 kept identical weights (its trained settings), yet upgrading its tools, context and feedback from a minimal to a full setup lifted success on 100 SWE-bench Verified coding tasks from 52.5% to 65.5%. Research now focuses on long-running harnesses, such as Anthropic's pairing of an initializer agent and a coding agent, that let agents carry multi-day projects across fresh sessions.",
+    "sources": [
+      "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "https://www.stateof.ai/2026-explore/agents",
+      "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    ]
+  },
+  "mcp": {
+    "whyItMatters": "Introduced by Anthropic in November 2024, MCP quickly became the industry's shared plumbing for connecting models to software. In December 2025 Anthropic donated it to the Linux Foundation's new Agentic AI Foundation, co-founded with OpenAI and Block, and reported more than 10,000 active public servers and 97 million monthly downloads of its developer toolkits (SDKs). A major open challenge in 2026 is securing MCP connections against malicious servers, overly broad permissions, and hidden instructions in tool descriptions.",
+    "sources": [
+      "https://modelcontextprotocol.io/",
+      "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
+      "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"
+    ]
+  },
+  "agent-planning": {
+    "sources": [
+      "https://arxiv.org/abs/2303.11366",
+      "https://arxiv.org/abs/2305.10601",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ]
+  },
+  "multi-agent": {
+    "inRealLife": "When you use Claude's Research feature, a lead agent spins up several search subagents in parallel to read different sources at the same time. Software teams also run multi-agent coding setups where one agent writes a feature while another reviews the code or hunts for security bugs.",
+    "whyItMatters": "Multi-agent designs unlock parallel speed and let systems explore far more information than a single context window can hold. In Anthropic's June 2025 evaluation of its own research system, a lead Claude Opus 4 agent coordinating Claude Sonnet 4 subagents scored 90.2% better than a single Opus 4 agent on an internal test, though it used about 15 times more tokens (units of text processed) than a normal chat. Open standards like the Agent2Agent (A2A) protocol aim to let agents built by different companies collaborate, while researchers work to curb runaway costs and coordination errors."
+  },
+  "computer-use": {
+    "inRealLife": "You meet computer-use agents in features like ChatGPT's agent mode or Claude in Chrome, which can open a web browser, compare hotel prices across sites, or fill out a form for you. IT and quality-assurance teams also use them to click through apps and check that buttons and menus still work.",
+    "whyItMatters": "Computer use greatly expands what AI can automate, reaching almost any digital task a person can do on a screen. On OSWorld, a benchmark of open-ended computer tasks where humans succeed about 72% of the time, the best agents rose from roughly 12% in 2024 to 66.3% in 2025, according to Stanford's 2026 AI Index, though they are still slower than people and take many more steps. Because clicking through untrusted web pages exposes agents to prompt injection (hidden instructions planted on websites to hijack the agent), security and sandboxing are top priorities.",
+    "sources": [
+      "https://arxiv.org/abs/2404.07972",
+      "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+    ]
+  },
+  "coding-agents": {
+    "whyItMatters": "Software engineering became the breakout commercial category for AI agents because code has fast, automated checks, such as compilers and unit tests, that tell an agent right away whether its work succeeded. Menlo Ventures estimated annualized enterprise spending on AI coding tools at $34 billion by September 2026, and Stanford's 2026 AI Index reports top models solving roughly three in four tasks on SWE-bench Verified, a test built from real GitHub bug fixes. Research is now shifting toward harder benchmarks that models have not already seen, large multi-repository systems, and catching subtle security flaws in AI-written code."
+  },
+  "sandboxes": {
+    "whyItMatters": "As agents moved from writing text to running shell commands and browsing live sites, secure sandboxing became core production infrastructure; Menlo Ventures found that code-sandbox use among AI builders jumped from 11% to 40% in a year. Platforms like E2B build on Firecracker, an open-source tool from AWS that runs microVMs (stripped-down virtual machines with their own Linux kernel) designed to start in about 125 milliseconds, giving agents strong isolation without long waits. Sandboxes also became central to AI training, with labs running large fleets of simulated environments to train and safety-test agents at scale.",
+    "sources": [
+      "https://e2b.dev",
+      "https://github.com/firecracker-microvm/firecracker",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    ]
+  },
+  "agent-skills": {
+    "whyItMatters": "Agent skills solve a practical bottleneck in context engineering: teams want agents to know dozens of specialized company workflows without wasting tokens or confusing the model with irrelevant instructions. Launched by Anthropic in 2025 and published as an open standard at agentskills.io, the SKILL.md format complements protocols like MCP, where MCP connects an agent to tools and skills teach it how to use them well. As public skill libraries grow, vetting third-party skills for hidden malicious instructions is an emerging security focus: a study cited in the State of AI Report 2026 found vulnerabilities in 26.1% of 31,132 marketplace skills.",
+    "sources": [
+      "https://agentskills.io/home",
+      "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "https://www.stateof.ai/2026-explore/safety"
+    ]
+  },
+  "deep-research": {
+    "whyItMatters": "Research agents turn hours of tedious desk work into minutes and hint at a future where AI accelerates scientific discovery itself. Systems like Sakana AI's The AI Scientist (2024), which generated end-to-end machine-learning papers for under $15 each in compute (though of uneven quality), and Google DeepMind's multi-agent AI co-scientist (2025) showed that agents can draft, critique, and refine real hypotheses. At the same time, frontier safety teams closely monitor automated AI R&D because agents that speed up AI development could accelerate capability jumps faster than human oversight can keep up."
+  }
+}
