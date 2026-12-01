@@ -84,7 +84,7 @@ import Base from '../layouts/Base.astro';
   .hint-mob{display:none}
   .hint-x{flex:none;width:24px;height:24px;border:0;border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;font-size:12px;display:grid;place-items:center;padding:0}
   .hint-x:hover{background:#fff}
-  .bottom{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);border-radius:999px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:5px;gap:2px;width:max-content;max-width:calc(100% - 32px);z-index:20}
+  .bottom{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);border-radius:999px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:5px;gap:2px;width:max-content;max-width:calc(100% - 32px);z-index:20;transition:background-color .2s}
   .bottom > *{flex:none}
   .bottom button,.bottom .note{border:0;background:none;font:600 13px var(--ui);padding:0 12px;height:36px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink);white-space:nowrap;transition:background .2s}
   .bottom button:hover{background:rgba(255,255,255,.75)}
@@ -140,8 +140,8 @@ import Base from '../layouts/Base.astro';
   @media (prefers-reduced-motion:reduce){.rg-menu,.st-menu{animation:none}.bottom button,.st-sw,.st-sw::after{transition:none}}
   .card{position:fixed;top:88px;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));border-radius:var(--r-panel);padding:24px;overflow:auto;z-index:21;
     background-image:linear-gradient(color-mix(in srgb,var(--tint,#fff) 45%,transparent),transparent 160px);
-    transform:translate3d(calc(100% + 24px),0,0);visibility:hidden;pointer-events:none;transition:transform .4s var(--ease),visibility 0s linear .4s}
-  .card.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .4s var(--ease),visibility 0s}
+    transform:translate3d(calc(100% + 24px),0,0);visibility:hidden;pointer-events:none;transition:transform .4s var(--ease),visibility 0s linear .4s,background-color .2s}
+  .card.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .4s var(--ease),visibility 0s,background-color .2s}
   .card-handle{display:none}
   .card .ic svg{width:88px;height:88px}
   .card .ic img{width:136px;height:102px;object-fit:contain}
@@ -154,15 +154,14 @@ import Base from '../layouts/Base.astro';
   .card .btn{margin-top:18px}
   .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.7);cursor:pointer;font-size:15px}
   @media (max-width:640px){
-    .card{top:auto;left:0;right:0;bottom:0;width:auto;height:auto;max-height:76vh;max-height:76dvh;padding:0;border-radius:24px 24px 0 0;border-bottom:0;background-color:rgba(255,255,255,.94);box-shadow:0 -8px 32px rgba(20,40,60,.18);display:flex;flex-direction:column;overflow:hidden;transform:translate3d(0,100%,0);touch-action:pan-y}
+    .card{top:auto;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;height:auto;max-height:70vh;max-height:70dvh;padding:0;border-radius:var(--r-panel);display:flex;flex-direction:column;overflow:hidden;transform:translate3d(0,calc(100% + 24px),0);touch-action:pan-y}
     .card.dragging{transition:none}
     .card-handle{display:grid}
     .card .x{top:10px;right:12px;z-index:2}
     .card-scroll{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 18px}
-    .card .pager{flex:none;margin:0;padding:10px 20px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);border-top:1px solid rgba(29,29,27,.1)}
+    .card .pager{flex:none;margin:0;padding:10px 20px 14px;background:transparent;border-top:1px solid rgba(29,29,27,.1)}
   }
-  @media (pointer:coarse),(hover:none){.rg-menu,.st-menu{background-color:rgba(255,255,255,.96)}.fl{animation:none}}
-  html.coarse-ui .rg-menu,html.coarse-ui .st-menu{background-color:rgba(255,255,255,.96)}
+  @media (pointer:coarse),(hover:none){.fl{animation:none}}
   html.coarse-ui .fl{animation:none}
   @media (prefers-reduced-motion:reduce){.fl{animation:none}.it,.lift,.sh,.card,.card.open,.sz{transition:none}}
   html.reduce-motion .fl,html.reduce-motion .hot{animation:none}

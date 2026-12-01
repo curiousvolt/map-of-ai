@@ -1,17 +1,11 @@
 ---
 // JS-only controls: hidden until the script enhances the page, so the plain list works without JavaScript.
-interface Props { regions: { id: string; name: string; dark: string }[] }
-const { regions } = Astro.props;
 ---
 <div class="tf glass" id="tf" role="search" aria-label="Filter topics" hidden>
   <label class="tf-label" for="tf-q">Filter topics</label>
   <input class="tf-input" id="tf-q" type="search" placeholder="Search by name or related term, e.g. attention" autocomplete="off" spellcheck="false" />
-  <div class="tf-chips" role="group" aria-label="Filter by region">
-    <button type="button" class="tf-chip" data-region="" aria-pressed="true">All regions</button>
-    {regions.map(r => <button type="button" class="tf-chip" data-region={r.id} aria-pressed="false">{r.name}</button>)}
-  </div>
   <p class="tf-status" id="tf-status" role="status" aria-live="polite"></p>
-  <p class="tf-empty" id="tf-empty" hidden>No topics match. <button type="button" class="tf-reset" id="tf-reset">Clear filters</button></p>
+  <p class="tf-empty" id="tf-empty" hidden>No topics match. <button type="button" class="tf-reset" id="tf-reset">Clear search</button></p>
 </div>
 
 <style is:global>
@@ -20,10 +14,6 @@ const { regions } = Astro.props;
 .tf-label{display:block;font:600 14px var(--ui);margin-bottom:6px}
 .tf-input{width:100%;font:16px var(--ui);color:var(--ink);padding:12px 18px;border-radius:999px;border:2px solid rgba(29,29,27,.35);background:rgba(255,255,255,.9)}
 .tf-input:focus-visible{border-color:var(--ink)}
-.tf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.tf-chip{font:600 13px var(--ui);color:var(--ink);padding:7px 14px;border-radius:999px;border:2px solid rgba(29,29,27,.25);background:rgba(255,255,255,.7);cursor:pointer}
-.tf-chip:hover{background:#fff}
-.tf-chip[aria-pressed="true"]{background:var(--yellow);border-color:var(--ink)}
 .tf-status{font:600 14px var(--ui);margin:12px 0 0}
 .tf-empty{margin:8px 0 0;font:15px var(--ui)}
 .tf-reset{font:600 14px var(--ui);color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}

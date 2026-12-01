@@ -276,7 +276,7 @@ function applyOffsets() {
 }
 
 /* ---------- render loop ---------- */
-let raf = 0, movingT = 0, isMoving = false, wantSettle = false;
+let raf = 0, movingT = 0, isMoving = false, isDragging = false, wantSettle = false;
 let fly: { s0: number; ox0: number; oy0: number; sc: number; ox1: number; oy1: number; t0: number; D: number } | null = null;
 let inertia: { vx: number; vy: number; t0: number; last: number } | null = null;
 let drawnS = -1, drawnOx = NaN, drawnOy = NaN, lastTw = '', isFar: boolean | null = null;
@@ -285,7 +285,9 @@ const quantZ = (z: number) => Math.max(0.3, Math.min(1.4, Math.round(z * 8) / 8)
 const exactZ = (z: number) => Math.max(0.3, Math.min(1.4, Math.round(z * 100) / 100));
 const isGestureActive = () => pts.size > 0 || fly !== null || inertia !== null;
 const isZoomingNow = () => pts.size >= 2 || fly !== null || (wheelZoomBurst && performance.now() - lastWheelZoom < 140);
-const setMoving = (on: boolean) => { if (isMoving !== on) { isMoving = on; stage.classList.toggle('moving', on); } };
+const syncMapMoving = () => { document.documentElement.classList.toggle('map-moving', isDragging || isMoving); };
+const setDragging = (on: boolean) => { if (isDragging !== on) { isDragging = on; stage.classList.toggle('drag', on); syncMapMoving(); } };
+const setMoving = (on: boolean) => { if (isMoving !== on) { isMoving = on; stage.classList.toggle('moving', on); syncMapMoving(); } };
 const requestSettle = () => { wantSettle = true; req(); };
 const draw = (settling = false) => {
   const camMoved = s !== drawnS || ox !== drawnOx || oy !== drawnOy;
@@ -593,7 +595,7 @@ stage.addEventListener('pointerdown', e => {
   const ps = pinchState();
   if (ps) { last = ps[0] >= MIN_PINCH ? ps[0] : null; lastMid = [ps[1], ps[2]]; }
   else { last = null; lastMid = null; }
-  stage.classList.add('drag');
+  setDragging(true);
 });
 addEventListener('pointermove', e => {
   if (!pts.has(e.pointerId)) return;
@@ -668,7 +670,7 @@ const up = (e: PointerEvent) => {
   }
   const wasNudge = nudgeActive, pinched = wasPinch;
   endNudge();
-  stage.classList.remove('drag');
+  setDragging(false);
   let startedInertia = false;
   if (dragged) {
     suppressClick = true;
@@ -689,7 +691,7 @@ const up = (e: PointerEvent) => {
 addEventListener('pointerup', up); addEventListener('pointercancel', up);
 addEventListener('blur', () => {
   endNudge(); pts.clear(); last = null; lastMid = null; down = null; dragged = false; wasPinch = false; vx = 0; vy = 0; inertia = null;
-  stage.classList.remove('drag');
+  setDragging(false);
   if (isMoving || iconZQuant || spreadDirty) requestSettle();
 });
 stage.addEventListener('dblclick', e => e.preventDefault());

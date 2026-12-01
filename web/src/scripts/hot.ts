@@ -10,6 +10,8 @@ export interface HotOpts {
 
 const KEY = 'mapofai.hot';
 
+export const FIRE_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.4c.5 3.1 2.9 4.7 4.7 6.8 1.5 1.8 2.3 3.6 2.3 5.7 0 3.7-3.1 6.7-7 6.7s-7-3-7-6.7c0-2.7 1.3-5.1 3.2-6.8.2 1.6.9 2.6 1.7 2.9-.5-2.8.5-5.9 2.1-8.6Z" fill="#FF8A3D" stroke="#1d1d1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.2c1.8 2 3 3.7 3 5.4 0 1.8-1.3 3.2-3 3.2s-3-1.4-3-3.2c0-1.7 1.2-3.4 3-5.4Z" fill="#FFD23F"/></svg>';
+
 const CSS = `
 .hot-toggle{border:0;background:none;font:600 13px var(--ui,system-ui,sans-serif);padding:8px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink,#222);white-space:nowrap;flex:none}
 .hot-toggle:hover{background:rgba(255,255,255,.7)}
@@ -40,7 +42,7 @@ export function initHot(opts: HotOpts): { set: (on: boolean) => void; isOn: () =
   btn.type = 'button';
   btn.className = 'hot-toggle';
   btn.id = 'hot-toggle';
-  btn.innerHTML = '\u{1F525} <span class="hot-lbl">Hot right now</span>';
+  btn.innerHTML = `${FIRE_SVG}<span class="hot-lbl">Hot right now</span>`;
   btn.setAttribute('aria-label', 'Hot right now');
   btn.setAttribute('aria-pressed', 'false');
   btn.title = `Highlight what is hottest in AI (updated ${hot.updated})`;
