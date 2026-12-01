@@ -270,6 +270,30 @@
   },
   {
    "era": "deep-learning",
+   "year": "2015",
+   "title": "Networks get really deep",
+   "when": "Microsoft Research · ResNet",
+   "before": "Stacking more layers should help, but very deep networks actually got worse and stopped learning.",
+   "after": "Shortcut connections let each layer add to the one before. A 152-layer network won ImageNet 2015 with 3.57% top-5 error.",
+   "why": "A simple trick: pass the input around each block and add it back, so learning signals flow through hundreds of layers.",
+   "wait": null,
+   "negative": false,
+   "art": "resnet",
+   "mapTopics": [
+    "cnn",
+    "transformer"
+   ],
+   "mapLabels": [
+    "Convolutional networks",
+    "Transformers"
+   ],
+   "source": {
+    "label": "He et al. 2015",
+    "url": "https://arxiv.org/abs/1512.03385"
+   }
+  },
+  {
+   "era": "deep-learning",
    "year": "2016",
    "title": "Move 37",
    "when": "DeepMind's AlphaGo vs Lee Sedol",
@@ -312,6 +336,30 @@
    "source": {
     "label": "Vaswani et al. 2017",
     "url": "https://arxiv.org/abs/1706.03762"
+   }
+  },
+  {
+   "era": "transformer",
+   "year": "2018",
+   "title": "Pretrain once, adapt to anything",
+   "when": "OpenAI GPT-1 (June) · Google BERT (October)",
+   "before": "Every language task (translation, question answering, sentiment) needed its own model trained mostly from scratch.",
+   "after": "One model learns language from a huge pile of text, then a little fine-tuning adapts it to each task. BERT set new records on 11 language tasks.",
+   "why": "The Transformer (2017) could soak up vast amounts of unlabelled text, and the web supplied it.",
+   "wait": null,
+   "negative": false,
+   "art": "bert",
+   "mapTopics": [
+    "pretraining",
+    "fine-tuning"
+   ],
+   "mapLabels": [
+    "Pretraining",
+    "Fine-tuning"
+   ],
+   "source": {
+    "label": "Devlin et al. 2018; Radford et al. 2018",
+    "url": "https://arxiv.org/abs/1810.04805"
    }
   },
   {
@@ -380,6 +428,30 @@
    "source": {
     "label": "Jumper et al. 2021",
     "url": "https://deepmind.google/discover/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/"
+   }
+  },
+  {
+   "era": "transformer",
+   "year": "2022",
+   "title": "More data, not just bigger models",
+   "when": "DeepMind · Chinchilla",
+   "before": "Labs raced to add parameters, assuming bigger models were the main way to get better.",
+   "after": "A 70-billion-parameter model trained on 1.4 trillion tokens beat one four times its size. Models had been trained on too little data.",
+   "why": "Careful experiments across hundreds of training runs showed model size and data should grow together, roughly 20 tokens per parameter.",
+   "wait": null,
+   "negative": false,
+   "art": "chinchilla",
+   "mapTopics": [
+    "scaling-laws",
+    "training-data"
+   ],
+   "mapLabels": [
+    "Scaling laws",
+    "Training data"
+   ],
+   "source": {
+    "label": "Hoffmann et al. 2022",
+    "url": "https://arxiv.org/abs/2203.15556"
    }
   },
   {
