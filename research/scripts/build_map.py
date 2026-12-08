@@ -204,6 +204,13 @@ if builders:
             tid = match(m)
             if tid: tools_for.setdefault(tid, []).extend(tl['name'] for tl in layer.get('tools', [])[:5])
 
+# hand-checked overrides (research/data/topic-extras.json) win over the fuzzy segment matching above
+extras = load('topic-extras.json') or {}
+for tid, fields in extras.items():
+    if tid.startswith('_'): continue
+    if 'tools' in fields: tools_for[tid] = list(fields['tools'])
+    if 'startups' in fields: startups_for[tid] = list(fields['startups'])
+
 # ---- placeholder icon by keyword (replaced by Figma art in public/icons/<id>.svg) ----
 def icon_for(t):
     s = (t['name'] + ' ' + t.get('iconIdea', '')).lower()

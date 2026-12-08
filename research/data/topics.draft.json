@@ -144,7 +144,7 @@
     },
     {
      "to": "evals",
-     "relation": "keeps honest"
+     "relation": "keeps score in"
     }
    ],
    "yearBorn": 1700,
@@ -241,7 +241,9 @@
     "PAC learning",
     "double descent",
     "grokking",
-    "memorisation"
+    "memorisation",
+    "distribution shift",
+    "out-of-distribution generalisation"
    ],
    "connections": [
     {
@@ -386,7 +388,8 @@
     "MLP",
     "deep learning",
     "dropout",
-    "normalisation"
+    "normalisation",
+    "neural architecture search"
    ],
    "connections": [
     {
@@ -456,7 +459,9 @@
     "k-nearest neighbours",
     "naive Bayes",
     "time-series forecasting",
-    "feature engineering"
+    "feature engineering",
+    "anomaly detection",
+    "tabular foundation models"
    ],
    "connections": [
     {
@@ -491,7 +496,8 @@
     "MCMC",
     "variational inference",
     "Gaussian processes",
-    "uncertainty quantification"
+    "uncertainty quantification",
+    "energy-based models"
    ],
    "connections": [
     {
@@ -526,7 +532,9 @@
     "few-shot learning",
     "continual learning",
     "catastrophic forgetting",
-    "domain adaptation"
+    "domain adaptation",
+    "semi-supervised learning",
+    "active learning"
    ],
    "connections": [
     {
@@ -535,7 +543,7 @@
     },
     {
      "to": "pretraining",
-     "relation": "makes possible"
+     "relation": "is the idea behind"
     }
    ],
    "yearBorn": 1995,
@@ -579,6 +587,43 @@
    ]
   },
   {
+   "id": "time-series",
+   "name": "Time Series & Forecasting",
+   "region": "foundations",
+   "oneLiner": "Predicting what comes next in data that changes over time, like sales, electricity demand or heart rate.",
+   "subTerms": [
+    "forecasting",
+    "ARIMA",
+    "seasonality",
+    "trend",
+    "demand forecasting",
+    "anomaly detection",
+    "time-series foundation models",
+    "TimesFM",
+    "Chronos"
+   ],
+   "connections": [
+    {
+     "to": "classic-ml",
+     "relation": "is often solved with"
+    },
+    {
+     "to": "transformer",
+     "relation": "now borrows"
+    },
+    {
+     "to": "energy",
+     "relation": "forecasts demand for"
+    }
+   ],
+   "yearBorn": 1970,
+   "iconIdea": "a chart panel with a solid blue history line continuing as a dashed orange forecast inside a soft band",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Time_series"
+   ]
+  },
+  {
    "id": "ai-history-philosophy",
    "name": "History & Philosophy of AI",
    "region": "classical",
@@ -591,7 +636,8 @@
     "Chinese room",
     "machine consciousness",
     "model welfare",
-    "bitter lesson"
+    "bitter lesson",
+    "cognitive architectures"
    ],
    "connections": [
     {
@@ -663,7 +709,8 @@
     "semantic web",
     "common-sense reasoning",
     "Prolog",
-    "neurosymbolic AI"
+    "neurosymbolic AI",
+    "fuzzy logic"
    ],
    "connections": [
     {
@@ -1503,7 +1550,7 @@
     },
     {
      "to": "distillation",
-     "relation": "is how"
+     "relation": "feeds"
     },
     {
      "to": "rlvr",
@@ -2046,7 +2093,7 @@
     },
     {
      "to": "gpu",
-     "relation": "keeps busy"
+     "relation": "squeezes more from"
     }
    ],
    "yearBorn": 2019,
@@ -2427,7 +2474,8 @@
     "feature store",
     "model versioning",
     "rollback",
-    "data pipelines"
+    "data pipelines",
+    "AutoML"
    ],
    "connections": [
     {
@@ -2463,7 +2511,8 @@
     "conversation history",
     "personalisation",
     "AI companions",
-    "voice mode"
+    "voice mode",
+    "dialogue systems"
    ],
    "connections": [
     {
@@ -2656,7 +2705,7 @@
     },
     {
      "to": "ai-agent",
-     "relation": "persists"
+     "relation": "gives long-term memory to"
     }
    ],
    "yearBorn": 2023,
@@ -2954,7 +3003,10 @@
     "image classification",
     "feature extraction",
     "image recognition",
-    "data augmentation"
+    "data augmentation",
+    "super-resolution",
+    "pose estimation",
+    "satellite imagery"
    ],
    "connections": [
     {
@@ -3297,7 +3349,8 @@
     "sequence-to-sequence",
     "multilingual models",
     "low-resource languages",
-    "speech translation"
+    "speech translation",
+    "sign language translation"
    ],
    "connections": [
     {
@@ -3615,7 +3668,7 @@
     },
     {
      "to": "reinforcement-learning",
-     "relation": "imagines in for"
+     "relation": "offers imagined practice for"
     },
     {
      "to": "video-generation",
@@ -3921,7 +3974,9 @@
     "PID control",
     "end effector",
     "human-robot interaction",
-    "cobots"
+    "cobots",
+    "motion planning",
+    "control theory"
    ],
    "connections": [
     {
@@ -4505,7 +4560,7 @@
     },
     {
      "to": "chip-supply-chain",
-     "relation": "controls via export rules"
+     "relation": "sets export rules for"
     },
     {
      "to": "copyright",
@@ -4637,7 +4692,8 @@
     "human in the loop",
     "AI companions",
     "UX for AI",
-    "multi-turn reliability"
+    "multi-turn reliability",
+    "accessibility"
    ],
    "connections": [
     {
@@ -4697,6 +4753,76 @@
    ]
   },
   {
+   "id": "robustness",
+   "name": "Robustness & Distribution Shift",
+   "region": "safety",
+   "oneLiner": "Why models that ace their tests can fail on slightly different real-world data, and how to make them hold up.",
+   "subTerms": [
+    "distribution shift",
+    "out-of-distribution",
+    "adversarial examples",
+    "domain generalisation",
+    "spurious correlations",
+    "stress testing",
+    "WILDS"
+   ],
+   "connections": [
+    {
+     "to": "learning-theory",
+     "relation": "extends"
+    },
+    {
+     "to": "ai-security",
+     "relation": "overlaps with"
+    },
+    {
+     "to": "benchmarks",
+     "relation": "exposes limits of"
+    }
+   ],
+   "yearBorn": 2013,
+   "iconIdea": "a sunny photo and a snowy photo both feeding one robot that still shows a green tick",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1312.6199"
+   ]
+  },
+  {
+   "id": "military-ai",
+   "name": "Military AI & Autonomous Weapons",
+   "region": "safety",
+   "oneLiner": "AI in defence, from drones and targeting aids to weapons that pick targets on their own, and the push to control them.",
+   "subTerms": [
+    "lethal autonomous weapons",
+    "killer robots",
+    "meaningful human control",
+    "drone warfare",
+    "AI-assisted targeting",
+    "UN weapons talks",
+    "dual-use AI"
+   ],
+   "connections": [
+    {
+     "to": "ai-governance",
+     "relation": "is debated in"
+    },
+    {
+     "to": "self-driving",
+     "relation": "uses drones from"
+    },
+    {
+     "to": "object-detection",
+     "relation": "relies on"
+    }
+   ],
+   "yearBorn": 1980,
+   "iconIdea": "a quadcopter drone with a camera above a dashed targeting circle",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon"
+   ]
+  },
+  {
    "id": "gpu",
    "name": "GPUs",
    "region": "infrastructure",
@@ -4743,7 +4869,9 @@
     "ASIC",
     "NPU",
     "wafer-scale chips",
-    "inference chips"
+    "inference chips",
+    "neuromorphic chips",
+    "quantum computing for AI"
    ],
    "connections": [
     {
@@ -4760,7 +4888,7 @@
     },
     {
      "to": "inference",
-     "relation": "serves cheaply"
+     "relation": "makes cheaper"
     },
     {
      "to": "pretraining",
@@ -5380,7 +5508,8 @@
     "medical chatbots",
     "triage",
     "genomics",
-    "electronic health records"
+    "electronic health records",
+    "mental health chatbots"
    ],
    "connections": [
     {
@@ -5415,7 +5544,8 @@
     "vibe coding",
     "SWE-bench",
     "test generation",
-    "code models"
+    "code models",
+    "program synthesis"
    ],
    "connections": [
     {
@@ -5617,7 +5747,9 @@
     "workflow automation",
     "forward-deployed engineers",
     "AI adoption",
-    "ROI"
+    "ROI",
+    "marketing and sales",
+    "recruiting"
    ],
    "connections": [
     {
@@ -5705,6 +5837,76 @@
    "hot": true,
    "sources": [
     "https://arxiv.org/abs/2005.11401"
+   ]
+  },
+  {
+   "id": "industry-logistics",
+   "name": "AI in Industry, Logistics & Farming",
+   "region": "applied",
+   "oneLiner": "AI in factories, warehouses, supply chains and fields: inspecting parts, routing robots and spraying only the weeds.",
+   "subTerms": [
+    "predictive maintenance",
+    "visual quality inspection",
+    "warehouse robots",
+    "route optimisation",
+    "supply chain planning",
+    "precision agriculture",
+    "digital twins"
+   ],
+   "connections": [
+    {
+     "to": "robotics",
+     "relation": "puts to work"
+    },
+    {
+     "to": "computer-vision",
+     "relation": "inspects with"
+    },
+    {
+     "to": "time-series",
+     "relation": "plans with"
+    }
+   ],
+   "yearBorn": 1980,
+   "iconIdea": "a conveyor belt of boxes checked by an overhead camera, with a young crop sprout beside it",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Predictive_maintenance"
+   ]
+  },
+  {
+   "id": "neuro-ai",
+   "name": "AI & Neuroscience",
+   "region": "applied",
+   "oneLiner": "Brains inspired AI, and now AI helps decode and map brains, from speech implants to wiring diagrams.",
+   "subTerms": [
+    "brain-computer interfaces",
+    "neural decoding",
+    "connectomics",
+    "NeuroAI",
+    "computational neuroscience",
+    "brain foundation models",
+    "neural implants"
+   ],
+   "connections": [
+    {
+     "to": "neural-network",
+     "relation": "inspired"
+    },
+    {
+     "to": "speech-recognition",
+     "relation": "borrows decoders from"
+    },
+    {
+     "to": "interpretability",
+     "relation": "shares methods with"
+    }
+   ],
+   "yearBorn": 1959,
+   "iconIdea": "a pink brain with circuit traces wired to a speech bubble",
+   "hot": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface"
    ]
   }
  ]

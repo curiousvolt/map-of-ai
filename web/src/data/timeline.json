@@ -420,10 +420,10 @@
    "negative": false,
    "art": "protein",
    "mapTopics": [
-    "ai-for-science"
+    "protein-structure"
    ],
    "mapLabels": [
-    "AI for science"
+    "Protein structure"
    ],
    "source": {
     "label": "Jumper et al. 2021",
@@ -560,10 +560,12 @@
    "negative": false,
    "art": "medal",
    "mapTopics": [
-    "ai-for-science"
+    "neural-network",
+    "protein-structure"
    ],
    "mapLabels": [
-    "AI for science"
+    "Neural networks",
+    "Protein structure"
    ],
    "source": {
     "label": "Nobel Prize 2024",

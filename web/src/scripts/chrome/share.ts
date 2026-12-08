@@ -1,11 +1,11 @@
 /* Site-wide sharing: icon grid (Copy link, X, LinkedIn, WhatsApp, Reddit, Email, and optional More…),
-   a copyable link field with toast, and a "Made by Curious World" portfolio link.
+   a copyable link field with toast, and a "Made by CuriousVolt" portfolio link.
    Desktop opens a glass popover; phones open the native share sheet when available, otherwise a bottom sheet.
    The same panel component is embedded inside the mobile "More" sheet. */
 import { createSheet, type SheetHandle } from './sheet';
 
 // PLACEHOLDER: replace with the real portfolio URL before launch.
-export const PORTFOLIO_URL = 'https://curiousworld.example';
+export const PORTFOLIO_URL = 'https://curiousvolt.com';
 
 export interface SharePayload {
   title: string;
@@ -16,7 +16,7 @@ export interface SharePayload {
 export function topicSharePayload(id: string, name: string, oneLiner: string): SharePayload {
   return {
     title: `${name} · Map of AI`,
-    text: `${name}: ${oneLiner} — explore it on Map of AI`,
+    text: `${name}: ${oneLiner} Explore it on Map of AI.`,
     url: `${location.origin}/topic/${id}`,
   };
 }
@@ -24,7 +24,7 @@ export function topicSharePayload(id: string, name: string, oneLiner: string): S
 export function homeSharePayload(): SharePayload {
   return {
     title: 'Map of AI',
-    text: 'Map of AI — an illustrated map of the whole AI field',
+    text: 'Map of AI: an illustrated map of the whole AI field',
     url: `${location.origin}/`,
   };
 }
@@ -47,7 +47,7 @@ export function currentPageSharePayload(): SharePayload {
   const desc = document.querySelector('meta[name="description"]')?.getAttribute('content');
   return {
     title,
-    text: desc ? `${title} — ${desc}` : 'Map of AI — an illustrated map of the whole AI field',
+    text: desc ? `${title}: ${desc}` : 'Map of AI: an illustrated map of the whole AI field',
     url: `${location.origin}${path}`,
   };
 }
@@ -190,7 +190,7 @@ export function buildSharePanel(payload: SharePayload, opts?: { onAction?: () =>
   creditLink.href = PORTFOLIO_URL;
   creditLink.target = '_blank';
   creditLink.rel = 'noopener';
-  creditLink.innerHTML = 'Made by Curious World <span aria-hidden="true">→</span>';
+  creditLink.innerHTML = 'Made by CuriousVolt <span aria-hidden="true">→</span>';
   credit.appendChild(creditLink);
 
   wrap.append(grid, linkRow, credit);

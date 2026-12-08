@@ -65,11 +65,9 @@
       "Stacked Transformer layers pass those numbers through attention blocks, weighing how every token relates to others.",
       "The final layer scores every possible next token, picks one and repeats until the reply finishes."
     ],
-    "whyItMatters": "OpenAI's 2020 GPT-3 paper showed that scaling a language model to 175 billion parameters unlocked few-shot learning, where a handful of examples in the prompt guide new tasks without retraining. By 2025 and 2026, LLMs have become the core engine of coding tools and software agents, though everyday reliability remains an active research problem. In a 2025 study later honoured at ICLR 2026, Microsoft and Salesforce researchers simulated over 200,000 conversations across 15 models and six tasks and found an average 39% performance drop when instructions arrived gradually across multiple turns instead of all at once.",
+    "whyItMatters": "OpenAI's 2020 GPT-3 paper showed that scaling a language model to 175 billion parameters unlocked few-shot learning, where a handful of examples in the prompt guide new tasks without retraining. By 2025 and 2026, LLMs have become the core engine of coding tools and software agents, though everyday reliability remains an active research problem.",
     "sources": [
-      "https://arxiv.org/abs/2005.14165",
-      "https://arxiv.org/abs/2505.06120",
-      "https://blog.iclr.cc/2026/04/23/announcing-the-iclr-2026-outstanding-papers/"
+      "https://arxiv.org/abs/2005.14165"
     ]
   },
   "frontier-models": {

@@ -15,8 +15,8 @@
     ]
   },
   "manipulation": {
-    "whatItIs": "Robot manipulation is the skill of reaching for, gripping, and moving physical objects without dropping or crushing them. It feels effortless to people, yet soft fabrics, slippery bottles, and cluttered shelves behave in messy ways that are hard to predict with fixed equations. Modern manipulation pairs camera vision with tactile sensing (touch sensors that measure pressure and slip) and specialized or multi-fingered grippers.",
-    "inRealLife": "In Amazon's fulfillment centers, the Vulcan robot combines cameras with 3D force and twist sensors to feel its way into crowded fabric storage pods, gently nudging neighboring items aside to pick and stow products. On factory lines, robotic pick-and-place arms pack boxes and sort parts at high speed.",
+    "whatItIs": "Robot manipulation is the skill of reaching for, gripping, and moving physical objects without dropping or crushing them. It feels effortless to people, yet soft fabrics, slippery bottles, and cluttered shelves behave in messy ways that are hard to predict with fixed equations. Modern manipulation pairs camera vision with tactile sensing (touch sensors that measure pressure and slip) and specialised or multi-fingered grippers.",
+    "inRealLife": "In Amazon's fulfilment centres, the Vulcan robot combines cameras with 3D force and twist sensors to feel its way into crowded fabric storage pods, gently nudging neighbouring items aside to pick and stow products. On factory lines, robotic pick-and-place arms pack boxes and sort parts at high speed.",
     "howItWorks": [
       "Cameras and touch sensors locate the target object and measure how the gripper makes contact.",
       "A control model chooses arm paths and grip forces suited to the object's shape and weight.",
@@ -46,7 +46,7 @@
   },
   "humanoid-robots": {
     "whatItIs": "Humanoid robots have a human-like body plan, with two legs, a torso, two arms, and hands or grippers. The goal is practical: homes, factories, and warehouses are already built around human-height shelves, doors, and stairs, so a human-shaped machine can work in them without rebuilding the space. Combining upright balance, careful grasping, and safe operation near people makes humanoids one of the hardest engineering problems in robotics.",
-    "inRealLife": "Most people still meet humanoids in videos or trade-show demos, though commercial deployments have started inside warehouses. By November 2025, Agility Robotics' Digit humanoid had moved more than 100,000 plastic totes between mobile carts and conveyors at a live GXO Logistics fulfillment center in Georgia.",
+    "inRealLife": "Most people still meet humanoids in videos or trade-show demos, though commercial deployments have started inside warehouses. By November 2025, Agility Robotics' Digit humanoid had moved more than 100,000 plastic totes between mobile carts and conveyors at a live GXO Logistics fulfilment centre in Georgia.",
     "howItWorks": [
       "Onboard cameras and balance sensors build a live picture of the room, nearby people, and objects.",
       "High-level AI models plan task steps while whole-body controllers keep legs, torso, and arms balanced.",
@@ -82,7 +82,7 @@
       "Cameras or laser scanners match landmarks like walls and corners to update the map and position.",
       "When the robot revisits a familiar spot, it aligns old and new views to erase built-up errors."
     ],
-    "whyItMatters": "Reliable mapping lets mobile robots, drones, and headsets navigate indoors where GPS signals cannot reach. Recent research pairs SLAM with 3D Gaussian Splatting (a fast way to represent scenes as millions of soft 3D color blobs): the 2024 SplaTAM system reported up to 2x better camera tracking and map quality than earlier neural SLAM baselines on standard indoor camera-and-depth datasets such as Replica and TUM-RGBD. By late 2025 and 2026, surveys and new systems focus on multi-robot collaborative mapping and keeping maps accurate when people and furniture move.",
+    "whyItMatters": "Reliable mapping lets mobile robots, drones, and headsets navigate indoors where GPS signals cannot reach. Recent research pairs SLAM with 3D Gaussian Splatting (a fast way to represent scenes as millions of soft 3D colour blobs): the 2024 SplaTAM system reported up to 2x better camera tracking and map quality than earlier neural SLAM baselines on standard indoor camera-and-depth datasets such as Replica and TUM-RGBD. By late 2025 and 2026, surveys and new systems focus on multi-robot collaborative mapping and keeping maps accurate when people and furniture move.",
     "sources": [
       "https://homesupport.irobot.com/s/article/1770",
       "https://arxiv.org/abs/2312.02126",
@@ -97,7 +97,7 @@
       "A model trains on those pairs of camera views and motor commands to predict smooth action sequences.",
       "At test time, the robot watches its live cameras and replays adapted actions to complete the task."
     ],
-    "whyItMatters": "Imitation learning unlocked complex, hands-on robot skills that traditional programming could not express. A major milestone was Diffusion Policy (2023), which borrowed the noise-removal math of image generators to predict multi-step motions, outperforming prior baselines by an average of 46.9% across 11 tasks on four standard manipulation benchmarks (shared test suites). In 2025 and 2026, open libraries like LeRobot standardized sharing datasets and trained controllers, while models such as NVIDIA's GR00T N1 mix teleoperation with human videos and synthetic data to reduce manual data collection.",
+    "whyItMatters": "Imitation learning unlocked complex, hands-on robot skills that traditional programming could not express. A major milestone was Diffusion Policy (2023), which borrowed the noise-removal maths of image generators to predict multi-step motions, outperforming prior baselines by an average of 46.9% across 11 tasks on four standard manipulation benchmarks (shared test suites). In 2025 and 2026, open libraries like LeRobot standardised sharing datasets and trained controllers, while models such as NVIDIA's GR00T N1 mix teleoperation with human videos and synthetic data to reduce manual data collection.",
     "sources": [
       "https://arxiv.org/abs/2303.04137",
       "https://github.com/huggingface/lerobot",
@@ -105,14 +105,14 @@
     ]
   },
   "sim-to-real": {
-    "whatItIs": "Simulation and sim-to-real transfer train a robot's AI controller inside a fast virtual physics world before copying it onto a physical machine. Virtual robots can run thousands of practice trials at once without breaking hardware, draining batteries, or risking injuries. Because simulators never match real friction, lighting, or sensor noise exactly, engineers use domain randomization (deliberately varying virtual colors, weights, and textures) so the real world feels like just another variation.",
+    "whatItIs": "Simulation and sim-to-real transfer train a robot's AI controller inside a fast virtual physics world before copying it onto a physical machine. Virtual robots can run thousands of practice trials at once without breaking hardware, draining batteries, or risking injuries. Because simulators never match real friction, lighting, or sensor noise exactly, engineers use domain randomisation (deliberately varying virtual colours, weights, and textures) so the real world feels like just another variation.",
     "inRealLife": "Open-source physics tools like Google DeepMind's MuJoCo and NVIDIA's Isaac Lab run thousands of virtual robot arms, four-legged robots, and humanoids in parallel on graphics chips before any real robot powers on. Those virtual training runs sit behind walking and inspection robots deployed in factories, warehouses, and outdoor sites.",
     "howItWorks": [
       "Engineers build a virtual model of the robot and room inside a physics simulator.",
-      "Thousands of virtual copies practice the task in parallel while lighting, mass, and friction vary randomly.",
+      "Thousands of virtual copies practise the task in parallel while lighting, mass, and friction vary randomly.",
       "The trained controller is copied onto the real robot without extra physical training."
     ],
-    "whyItMatters": "In 2017, OpenAI and UC Berkeley researchers showed that domain randomization let a vision model trained purely on non-realistic simulated images locate real objects within 1.5 cm and guide a Fetch robot through 38 of 40 real grasping trials. By 2025 and 2026, NVIDIA, Google DeepMind, and Disney Research teamed up under the Linux Foundation to build Newton, an open-source, graphics-chip-accelerated (GPU-accelerated) physics engine integrated into Isaac Lab for complex contact and soft-object simulation. Closing the remaining reality gap (the mismatch between simulation and the real world) for squishy materials, cables, and subtle touch feedback is still a major open problem.",
+    "whyItMatters": "In 2017, OpenAI and UC Berkeley researchers showed that domain randomisation let a vision model trained purely on non-realistic simulated images locate real objects within 1.5 cm and guide a Fetch robot through 38 of 40 real grasping trials. By 2025 and 2026, NVIDIA, Google DeepMind, and Disney Research teamed up under the Linux Foundation to build Newton, an open-source, graphics-chip-accelerated (GPU-accelerated) physics engine integrated into Isaac Lab for complex contact and soft-object simulation. Closing the remaining reality gap (the mismatch between simulation and the real world) for squishy materials, cables, and subtle touch feedback is still a major open problem.",
     "sources": [
       "https://arxiv.org/abs/1703.06907",
       "https://mujoco.org/",

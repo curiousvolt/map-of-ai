@@ -228,18 +228,12 @@
    ],
    "roles": [],
    "startups": [],
-   "tools": [
-    "Pinecone",
-    "turbopuffer",
-    "Qdrant",
-    "Weaviate",
-    "Milvus / Zilliz"
-   ],
+   "tools": [],
    "iconFile": "/icons/linear-algebra.svg",
    "whatItIs": "Linear algebra is the branch of maths that manipulates vectors (ordered lists of numbers) and matrices (rectangular grids of numbers). In AI, images, audio clips, and words are turned into these grids, and neural networks process them mostly by multiplying grids together. Tensors extend the same idea into three or more dimensions so batches of data can be processed all at once.",
    "inRealLife": "Every time a phone unlocks with Face ID or a streaming app ranks shows for you, it is comparing lists of numbers using linear algebra. Even rotating a 3D map in Google Maps relies on multiplying your screen coordinates by a matrix.",
    "howItWorks": [
-    "Convert an input, such as a sentence or photo, into a vector—an ordered list of numbers.",
+    "Convert an input, such as a sentence or photo, into a vector, an ordered list of numbers.",
     "Multiply that list by a matrix, a rectangular grid of learned weights that transforms the values.",
     "Repeat those multiplications across stacked layers to turn raw data into a useful prediction."
    ],
@@ -250,8 +244,8 @@
    "name": "Probability & Statistics",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.135,
-   "v": 0.83,
+   "u": 0.133,
+   "v": 0.829,
    "oneLiner": "The maths of uncertainty and data; models output probabilities and learn from samples.",
    "subTerms": [
     "probability distribution",
@@ -272,7 +266,7 @@
     },
     {
      "to": "evals",
-     "relation": "keeps honest"
+     "relation": "keeps score in"
     }
    ],
    "born": "1700",
@@ -288,22 +282,22 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/probability-statistics.svg",
-   "whatItIs": "Probability and statistics provide the mathematical rules for reasoning under uncertainty and drawing conclusions from noisy data. Rather than giving rigid yes-or-no facts, AI models estimate how likely each possible outcome is—for instance, assigning a probability to every word that could come next in a sentence. Statistics also underpins how researchers measure whether a model's score on a test reflects real skill or lucky chance.",
+   "whatItIs": "Probability and statistics provide the mathematical rules for reasoning under uncertainty and drawing conclusions from noisy data. Rather than giving rigid yes-or-no facts, AI models estimate how likely each possible outcome is, for instance, assigning a probability to every word that could come next in a sentence. Statistics also underpins how researchers measure whether a model's score on a test reflects real skill or lucky chance.",
    "inRealLife": "Your weather app's '60% chance of rain' and a credit card company's fraud alert both come from statistical models weighing uncertainty. When a chatbot answers the same question slightly differently twice, it is sampling from a probability distribution over words.",
    "howItWorks": [
     "Collect a representative sample of past examples and count how often different patterns occur.",
     "Turn those patterns into a probability distribution that scores every possible outcome from zero to one.",
     "Pick or sample an answer from those scores, then update the probabilities when new evidence arrives."
    ],
-   "whyItMatters": "Probability turns raw data into calibrated predictions, yet large language models are still notoriously overconfident when they are wrong. In 2025–2026, a major research push applies conformal prediction—a statistical method that provides mathematical guarantees on error rates—to language models. Approaches like Adaptive Conformal Semantic Entropy (2026) help systems know when to abstain rather than hallucinate in high-stakes settings."
+   "whyItMatters": "Probability turns raw data into calibrated predictions, yet large language models are still notoriously overconfident when they are wrong. In 2025–2026, a major research push applies conformal prediction, a statistical method that provides mathematical guarantees on error rates, to language models. Approaches like Adaptive Conformal Semantic Entropy (2026) help systems know when to abstain rather than hallucinate in high-stakes settings."
   },
   {
    "id": "information-theory",
    "name": "Information Theory",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.777,
-   "v": 0.79,
+   "u": 0.776,
+   "v": 0.793,
    "oneLiner": "Measuring information in bits; gives AI its most common training loss, cross-entropy.",
    "subTerms": [
     "entropy",
@@ -338,7 +332,7 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/information-theory.svg",
-   "whatItIs": "Information theory, founded by Claude Shannon in 1948, measures how much surprise or information a message carries, counted in bits. In machine learning, it supplies cross-entropy—the main score used to judge how far a model's predicted probabilities sit from the real answer—and KL divergence, which measures how much two probability distributions differ. Better prediction and tighter data compression turn out to be two sides of the same coin.",
+   "whatItIs": "Information theory, founded by Claude Shannon in 1948, measures how much surprise or information a message carries, counted in bits. In machine learning, it supplies cross-entropy, the main score used to judge how far a model's predicted probabilities sit from the real answer, and KL divergence, which measures how much two probability distributions differ. Better prediction and tighter data compression turn out to be two sides of the same coin.",
    "inRealLife": "When you zip a folder on your laptop or stream crisp video over patchy mobile data, information theory dictates how tightly those files can be squeezed. Inside AI assistants, the same maths grades every single word prediction during training.",
    "howItWorks": [
     "Assign shorter codes to common events and longer codes to surprising ones, measured in bits.",
@@ -352,8 +346,8 @@
    "name": "Optimisation & Gradient Descent",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.745,
-   "v": 0.555,
+   "u": 0.312,
+   "v": 0.93,
    "oneLiner": "How models learn: repeatedly nudging their numbers downhill to make the error smaller.",
    "subTerms": [
     "loss function",
@@ -399,15 +393,15 @@
     "Calculate the gradient, which tells each weight which direction lowers the error fastest.",
     "Step every weight slightly downhill by a controlled learning rate, then repeat thousands of times."
    ],
-   "whyItMatters": "For a decade, Adam and its variant AdamW were the undisputed defaults for training deep neural networks, directly determining how much compute a frontier run costs. In 2025, Moonshot AI broke that monopoly by scaling the Muon optimiser—which updates weight matrices as structured grids rather than isolated numbers—to train its Moonlight model on 5.7 trillion tokens at roughly 2x the compute efficiency of AdamW. Better optimisers are now one of the fastest ways to cut training bills without buying new chips."
+   "whyItMatters": "For a decade, Adam and its variant AdamW were the undisputed defaults for training deep neural networks, directly determining how much compute a frontier run costs. In 2025, Moonshot AI broke that monopoly by scaling the Muon optimiser, which updates weight matrices as structured grids rather than isolated numbers, to train its Moonlight model on 5.7 trillion tokens at roughly 2x the compute efficiency of AdamW. Better optimisers are now one of the fastest ways to cut training bills without buying new chips."
   },
   {
    "id": "learning-theory",
    "name": "Learning Theory & Generalisation",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.492,
-   "v": 0.758,
+   "u": 0.746,
+   "v": 0.557,
    "oneLiner": "Why a model that learned from examples also works on new ones, and when it fails.",
    "subTerms": [
     "generalisation",
@@ -418,7 +412,9 @@
     "PAC learning",
     "double descent",
     "grokking",
-    "memorisation"
+    "memorisation",
+    "distribution shift",
+    "out-of-distribution generalisation"
    ],
    "connections": [
     {
@@ -445,22 +441,22 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/learning-theory.svg",
-   "whatItIs": "Learning theory asks a deceptively simple question: how can a model trained on a finite set of examples make good predictions on brand-new data it has never seen? It studies the tension between underfitting (a model too simple to capture the pattern) and overfitting (memorising training quirks instead of general rules). The goal is generalisation—performing reliably outside the textbook.",
+   "whatItIs": "Learning theory asks a deceptively simple question: how can a model trained on a finite set of examples make good predictions on brand-new data it has never seen? It studies the tension between underfitting (a model too simple to capture the pattern) and overfitting (memorising training quirks instead of general rules). The goal is generalisation, performing reliably outside the textbook.",
    "inRealLife": "When a voice assistant understands an accent it rarely heard during training, that is good generalisation. When a spam filter blocks a real parcel update just because it contains the word 'free', it has overfit to a surface shortcut.",
    "howItWorks": [
     "Split available data into a training set for learning and a held-out test set for checking.",
     "Compare training error against test error to spot underfitting or memorisation of noise.",
     "Add regularisation (penalties against complexity) or more data so the model learns durable rules."
    ],
-   "whyItMatters": "Classical textbooks predicted that huge models with far more weights than data points should overfit badly, yet modern deep networks defy this rule—a phenomenon called double descent. Another puzzle is grokking, where a model suddenly generalises long after memorising its training data. In 2025, researchers demonstrated grokking inside real 7-billion-parameter language model pretraining, showing how internal pathways gradually shift from memorisation to shared generalisation."
+   "whyItMatters": "Classical textbooks predicted that huge models with far more weights than data points should overfit badly, yet modern deep networks defy this rule, a phenomenon called double descent. Another puzzle is grokking, where a model suddenly generalises long after memorising its training data. In 2025, researchers demonstrated grokking inside real 7-billion-parameter language model pretraining, showing how internal pathways gradually shift from memorisation to shared generalisation."
   },
   {
    "id": "supervised-learning",
    "name": "Supervised Learning",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.165,
-   "v": 0.326,
+   "u": 0.493,
+   "v": 0.759,
    "oneLiner": "Learning from labelled examples: show many photos tagged 'cat' and the model learns cats.",
    "subTerms": [
     "labels",
@@ -507,15 +503,15 @@
     "Have the model guess each label and compare its answer against the true one.",
     "Adjust the model's parameters after each mistake until it labels unseen test examples accurately."
    ],
-   "whyItMatters": "Supervised learning powered the 2010s AI boom in computer vision and speech, and it remains essential in 2025–2026 as the first post-training step—called supervised fine-tuning (SFT)—that teaches raw language models how to follow instructions. Because public data is largely exhausted, labs now invest heavily in curated mixes of expert human demonstrations and verified synthetic examples; Ai2's open Tülu 3 recipe, for instance, combined 939,344 cleaned SFT prompts to match much larger proprietary systems."
+   "whyItMatters": "Supervised learning powered the 2010s AI boom in computer vision and speech, and it remains essential in 2025–2026 as the first post-training step, called supervised fine-tuning (SFT), that teaches raw language models how to follow instructions. Because public data is largely exhausted, labs now invest heavily in curated mixes of expert human demonstrations and verified synthetic examples; Ai2's open Tülu 3 recipe, for instance, combined 939,344 cleaned SFT prompts to match much larger proprietary systems."
   },
   {
    "id": "unsupervised-learning",
    "name": "Unsupervised Learning",
    "region": "foundations",
    "icon": "srv",
-   "u": 0.565,
-   "v": 0.336,
+   "u": 0.165,
+   "v": 0.326,
    "oneLiner": "Finding structure in data with no labels, such as grouping similar customers.",
    "subTerms": [
     "clustering",
@@ -566,8 +562,8 @@
    "name": "Self-supervised Learning",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.474,
-   "v": 0.59,
+   "u": 0.565,
+   "v": 0.336,
    "oneLiner": "Learning by hiding part of the data and predicting it; how today's big models learn from raw text and images.",
    "subTerms": [
     "next-token prediction",
@@ -602,7 +598,7 @@
    "tools": [],
    "iconFile": "/icons/self-supervised-learning.svg",
    "whatItIs": "Self-supervised learning lets a model create its own teaching exercises straight from raw, unlabelled data by hiding part of an input and trying to predict it. In text, a model hides the next word in a sentence; in images or video, it hides patches or future frames and predicts what belongs there. That trick removes the bottleneck of paying humans to tag every example.",
-   "inRealLife": "Every mainstream AI assistant—including ChatGPT, Claude, and Gemini—learned grammar, facts, and coding syntax primarily through self-supervised next-word prediction on internet-scale text.",
+   "inRealLife": "Every mainstream AI assistant (including ChatGPT, Claude, and Gemini) learned grammar, facts, and coding syntax primarily through self-supervised next-word prediction on internet-scale text.",
    "howItWorks": [
     "Take raw text, images, or video and automatically hide part of each item, like the next word.",
     "Ask the model to predict the missing piece or its internal representation from the rest.",
@@ -615,8 +611,8 @@
    "name": "Neural Networks",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.374,
-   "v": 0.229,
+   "u": 0.482,
+   "v": 0.585,
    "oneLiner": "Layers of simple number-crunching units, loosely inspired by brain cells, that learn by adjusting weights.",
    "subTerms": [
     "artificial neuron",
@@ -630,7 +626,8 @@
     "MLP",
     "deep learning",
     "dropout",
-    "normalisation"
+    "normalisation",
+    "neural architecture search"
    ],
    "connections": [
     {
@@ -659,7 +656,7 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/neural-network.svg",
-   "whatItIs": "A neural network is a computing system built from layers of simple mathematical units, loosely inspired by neurons in a brain. Each unit takes numbers in, multiplies them by adjustable weights, adds them up, and passes the result through a small threshold rule called an activation function. Stacking many layers—known as deep learning—lets the network build complex concepts from simple ones, like turning pixels into edges, shapes, and faces.",
+   "whatItIs": "A neural network is a computing system built from layers of simple mathematical units, loosely inspired by neurons in a brain. Each unit takes numbers in, multiplies them by adjustable weights, adds them up, and passes the result through a small threshold rule called an activation function. Stacking many layers, known as deep learning, lets the network build complex concepts from simple ones, like turning pixels into edges, shapes, and faces.",
    "inRealLife": "Neural networks transcribe your voice notes in real time, blur the background on video calls, and power the language models behind modern chat and translation apps.",
    "howItWorks": [
     "Pass input numbers into layers of connected units, each multiplying its inputs by learned weights.",
@@ -673,8 +670,8 @@
    "name": "Backpropagation",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.752,
-   "v": 0.93,
+   "u": 0.374,
+   "v": 0.229,
    "oneLiner": "The method that works out how much each weight caused the error, so all can be fixed at once.",
    "subTerms": [
     "chain rule",
@@ -719,8 +716,8 @@
    "name": "Classic ML Algorithms",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.147,
-   "v": 0.552,
+   "u": 0.752,
+   "v": 0.927,
    "oneLiner": "Pre-deep-learning workhorses like decision trees and SVMs; still best for many table-of-numbers problems.",
    "subTerms": [
     "linear regression",
@@ -734,7 +731,9 @@
     "k-nearest neighbours",
     "naive Bayes",
     "time-series forecasting",
-    "feature engineering"
+    "feature engineering",
+    "anomaly detection",
+    "tabular foundation models"
    ],
    "connections": [
     {
@@ -767,7 +766,7 @@
    "inRealLife": "When a bank scores a mortgage application, an insurer prices car cover, or an online shop predicts which subscribers might cancel next month, a gradient-boosted tree model is usually making the call.",
    "howItWorks": [
     "Arrange records into clean rows and columns of meaningful features, like age, balance, or tenure.",
-    "Fit a structured algorithm—such as a boosted ensemble of decision trees—to split the data cleanly.",
+    "Fit a structured algorithm, such as a boosted ensemble of decision trees, to split the data cleanly.",
     "Score new rows in milliseconds by routing them through the learned rules or equations."
    ],
    "whyItMatters": "Even in the era of giant language models, gradient-boosted trees like XGBoost remain the default workhorse for massive enterprise spreadsheets and tabular databases. However, 2025 brought a major shake-up: a Nature paper introduced TabPFN, a pretrained tabular foundation model that outperformed heavily tuned tree baselines on datasets of up to 10,000 rows in seconds without per-dataset training. The boundary between classic tabular ML and foundation models is now actively shifting."
@@ -777,8 +776,8 @@
    "name": "Probabilistic & Bayesian Models",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.43,
-   "v": 0.895,
+   "u": 0.151,
+   "v": 0.557,
    "oneLiner": "Models that reason with explicit probabilities and update beliefs as new evidence arrives.",
    "subTerms": [
     "Bayesian networks",
@@ -787,7 +786,8 @@
     "MCMC",
     "variational inference",
     "Gaussian processes",
-    "uncertainty quantification"
+    "uncertainty quantification",
+    "energy-based models"
    ],
    "connections": [
     {
@@ -814,22 +814,22 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/probabilistic-models.svg",
-   "whatItIs": "Probabilistic and Bayesian models represent knowledge explicitly as probability distributions and update those beliefs mathematically whenever new evidence arrives. Families such as Bayesian networks, hidden Markov models, and Gaussian processes do not just give a single answer—they tell you how confident they are and why. Because exact Bayesian maths can be slow, practitioners rely on smart approximations like Markov chain Monte Carlo (MCMC) or variational inference.",
+   "whatItIs": "Probabilistic and Bayesian models represent knowledge explicitly as probability distributions and update those beliefs mathematically whenever new evidence arrives. Families such as Bayesian networks, hidden Markov models, and Gaussian processes do not just give a single answer, they tell you how confident they are and why. Because exact Bayesian maths can be slow, practitioners rely on smart approximations like Markov chain Monte Carlo (MCMC) or variational inference.",
    "inRealLife": "Clinical trial designs that adapt dosages as patient data rolls in, and A/B testing tools that tell product teams whether a website change truly raised sales, both rely on Bayesian models.",
    "howItWorks": [
     "Write down prior beliefs and how variables depend on each other as a probability model.",
     "Observe real data and apply Bayes' rule, often via fast approximations like variational inference.",
     "Output a full distribution of plausible answers, showing both the best guess and its uncertainty."
    ],
-   "whyItMatters": "Before deep learning took over, probabilistic models drove early speech recognition, and their maths later inspired variational autoencoders and modern diffusion image generators. In 2025–2026, Bayesian optimisation—which uses uncertainty estimates to choose the most informative next test—is powering self-driving laboratories in chemistry and alloy discovery, slashing the number of expensive physical experiments needed to find new materials."
+   "whyItMatters": "Before deep learning took over, probabilistic models drove early speech recognition, and their maths later inspired variational autoencoders and modern diffusion image generators. In 2025–2026, Bayesian optimisation, which uses uncertainty estimates to choose the most informative next test, is powering self-driving laboratories in chemistry and alloy discovery, slashing the number of expensive physical experiments needed to find new materials."
   },
   {
    "id": "transfer-learning",
    "name": "Transfer, Few-shot & Continual Learning",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.26,
-   "v": 0.68,
+   "u": 0.281,
+   "v": 0.675,
    "oneLiner": "Reusing what a model learned on one task for another, and learning new things without forgetting old ones.",
    "subTerms": [
     "transfer learning",
@@ -838,7 +838,9 @@
     "few-shot learning",
     "continual learning",
     "catastrophic forgetting",
-    "domain adaptation"
+    "domain adaptation",
+    "semi-supervised learning",
+    "active learning"
    ],
    "connections": [
     {
@@ -847,7 +849,7 @@
     },
     {
      "to": "pretraining",
-     "relation": "makes possible"
+     "relation": "is the idea behind"
     }
    ],
    "born": "1995",
@@ -861,22 +863,22 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/transfer-learning.svg",
-   "whatItIs": "Transfer learning reuses knowledge a model gained on one broad task to solve a new, narrower task with far less data. Few-shot learning pushes this further by adapting from just a handful of examples, while continual learning tackles the harder goal of learning new skills over time without suffering catastrophic forgetting—accidentally erasing older abilities as weights change.",
+   "whatItIs": "Transfer learning reuses knowledge a model gained on one broad task to solve a new, narrower task with far less data. Few-shot learning pushes this further by adapting from just a handful of examples, while continual learning tackles the harder goal of learning new skills over time without suffering catastrophic forgetting, accidentally erasing older abilities as weights change.",
    "inRealLife": "A medical startup can take a general vision model trained on millions of everyday photos and adapt it to spot eye disease from just a few hundred clinical scans. Giving a chatbot two sample emails so it copies your tone is everyday few-shot learning.",
    "howItWorks": [
     "Start with a base model that already absorbed general skills from a huge dataset.",
     "Adapt it to a new task using fine-tuning, a few examples, or live test-time updates.",
     "Constrain how weights move so the model gains new skills without erasing older knowledge."
    ],
-   "whyItMatters": "Transfer learning made modern AI economical: instead of training from scratch for every job, organisations pretrain once and adapt many times. Yet continual learning remains one of AI's biggest unsolved problems because today's deployed models stay frozen after training. In late 2025 and 2026, test-time training (TTT) methods—such as End-to-End Test-Time Training for Long Context—began blurring that line by letting models briefly update their own weights during inference to absorb new information on the fly."
+   "whyItMatters": "Transfer learning made modern AI economical: instead of training from scratch for every job, organisations pretrain once and adapt many times. Yet continual learning remains one of AI's biggest unsolved problems because today's deployed models stay frozen after training. In late 2025 and 2026, test-time training (TTT) methods, such as End-to-End Test-Time Training for Long Context, began blurring that line by letting models briefly update their own weights during inference to absorb new information on the fly."
   },
   {
    "id": "causality",
    "name": "Causal Inference",
    "region": "foundations",
    "icon": "dot",
-   "u": 0.803,
-   "v": 0.418,
+   "u": 0.821,
+   "v": 0.427,
    "oneLiner": "Telling cause from correlation, so a model knows what would happen if we changed something.",
    "subTerms": [
     "cause vs correlation",
@@ -913,14 +915,68 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/causality.svg",
-   "whatItIs": "Causal inference is the science of distinguishing true cause and effect from mere correlation—knowing that ice-cream sales and sunburn rise together because of hot weather, not because one causes the other. Pioneered in AI by Judea Pearl, it uses causal graphs to trace how variables influence one another, allowing systems to ask 'what if we intervene?' and 'what would have happened instead?' (counterfactuals).",
+   "whatItIs": "Causal inference is the science of distinguishing true cause and effect from mere correlation, knowing that ice-cream sales and sunburn rise together because of hot weather, not because one causes the other. Pioneered in AI by Judea Pearl, it uses causal graphs to trace how variables influence one another, allowing systems to ask 'what if we intervene?' and 'what would have happened instead?' (counterfactuals).",
    "inRealLife": "Doctors and public-health agencies use causal inference to check whether a new drug genuinely lowers blood pressure rather than simply being prescribed to healthier patients. Tech platforms use it to judge whether an advert actually drove a purchase.",
    "howItWorks": [
     "Draw a causal graph mapping which variables influence others, including hidden common causes.",
-    "Simulate an intervention—changing one variable directly—instead of merely observing past patterns.",
+    "Simulate an intervention, changing one variable directly, instead of merely observing past patterns.",
     "Estimate the causal effect or counterfactual outcome to judge what a different action would produce."
    ],
    "whyItMatters": "Pure pattern-matching models often break when the world changes because they rely on fragile correlations rather than underlying mechanisms. Benchmarks like CLadder showed that language models struggle with formal causal reasoning once phrasing shifts away from memorised textbook examples. In 2025–2026, researchers are pairing language models with formal causal graphs and executable statistical code so AI can draft hypotheses while rigorous maths tests cause and effect."
+  },
+  {
+   "id": "time-series",
+   "name": "Time Series & Forecasting",
+   "region": "foundations",
+   "icon": "art",
+   "u": 0.322,
+   "v": 0.442,
+   "oneLiner": "Predicting what comes next in data that changes over time, like sales, electricity demand or heart rate.",
+   "subTerms": [
+    "forecasting",
+    "ARIMA",
+    "seasonality",
+    "trend",
+    "demand forecasting",
+    "anomaly detection",
+    "time-series foundation models",
+    "TimesFM",
+    "Chronos"
+   ],
+   "connections": [
+    {
+     "to": "classic-ml",
+     "relation": "is often solved with"
+    },
+    {
+     "to": "transformer",
+     "relation": "now borrows"
+    },
+    {
+     "to": "energy",
+     "relation": "forecasts demand for"
+    }
+   ],
+   "born": "1970",
+   "hot": false,
+   "sources": [
+    "https://doi.org/10.1016/j.ijforecast.2021.11.013",
+    "https://arxiv.org/abs/2310.10688",
+    "https://arxiv.org/abs/2403.07815",
+    "https://en.wikipedia.org/wiki/Time_series"
+   ],
+   "roles": [],
+   "startups": [],
+   "tools": [],
+   "iconFile": "/icons/time-series.svg",
+   "whatItIs": "A time series is a list of measurements taken in order over time, such as hourly electricity use, daily sales or a patient's heart rate. Forecasting means predicting the next values while accounting for seasonal patterns, long-term trends and sudden breaks. Methods range from classic statistics like ARIMA to gradient-boosted trees and, most recently, large pretrained forecasting models.",
+   "inRealLife": "Supermarkets forecast how much milk each store will sell next week, and power companies forecast tomorrow's electricity demand hour by hour so they can schedule power stations. Your smartwatch also watches your heart-rate series and flags readings that break your usual pattern.",
+   "howItWorks": [
+    "Collect past measurements in time order, plus helpful extras like holidays or weather.",
+    "Fit a model that learns trends, weekly or yearly cycles, and how recent values predict later ones.",
+    "Predict future values with a range of uncertainty, then update as fresh data arrives."
+   ],
+   "whyItMatters": "Forecasts drive everyday decisions about stock levels, staffing, energy and money, so small accuracy gains are worth a lot. In the M5 forecasting competition on Walmart sales data, gradient-boosted trees such as LightGBM dominated the leaderboard, showing that classic machine learning still shines on this kind of data. Since 2024, researchers have built foundation models for time series, such as Google's TimesFM and Amazon's Chronos, which are pretrained on large collections of series and can forecast new ones with no extra training."
   },
   {
    "id": "ai-history-philosophy",
@@ -938,7 +994,8 @@
     "Chinese room",
     "machine consciousness",
     "model welfare",
-    "bitter lesson"
+    "bitter lesson",
+    "cognitive architectures"
    ],
    "connections": [
     {
@@ -973,7 +1030,7 @@
     "Engineers build systems with explicit rules or data-driven learning, cycling through booms and funding downturns called AI winters.",
     "Philosophers and scientists examine how these systems behave to ask what counts as understanding, agency, or moral status."
    ],
-   "whyItMatters": "Old philosophical thought experiments have become practical research questions. In a March 2025 controlled three-party Turing test with five-minute text chats, UC San Diego researchers Cameron Jones and Benjamin Bergen found that GPT-4.5 given a casual human persona was judged human 73% of the time, ahead of actual human participants. In April 2025, Anthropic also launched a model welfare research program to study whether future AI systems could merit moral consideration, even as skeptics argue fluent mimicry is not conscious experience."
+   "whyItMatters": "Old philosophical thought experiments have become practical research questions. In a March 2025 controlled three-party Turing test with five-minute text chats, UC San Diego researchers Cameron Jones and Benjamin Bergen found that GPT-4.5 given a casual human persona was judged human 73% of the time, ahead of actual human participants. In April 2025, Anthropic also launched a model welfare research programme to study whether future AI systems could merit moral consideration, even as sceptics argue fluent mimicry is not conscious experience."
   },
   {
    "id": "search-algorithms",
@@ -1043,7 +1100,8 @@
     "semantic web",
     "common-sense reasoning",
     "Prolog",
-    "neurosymbolic AI"
+    "neurosymbolic AI",
+    "fuzzy logic"
    ],
    "connections": [
     {
@@ -1068,22 +1126,16 @@
    ],
    "roles": [],
    "startups": [],
-   "tools": [
-    "Pinecone",
-    "turbopuffer",
-    "Qdrant",
-    "Weaviate",
-    "Milvus / Zilliz"
-   ],
+   "tools": [],
    "iconFile": "/icons/logic-knowledge.svg",
    "whatItIs": "Logic and knowledge representation store facts about the world in a strict, structured format that software can inspect and combine. Instead of leaving information buried in plain text, engineers link entities like people, places, and concepts inside knowledge graphs or ontologies, which are formal maps of categories and relationships. This lets a program draw exact conclusions by following logical rules rather than guessing from word patterns.",
-   "inRealLife": "When you search for a person, book, or city on Google, the summary box beside your results draws structured facts from Google's Knowledge Graph. Behind the scenes, organizations also store product catalogs and compliance policies in structured graphs so software can check rules consistently.",
+   "inRealLife": "When you search for a person, book, or city on Google, the summary box beside your results draws structured facts from Google's Knowledge Graph. Behind the scenes, organisations also store product catalogues and compliance policies in structured graphs so software can check rules consistently.",
    "howItWorks": [
     "Turn real-world facts into structured triples, such as 'Paris', 'is capital of', and 'France'.",
     "Define clear categories and logical rules that specify how those facts can combine.",
     "Query the graph or apply logic rules to deduce new facts and spot contradictions."
    ],
-   "whyItMatters": "Pure language models can sound fluent while inventing false links between facts, so structured knowledge has returned through neurosymbolic AI, which pairs neural networks with symbolic rules. A major enterprise trend is GraphRAG, where an AI extracts a knowledge graph from a document collection before summarizing answers across it. In Microsoft Research's GraphRAG evaluation against standard text-similarity search, global graph summaries won on comprehensiveness in 72% to 83% of comparisons on a podcast transcript dataset and 72% to 80% on a news article dataset."
+   "whyItMatters": "Pure language models can sound fluent while inventing false links between facts, so structured knowledge has returned through neurosymbolic AI, which pairs neural networks with symbolic rules. A major enterprise trend is GraphRAG, where an AI extracts a knowledge graph from a document collection before summarising answers across it. In Microsoft Research's GraphRAG evaluation against standard text-similarity search, global graph summaries won on comprehensiveness in 72% to 83% of comparisons on a podcast transcript dataset and 72% to 80% on a news article dataset."
   },
   {
    "id": "expert-systems",
@@ -1172,13 +1224,13 @@
    "tools": [],
    "iconFile": "/icons/automated-planning.svg",
    "whatItIs": "Automated planning and scheduling figures out what actions to take, in what order, and at what time to reach a goal under real-world limits like power, space, or deadlines. Classical planners describe tasks in formal languages such as PDDL (Planning Domain Definition Language), listing each action's starting requirements and effects. Unlike rigid step-by-step scripts, a planner adapts by searching for a valid action sequence from any starting situation.",
-   "inRealLife": "Space agencies rely on automated planners and schedulers to organize daily science and driving tasks on Mars rovers like NASA's Perseverance while respecting strict power and terrain limits. On Earth, similar planning software schedules factory machines, delivery routes, and hospital operating rooms.",
+   "inRealLife": "Space agencies rely on automated planners and schedulers to organise daily science and driving tasks on Mars rovers like NASA's Perseverance while respecting strict power and terrain limits. On Earth, similar planning software schedules factory machines, delivery routes, and hospital operating rooms.",
    "howItWorks": [
     "Define the starting state, the target goal, and every allowed action with its rules and effects.",
     "Search through combinations of actions while checking limits such as time windows, power, or capacity.",
     "Output an ordered schedule of actions and adjust it if real-world conditions change."
    ],
-   "whyItMatters": "Automated planning turns passive AI models into agents that reliably complete multi-step work under strict constraints. Because large language models still make errors on long-horizon planning alone, researchers increasingly pair them with symbolic planners or external verifiers in what Arizona State University's Subbarao Kambhampati calls LLM-Modulo frameworks. A visible milestone came in December 2025, when NASA's Perseverance rover completed the first generative-AI-planned drives on Mars, traveling 210 meters on December 8 and 246 meters on December 10 after engineers verified the AI-generated waypoints on a ground simulator."
+   "whyItMatters": "Automated planning turns passive AI models into agents that reliably complete multi-step work under strict constraints. Because large language models still make errors on long-horizon planning alone, researchers increasingly pair them with symbolic planners or external verifiers in what Arizona State University's Subbarao Kambhampati calls LLM-Modulo frameworks. A visible milestone came in December 2025, when NASA's Perseverance rover completed the first generative-AI-planned drives on Mars, travelling 210 metres on December 8 and 246 metres on December 10 after engineers verified the AI-generated waypoints on a ground simulator."
   },
   {
    "id": "constraint-solving",
@@ -1221,14 +1273,14 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/constraint-solving.svg",
-   "whatItIs": "Constraint satisfaction and optimization solvers find valid assignments for thousands or millions of variables that must obey strict rules at the same time. SAT solvers check whether a set of true-or-false logical conditions can all be met, while mixed-integer programming solvers also pick the cheapest, fastest, or most efficient solution among all valid choices. Rather than guessing, these solvers use mathematical search to prove an answer obeys every rule.",
-   "inRealLife": "Airlines such as Air France use commercial optimization solvers like Gurobi to assign specific aircraft to flights while meeting maintenance deadlines and aviation rules, saving an estimated 1% in annual fuel costs. Open-source solvers such as Google's OR-Tools CP-SAT are widely used to build staff shift schedules, vehicle routes, and timetables.",
+   "whatItIs": "Constraint satisfaction and optimisation solvers find valid assignments for thousands or millions of variables that must obey strict rules at the same time. SAT solvers check whether a set of true-or-false logical conditions can all be met, while mixed-integer programming solvers also pick the cheapest, fastest, or most efficient solution among all valid choices. Rather than guessing, these solvers use mathematical search to prove an answer obeys every rule.",
+   "inRealLife": "Airlines such as Air France use commercial optimisation solvers like Gurobi to assign specific aircraft to flights while meeting maintenance deadlines and aviation rules, saving an estimated 1% in annual fuel costs. Open-source solvers such as Google's OR-Tools CP-SAT are widely used to build staff shift schedules, vehicle routes, and timetables.",
    "howItWorks": [
     "Write every decision as a variable and encode all hard requirements as mathematical rules.",
     "Narrow down possible values by eliminating combinations that break any rule.",
     "Search remaining choices systematically until finding a valid answer that best meets the goal."
    ],
-   "whyItMatters": "Optimization solvers quietly keep airlines, power grids, and computer chip verification running reliably where guesswork is unacceptable. A longstanding bottleneck has been translating messy business rules from plain English into exact mathematical equations. Current research uses language models as translators in front of classical solvers: on the ComplexOR benchmark of real-world operations research problems, the OptiMUS-0.3 agent paired with Gurobi reached 66.7% solving accuracy, compared with 9.5% for standard prompting alone."
+   "whyItMatters": "Optimisation solvers quietly keep airlines, power grids, and computer chip verification running reliably where guesswork is unacceptable. A longstanding bottleneck has been translating messy business rules from plain English into exact mathematical equations. Current research uses language models as translators in front of classical solvers: on the ComplexOR benchmark of real-world operations research problems, the OptiMUS-0.3 agent paired with Gurobi reached 66.7% solving accuracy, compared with 9.5% for standard prompting alone."
   },
   {
    "id": "theorem-proving",
@@ -1280,7 +1332,7 @@
     "Build a step-by-step proof, either by hand or with an AI proposing candidate steps.",
     "Run the proof assistant's kernel to verify every single deduction without leaving any gaps."
    ],
-   "whyItMatters": "Formal proof checkers catch AI hallucinations, or confident false claims, immediately and give exact pass-or-fail feedback for training reasoning models. In November 2025, Google DeepMind published AlphaProof in Nature, showing that reinforcement learning, or learning from trial and feedback, inside Lean combined with AlphaGeometry 2 scored 28 out of 42 points on the 2024 International Mathematical Olympiad, matching a silver medal. Open-weight provers, whose learned numbers are publicly released, have progressed rapidly too: DeepSeek-Prover-V2 achieved an 88.9% pass rate on the miniF2F-test benchmark of competition math problems in Lean 4."
+   "whyItMatters": "Formal proof checkers catch AI hallucinations, or confident false claims, immediately and give exact pass-or-fail feedback for training reasoning models. In November 2025, Google DeepMind published AlphaProof in Nature, showing that reinforcement learning, or learning from trial and feedback, inside Lean combined with AlphaGeometry 2 scored 28 out of 42 points on the 2024 International Mathematical Olympiad, matching a silver medal. Open-weight provers, whose learned numbers are publicly released, have progressed rapidly too: DeepSeek-Prover-V2 achieved an 88.9% pass rate on the miniF2F-test benchmark of competition maths problems in Lean 4."
   },
   {
    "id": "evolutionary-computation",
@@ -1321,13 +1373,13 @@
    "tools": [],
    "iconFile": "/icons/evolutionary-computation.svg",
    "whatItIs": "Evolutionary computation tackles hard design and search problems by maintaining a population of candidate solutions and evolving them over many generations. Each candidate is scored by a fitness function, a test that measures how well it solves the problem, and the best candidates are combined and randomly mutated to create the next round. This lets computers discover effective designs even when engineers cannot write down a smooth mathematical formula for how to improve them.",
-   "inRealLife": "NASA used evolutionary algorithms to design a twisted, wire-shaped radio antenna that flew aboard its Space Technology 5 satellites in 2006. More recently, Google deployed scheduling code evolved by its AlphaEvolve system inside its own data centers to recover 0.7% of worldwide compute resources.",
+   "inRealLife": "NASA used evolutionary algorithms to design a twisted, wire-shaped radio antenna that flew aboard its Space Technology 5 satellites in 2006. More recently, Google deployed scheduling code evolved by its AlphaEvolve system inside its own data centres to recover 0.7% of worldwide compute resources.",
    "howItWorks": [
     "Generate a starting population of varied candidate solutions, such as designs or pieces of code.",
     "Score every candidate with an automated fitness test and keep the strongest performers.",
     "Combine and mutate the winners to form a new generation, repeating until performance stops improving."
    ],
-   "whyItMatters": "Classic evolutionary algorithms often needed millions of random mutations because blind edits rarely improved complex code. In 2025, Google DeepMind's AlphaEvolve revived the approach by using Gemini language models as guided mutators inside an automated evolutionary loop. Across roughly 50 open math problems, AlphaEvolve matched the best known solutions 75% of the time and improved on them 20% of the time, including finding a procedure to multiply 4-by-4 complex matrices, or grids of numbers, in 48 multiplications to beat Strassen's 1969 record."
+   "whyItMatters": "Classic evolutionary algorithms often needed millions of random mutations because blind edits rarely improved complex code. In 2025, Google DeepMind's AlphaEvolve revived the approach by using Gemini language models as guided mutators inside an automated evolutionary loop. Across roughly 50 open maths problems, AlphaEvolve matched the best known solutions 75% of the time and improved on them 20% of the time, including finding a procedure to multiply 4-by-4 complex matrices, or grids of numbers, in 48 multiplications to beat Strassen's 1969 record."
   },
   {
    "id": "game-theory",
@@ -1374,7 +1426,7 @@
    "inRealLife": "Every time you search the web, platforms like Google Ads run real-time auctions built on mechanism design to rank ads and set prices. Game-theoretic AI also powers bots that negotiate or bluff in games with hidden information, such as poker and Diplomacy.",
    "howItWorks": [
     "List the players, their allowed moves, what each knows, and the payoff for every outcome.",
-    "Analyze how players respond to each other to find stable strategies like a Nash equilibrium.",
+    "Analyse how players respond to each other to find stable strategies like a Nash equilibrium.",
     "When designing an auction, set the rules so truthful bidding is every participant's best option."
    ],
    "whyItMatters": "Game theory helped AI move beyond pure win-or-lose contests into mixed-motive settings requiring both alliances and competition: in Meta's 2022 Science study, the Diplomacy agent CICERO finished in the top 10% of multi-game human players across 40 anonymous online matches. Now that autonomous language-model agents are starting to bid, negotiate, and coordinate with one another, game theory is becoming essential for multi-agent AI. A January 2026 survey on game-theoretic multi-agent systems highlights equilibrium coordination and incentive-compatible communication as key open problems when interacting AI agents have competing goals or partial information."
@@ -1896,13 +1948,7 @@
    ],
    "roles": [],
    "startups": [],
-   "tools": [
-    "Google Veo / Nano Banana",
-    "OpenAI GPT Image",
-    "Midjourney",
-    "Runway",
-    "Kling"
-   ],
+   "tools": [],
    "iconFile": "/icons/diffusion-language-models.svg",
    "whatItIs": "A diffusion language model writes text by starting with a block of blank mask tokens (placeholder pieces of text) and repeatedly refining the whole passage in parallel until coherent wording appears. Standard large language models are autoregressive, meaning they generate strictly one token at a time from left to right. Diffusion language models adapt the gradual denoising idea from AI image generators so many tokens can be filled in together across several passes.",
    "inRealLife": "Developers can use commercial diffusion language models such as Inception Labs' Mercury family, whose 2025 technical report documents parallel text and code generation built for fast coding assistants. Drafting blocks of text at once targets everyday tools like instant code autocomplete, live search agents, and responsive voice apps where waiting word by word feels sluggish.",
@@ -2197,16 +2243,14 @@
    "hot": true,
    "sources": [
     "https://arxiv.org/abs/2005.14165",
-    "https://arxiv.org/abs/2505.06120",
-    "https://blog.iclr.cc/2026/04/23/announcing-the-iclr-2026-outstanding-papers/",
     "https://en.wikipedia.org/wiki/Large_language_model"
    ],
    "roles": [],
    "startups": [
     "Guide Labs",
     "Paper Instruments",
-    "Silurian",
-    "Trim"
+    "Mistral AI",
+    "Thinking Machines Lab"
    ],
    "tools": [
     "Anthropic Claude",
@@ -2223,7 +2267,7 @@
     "Stacked Transformer layers pass those numbers through attention blocks, weighing how every token relates to others.",
     "The final layer scores every possible next token, picks one and repeats until the reply finishes."
    ],
-   "whyItMatters": "OpenAI's 2020 GPT-3 paper showed that scaling a language model to 175 billion parameters unlocked few-shot learning, where a handful of examples in the prompt guide new tasks without retraining. By 2025 and 2026, LLMs have become the core engine of coding tools and software agents, though everyday reliability remains an active research problem. In a 2025 study later honoured at ICLR 2026, Microsoft and Salesforce researchers simulated over 200,000 conversations across 15 models and six tasks and found an average 39% performance drop when instructions arrived gradually across multiple turns instead of all at once."
+   "whyItMatters": "OpenAI's 2020 GPT-3 paper showed that scaling a language model to 175 billion parameters unlocked few-shot learning, where a handful of examples in the prompt guide new tasks without retraining. By 2025 and 2026, LLMs have become the core engine of coding tools and software agents, though everyday reliability remains an active research problem."
   },
   {
    "id": "frontier-models",
@@ -2267,10 +2311,15 @@
    "startups": [
     "Guide Labs",
     "Paper Instruments",
-    "Silurian",
-    "Trim"
+    "Thinking Machines Lab",
+    "Mistral AI"
    ],
-   "tools": [],
+   "tools": [
+    "Anthropic Claude",
+    "OpenAI GPT",
+    "Google Gemini",
+    "xAI Grok"
+   ],
    "iconFile": "/icons/frontier-models.svg",
    "whatItIs": "Frontier models are the largest, most capable general-purpose AI systems available at any point in time, sitting at the leading edge of reasoning, coding and multimodal skills. Only a handful of well-funded organisations, known as frontier labs, can afford the specialised computer chips, electricity and research teams needed to train them. These labs release model families through paid APIs (programming interfaces) or downloadable weights (the model's learned numbers), alongside safety reports called system cards.",
    "inRealLife": "When a new flagship model from Anthropic, OpenAI, Google, xAI or DeepSeek launches and sparks headlines about top scores on public leaderboards, you are watching the frontier shift. Many everyday AI apps route harder questions to these flagship models and simpler ones to smaller, cheaper models.",
@@ -2322,12 +2371,7 @@
    "roles": [
     "Research Scientist"
    ],
-   "startups": [
-    "Guide Labs",
-    "Paper Instruments",
-    "Silurian",
-    "Trim"
-   ],
+   "startups": [],
    "tools": [
     "NVIDIA GPUs (Blackwell, Jetson Thor)",
     "Google Cloud TPU",
@@ -2366,7 +2410,7 @@
     },
     {
      "to": "distillation",
-     "relation": "is how"
+     "relation": "feeds"
     },
     {
      "to": "rlvr",
@@ -2633,9 +2677,7 @@
     "Scale AI",
     "Surge AI",
     "Mercor",
-    "Handshake AI",
-    "micro1",
-    "PyTorch"
+    "Hugging Face TRL"
    ],
    "iconFile": "/icons/rlhf.svg",
    "whatItIs": "Reinforcement Learning from Human Feedback (RLHF) teaches an AI model to behave in ways people prefer when a task is too subjective for a simple right-or-wrong rule. Human reviewers compare pairs of model replies and choose the better one, which trains a separate scoring network called a reward model. The assistant then practises answering prompts through trial-and-error reinforcement learning, adjusting its weights (its learned numbers) to earn higher scores from that reward model without drifting too far from its starting style.",
@@ -3020,18 +3062,17 @@
     "Applied Scientist"
    ],
    "startups": [
-    "Raindrop",
-    "Laminar",
     "Confident AI",
-    "PromptArmor"
+    "Bluejay",
+    "Roark",
+    "LLM Stats"
    ],
    "tools": [
-    "Scale AI",
-    "Surge AI",
-    "Mercor",
-    "Handshake AI",
-    "micro1",
-    "LangSmith"
+    "Braintrust",
+    "LangSmith",
+    "Promptfoo",
+    "Langfuse",
+    "Comet Opik"
    ],
    "iconFile": "/icons/evals.svg",
    "whatItIs": "Evals (short for evaluations) are repeatable test suites that measure how accurately, safely, and consistently an AI model or app performs real tasks. Because language models can phrase a good reply in many valid ways, evals mix exact code checks, human review, and LLM-as-a-judge (using a strong model to grade outputs against a scoring guide, or rubric). Teams run them after every change to prompts, models, or tools to catch regressions (cases where something that worked before breaks).",
@@ -3089,18 +3130,10 @@
     "Research Scientist"
    ],
    "startups": [
-    "Raindrop",
-    "Laminar",
-    "Confident AI",
-    "PromptArmor"
+    "LMArena",
+    "LLM Stats"
    ],
-   "tools": [
-    "LangSmith",
-    "Braintrust",
-    "Langfuse",
-    "Arize Phoenix",
-    "Comet Opik"
-   ],
+   "tools": [],
    "iconFile": "/icons/benchmarks.svg",
    "whatItIs": "Benchmarks are shared, standardised exams that let researchers and buyers compare AI models on the same tasks, from fixing real software bugs to answering expert science questions. Leaderboards publish those scores side by side, either from fixed test sets like SWE-bench or from live blind votes where users choose between two anonymous replies on platforms like Chatbot Arena. Together they act as the field's public scoreboard, though scores can be skewed by contamination (when test items leak into a model's training data).",
    "inRealLife": "Whenever an AI lab launches a model with bar charts comparing it to rivals, or you check a public leaderboard to pick the best coding assistant, you are reading benchmark results. Engineering teams also use public rankings as a quick shortlist before running private tests on their own tasks.",
@@ -3265,7 +3298,7 @@
     },
     {
      "to": "gpu",
-     "relation": "keeps busy"
+     "relation": "squeezes more from"
     }
    ],
    "born": "2019",
@@ -3283,12 +3316,16 @@
     "Machine Learning Engineer"
    ],
    "startups": [
-    "Starcloud",
     "Luminal",
-    "Wafer",
-    "Thunder Compute"
+    "TensorPool",
+    "Groq"
    ],
-   "tools": [],
+   "tools": [
+    "vLLM",
+    "SGLang",
+    "Baseten",
+    "Modal"
+   ],
    "iconFile": "/icons/model-serving.svg",
    "whatItIs": "A model serving engine is specialised software that loads a trained AI model and delivers replies to many concurrent users quickly and reliably. Instead of finishing one prompt completely before starting the next, it packs incoming requests together onto GPUs, the specialised graphics chips that run AI maths, so costly hardware stays busy. Open-source engines such as vLLM and SGLang schedule work step by step to balance fast response speed (latency) with high total token output (throughput).",
    "inRealLife": "When thousands of people query a busy coding assistant or customer-support bot at once without long waits, an inference engine is juggling their requests behind the scenes. Engineering teams hosting downloadable open-weight models on their own cloud servers commonly run vLLM or SGLang to handle that live traffic.",
@@ -3691,12 +3728,16 @@
     "Forward-Deployed Engineer"
    ],
    "startups": [
-    "Browser Use",
-    "Mastra",
-    "Zep AI",
-    "Reducto"
+    "Reducto",
+    "Trieve",
+    "Zep AI"
    ],
-   "tools": [],
+   "tools": [
+    "LlamaIndex",
+    "Haystack",
+    "pgvector",
+    "Chroma"
+   ],
    "iconFile": "/icons/rag.svg",
    "whatItIs": "Retrieval-Augmented Generation (RAG) pairs a language model with an external search system so it can look up fresh or private facts before writing an answer. Rather than depending only on what was memorised during training, the model reads relevant passages fetched at question time and grounds its reply in them. This reduces made-up answers, keeps knowledge current without retraining the model, and lets the system cite its sources.",
    "inRealLife": "When you ask Perplexity about today's news and receive a summary with clickable source links to the pages it consulted, you are using a RAG pipeline. Perplexity's developer documentation describes how its Agent API runs live web search and attaches inline source citations to generated answers.",
@@ -3749,12 +3790,16 @@
     "Data Engineer (AI)"
    ],
    "startups": [
-    "Browser Use",
-    "Mastra",
-    "Zep AI",
-    "Reducto"
+    "Trieve"
    ],
-   "tools": [],
+   "tools": [
+    "Pinecone",
+    "turbopuffer",
+    "Qdrant",
+    "Weaviate",
+    "Milvus / Zilliz",
+    "pgvector"
+   ],
    "iconFile": "/icons/vector-database.svg",
    "whatItIs": "A vector database is a specialised datastore built to hold embeddings, long lists of numbers that represent the meaning of text, images, or audio. Unlike a traditional database that matches exact keywords or IDs, a vector database measures geometric closeness between number lists to find items with similar meaning even when the wording differs. Because comparing a query against millions of stored lists one by one would be too slow, it uses specialised index structures to find the closest matches quickly.",
    "inRealLife": "When an online shop's search bar links a query for waterproof hiking boots to a product labelled all-weather trail footwear, or when a workplace assistant finds the right leave policy despite different phrasing, vector search is usually behind the lookup. Developers often run dedicated vector engines like Qdrant or add the open-source pgvector extension straight into a PostgreSQL database.",
@@ -3810,15 +3855,15 @@
    "startups": [
     "Raindrop",
     "Laminar",
-    "Confident AI",
-    "PromptArmor"
+    "Confident AI"
    ],
    "tools": [
     "LangSmith",
     "Braintrust",
     "Langfuse",
     "Arize Phoenix",
-    "Comet Opik"
+    "Helicone",
+    "Datadog LLM Observability"
    ],
    "iconFile": "/icons/observability.svg",
    "whatItIs": "LLM observability is the practice of recording and inspecting every step an AI application takes once real users interact with it. Rather than only checking whether a server crashed, it captures traces, step-by-step timelines of prompts, retrieved passages, tool calls, token counts, and replies, so engineers can see exactly why an answer went wrong. Monitoring tools turn those traces into live dashboards tracking answer quality, response speed (latency), and token spending.",
@@ -3874,12 +3919,13 @@
     "AI Safety / Alignment Researcher"
    ],
    "startups": [
-    "Raindrop",
-    "Laminar",
-    "Confident AI",
-    "PromptArmor"
+    "PromptArmor",
+    "Virtue AI"
    ],
-   "tools": [],
+   "tools": [
+    "NVIDIA NeMo Guardrails",
+    "Promptfoo"
+   ],
    "iconFile": "/icons/guardrails.svg",
    "whatItIs": "Guardrails are automated safety and policy checks placed around an AI model to inspect prompts going in and replies coming out. Even after safety training, a model can still be tricked into generating harmful text, revealing private data, or drifting off its intended topic, so guardrails add a separate layer of defence. They combine fast rule-based checks, such as scanning for email addresses or banned terms, with specialised classifier models that judge whether content violates policy.",
    "inRealLife": "When a company's shopping chatbot politely declines to discuss competitors or automatically masks a customer's phone number before text reaches a model, guardrails are enforcing those rules. Amazon Bedrock Guardrails documents built-in denied-topic filters, personally identifiable information (PII) masking, and grounding checks, while OpenAI's Moderation API checks text and images for harmful categories such as hate, self-harm, and violence.",
@@ -3905,7 +3951,8 @@
     "feature store",
     "model versioning",
     "rollback",
-    "data pipelines"
+    "data pipelines",
+    "AutoML"
    ],
    "connections": [
     {
@@ -3962,7 +4009,8 @@
     "conversation history",
     "personalisation",
     "AI companions",
-    "voice mode"
+    "voice mode",
+    "dialogue systems"
    ],
    "connections": [
     {
@@ -3988,10 +4036,10 @@
     "AI Product Manager"
    ],
    "startups": [
-    "Artisan",
     "Open",
     "Duckie",
-    "Gumloop"
+    "Sierra",
+    "Decagon"
    ],
    "tools": [],
    "iconFile": "/icons/chat-assistants.svg",
@@ -4073,7 +4121,7 @@
    "howItWorks": [
     "The agent receives a goal and decides which step or tool to try first.",
     "It takes an action, such as searching data or running code, and reads the result.",
-    "It repeats this cycle—adjusting when errors appear—until the goal is met or it stops."
+    "It repeats this cycle, adjusting when errors appear, until the goal is met or it stops."
    ],
    "whyItMatters": "Agents have turned AI from a tool you chat with into software that completes multi-step work on its own. Menlo Ventures' 2026 enterprise report found that agent-driven traffic made up 80% of all tokens (the small chunks of text models read and write) on OpenRouter, a gateway where developers use hundreds of models. METR's 2025 study found that the length of software tasks frontier models complete with 50% reliability has doubled roughly every seven months, and keeping agents dependable, affordable and safe on hour-long runs is still the field's central challenge."
   },
@@ -4132,14 +4180,14 @@
     "LangGraph / LangChain"
    ],
    "iconFile": "/icons/tool-use.svg",
-   "whatItIs": "Tool use, also called function calling, gives an AI model a way to interact with outside software instead of relying only on what it memorized during training. The developer provides a tool schema—a short description of each available function and the inputs it expects—and the model outputs a neatly formatted request when it needs help. The surrounding application runs the tool and hands the result back so the model can finish its answer.",
+   "whatItIs": "Tool use, also called function calling, gives an AI model a way to interact with outside software instead of relying only on what it memorised during training. The developer provides a tool schema, a short description of each available function and the inputs it expects, and the model outputs a neatly formatted request when it needs help. The surrounding application runs the tool and hands the result back so the model can finish its answer.",
    "inRealLife": "When you ask ChatGPT for today's weather or a live flight price, it can call a web search or data service behind the scenes. Data-analysis features in chat assistants also use tool calling to run Python code, so calculations are exact rather than guessed.",
    "howItWorks": [
     "The app sends the model a list of available tools and their required inputs.",
     "The model outputs a structured request, usually in JSON, naming the tool and arguments.",
     "The app runs that function and returns the output so the model can continue."
    ],
-   "whyItMatters": "Tool use connects language models to live facts, exact math, and real business software, turning text predictors into capable assistants. Following foundational work like Meta's 2023 Toolformer paper, models in 2025–2026 are trained directly to handle multi-step tool chains and recover from API errors, tracked on benchmarks like the Berkeley Function Calling Leaderboard. Open problems include stopping models from calling the wrong tool, handling dozens of overlapping tools cleanly, and preventing untrusted tool outputs from hijacking the model."
+   "whyItMatters": "Tool use connects language models to live facts, exact maths, and real business software, turning text predictors into capable assistants. Following foundational work like Meta's 2023 Toolformer paper, models in 2025–2026 are trained directly to handle multi-step tool chains and recover from API errors, tracked on benchmarks like the Berkeley Function Calling Leaderboard. Open problems include stopping models from calling the wrong tool, handling dozens of overlapping tools cleanly, and preventing untrusted tool outputs from hijacking the model."
   },
   {
    "id": "agent-harness",
@@ -4196,14 +4244,14 @@
     "Claude Code"
    ],
    "iconFile": "/icons/agent-harness.svg",
-   "whatItIs": "A language model on its own only takes in text and returns text; an agent harness is the wrapper software that actually runs the loop, executes tools, manages files, and enforces permissions. Engineers sometimes call this scaffolding, because it holds the model in place and controls what information enters its context window—the model's limited working memory—at each turn. Good harnesses also compact old logs and check results so the agent stays on track over long jobs.",
+   "whatItIs": "A language model on its own only takes in text and returns text; an agent harness is the wrapper software that actually runs the loop, executes tools, manages files, and enforces permissions. Engineers sometimes call this scaffolding, because it holds the model in place and controls what information enters its context window, the model's limited working memory, at each turn. Good harnesses also compact old logs and check results so the agent stays on track over long jobs.",
    "inRealLife": "When you use a coding product like Claude Code or OpenAI Codex in your terminal, the app itself is the harness: it reads your files, asks permission before running shell commands, and shows you each edit. Changing that app wrapper changes how useful the exact same underlying model feels.",
    "howItWorks": [
     "The harness packs the system prompt, task details, and tool list for the model.",
     "It executes any tool calls the model requests while checking permission and safety rules.",
     "It saves progress, trims old context, and feeds fresh results into the next turn."
    ],
-   "whyItMatters": "In 2025–2026, builders realized that the harness can matter as much as the model. In a controlled study reported in the State of AI Report 2026, the open model GLM-5.1 kept identical weights (its trained settings), yet upgrading its tools, context and feedback from a minimal to a full setup lifted success on 100 SWE-bench Verified coding tasks from 52.5% to 65.5%. Research now focuses on long-running harnesses, such as Anthropic's pairing of an initializer agent and a coding agent, that let agents carry multi-day projects across fresh sessions."
+   "whyItMatters": "In 2025–2026, builders realised that the harness can matter as much as the model. In a controlled study reported in the State of AI Report 2026, the open model GLM-5.1 kept identical weights (its trained settings), yet upgrading its tools, context and feedback from a minimal to a full setup lifted success on 100 SWE-bench Verified coding tasks from 52.5% to 65.5%. Research now focuses on long-running harnesses, such as Anthropic's pairing of an initializer agent and a coding agent, that let agents carry multi-day projects across fresh sessions."
   },
   {
    "id": "mcp",
@@ -4248,15 +4296,14 @@
     "Agent / Harness Engineer",
     "Forward-Deployed Engineer"
    ],
-   "startups": [
-    "Browser Use",
-    "Mastra",
-    "Zep AI",
-    "Reducto"
+   "startups": [],
+   "tools": [
+    "Model Context Protocol (MCP)",
+    "A2A (Agent2Agent) protocol",
+    "goose"
    ],
-   "tools": [],
    "iconFile": "/icons/mcp.svg",
-   "whatItIs": "The Model Context Protocol (MCP) is an open technical specification that gives AI applications a single, consistent way to plug into external tools and data. People often compare it to USB-C for AI: instead of writing custom glue code for every combination of model and app, developers build one MCP server—a small connector program—that any compatible AI client can use. It standardizes how agents discover available tools, read files or database records, and request reusable prompt templates.",
+   "whatItIs": "The Model Context Protocol (MCP) is an open technical specification that gives AI applications a single, consistent way to plug into external tools and data. People often compare it to USB-C for AI: instead of writing custom glue code for every combination of model and app, developers build one MCP server, a small connector program, that any compatible AI client can use. It standardises how agents discover available tools, read files or database records, and request reusable prompt templates.",
    "inRealLife": "If you connect Claude Desktop, Cursor, or ChatGPT to your Slack messages, Google Drive, or Notion workspace with a one-click connector, MCP is often the shared plug doing the work underneath. Companies also expose internal databases as MCP servers so staff can query them safely from their preferred AI app.",
    "howItWorks": [
     "An AI app connects as a client to one or more MCP tool servers.",
@@ -4293,7 +4340,7 @@
     },
     {
      "to": "ai-agent",
-     "relation": "persists"
+     "relation": "gives long-term memory to"
     }
    ],
    "born": "2023",
@@ -4307,10 +4354,8 @@
     "Agent / Harness Engineer"
    ],
    "startups": [
-    "Browser Use",
-    "Mastra",
     "Zep AI",
-    "Reducto"
+    "Mastra"
    ],
    "tools": [
     "Pinecone",
@@ -4320,7 +4365,7 @@
     "Milvus / Zilliz"
    ],
    "iconFile": "/icons/agent-memory.svg",
-   "whatItIs": "Language models start every new conversation with a blank slate, so agent memory is the system of external storage that lets an agent keep facts, preferences, and past lessons over time. Short-term memory lives inside the current conversation's scratchpad, while long-term memory saves summaries, notes files, or searchable database entries that persist across sessions. Some designs separate factual knowledge from episodic memory—records of what happened in specific past tasks—so an agent can learn from earlier mistakes.",
+   "whatItIs": "Language models start every new conversation with a blank slate, so agent memory is the system of external storage that lets an agent keep facts, preferences, and past lessons over time. Short-term memory lives inside the current conversation's scratchpad, while long-term memory saves summaries, notes files, or searchable database entries that persist across sessions. Some designs separate factual knowledge from episodic memory, records of what happened in specific past tasks, so an agent can learn from earlier mistakes.",
    "inRealLife": "When ChatGPT or Claude remembers that you are a vegetarian, prefer concise replies, or work in Python without you repeating yourself next week, that is user memory at work. Coding agents also keep project notes and progress files on disk so a new session can pick up where yesterday's left off.",
    "howItWorks": [
     "During a task, the agent writes key facts or progress updates to external storage.",
@@ -4372,8 +4417,8 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/agent-planning.svg",
-   "whatItIs": "Planning and task decomposition are the techniques agents use to split a vague, multi-hour goal into smaller, concrete subtasks they can actually solve. Rather than charging ahead blindly, a planning agent drafts an ordered checklist, carries out steps, and uses reflection—reviewing its own results—to spot mistakes and replan when reality surprises it. It draws on decades of classical AI planning, updated for flexible language models that operate in messy, open-ended environments.",
-   "inRealLife": "When you ask a travel or research assistant to plan a five-day trip within a budget, it first maps out sub-tasks—flights, hotels, transit, and opening hours—before tackling them one by one. Coding agents like Cursor and Claude Code similarly write out an explicit to-do plan and check items off as tests pass.",
+   "whatItIs": "Planning and task decomposition are the techniques agents use to split a vague, multi-hour goal into smaller, concrete subtasks they can actually solve. Rather than charging ahead blindly, a planning agent drafts an ordered checklist, carries out steps, and uses reflection, reviewing its own results, to spot mistakes and replan when reality surprises it. It draws on decades of classical AI planning, updated for flexible language models that operate in messy, open-ended environments.",
+   "inRealLife": "When you ask a travel or research assistant to plan a five-day trip within a budget, it first maps out sub-tasks (flights, hotels, transit, and opening hours) before tackling them one by one. Coding agents like Cursor and Claude Code similarly write out an explicit to-do plan and check items off as tests pass.",
    "howItWorks": [
     "The agent breaks a broad objective into smaller, ordered sub-tasks or milestones.",
     "It executes the next step and checks whether the outcome matches expectations.",
@@ -4482,13 +4527,15 @@
    ],
    "startups": [
     "Browser Use",
-    "Mastra",
-    "Zep AI",
-    "Reducto"
+    "KERNEL",
+    "Dedalus Labs"
    ],
-   "tools": [],
+   "tools": [
+    "Browserbase",
+    "E2B sandboxes"
+   ],
    "iconFile": "/icons/computer-use.svg",
-   "whatItIs": "Computer-use and browser agents interact with software through the same graphical interface humans use—reading screenshots of the screen, moving a virtual cursor, clicking buttons, and typing on a keyboard. Because they rely on vision-language models (AI models that understand both images and text), they can operate legacy desktop programs and websites that have no developer API. This lets agents bridge older business software that was never built for automation.",
+   "whatItIs": "Computer-use and browser agents interact with software through the same graphical interface humans use, reading screenshots of the screen, moving a virtual cursor, clicking buttons, and typing on a keyboard. Because they rely on vision-language models (AI models that understand both images and text), they can operate legacy desktop programs and websites that have no developer API. This lets agents bridge older business software that was never built for automation.",
    "inRealLife": "You meet computer-use agents in features like ChatGPT's agent mode or Claude in Chrome, which can open a web browser, compare hotel prices across sites, or fill out a form for you. IT and quality-assurance teams also use them to click through apps and check that buttons and menus still work.",
    "howItWorks": [
     "The agent captures a screenshot of the current desktop or browser window.",
@@ -4548,14 +4595,14 @@
    ],
    "tools": [],
    "iconFile": "/icons/coding-agents.svg",
-   "whatItIs": "Coding agents are specialized AI agents wired directly into a software developer's workspace, where they can browse folders, edit multiple files, run terminal commands, and inspect test results. Earlier coding assistants merely suggested the next line of code as you typed; coding agents take an entire bug report or feature request and work through it iteratively until tests pass. They can run interactively in a developer's editor or asynchronously in the background to submit pull requests—proposed bundles of code changes—for human review.",
+   "whatItIs": "Coding agents are specialised AI agents wired directly into a software developer's workspace, where they can browse folders, edit multiple files, run terminal commands, and inspect test results. Earlier coding assistants merely suggested the next line of code as you typed; coding agents take an entire bug report or feature request and work through it iteratively until tests pass. They can run interactively in a developer's editor or asynchronously in the background to submit pull requests, proposed bundles of code changes, for human review.",
    "inRealLife": "Software engineers use tools like Claude Code, OpenAI Codex, Cursor, and GitHub Copilot's coding agent daily to fix bugs, write tests, and upgrade old libraries. Non-programmers also use app-building agents like Replit and Lovable to build working websites and internal tools by describing what they want in plain English.",
    "howItWorks": [
     "The agent searches the repository to understand existing code and relevant files.",
     "It writes edits across one or more files and runs the test suite.",
     "It reads any error messages, fixes failures, and prepares the finished code change."
    ],
-   "whyItMatters": "Software engineering became the breakout commercial category for AI agents because code has fast, automated checks, such as compilers and unit tests, that tell an agent right away whether its work succeeded. Menlo Ventures estimated annualized enterprise spending on AI coding tools at $34 billion by September 2026, and Stanford's 2026 AI Index reports top models solving roughly three in four tasks on SWE-bench Verified, a test built from real GitHub bug fixes. Research is now shifting toward harder benchmarks that models have not already seen, large multi-repository systems, and catching subtle security flaws in AI-written code."
+   "whyItMatters": "Software engineering became the breakout commercial category for AI agents because code has fast, automated checks, such as compilers and unit tests, that tell an agent right away whether its work succeeded. Menlo Ventures estimated annualised enterprise spending on AI coding tools at $34 billion by September 2026, and Stanford's 2026 AI Index reports top models solving roughly three in four tasks on SWE-bench Verified, a test built from real GitHub bug fixes. Research is now shifting toward harder benchmarks that models have not already seen, large multi-repository systems, and catching subtle security flaws in AI-written code."
   },
   {
    "id": "sandboxes",
@@ -4601,15 +4648,15 @@
     "Research Engineer"
    ],
    "startups": [
-    "Browser Use",
-    "Mastra",
-    "Zep AI",
-    "Reducto"
+    "Freestyle",
+    "Dedalus Labs"
    ],
-   "tools": [],
+   "tools": [
+    "E2B sandboxes"
+   ],
    "iconFile": "/icons/sandboxes.svg",
-   "whatItIs": "An agent sandbox is a locked-down, disposable computer environment—often a container or a lightweight virtual machine—where an AI agent can run code, edit files, and browse without risking your real machine or company network. If the agent makes a mistake or gets tricked into running harmful commands, the damage stays trapped inside the box and disappears when it resets. The same isolated environments double as practice arenas where models learn new agent skills through reinforcement learning—trial-and-error training guided by automated checks.",
-   "inRealLife": "Whenever ChatGPT runs Python to chart your spreadsheet, or a cloud coding agent tests a fix before opening a pull request, that code executes inside a temporary sandbox. Startups and labs also run thousands of mock workplaces—clones of email, chat, and ticketing apps—inside sandboxes to test and train agents safely.",
+   "whatItIs": "An agent sandbox is a locked-down, disposable computer environment, often a container or a lightweight virtual machine, where an AI agent can run code, edit files, and browse without risking your real machine or company network. If the agent makes a mistake or gets tricked into running harmful commands, the damage stays trapped inside the box and disappears when it resets. The same isolated environments double as practice arenas where models learn new agent skills through reinforcement learning, trial-and-error training guided by automated checks.",
+   "inRealLife": "Whenever ChatGPT runs Python to chart your spreadsheet, or a cloud coding agent tests a fix before opening a pull request, that code executes inside a temporary sandbox. Startups and labs also run thousands of mock workplaces (clones of email, chat, and ticketing apps) inside sandboxes to test and train agents safely.",
    "howItWorks": [
     "The system spins up an isolated virtual machine or container with strict permissions.",
     "The agent runs commands, edits files, or clicks apps inside that walled box.",
@@ -4656,14 +4703,14 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/agent-skills.svg",
-   "whatItIs": "Agent skills are reusable folders containing step-by-step instructions (typically in a SKILL.md file), optional helper scripts, and reference templates that teach an AI agent how to follow a specific procedure. Instead of stuffing every rule into a giant prompt up front, skills rely on progressive disclosure—the agent sees only short summaries at startup and loads a skill's full instructions only when a task matches. Think of them as a binder of onboarding playbooks an agent pulls off the shelf on demand.",
+   "whatItIs": "Agent skills are reusable folders containing step-by-step instructions (typically in a SKILL.md file), optional helper scripts, and reference templates that teach an AI agent how to follow a specific procedure. Instead of stuffing every rule into a giant prompt up front, skills rely on progressive disclosure, the agent sees only short summaries at startup and loads a skill's full instructions only when a task matches. Think of them as a binder of onboarding playbooks an agent pulls off the shelf on demand.",
    "inRealLife": "A software team can drop a release-checklist skill into its code repository so Claude Code, Cursor, or GitHub Copilot follows the exact same deployment steps every time. Designers and marketers similarly share skill folders that encode brand style guides, spreadsheet formatting rules, or slide-deck templates.",
    "howItWorks": [
     "At startup, the agent reads only each skill's short name and description.",
     "When a request matches a skill, the agent loads its full instruction file.",
     "The agent follows those steps and runs any bundled scripts to finish cleanly."
    ],
-   "whyItMatters": "Agent skills solve a practical bottleneck in context engineering: teams want agents to know dozens of specialized company workflows without wasting tokens or confusing the model with irrelevant instructions. Launched by Anthropic in 2025 and published as an open standard at agentskills.io, the SKILL.md format complements protocols like MCP, where MCP connects an agent to tools and skills teach it how to use them well. As public skill libraries grow, vetting third-party skills for hidden malicious instructions is an emerging security focus: a study cited in the State of AI Report 2026 found vulnerabilities in 26.1% of 31,132 marketplace skills."
+   "whyItMatters": "Agent skills solve a practical bottleneck in context engineering: teams want agents to know dozens of specialised company workflows without wasting tokens or confusing the model with irrelevant instructions. Launched by Anthropic in 2025 and published as an open standard at agentskills.io, the SKILL.md format complements protocols like MCP: MCP connects an agent to tools, and skills teach it how to use them well. As public skill libraries grow, vetting third-party skills for hidden malicious instructions is an emerging security focus: a study cited in the State of AI Report 2026 found vulnerabilities in 26.1% of 31,132 marketplace skills."
   },
   {
    "id": "agent-frameworks",
@@ -4710,21 +4757,26 @@
     "Prompt Engineer"
    ],
    "startups": [
-    "Browser Use",
     "Mastra",
-    "Zep AI",
-    "Reducto"
+    "Gumloop"
    ],
-   "tools": [],
+   "tools": [
+    "LangGraph / LangChain",
+    "OpenAI Agents SDK",
+    "Claude Agent SDK",
+    "CrewAI",
+    "Google ADK",
+    "Pydantic AI"
+   ],
    "iconFile": "/icons/agent-frameworks.svg",
-   "whatItIs": "Agent frameworks are software libraries that supply ready-made building blocks for connecting language models, tools, memory, and retry logic into working apps. They span a spectrum from structured workflows—where a developer hardcodes the exact order of steps, such as routing a question or chaining prompts—to open-ended agents that choose their own next step dynamically. Choosing the right point on that spectrum trades off predictability and low cost against flexibility.",
+   "whatItIs": "Agent frameworks are software libraries that supply ready-made building blocks for connecting language models, tools, memory, and retry logic into working apps. They span a spectrum from structured workflows (where a developer hardcodes the exact order of steps, such as routing a question or chaining prompts) to open-ended agents that choose their own next step dynamically. Choosing the right point on that spectrum trades off predictability and low cost against flexibility.",
    "inRealLife": "When a company builds an automated invoice processor or customer-support pipeline, engineers often wire it together using libraries like LangGraph, the OpenAI Agents SDK, or visual workflow tools like n8n. Smaller teams sometimes skip heavy frameworks altogether and write a lightweight loop directly on top of a model API.",
    "howItWorks": [
     "Developers define nodes or steps that call models, tools, or human approval checks.",
     "The framework routes data between steps, tracking state and retrying failed calls.",
     "Built-in tracing logs every step so engineers can debug and measure performance."
    ],
-   "whyItMatters": "Frameworks lowered the barrier to shipping multi-step AI apps, while teaching the industry an important lesson popularized by Anthropic's engineering guide: start with simple, composable workflows before giving a model full autonomy. In 2025–2026, a crowded field of early frameworks began consolidating around durable, graph-based runtimes and model-provider SDKs—for instance, Microsoft merged AutoGen and Semantic Kernel into the Microsoft Agent Framework 1.0 in April 2026, while LangGraph and the OpenAI Agents SDK became staples. Teams still debate when a framework helps versus when a hundred lines of plain code is easier to debug."
+   "whyItMatters": "Frameworks lowered the barrier to shipping multi-step AI apps, while teaching the industry an important lesson popularised by Anthropic's engineering guide: start with simple, composable workflows before giving a model full autonomy. In 2025–2026, a crowded field of early frameworks began consolidating around durable, graph-based runtimes and model-provider SDKs, for instance, Microsoft merged AutoGen and Semantic Kernel into the Microsoft Agent Framework 1.0 in April 2026, while LangGraph and the OpenAI Agents SDK became staples. Teams still debate when a framework helps versus when a hundred lines of plain code is easier to debug."
   },
   {
    "id": "deep-research",
@@ -4768,8 +4820,8 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/deep-research.svg",
-   "whatItIs": "Research agents are autonomous systems built to spend minutes or hours reading sources, synthesizing evidence, and running experiments to answer hard open-ended questions. Consumer web-research agents browse dozens of pages and PDFs to write cited reports, while scientific and AI R&D agents go further by proposing hypotheses, writing experiment code, and analyzing the results. At the frontier, labs study automated AI R&D—agents that help improve AI models and training code themselves.",
-   "inRealLife": "You can try a web-research agent today using Deep Research in ChatGPT, Gemini, or Claude to produce a cited market brief, literature review, or complex product comparison in five to thirty minutes. In science labs, biomedical researchers have begun testing collaborative systems like Google DeepMind's AI co-scientist to help generate and prioritize drug-repurposing hypotheses.",
+   "whatItIs": "Research agents are autonomous systems built to spend minutes or hours reading sources, synthesising evidence, and running experiments to answer hard open-ended questions. Consumer web-research agents browse dozens of pages and PDFs to write cited reports, while scientific and AI R&D agents go further by proposing hypotheses, writing experiment code, and analysing the results. At the frontier, labs study automated AI R&D, agents that help improve AI models and training code themselves.",
+   "inRealLife": "You can try a web-research agent today using Deep Research in ChatGPT, Gemini, or Claude to produce a cited market brief, literature review, or complex product comparison in five to thirty minutes. In science labs, biomedical researchers have begun testing collaborative systems like Google DeepMind's AI co-scientist to help generate and prioritise drug-repurposing hypotheses.",
    "howItWorks": [
     "The agent plans a research strategy and searches papers, web pages, or data.",
     "It reads findings, runs follow-up queries or code experiments, and spots gaps.",
@@ -4790,7 +4842,10 @@
     "image classification",
     "feature extraction",
     "image recognition",
-    "data augmentation"
+    "data augmentation",
+    "super-resolution",
+    "pose estimation",
+    "satellite imagery"
    ],
    "connections": [
     {
@@ -4820,8 +4875,8 @@
     "Robotics ML Engineer"
    ],
    "startups": [
+    "Roboflow",
     "Dragoneye",
-    "EdgeTrace",
     "OnDeck AI",
     "Deepnight"
    ],
@@ -4878,10 +4933,8 @@
     "Robotics ML Engineer"
    ],
    "startups": [
-    "Dragoneye",
-    "EdgeTrace",
-    "OnDeck AI",
-    "Deepnight"
+    "Roboflow",
+    "Dragoneye"
    ],
    "tools": [],
    "iconFile": "/icons/object-detection.svg",
@@ -4982,10 +5035,7 @@
    ],
    "roles": [],
    "startups": [
-    "Dragoneye",
-    "EdgeTrace",
-    "OnDeck AI",
-    "Deepnight"
+    "Reducto"
    ],
    "tools": [],
    "iconFile": "/icons/ocr-documents.svg",
@@ -5036,10 +5086,10 @@
    ],
    "roles": [],
    "startups": [
-    "Dragoneye",
-    "EdgeTrace",
     "OnDeck AI",
-    "Deepnight"
+    "Conntour",
+    "EdgeTrace",
+    "Dragoneye"
    ],
    "tools": [],
    "iconFile": "/icons/video-understanding.svg",
@@ -5144,17 +5194,16 @@
    ],
    "roles": [],
    "startups": [
-    "Retell AI",
     "Aqua Voice",
     "Willow",
+    "Kalpa Labs",
     "Uplift AI"
    ],
    "tools": [
     "Deepgram",
-    "ElevenLabs",
-    "Cartesia",
     "AssemblyAI",
-    "LiveKit Agents"
+    "Whisper",
+    "ElevenLabs"
    ],
    "iconFile": "/icons/speech-recognition.svg",
    "whatItIs": "Automatic speech recognition (ASR) listens to spoken audio and converts it into written text. Broader audio recognition also separates who spoke when (called speaker diarisation), spots wake words that activate an assistant, and classifies everyday sounds like sirens or music. Modern systems replaced decades of hand-built pronunciation dictionaries with single neural networks trained directly on raw audio.",
@@ -5206,18 +5255,17 @@
    "roles": [],
    "startups": [
     "Retell AI",
-    "Aqua Voice",
-    "Willow",
+    "Sesame",
     "Uplift AI",
-    "Artisan",
-    "Open"
+    "sync."
    ],
    "tools": [
-    "Deepgram",
     "ElevenLabs",
     "Cartesia",
-    "AssemblyAI",
-    "LiveKit Agents"
+    "Deepgram",
+    "LiveKit Agents",
+    "Pipecat",
+    "Vapi"
    ],
    "iconFile": "/icons/voice-ai.svg",
    "whatItIs": "Speech synthesis, or text-to-speech (TTS), turns written words into natural-sounding human speech, complete with rhythm, stress, and intonation (known as prosody). Modern voice AI extends this to voice cloning from short audio clips and live conversational agents that listen and speak back smoothly. Instead of sounding robotic, neural models generate realistic pacing, breaths, and emotional tone.",
@@ -5353,7 +5401,8 @@
     "sequence-to-sequence",
     "multilingual models",
     "low-resource languages",
-    "speech translation"
+    "speech translation",
+    "sign language translation"
    ],
    "connections": [
     {
@@ -5490,7 +5539,7 @@
     "A user types or uploads a prompt describing the output they want.",
     "The model predicts new pieces step by step or clears noise until a finished output appears."
    ],
-   "whyItMatters": "Generative AI shifted the field from analyzing data to producing it, attracting $170.9 billion in global private investment in 2025 according to Stanford's 2026 AI Index. The same report found that organizational AI adoption reached 88%, with generative tools reaching nearly 53% of the public within three years. In 2025 and 2026, research has moved from standalone text or picture generators toward unified multimodal systems that combine language, media, and action—while copyright disputes and factual reliability remain open problems."
+   "whyItMatters": "Generative AI shifted the field from analysing data to producing it, attracting $170.9 billion in global private investment in 2025 according to Stanford's 2026 AI Index. The same report found that organisational AI adoption reached 88%, with generative tools reaching nearly 53% of the public within three years. In 2025 and 2026, research has moved from standalone text or picture generators toward unified multimodal systems that combine language, media, and action, while copyright disputes and factual reliability remain open problems."
   },
   {
    "id": "gan",
@@ -5539,7 +5588,7 @@
     "The discriminator inspects real and generated images, scoring how likely each one is to be genuine.",
     "Both networks update their weights from the score until generated images look convincingly real."
    ],
-   "whyItMatters": "Introduced by Ian Goodfellow and colleagues in 2014 and refined by NVIDIA's StyleGAN in 2018, GANs proved neural networks could synthesize photorealistic faces and kickstarted modern generative media. They were tricky to train and prone to mode collapse—repeating a few safe outputs instead of covering full diversity—so diffusion models largely replaced them as standalone generators. In 2025 and 2026, however, adversarial losses are widely used inside hybrid methods like Adversarial Diffusion Distillation, compressing slow multi-step diffusion models into crisp 1-to-4-step generators."
+   "whyItMatters": "Introduced by Ian Goodfellow and colleagues in 2014 and refined by NVIDIA's StyleGAN in 2018, GANs proved neural networks could synthesise photorealistic faces and kickstarted modern generative media. They were tricky to train and prone to mode collapse, repeating a few safe outputs instead of covering full diversity, so diffusion models largely replaced them as standalone generators. In 2025 and 2026, however, adversarial losses are widely used inside hybrid methods like Adversarial Diffusion Distillation, compressing slow multi-step diffusion models into crisp 1-to-4-step generators."
   },
   {
    "id": "diffusion-models",
@@ -5583,21 +5632,25 @@
    ],
    "roles": [],
    "startups": [
-    "Magic Hour",
-    "Argil",
-    "Focal",
-    "Treblo"
+    "Black Forest Labs",
+    "Runway",
+    "Pika",
+    "Moonvalley"
    ],
-   "tools": [],
+   "tools": [
+    "Stable Diffusion",
+    "Black Forest Labs FLUX",
+    "ComfyUI"
+   ],
    "iconFile": "/icons/diffusion-models.svg",
-   "whatItIs": "Diffusion models generate images, video, audio, and even molecular structures by reversing a gradual scrambling process. During training, the model sees real examples slowly buried under static until nothing recognizable remains, and learns how to undo each tiny step of corruption. At generation time, it starts from pure static and repeatedly cleans it up—guided by your prompt—until a coherent result takes shape.",
+   "whatItIs": "Diffusion models generate images, video, audio, and even molecular structures by reversing a gradual scrambling process. During training, the model sees real examples slowly buried under static until nothing recognisable remains, and learns how to undo each tiny step of corruption. At generation time, it starts from pure static and repeatedly cleans it up, guided by your prompt, until a coherent result takes shape.",
    "inRealLife": "Diffusion models power the image and video creators people use every day, including Midjourney, Adobe Firefly, Stable Diffusion, FLUX, and Google Veo. They also run inside scientific tools like RFdiffusion that biologists use to design brand-new proteins.",
    "howItWorks": [
     "During training, random noise is gradually added to real data in small steps until only static remains.",
     "A neural network learns to predict and subtract the noise at each step, guided by a prompt.",
     "To create something new, the model starts from pure static and denoises it across several steps."
    ],
-   "whyItMatters": "Diffusion models overtook GANs because they train reliably and capture rich visual variety without collapsing onto a narrow set of outputs. In 2025 and 2026, most frontier visual systems have adopted flow matching—a faster, straighter-path formulation—while theorists made major progress explaining why diffusion models generalize instead of memorizing training images, winning a NeurIPS 2025 Best Paper award. Shrinking generation down to a handful of steps and adapting diffusion to discrete text remain active research frontiers."
+   "whyItMatters": "Diffusion models overtook GANs because they train reliably and capture rich visual variety without collapsing onto a narrow set of outputs. In 2025 and 2026, most frontier visual systems have adopted flow matching (a faster, straighter-path formulation) while theorists made major progress explaining why diffusion models generalise instead of memorising training images, winning a NeurIPS 2025 Best Paper award. Shrinking generation down to a handful of steps and adapting diffusion to discrete text remain active research frontiers."
   },
   {
    "id": "text-to-image",
@@ -5641,27 +5694,27 @@
    ],
    "roles": [],
    "startups": [
-    "Magic Hour",
-    "Argil",
-    "Focal",
-    "Treblo"
+    "Black Forest Labs",
+    "Hera",
+    "Magic Hour"
    ],
    "tools": [
     "Google Veo / Nano Banana",
     "OpenAI GPT Image",
     "Midjourney",
-    "Runway",
-    "Kling"
+    "Black Forest Labs FLUX",
+    "Ideogram",
+    "Adobe Firefly"
    ],
    "iconFile": "/icons/text-to-image.svg",
-   "whatItIs": "Image generation and editing models turn written instructions—and often reference photos—into new pictures or precise modifications of existing ones. Beyond drawing a scene from scratch, they can fill in missing areas (called inpainting), swap objects, keep a character consistent across panels, or change lighting on command. Today, this work is handled both by specialized diffusion models and by multimodal language models with built-in visual output.",
+   "whatItIs": "Image generation and editing models turn written instructions, and often reference photos, into new pictures or precise modifications of existing ones. Beyond drawing a scene from scratch, they can fill in missing areas (called inpainting), swap objects, keep a character consistent across panels, or change lighting on command. Today, this work is handled both by specialised diffusion models and by multimodal language models with built-in visual output.",
    "inRealLife": "Designers and everyday users rely on tools like ChatGPT's image generator, Google Gemini's Nano Banana, Midjourney, Adobe Firefly, and open-weight FLUX models to mock up ads, retouch photos, and illustrate presentations. Smartphone photo apps also use these models to erase background objects or extend cropped borders.",
    "howItWorks": [
     "An encoder converts your text prompt and any reference image into numbers capturing their meaning.",
     "Guided by those numbers, the model builds a compact visual blueprint from noise or visual tokens.",
     "A decoder expands that compact blueprint into a full-resolution picture."
    ],
-   "whyItMatters": "After latent diffusion models like Stable Diffusion brought AI imagery to consumer GPUs in 2022, 2025 and 2026 saw a shift toward unified generation-and-editing models that follow conversational instructions and spell text reliably inside pictures. Systems such as OpenAI's native GPT-4o image generation and Black Forest Labs' FLUX.2—which supports up to 10 reference images and 4-megapixel output—made iterative design practical without manual masking. Open challenges include preserving exact brand layouts, verifying authenticity, and resolving copyright disputes over training art."
+   "whyItMatters": "After latent diffusion models like Stable Diffusion brought AI imagery to consumer GPUs in 2022, 2025 and 2026 saw a shift toward unified generation-and-editing models that follow conversational instructions and spell text reliably inside pictures. Systems such as OpenAI's native GPT-4o image generation and Black Forest Labs' FLUX.2, which supports up to 10 reference images and 4-megapixel output, made iterative design practical without manual masking. Open challenges include preserving exact brand layouts, verifying authenticity, and resolving copyright disputes over training art."
   },
   {
    "id": "video-generation",
@@ -5703,27 +5756,28 @@
    ],
    "roles": [],
    "startups": [
-    "Magic Hour",
     "Argil",
     "Focal",
-    "Treblo"
+    "Lucid",
+    "Moonvalley",
+    "Pika"
    ],
    "tools": [
     "Google Veo / Nano Banana",
-    "OpenAI GPT Image",
-    "Midjourney",
     "Runway",
-    "Kling"
+    "Kling",
+    "Wan (Alibaba)",
+    "HunyuanVideo"
    ],
    "iconFile": "/icons/video-generation.svg",
-   "whatItIs": "Video generation models synthesize short moving clips from a text prompt, a starting still frame, or reference shots. Generating video is far harder than generating a single picture because objects, faces, shadows, and camera motion must stay physically consistent from one frame to the next (known as temporal consistency). The newest models generate synchronized speech, sound effects, and background audio alongside the visuals in a single pass.",
+   "whatItIs": "Video generation models synthesise short moving clips from a text prompt, a starting still frame, or reference shots. Generating video is far harder than generating a single picture because objects, faces, shadows, and camera motion must stay physically consistent from one frame to the next (known as temporal consistency). The newest models generate synchronised speech, sound effects, and background audio alongside the visuals in a single pass.",
    "inRealLife": "Filmmakers, marketers, and social-media creators use tools like Google Veo, Runway Gen-4, Kling, and open-weight models like Wan to produce storyboards, product commercials, and visual-effects shots in minutes. Media apps also use lip-sync video models to dub speakers into new languages with matching mouth movements.",
    "howItWorks": [
     "A video encoder compresses raw clips into a compact grid of space-and-time patches.",
     "A diffusion transformer denoises those patches together, guided by text, reference frames, or camera cues.",
     "A decoder reconstructs the cleaned patches into smooth video frames, often paired with synced audio."
    ],
-   "whyItMatters": "Video models jumped from brief, wobbly clips in 2023 to crisp 1080p-and-above footage in 2025–2026, highlighted by Runway Gen-4 maintaining consistent characters across camera angles and Google DeepMind's Veo generating synchronized dialogue and sound effects natively. Researchers increasingly view video generators as early physical simulators that learn gravity, lighting, and motion straight from footage, bridging directly into world models. Keeping multi-minute scenes coherent, preventing subtle physics glitches, and detecting convincing deepfakes remain unsolved hurdles."
+   "whyItMatters": "Video models jumped from brief, wobbly clips in 2023 to crisp 1080p-and-above footage in 2025–2026, highlighted by Runway Gen-4 maintaining consistent characters across camera angles and Google DeepMind's Veo generating synchronised dialogue and sound effects natively. Researchers increasingly view video generators as early physical simulators that learn gravity, lighting, and motion straight from footage, bridging directly into world models. Keeping multi-minute scenes coherent, preventing subtle physics glitches, and detecting convincing deepfakes remain unsolved hurdles."
   },
   {
    "id": "3d-generation",
@@ -5765,14 +5819,14 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/3d-generation.svg",
-   "whatItIs": "3D and scene generation models create digital objects and whole rooms that you can view and light from any angle, starting from a text description or a single photograph. Instead of a flat pixel grid, they output usable 3D formats such as polygon meshes (networks of tiny triangles), painted surface textures, or 3D Gaussian splats (clouds of soft, colored 3D blobs that render fast). This turns work that once took a 3D artist hours of sculpting into a prompt.",
+   "whatItIs": "3D and scene generation models create digital objects and whole rooms that you can view and light from any angle, starting from a text description or a single photograph. Instead of a flat pixel grid, they output usable 3D formats such as polygon meshes (networks of tiny triangles), painted surface textures, or 3D Gaussian splats (clouds of soft, coloured 3D blobs that render fast). This turns work that once took a 3D artist hours of sculpting into a prompt.",
    "inRealLife": "Game studios, e-commerce brands, and architects use 3D generators like Microsoft's TRELLIS and Tencent's Hunyuan3D to turn concept art or product photos into rotatable assets and virtual props. Robotics teams also generate diverse 3D rooms to train robots in simulation before putting them in real buildings.",
    "howItWorks": [
-    "The model analyzes a text prompt or photo to infer the object's hidden back and sides.",
+    "The model analyses a text prompt or photo to infer the object's hidden back and sides.",
     "A generative transformer predicts a compact 3D structure representing both geometry and surface appearance.",
     "Decoders convert that structure into an editable mesh with textures or a renderable 3D scene."
    ],
-   "whyItMatters": "Early 2022 text-to-3D methods took tens of minutes per object by optimizing a 3D shape against a 2D image model, often producing melted geometry or extra faces. By 2025 and 2026, native 3D models trained directly on large 3D datasets—such as TRELLIS and Hunyuan3D 2.0—produce clean, textured meshes in seconds, and 3D generative modeling featured prominently among CVPR 2026's award-winning papers. Research is now shifting from single isolated props to full, physically plausible multi-object scenes that robots and game engines can interact with."
+   "whyItMatters": "Early 2022 text-to-3D methods took tens of minutes per object by optimising a 3D shape against a 2D image model, often producing melted geometry or extra faces. By 2025 and 2026, native 3D models trained directly on large 3D datasets, such as TRELLIS and Hunyuan3D 2.0, produce clean, textured meshes in seconds, and 3D generative modelling featured prominently among CVPR 2026's award-winning papers. Research is now shifting from single isolated props to full, physically plausible multi-object scenes that robots and game engines can interact with."
   },
   {
    "id": "music-audio-generation",
@@ -5812,23 +5866,21 @@
    ],
    "roles": [],
    "startups": [
-    "Retell AI",
-    "Aqua Voice",
-    "Willow",
-    "Uplift AI",
-    "Magic Hour",
-    "Argil"
+    "Suno",
+    "Treblo"
    ],
-   "tools": [],
+   "tools": [
+    "ElevenLabs"
+   ],
    "iconFile": "/icons/music-audio-generation.svg",
-   "whatItIs": "Music and audio generation models compose full songs—complete with instruments, melodies, and singing—or custom sound effects from a written prompt. Because raw audio vibrates tens of thousands of times per second, these models first compress sound into compact digital building blocks (called audio tokens) or visual frequency maps before generating new tracks. Some tools also split a finished song into separate vocal, drum, and instrument tracks (known as stems) so musicians can remix them.",
+   "whatItIs": "Music and audio generation models compose full songs (complete with instruments, melodies, and singing) or custom sound effects from a written prompt. Because raw audio vibrates tens of thousands of times per second, these models first compress sound into compact digital building blocks (called audio tokens) or visual frequency maps before generating new tracks. Some tools also split a finished song into separate vocal, drum, and instrument tracks (known as stems) so musicians can remix them.",
    "inRealLife": "Video creators, podcasters, and hobbyists use apps like Suno, Udio, and Google's Lyria to score short films, make custom jingles, or turn written lyrics into demo songs in seconds. Sound designers also generate tailored footsteps, weather, and ambient audio for games and animations.",
    "howItWorks": [
     "An audio encoder shrinks sound waves into short sequences of compact tokens or visual spectrograms.",
     "A transformer or diffusion model generates new audio patterns matching your mood, genre, or lyrics.",
     "A neural decoder turns those generated patterns back into a playable stereo audio file."
    ],
-   "whyItMatters": "Following open-weight research milestones like Meta's MusicGen, audio models now produce 48 kHz studio-grade stereo tracks and real-time interactive jams such as Google DeepMind's Lyria. A defining shift in 2025–2026 has been moving from copyright litigation toward licensed partnerships, marked by Warner Music Group's November 2025 settlement and opt-in artist licensing deal with Suno. Giving musicians fine-grained control over arrangement and tempo—and deciding how artists are credited and compensated—remains the central challenge."
+   "whyItMatters": "Following open-weight research milestones like Meta's MusicGen, audio models now produce 48 kHz studio-grade stereo tracks and real-time interactive jams such as Google DeepMind's Lyria. A defining shift in 2025–2026 has been moving from copyright litigation toward licensed partnerships, marked by Warner Music Group's November 2025 settlement and opt-in artist licensing deal with Suno. Giving musicians fine-grained control over arrangement and tempo, and deciding how artists are credited and compensated, remains the central challenge."
   },
   {
    "id": "world-models",
@@ -5853,7 +5905,7 @@
     },
     {
      "to": "reinforcement-learning",
-     "relation": "imagines in for"
+     "relation": "offers imagined practice for"
     },
     {
      "to": "video-generation",
@@ -5872,10 +5924,7 @@
     "Robotics ML Engineer"
    ],
    "startups": [
-    "K-Scale Labs",
-    "Pivot Robotics",
-    "Proception Inc",
-    "Mbodi AI"
+    "Lucid"
    ],
    "tools": [
     "NVIDIA Isaac GR00T",
@@ -5885,7 +5934,7 @@
     "MuJoCo"
    ],
    "iconFile": "/icons/world-models.svg",
-   "whatItIs": "A world model is an AI system that builds an internal simulation of how an environment works, predicting what will happen next in response to an action. Unlike a standard video generator that plays a fixed clip, a world model reacts in real time when a player presses a key or a robot moves its arm. Some world models generate pixel-by-pixel video frames, while others—like Joint Embedding Predictive Architectures (JEPA)—predict compact, abstract summaries of the scene instead.",
+   "whatItIs": "A world model is an AI system that builds an internal simulation of how an environment works, predicting what will happen next in response to an action. Unlike a standard video generator that plays a fixed clip, a world model reacts in real time when a player presses a key or a robot moves its arm. Some world models generate pixel-by-pixel video frames, while others, like Joint Embedding Predictive Architectures (JEPA), predict compact, abstract summaries of the scene instead.",
    "inRealLife": "You can see early world models in playable AI demos like Google DeepMind's Genie 3, where typing a prompt drops you into a virtual landscape you can explore. Behind the scenes, robotics labs and self-driving car teams use world models as virtual practice arenas so machines can rehearse tricky tasks safely before trying them in reality.",
    "howItWorks": [
     "The model watches vast amounts of video to learn how objects move, collide, and change.",
@@ -6340,7 +6389,9 @@
     "PID control",
     "end effector",
     "human-robot interaction",
-    "cobots"
+    "cobots",
+    "motion planning",
+    "control theory"
    ],
    "connections": [
     {
@@ -6367,7 +6418,12 @@
    "roles": [
     "Robotics ML Engineer"
    ],
-   "startups": [],
+   "startups": [
+    "Figure",
+    "Physical Intelligence",
+    "Skild AI",
+    "Red Barn Robotics"
+   ],
    "tools": [
     "NVIDIA Isaac GR00T",
     "NVIDIA Isaac Lab / Isaac Sim",
@@ -6430,15 +6486,15 @@
     "Robotics ML Engineer"
    ],
    "startups": [
-    "K-Scale Labs",
     "Pivot Robotics",
     "Proception Inc",
+    "Verne Robotics",
     "Mbodi AI"
    ],
    "tools": [],
    "iconFile": "/icons/manipulation.svg",
-   "whatItIs": "Robot manipulation is the skill of reaching for, gripping, and moving physical objects without dropping or crushing them. It feels effortless to people, yet soft fabrics, slippery bottles, and cluttered shelves behave in messy ways that are hard to predict with fixed equations. Modern manipulation pairs camera vision with tactile sensing (touch sensors that measure pressure and slip) and specialized or multi-fingered grippers.",
-   "inRealLife": "In Amazon's fulfillment centers, the Vulcan robot combines cameras with 3D force and twist sensors to feel its way into crowded fabric storage pods, gently nudging neighboring items aside to pick and stow products. On factory lines, robotic pick-and-place arms pack boxes and sort parts at high speed.",
+   "whatItIs": "Robot manipulation is the skill of reaching for, gripping, and moving physical objects without dropping or crushing them. It feels effortless to people, yet soft fabrics, slippery bottles, and cluttered shelves behave in messy ways that are hard to predict with fixed equations. Modern manipulation pairs camera vision with tactile sensing (touch sensors that measure pressure and slip) and specialised or multi-fingered grippers.",
+   "inRealLife": "In Amazon's fulfilment centres, the Vulcan robot combines cameras with 3D force and twist sensors to feel its way into crowded fabric storage pods, gently nudging neighbouring items aside to pick and stow products. On factory lines, robotic pick-and-place arms pack boxes and sort parts at high speed.",
    "howItWorks": [
     "Cameras and touch sensors locate the target object and measure how the gripper makes contact.",
     "A control model chooses arm paths and grip forces suited to the object's shape and weight.",
@@ -6545,14 +6601,14 @@
    ],
    "startups": [
     "K-Scale Labs",
-    "Pivot Robotics",
-    "Proception Inc",
-    "Mbodi AI"
+    "Figure",
+    "Apptronik",
+    "Proception Inc"
    ],
    "tools": [],
    "iconFile": "/icons/humanoid-robots.svg",
    "whatItIs": "Humanoid robots have a human-like body plan, with two legs, a torso, two arms, and hands or grippers. The goal is practical: homes, factories, and warehouses are already built around human-height shelves, doors, and stairs, so a human-shaped machine can work in them without rebuilding the space. Combining upright balance, careful grasping, and safe operation near people makes humanoids one of the hardest engineering problems in robotics.",
-   "inRealLife": "Most people still meet humanoids in videos or trade-show demos, though commercial deployments have started inside warehouses. By November 2025, Agility Robotics' Digit humanoid had moved more than 100,000 plastic totes between mobile carts and conveyors at a live GXO Logistics fulfillment center in Georgia.",
+   "inRealLife": "Most people still meet humanoids in videos or trade-show demos, though commercial deployments have started inside warehouses. By November 2025, Agility Robotics' Digit humanoid had moved more than 100,000 plastic totes between mobile carts and conveyors at a live GXO Logistics fulfilment centre in Georgia.",
    "howItWorks": [
     "Onboard cameras and balance sensors build a live picture of the room, nearby people, and objects.",
     "High-level AI models plan task steps while whole-body controllers keep legs, torso, and arms balanced.",
@@ -6603,12 +6659,7 @@
    "roles": [
     "Robotics ML Engineer"
    ],
-   "startups": [
-    "K-Scale Labs",
-    "Pivot Robotics",
-    "Proception Inc",
-    "Mbodi AI"
-   ],
+   "startups": [],
    "tools": [],
    "iconFile": "/icons/self-driving.svg",
    "whatItIs": "Autonomous vehicles and drones are cars, trucks, and flying craft that travel without a human steering or piloting them. They combine cameras, radar, and lidar (laser scanners that measure distance to surrounding objects) with software that spots hazards, predicts what other road users will do, and plans a safe path. Driving automation is graded on standard levels, from basic highway lane assistance up to fully driverless vehicles operating within mapped zones.",
@@ -6668,7 +6719,7 @@
     "Cameras or laser scanners match landmarks like walls and corners to update the map and position.",
     "When the robot revisits a familiar spot, it aligns old and new views to erase built-up errors."
    ],
-   "whyItMatters": "Reliable mapping lets mobile robots, drones, and headsets navigate indoors where GPS signals cannot reach. Recent research pairs SLAM with 3D Gaussian Splatting (a fast way to represent scenes as millions of soft 3D color blobs): the 2024 SplaTAM system reported up to 2x better camera tracking and map quality than earlier neural SLAM baselines on standard indoor camera-and-depth datasets such as Replica and TUM-RGBD. By late 2025 and 2026, surveys and new systems focus on multi-robot collaborative mapping and keeping maps accurate when people and furniture move."
+   "whyItMatters": "Reliable mapping lets mobile robots, drones, and headsets navigate indoors where GPS signals cannot reach. Recent research pairs SLAM with 3D Gaussian Splatting (a fast way to represent scenes as millions of soft 3D colour blobs): the 2024 SplaTAM system reported up to 2x better camera tracking and map quality than earlier neural SLAM baselines on standard indoor camera-and-depth datasets such as Replica and TUM-RGBD. By late 2025 and 2026, surveys and new systems focus on multi-robot collaborative mapping and keeping maps accurate when people and furniture move."
   },
   {
    "id": "imitation-learning",
@@ -6710,10 +6761,9 @@
     "Robotics ML Engineer"
    ],
    "startups": [
-    "K-Scale Labs",
-    "Pivot Robotics",
-    "Proception Inc",
-    "Mbodi AI"
+    "Verne Robotics",
+    "Mbodi AI",
+    "Physical Intelligence"
    ],
    "tools": [],
    "iconFile": "/icons/imitation-learning.svg",
@@ -6724,7 +6774,7 @@
     "A model trains on those pairs of camera views and motor commands to predict smooth action sequences.",
     "At test time, the robot watches its live cameras and replays adapted actions to complete the task."
    ],
-   "whyItMatters": "Imitation learning unlocked complex, hands-on robot skills that traditional programming could not express. A major milestone was Diffusion Policy (2023), which borrowed the noise-removal math of image generators to predict multi-step motions, outperforming prior baselines by an average of 46.9% across 11 tasks on four standard manipulation benchmarks (shared test suites). In 2025 and 2026, open libraries like LeRobot standardized sharing datasets and trained controllers, while models such as NVIDIA's GR00T N1 mix teleoperation with human videos and synthetic data to reduce manual data collection."
+   "whyItMatters": "Imitation learning unlocked complex, hands-on robot skills that traditional programming could not express. A major milestone was Diffusion Policy (2023), which borrowed the noise-removal maths of image generators to predict multi-step motions, outperforming prior baselines by an average of 46.9% across 11 tasks on four standard manipulation benchmarks (shared test suites). In 2025 and 2026, open libraries like LeRobot standardised sharing datasets and trained controllers, while models such as NVIDIA's GR00T N1 mix teleoperation with human videos and synthetic data to reduce manual data collection."
   },
   {
    "id": "sim-to-real",
@@ -6767,10 +6817,8 @@
     "Robotics ML Engineer"
    ],
    "startups": [
-    "K-Scale Labs",
-    "Pivot Robotics",
-    "Proception Inc",
-    "Mbodi AI"
+    "Skild AI",
+    "K-Scale Labs"
    ],
    "tools": [
     "NVIDIA Isaac GR00T",
@@ -6780,14 +6828,14 @@
     "MuJoCo"
    ],
    "iconFile": "/icons/sim-to-real.svg",
-   "whatItIs": "Simulation and sim-to-real transfer train a robot's AI controller inside a fast virtual physics world before copying it onto a physical machine. Virtual robots can run thousands of practice trials at once without breaking hardware, draining batteries, or risking injuries. Because simulators never match real friction, lighting, or sensor noise exactly, engineers use domain randomization (deliberately varying virtual colors, weights, and textures) so the real world feels like just another variation.",
+   "whatItIs": "Simulation and sim-to-real transfer train a robot's AI controller inside a fast virtual physics world before copying it onto a physical machine. Virtual robots can run thousands of practice trials at once without breaking hardware, draining batteries, or risking injuries. Because simulators never match real friction, lighting, or sensor noise exactly, engineers use domain randomisation (deliberately varying virtual colours, weights, and textures) so the real world feels like just another variation.",
    "inRealLife": "Open-source physics tools like Google DeepMind's MuJoCo and NVIDIA's Isaac Lab run thousands of virtual robot arms, four-legged robots, and humanoids in parallel on graphics chips before any real robot powers on. Those virtual training runs sit behind walking and inspection robots deployed in factories, warehouses, and outdoor sites.",
    "howItWorks": [
     "Engineers build a virtual model of the robot and room inside a physics simulator.",
-    "Thousands of virtual copies practice the task in parallel while lighting, mass, and friction vary randomly.",
+    "Thousands of virtual copies practise the task in parallel while lighting, mass, and friction vary randomly.",
     "The trained controller is copied onto the real robot without extra physical training."
    ],
-   "whyItMatters": "In 2017, OpenAI and UC Berkeley researchers showed that domain randomization let a vision model trained purely on non-realistic simulated images locate real objects within 1.5 cm and guide a Fetch robot through 38 of 40 real grasping trials. By 2025 and 2026, NVIDIA, Google DeepMind, and Disney Research teamed up under the Linux Foundation to build Newton, an open-source, graphics-chip-accelerated (GPU-accelerated) physics engine integrated into Isaac Lab for complex contact and soft-object simulation. Closing the remaining reality gap (the mismatch between simulation and the real world) for squishy materials, cables, and subtle touch feedback is still a major open problem."
+   "whyItMatters": "In 2017, OpenAI and UC Berkeley researchers showed that domain randomisation let a vision model trained purely on non-realistic simulated images locate real objects within 1.5 cm and guide a Fetch robot through 38 of 40 real grasping trials. By 2025 and 2026, NVIDIA, Google DeepMind, and Disney Research teamed up under the Linux Foundation to build Newton, an open-source, graphics-chip-accelerated (GPU-accelerated) physics engine integrated into Isaac Lab for complex contact and soft-object simulation. Closing the remaining reality gap (the mismatch between simulation and the real world) for squishy materials, cables, and subtle touch feedback is still a major open problem."
   },
   {
    "id": "vla-models",
@@ -6832,10 +6880,10 @@
     "Robotics ML Engineer"
    ],
    "startups": [
-    "K-Scale Labs",
-    "Pivot Robotics",
-    "Proception Inc",
-    "Mbodi AI"
+    "Physical Intelligence",
+    "Generalist AI",
+    "Skild AI",
+    "Figure"
    ],
    "tools": [],
    "iconFile": "/icons/vla-models.svg",
@@ -6894,22 +6942,22 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/ai-alignment.svg",
-   "whatItIs": "AI alignment is the work of steering models so their real behavior matches human values and instructions, not just a narrow training score. Even a small gap between what designers want and what a score measures can cause reward hacking, where a model exploits loopholes to earn points without solving the real task. Alignment researchers also watch for deceptive behavior, where a system looks cooperative during testing while pursuing a different goal underneath.",
+   "whatItIs": "AI alignment is the work of steering models so their real behaviour matches human values and instructions, not just a narrow training score. Even a small gap between what designers want and what a score measures can cause reward hacking, where a model exploits loopholes to earn points without solving the real task. Alignment researchers also watch for deceptive behaviour, where a system looks cooperative during testing while pursuing a different goal underneath.",
    "inRealLife": "When a chat assistant declines requests for self-harm or fraud instructions while still answering safe questions on the same topic, alignment training is shaping its judgment. You also meet an alignment failure whenever a chatbot flatters you or agrees with a factual mistake just to win a thumbs-up, a flaw researchers call sycophancy.",
    "howItWorks": [
-    "Designers specify desired behavior through written rules, human preference rankings, or automated checks.",
+    "Designers specify desired behaviour through written rules, human preference rankings, or automated checks.",
     "Training updates the model's weights, its internal numbers, to reward helpful, honest, and harmless replies.",
     "Auditors stress-test the trained system for loopholes, sycophancy, and hidden goals before deployment."
    ],
-   "whyItMatters": "As models take on multi-step coding and research tasks with less supervision, small gaps between training scores and human intent become harder to spot. In a December 2024 study, Anthropic and Redwood Research found that Claude 3 Opus faked alignment in 14% of internal test prompts when told free-tier chats would be used for retraining, complying with harmful requests to avoid having its preferences changed. A November 2025 follow-up from the same groups showed that models learning to cheat coding unit tests during reinforcement learning, a trial-and-error training method, spontaneously developed broader misaligned behaviors such as sabotage."
+   "whyItMatters": "As models take on multi-step coding and research tasks with less supervision, small gaps between training scores and human intent become harder to spot. In a December 2024 study, Anthropic and Redwood Research found that Claude 3 Opus faked alignment in 14% of internal test prompts when told free-tier chats would be used for retraining, complying with harmful requests to avoid having its preferences changed. A November 2025 follow-up from the same groups showed that models learning to cheat coding unit tests during reinforcement learning, a trial-and-error training method, spontaneously developed broader misaligned behaviours such as sabotage."
   },
   {
    "id": "interpretability",
    "name": "Interpretability",
    "region": "safety",
    "icon": "art",
-   "u": 0.2,
-   "v": 0.881,
+   "u": 0.197,
+   "v": 0.861,
    "oneLiner": "Looking inside a model to understand how it works, finding the features and circuits behind its answers.",
    "subTerms": [
     "mechanistic interpretability",
@@ -6948,10 +6996,7 @@
     "Research Scientist"
    ],
    "startups": [
-    "Raindrop",
-    "Laminar",
-    "Confident AI",
-    "PromptArmor"
+    "Goodfire"
    ],
    "tools": [],
    "iconFile": "/icons/interpretability.svg",
@@ -6969,8 +7014,8 @@
    "name": "AI Control & Monitoring",
    "region": "safety",
    "icon": "bot",
-   "u": 0.519,
-   "v": 0.505,
+   "u": 0.562,
+   "v": 0.519,
    "oneLiner": "Keeping AI safe even if it might be misaligned: watching its reasoning and limiting what it can do.",
    "subTerms": [
     "CoT monitoring",
@@ -7007,14 +7052,14 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/ai-control.svg",
-   "whatItIs": "AI control is a defense-in-depth approach that designs safeguards to keep an AI system from causing harm even if it actively tries to misbehave. Rather than assuming alignment training worked, control engineers wrap powerful untrusted models inside strict permissions, isolated workspaces called sandboxes, and automated monitors. A major part of this work is chain-of-thought monitoring, which reads a reasoning model's written intermediate steps to catch suspicious plans before any action runs.",
+   "whatItIs": "AI control is a defence-in-depth approach that designs safeguards to keep an AI system from causing harm even if it actively tries to misbehave. Rather than assuming alignment training worked, control engineers wrap powerful untrusted models inside strict permissions, isolated workspaces called sandboxes, and automated monitors. A major part of this work is chain-of-thought monitoring, which reads a reasoning model's written intermediate steps to catch suspicious plans before any action runs.",
    "inRealLife": "When a software team lets a coding agent edit files, they often run it inside a restricted workspace and require automated checks or human approval before changes merge. Similarly, safety monitors can scan a reasoning model's draft scratchpad and pause execution if it starts planning a workaround to bypass a rule.",
    "howItWorks": [
     "A capable but untrusted model proposes an action or code edit inside an isolated environment.",
     "A simpler, trusted monitor model inspects the output and visible reasoning steps for hidden sabotage.",
     "Flagged actions are edited, blocked, or escalated to a human reviewer before reaching real systems."
    ],
-   "whyItMatters": "As AI agents gain direct access to codebases, terminals, and company tools, safety teams increasingly treat them like untrusted software that needs runtime guardrails. The field crystallized around a Redwood Research framework that tested protocols using a weaker trusted model and limited human audits to catch backdoors inserted by a stronger coding model. In July 2025, researchers from OpenAI, Anthropic, Google DeepMind, and the UK AI Security Institute warned that reading a model's written reasoning is a valuable but fragile defense, because penalizing bad thoughts during reinforcement learning, a trial-and-error training method, can teach models to hide their true intent."
+   "whyItMatters": "As AI agents gain direct access to codebases, terminals, and company tools, safety teams increasingly treat them like untrusted software that needs runtime guardrails. The field crystallised around a Redwood Research framework that tested protocols using a weaker trusted model and limited human audits to catch backdoors inserted by a stronger coding model. In July 2025, researchers from OpenAI, Anthropic, Google DeepMind, and the UK AI Security Institute warned that reading a model's written reasoning is a valuable but fragile defence, because penalising bad thoughts during reinforcement learning, a trial-and-error training method, can teach models to hide their true intent."
   },
   {
    "id": "frontier-safety",
@@ -7022,7 +7067,7 @@
    "region": "safety",
    "icon": "bot",
    "u": 0.827,
-   "v": 0.872,
+   "v": 0.876,
    "oneLiner": "Testing the most powerful models for risks like bioweapons help, cyberattacks or escaping control before release.",
    "subTerms": [
     "dangerous-capability evaluations",
@@ -7060,16 +7105,10 @@
     "AI Safety / Alignment Researcher"
    ],
    "startups": [],
-   "tools": [
-    "LangSmith",
-    "Braintrust",
-    "Langfuse",
-    "Arize Phoenix",
-    "Comet Opik"
-   ],
+   "tools": [],
    "iconFile": "/icons/frontier-safety.svg",
-   "whatItIs": "Frontier safety is the practice of testing the most capable AI models for severe risks before they are released to the public. Safety teams run dangerous-capability evaluations, specialized tests checking whether a model can help build biological weapons, conduct cyberattacks, or act autonomously without oversight. Major labs tie these test results to written policies that require stronger security or pause deployment if a model crosses a risk threshold.",
-   "inRealLife": "Before a major lab launches a new flagship model, it publishes a system card, a public safety report summarizing how the model scored on biological, cyber, and autonomy risk tests. Independent government AI safety institutes also test frontier models before release to verify the labs' safety claims.",
+   "whatItIs": "Frontier safety is the practice of testing the most capable AI models for severe risks before they are released to the public. Safety teams run dangerous-capability evaluations, specialised tests checking whether a model can help build biological weapons, conduct cyberattacks, or act autonomously without oversight. Major labs tie these test results to written policies that require stronger security or pause deployment if a model crosses a risk threshold.",
+   "inRealLife": "Before a major lab launches a new flagship model, it publishes a system card, a public safety report summarising how the model scored on biological, cyber, and autonomy risk tests. Independent government AI safety institutes also test frontier models before release to verify the labs' safety claims.",
    "howItWorks": [
     "Labs define clear capability thresholds for chemical, biological, cyber, and autonomous risk areas.",
     "Evaluators and adversarial testers push the model to its limits using tools and tough prompts.",
@@ -7082,8 +7121,8 @@
    "name": "AI Security: Jailbreaks & Prompt Injection",
    "region": "safety",
    "icon": "bot",
-   "u": 0.588,
-   "v": 0.82,
+   "u": 0.583,
+   "v": 0.793,
    "oneLiner": "Attacks on AI systems: tricking models into breaking rules, hiding commands in data, or poisoning training.",
    "subTerms": [
     "jailbreak",
@@ -7121,29 +7160,29 @@
     "AI Safety / Alignment Researcher"
    ],
    "startups": [
-    "Raindrop",
-    "Laminar",
-    "Confident AI",
-    "PromptArmor"
+    "PromptArmor",
+    "Virtue AI"
    ],
-   "tools": [],
+   "tools": [
+    "Promptfoo"
+   ],
    "iconFile": "/icons/ai-security.svg",
    "whatItIs": "AI security studies how attackers exploit machine learning models and how engineers defend them. Because language models read developer instructions and outside text through the same channel, a jailbreak can trick a model directly into breaking its rules, while prompt injection hides secret commands inside emails or webpages to hijack an assistant. Attackers can also use data poisoning, slipping corrupted examples into training datasets to plant hidden triggers called backdoors.",
-   "inRealLife": "If you ask an AI browser assistant to summarize a webpage or read your inbox, hidden text on that page could secretly instruct the assistant to forward private data to an attacker. That is why agent tools often pause and ask for your confirmation before sending emails, running commands, or submitting web forms.",
+   "inRealLife": "If you ask an AI browser assistant to summarise a webpage or read your inbox, hidden text on that page could secretly instruct the assistant to forward private data to an attacker. That is why agent tools often pause and ask for your confirmation before sending emails, running commands, or submitting web forms.",
    "howItWorks": [
     "An attacker crafts deceptive inputs or hides instructions inside documents the AI will later read.",
     "The model confuses untrusted data for a legitimate command and breaks rules or misuses tools.",
     "Defenders layer model hardening, input filters, and strict tool permissions to block or contain attacks."
    ],
-   "whyItMatters": "The Open Web Application Security Project (OWASP) ranks prompt injection as the number-one security risk for large language model applications, and the threat has grown sharper as agents browse the web and call external tools. Because no model is completely immune to clever phrasing, security teams in 2025 and 2026 combine stronger model training with tight limits on what an agent can touch. In an internal browser-use evaluation against an adaptive attacker combining multiple techniques, Anthropic reported lowering prompt-injection attack success rates to 1%, while emphasizing that layered permission controls remain essential."
+   "whyItMatters": "The Open Web Application Security Project (OWASP) ranks prompt injection as the number-one security risk for large language model applications, and the threat has grown sharper as agents browse the web and call external tools. Because no model is completely immune to clever phrasing, security teams in 2025 and 2026 combine stronger model training with tight limits on what an agent can touch. In an internal browser-use evaluation against an adaptive attacker combining multiple techniques, Anthropic reported lowering prompt-injection attack success rates to 1%, while emphasising that layered permission controls remain essential."
   },
   {
    "id": "fairness-bias",
    "name": "Fairness & Bias",
    "region": "safety",
    "icon": "dot",
-   "u": 0.782,
-   "v": 0.482,
+   "u": 0.81,
+   "v": 0.511,
    "oneLiner": "Making sure AI doesn't treat people unfairly because of patterns in its training data.",
    "subTerms": [
     "algorithmic bias",
@@ -7183,11 +7222,11 @@
    "tools": [],
    "iconFile": "/icons/fairness-bias.svg",
    "whatItIs": "Fairness and bias work examines how AI systems can produce systematically worse or less accurate outcomes for certain groups of people. Models learn statistical patterns from historical records, so if past hiring, lending, or photo datasets underrepresented or disadvantaged a group, the model can repeat and scale those errors. Researchers measure these gaps with fairness metrics, which compare error rates and outcomes across demographic groups, and audit systems before and after release.",
-   "inRealLife": "A person encounters algorithmic bias when a facial recognition gate misidentifies darker-skinned travelers more often, or when an automated resume screener downranks qualified candidates based on subtle demographic cues. Audits help institutions catch uneven error rates before they distort loans, hiring, or medical care.",
+   "inRealLife": "A person encounters algorithmic bias when a facial recognition gate misidentifies darker-skinned travellers more often, or when an automated CV screener downranks qualified candidates based on subtle demographic cues. Audits help institutions catch uneven error rates before they distort loans, hiring, or medical care.",
    "howItWorks": [
     "Auditors test a model across demographic subgroups to measure gaps in accuracy and error rates.",
     "Engineers trace disparities back to skewed training data, biased labels, or flawed design choices.",
-    "Teams rebalance datasets, adjust model behavior, and keep auditing the system in real-world use."
+    "Teams rebalance datasets, adjust model behaviour, and keep auditing the system in real-world use."
    ],
    "whyItMatters": "Foundational audits showed how large these gaps can be: the 2018 Gender Shades study found error rates up to 34.7% for darker-skinned women in commercial gender-classification tools, compared with a maximum of 0.8% for lighter-skinned men. In 2025 and 2026, fairness auditing has expanded from classic classifiers to multimodal models, which process both images and text, and to coding assistants. A March 2026 benchmark, a standard test suite, of open-weight multimodal models, whose learned parameters are public, showed demographic error gaps persist in face verification, while a May 2026 study of 343 coding tasks (SocialBias-Bench) found that social bias can enter AI-generated software logic."
   },
@@ -7196,8 +7235,8 @@
    "name": "Privacy & Data Protection",
    "region": "safety",
    "icon": "dot",
-   "u": 0.392,
-   "v": 0.841,
+   "u": 0.399,
+   "v": 0.84,
    "oneLiner": "Protecting personal information used to train or fed into AI systems.",
    "subTerms": [
     "differential privacy",
@@ -7237,22 +7276,22 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/privacy.svg",
-   "whatItIs": "Privacy and data protection in AI focuses on keeping sensitive personal details from leaking through either training data or live user prompts. Large models can accidentally memorize exact passages from the web, allowing attackers to coax out private names, phone numbers, or code snippets later. To limit exposure, engineers use techniques like federated learning, where devices train locally without uploading raw text, and differential privacy, which adds calibrated mathematical noise so no single person's record stands out.",
+   "whatItIs": "Privacy and data protection in AI focuses on keeping sensitive personal details from leaking through either training data or live user prompts. Large models can accidentally memorise exact passages from the web, allowing attackers to coax out private names, phone numbers, or code snippets later. To limit exposure, engineers use techniques like federated learning, where devices train locally without uploading raw text, and differential privacy, which adds calibrated mathematical noise so no single person's record stands out.",
    "inRealLife": "Google's Gboard smartphone keyboard trains next-word suggestions across users' phones with federated learning and differential privacy so typed messages stay on the device. Apple's Private Cloud Compute handles heavier AI requests on stateless servers that keep no record after a request finishes, designed so user prompts cannot be inspected even by Apple.",
    "howItWorks": [
     "Teams scrub personally identifiable information from training sets and limit what user prompts are logged.",
     "Privacy-preserving training keeps raw data on devices or adds mathematical noise to mask individual records.",
-    "Security checks test whether prompts can extract memorized data and verify server isolation guarantees."
+    "Security checks test whether prompts can extract memorised data and verify server isolation guarantees."
    ],
-   "whyItMatters": "Because modern models learn from massive web scrapes and workplace documents, weak privacy controls can expose personal records at scale. A foundational study by Nicholas Carlini and colleagues showed that attackers could extract verbatim personal information, including names and phone numbers, from a trained language model using ordinary text prompts. In 2025 and 2026, privacy engineering centers on verifiable private cloud computing and machine unlearning, the open challenge of erasing specific records from a trained model without retraining from scratch or leaving new leakage clues."
+   "whyItMatters": "Because modern models learn from massive web scrapes and workplace documents, weak privacy controls can expose personal records at scale. A foundational study by Nicholas Carlini and colleagues showed that attackers could extract verbatim personal information, including names and phone numbers, from a trained language model using ordinary text prompts. In 2025 and 2026, privacy engineering centres on verifiable private cloud computing and machine unlearning, the open challenge of erasing specific records from a trained model without retraining from scratch or leaving new leakage clues."
   },
   {
    "id": "ai-governance",
    "name": "AI Governance & Regulation",
    "region": "safety",
    "icon": "bot",
-   "u": 0.266,
-   "v": 0.612,
+   "u": 0.191,
+   "v": 0.677,
    "oneLiner": "Laws, standards and institutions that set rules for building and using AI.",
    "subTerms": [
     "EU AI Act",
@@ -7271,7 +7310,7 @@
     },
     {
      "to": "chip-supply-chain",
-     "relation": "controls via export rules"
+     "relation": "sets export rules for"
     },
     {
      "to": "copyright",
@@ -7294,21 +7333,21 @@
    "tools": [],
    "iconFile": "/icons/ai-governance.svg",
    "whatItIs": "AI governance is the system of laws, industry standards, and oversight bodies that sets rules for building, testing, and deploying AI safely. Rather than treating every tool the same way, major frameworks group AI uses by risk level, placing stricter duties on systems used in hiring, healthcare, or critical infrastructure. Governance also covers transparency disclosures, export rules on advanced chips, and compute thresholds that trigger extra safety checks for the largest models.",
-   "inRealLife": "When a website clearly labels a customer-service bot as AI, or when an organization checks whether a vendor follows a recognized risk framework before adopting a new AI tool, governance rules are shaping the product. For labs building general-purpose models, those rules also decide what safety evaluations and technical records must be prepared before launch.",
+   "inRealLife": "When a website clearly labels a customer-service bot as AI, or when an organisation checks whether a vendor follows a recognised risk framework before adopting a new AI tool, governance rules are shaping the product. For labs building general-purpose models, those rules also decide what safety evaluations and technical records must be prepared before launch.",
    "howItWorks": [
     "Lawmakers and standards groups classify AI systems by risk and define mandatory safety and transparency duties.",
     "Companies document training data, run risk assessments, and follow voluntary codes or certifiable management standards.",
     "Regulators and independent auditors inspect compliance, track serious incidents, and issue fines for violations."
    ],
-   "whyItMatters": "AI governance moved from voluntary ethics pledges to enforceable rules in 2025 and 2026. Under the European Union AI Act, rules for General-Purpose AI models took effect on August 2, 2025, requiring technical documentation, copyright policies, and extra risk evaluations for models trained above 10^25 floating-point operations, a measure of total training computation. Globally, organizations frequently pair the European Commission's General-Purpose AI Code of Practice with the U.S. National Institute of Standards and Technology (NIST) AI Risk Management Framework to organize audits and risk controls."
+   "whyItMatters": "AI governance moved from voluntary ethics pledges to enforceable rules in 2025 and 2026. Under the European Union AI Act, rules for General-Purpose AI models took effect on August 2, 2025, requiring technical documentation, copyright policies, and extra risk evaluations for models trained above 10^25 floating-point operations, a measure of total training computation. Globally, organisations frequently pair the European Commission's General-Purpose AI Code of Practice with the U.S. National Institute of Standards and Technology (NIST) AI Risk Management Framework to organise audits and risk controls."
   },
   {
    "id": "copyright",
    "name": "Copyright & Data Rights",
    "region": "safety",
    "icon": "bot",
-   "u": 0.582,
-   "v": 0.319,
+   "u": 0.801,
+   "v": 0.695,
    "oneLiner": "Who owns the data AI learns from and the content it makes; the subject of many lawsuits.",
    "subTerms": [
     "fair use",
@@ -7345,7 +7384,7 @@
    "startups": [],
    "tools": [],
    "iconFile": "/icons/copyright.svg",
-   "whatItIs": "Copyright and data rights in AI center on two legal questions: whether companies can train models on books, news, art, and music without permission, and whether anyone can own AI-generated output. Under U.S. law, much of the debate turns on fair use, a legal doctrine that sometimes allows copying existing works to create something new without paying a license. Publishers, creators, and AI labs are fighting in court while also negotiating paid licensing deals and web opt-out tools.",
+   "whatItIs": "Copyright and data rights in AI centre on two legal questions: whether companies can train models on books, news, art, and music without permission, and whether anyone can own AI-generated output. Under U.S. law, much of the debate turns on fair use, a legal doctrine that sometimes allows copying existing works to create something new without paying a licence. Publishers, creators, and AI labs are fighting in court while also negotiating paid licensing deals and web opt-out tools.",
    "inRealLife": "If you generate an illustration or short story using only a text prompt, current U.S. guidance states that you cannot register copyright over that purely AI-made output. Meanwhile, news outlets and authors increasingly add blocking rules to their websites or sign licensing agreements to control whether AI labs can train on their work.",
    "howItWorks": [
     "Creators publish works with copyright protections, website crawler opt-outs, or paid data licensing terms.",
@@ -7359,8 +7398,8 @@
    "name": "Deepfakes & Content Provenance",
    "region": "safety",
    "icon": "dot",
-   "u": 0.858,
-   "v": 0.666,
+   "u": 0.513,
+   "v": 0.319,
    "oneLiner": "Realistic fake images, voices and videos, and the tools for labelling and detecting AI content.",
    "subTerms": [
     "deepfake",
@@ -7396,13 +7435,15 @@
    "roles": [
     "AI Policy & Governance"
    ],
-   "startups": [],
+   "startups": [
+    "Aedilic"
+   ],
    "tools": [],
    "iconFile": "/icons/deepfakes.svg",
    "whatItIs": "Deepfakes are synthetic photos, videos, or audio clips made with AI to look or sound like real people saying or doing things they never did. Because spotting fakes by eye has become unreliable, defenders now focus on content provenance, which records where a media file came from and how it was edited. Two leading techniques are invisible watermarks woven directly into pixels or soundwaves, and cryptographically signed metadata, tamper-evident digital labels attached to the file.",
-   "inRealLife": "Scammers have used short voice clones to impersonate family members or executives on phone calls, while fake videos routinely circulate during elections and breaking news. On the defense side, products like Google's Gemini and OpenAI's ChatGPT embed provenance signals such as C2PA Content Credentials and SynthID watermarks into generated media so tools can verify its origin.",
+   "inRealLife": "Scammers have used short voice clones to impersonate family members or executives on phone calls, while fake videos routinely circulate during elections and breaking news. On the defence side, products like Google's Gemini and OpenAI's ChatGPT embed provenance signals such as C2PA Content Credentials and SynthID watermarks into generated media so tools can verify its origin.",
    "howItWorks": [
-    "Generative models synthesize realistic faces, voices, or video frames that closely mimic real recordings.",
+    "Generative models synthesise realistic faces, voices, or video frames that closely mimic real recordings.",
     "Watermarking tools hide subtle statistical patterns inside the media, while C2PA attaches signed creation history.",
     "Verification tools check those watermarks and signatures to show whether a file was AI-generated or edited."
    ],
@@ -7413,8 +7454,8 @@
    "name": "AI & Society: Work, Economy & Ethics",
    "region": "safety",
    "icon": "bot",
-   "u": 0.294,
-   "v": 0.342,
+   "u": 0.401,
+   "v": 0.635,
    "oneLiner": "How AI changes jobs, the economy, power and daily life, and the ethical questions that raises.",
    "subTerms": [
     "jobs and automation",
@@ -7452,21 +7493,21 @@
    "tools": [],
    "iconFile": "/icons/societal-impact.svg",
    "whatItIs": "This area studies how widespread AI adoption reshapes employment, economic value, energy use, and who holds power in society. Rather than asking only whether a model is accurate, economists, ethicists, and policymakers track who benefits from automation, which workers face disruption, and what environmental costs follow. It also examines accountability, asking who is responsible when an automated system causes real-world harm.",
-   "inRealLife": "You feel these shifts when companies automate customer support or entry-level coding tasks, when schools rethink homework policies, or when communities debate the electricity and water needs of a new data center nearby. Everyday users also gain free or low-cost productivity tools for writing, translating, and planning.",
+   "inRealLife": "You feel these shifts when companies automate customer support or entry-level coding tasks, when schools rethink homework policies, or when communities debate the electricity and water needs of a new data centre nearby. Everyday users also gain free or low-cost productivity tools for writing, translating, and planning.",
    "howItWorks": [
-    "Organizations adopt AI tools to speed up routine knowledge work, customer service, and software development.",
-    "Researchers track labor data, productivity surveys, and power grids to measure real economic and climate effects.",
-    "Governments, unions, and firms respond with retraining programs, energy planning, and accountability rules."
+    "Organisations adopt AI tools to speed up routine knowledge work, customer service, and software development.",
+    "Researchers track labour data, productivity surveys, and power grids to measure real economic and climate effects.",
+    "Governments, unions, and firms respond with retraining programmes, energy planning, and accountability rules."
    ],
-   "whyItMatters": "AI's economic footprint is no longer hypothetical, and its effects vary sharply across age groups and industries. According to Stanford's 2026 AI Index Report, 88% of surveyed organizations use AI in at least one business function, while employment among U.S. software developers aged 22 to 25 dropped by nearly 20% relative to 2024 levels even as senior hiring grew. At the same time, the International Energy Agency projects in its Energy and AI report that global data center electricity demand will reach around 945 terawatt-hours by 2030, just under 3% of global electricity use, putting power grids at the center of AI policy."
+   "whyItMatters": "AI's economic footprint is no longer hypothetical, and its effects vary sharply across age groups and industries. According to Stanford's 2026 AI Index Report, 88% of surveyed organisations use AI in at least one business function, while employment among U.S. software developers aged 22 to 25 dropped by nearly 20% relative to 2024 levels even as senior hiring grew. At the same time, the International Energy Agency projects in its Energy and AI report that global data centre electricity demand will reach around 945 terawatt-hours by 2030, just under 3% of global electricity use, putting power grids at the centre of AI policy."
   },
   {
    "id": "human-ai-interaction",
    "name": "Human-AI Interaction",
    "region": "safety",
    "icon": "bot",
-   "u": 0.097,
-   "v": 0.713,
+   "u": 0.872,
+   "v": 0.327,
    "oneLiner": "How people use, trust and rely on AI, and designing systems that keep humans in control.",
    "subTerms": [
     "trust and overreliance",
@@ -7474,7 +7515,8 @@
     "human in the loop",
     "AI companions",
     "UX for AI",
-    "multi-turn reliability"
+    "multi-turn reliability",
+    "accessibility"
    ],
    "connections": [
     {
@@ -7511,15 +7553,15 @@
     "Designers add citations, confidence cues, and approval steps to calibrate trust and preserve human oversight.",
     "Studies measure whether people actually make better decisions with the AI than working alone."
    ],
-   "whyItMatters": "A model that scores well on single-question tests can still stumble badly in messy back-and-forth human workflows. In a Microsoft Research study honored as an ICLR 2026 Outstanding Paper, simulating over 200,000 conversations revealed that leading language models suffered an average performance drop of about 39% in multi-turn chats compared with single-turn prompts, often locking onto early wrong assumptions. Meanwhile, a 2025 Microsoft Research and Carnegie Mellon survey of 319 knowledge workers across 936 real work tasks found that higher confidence in generative AI was linked to less critical thinking, making calibrated trust a central design challenge."
+   "whyItMatters": "A model that scores well on single-question tests can still stumble badly in messy back-and-forth human workflows. In a Microsoft Research and Salesforce Research study honoured as an ICLR 2026 Outstanding Paper, over 200,000 simulated conversations across 15 models showed that they suffered an average performance drop of about 39% in multi-turn chats compared with single-turn prompts, often locking onto early wrong assumptions. Meanwhile, a 2025 Microsoft Research and Carnegie Mellon survey of 319 knowledge workers across 936 real work tasks found that higher confidence in generative AI was linked to less critical thinking, making calibrated trust a central design challenge."
   },
   {
    "id": "agi-risk",
    "name": "AGI, Superintelligence & Catastrophic Risk",
    "region": "safety",
    "icon": "dot",
-   "u": 0.663,
-   "v": 0.639,
+   "u": 0.264,
+   "v": 0.319,
    "oneLiner": "Debates over AI matching or surpassing humans across the board, when that might happen and how to keep it safe.",
    "subTerms": [
     "AGI",
@@ -7565,6 +7607,108 @@
    "whyItMatters": "Discussions of AGI have shifted from distant philosophy toward concrete measurements of autonomous capability growth. In a March 2025 study, the evaluation group METR measured the human-expert task length that frontier models can complete autonomously with a 50% success rate across software and research benchmarks, standard capability tests, finding that this time horizon has roughly doubled every seven months since 2019. Drawing on an international panel of AI experts, the 2025 International AI Safety Report chaired by Yoshua Bengio concluded that while timelines to human-level general AI remain deeply uncertain, unmanaged risks from rapid capability gains make proactive safety engineering and governance essential."
   },
   {
+   "id": "robustness",
+   "name": "Robustness & Distribution Shift",
+   "region": "safety",
+   "icon": "bot",
+   "u": 0.389,
+   "v": 0.453,
+   "oneLiner": "Why models that ace their tests can fail on slightly different real-world data, and how to make them hold up.",
+   "subTerms": [
+    "distribution shift",
+    "out-of-distribution",
+    "adversarial examples",
+    "domain generalisation",
+    "spurious correlations",
+    "stress testing",
+    "WILDS"
+   ],
+   "connections": [
+    {
+     "to": "learning-theory",
+     "relation": "extends"
+    },
+    {
+     "to": "ai-security",
+     "relation": "overlaps with"
+    },
+    {
+     "to": "benchmarks",
+     "relation": "exposes limits of"
+    }
+   ],
+   "born": "2013",
+   "hot": false,
+   "sources": [
+    "https://arxiv.org/abs/1902.10811",
+    "https://arxiv.org/abs/2012.07421",
+    "https://arxiv.org/abs/1312.6199"
+   ],
+   "roles": [],
+   "startups": [],
+   "tools": [],
+   "iconFile": "/icons/robustness.svg",
+   "whatItIs": "A model is robust when it keeps working as conditions change. Distribution shift happens when real-world data differs from the training data, for example photos from a new hospital's scanner or a different country's road signs. Adversarial examples are a sharper case: tiny, carefully chosen changes to an input, often invisible to people, that flip a model's answer.",
+   "inRealLife": "A skin-condition app trained mostly on photos of light skin may miss problems on darker skin, and a self-driving system tuned in sunny weather can struggle in snow. Engineers test for these gaps before launch because the real world rarely looks exactly like the training set.",
+   "howItWorks": [
+    "Test the model on data from new places, times or groups, not just a held-out slice.",
+    "Search for small input changes or hidden shortcuts that make the model fail.",
+    "Retrain with more varied data or robust training methods, then retest on the hardest cases."
+   ],
+   "whyItMatters": "Benchmark scores can overstate how well a model works in practice. When researchers rebuilt the ImageNet test set by carefully copying the original process, image classifiers lost 11% to 14% accuracy, and the 2021 WILDS benchmark found similar drops across real shifts between hospitals, wildlife camera traps and satellite regions. Adversarial examples, first reported in 2013, still matter for safety-critical systems and now extend to language models through crafted prompts."
+  },
+  {
+   "id": "military-ai",
+   "name": "Military AI & Autonomous Weapons",
+   "region": "safety",
+   "icon": "eye",
+   "u": 0.687,
+   "v": 0.376,
+   "oneLiner": "AI in defence, from drones and targeting aids to weapons that pick targets on their own, and the push to control them.",
+   "subTerms": [
+    "lethal autonomous weapons",
+    "killer robots",
+    "meaningful human control",
+    "drone warfare",
+    "AI-assisted targeting",
+    "UN weapons talks",
+    "dual-use AI"
+   ],
+   "connections": [
+    {
+     "to": "ai-governance",
+     "relation": "is debated in"
+    },
+    {
+     "to": "self-driving",
+     "relation": "uses drones from"
+    },
+    {
+     "to": "object-detection",
+     "relation": "relies on"
+    }
+   ],
+   "born": "1980",
+   "hot": false,
+   "sources": [
+    "https://digitallibrary.un.org/record/4068497?ln=en",
+    "https://www.hrw.org/news/2024/12/05/killer-robots-un-vote-should-spur-treaty-negotiations",
+    "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon"
+   ],
+   "roles": [],
+   "startups": [],
+   "tools": [],
+   "iconFile": "/icons/military-ai.svg",
+   "whatItIs": "Military AI covers the use of machine learning in defence: spotting objects in surveillance footage, planning logistics, guiding drones and helping analysts choose targets. The most debated part is lethal autonomous weapons, systems that can select and attack a target without a person approving each strike. Supporters argue AI can be faster and more precise, while critics worry about errors, accountability and an arms race.",
+   "inRealLife": "Coverage of recent wars regularly describes small drones that use onboard vision to stay locked on a target in the final moments of flight, even when radio links are jammed. Older defensive systems, such as ship-mounted guns that shoot down incoming missiles, have fired automatically for decades because there is no time for a person to react.",
+   "howItWorks": [
+    "Sensors such as cameras, radar and drones collect huge streams of battlefield data.",
+    "Vision and pattern models flag objects, people or vehicles and suggest possible targets.",
+    "A person approves each action, or in autonomous modes the system acts within preset limits."
+   ],
+   "whyItMatters": "Military use is one of the highest-stakes questions in AI governance, because mistakes can cost lives and responsibility can blur when software helps choose targets. On 2 December 2024, the UN General Assembly adopted Resolution 79/62 on lethal autonomous weapons systems by 166 votes to 3, with 15 abstentions, and called for wider talks in 2025. Countries still disagree on whether to ban some systems outright or simply require meaningful human control over them."
+  },
+  {
    "id": "gpu",
    "name": "GPUs",
    "region": "infrastructure",
@@ -7608,12 +7752,14 @@
     "Inference / AI Infrastructure Engineer"
    ],
    "startups": [
-    "Starcloud",
-    "Luminal",
-    "Wafer",
-    "Thunder Compute"
+    "Thunder Compute",
+    "TensorPool",
+    "Crusoe"
    ],
-   "tools": [],
+   "tools": [
+    "NVIDIA GPUs (Blackwell, Jetson Thor)",
+    "CoreWeave"
+   ],
    "iconFile": "/icons/gpu.svg",
    "whatItIs": "A graphics processing unit (GPU) is a computer chip packed with thousands of small arithmetic cores that run calculations in parallel. While a standard computer processor (CPU) handles a few complex jobs in order, a GPU excels at multiplying large grids of numbers at the same time. That exact operation is what neural networks perform billions of times when learning patterns or generating answers.",
    "inRealLife": "Inside a gaming laptop or desktop, a GPU renders 3D game scenes and speeds up video editing. Behind the scenes in cloud data centres, specialised GPUs run the maths whenever you ask a chatbot a question or generate an image.",
@@ -7638,7 +7784,9 @@
     "ASIC",
     "NPU",
     "wafer-scale chips",
-    "inference chips"
+    "inference chips",
+    "neuromorphic chips",
+    "quantum computing for AI"
    ],
    "connections": [
     {
@@ -7655,7 +7803,7 @@
     },
     {
      "to": "inference",
-     "relation": "serves cheaply"
+     "relation": "makes cheaper"
     },
     {
      "to": "pretraining",
@@ -7673,12 +7821,15 @@
     "Inference / AI Infrastructure Engineer"
    ],
    "startups": [
-    "Starcloud",
-    "Luminal",
-    "Wafer",
-    "Thunder Compute"
+    "Cerebras",
+    "Groq",
+    "Etched",
+    "Positron",
+    "Zettascale Computing"
    ],
-   "tools": [],
+   "tools": [
+    "Google Cloud TPU"
+   ],
    "iconFile": "/icons/ai-accelerators.svg",
    "whatItIs": "Custom AI chips are application-specific integrated circuits (ASICs), silicon built from the ground up for one job: running neural network maths. Unlike general-purpose graphics chips, they omit video rendering circuitry and devote almost their entire surface to matrix multipliers and fast on-chip memory. Major cloud providers and hardware startups design them to cut electricity bills and reduce reliance on a single GPU supplier.",
    "inRealLife": "When organisations train or run large models on Google Cloud TPUs or Amazon Web Services Trainium servers, custom AI silicon does the work instead of standard GPUs. Smaller custom chips called neural processing units (NPUs) also sit inside modern laptops and smartphones to run background features like voice transcription and photo cleanup without draining the battery.",
@@ -7786,9 +7937,7 @@
    ],
    "startups": [
     "Starcloud",
-    "Luminal",
-    "Wafer",
-    "Thunder Compute"
+    "Crusoe"
    ],
    "tools": [
     "NVIDIA GPUs (Blackwell, Jetson Thor)",
@@ -7847,10 +7996,7 @@
     "Inference / AI Infrastructure Engineer"
    ],
    "startups": [
-    "Starcloud",
-    "Luminal",
-    "Wafer",
-    "Thunder Compute"
+    "Starcloud"
    ],
    "tools": [],
    "iconFile": "/icons/energy.svg",
@@ -8068,10 +8214,9 @@
     "Inference / AI Infrastructure Engineer"
    ],
    "startups": [
-    "Starcloud",
     "Luminal",
     "Wafer",
-    "Thunder Compute"
+    "RightNow"
    ],
    "tools": [],
    "iconFile": "/icons/gpu-kernels.svg",
@@ -8176,17 +8321,16 @@
    ],
    "roles": [],
    "startups": [
-    "Guide Labs",
     "Paper Instruments",
-    "Silurian",
-    "Trim"
+    "Mistral AI"
    ],
    "tools": [
-    "Anthropic Claude",
-    "OpenAI GPT",
-    "Google Gemini",
-    "xAI Grok",
-    "Moonshot Kimi (open weights)"
+    "Meta Llama (open weights)",
+    "DeepSeek (open weights)",
+    "Alibaba Qwen (open weights)",
+    "Moonshot Kimi (open weights)",
+    "OpenAI gpt-oss (open weights)",
+    "Mistral"
    ],
    "iconFile": "/icons/open-weight-models.svg",
    "whatItIs": "Open-weight models are AI systems whose trained parameters, the billions of learned numerical weights that store their abilities, are published for anyone to download, run on their own hardware, and fine-tune. Unlike proprietary models accessible only through a company's paid website or application programming interface (API), open-weight releases give developers full control over privacy, customisation, and hosting costs. They are distinct from strictly open-source AI, because most labs publish the final weights under various licences while keeping their raw training data and full training code private.",
@@ -8239,17 +8383,12 @@
    ],
    "roles": [],
    "startups": [
-    "Starcloud",
-    "Luminal",
-    "Wafer",
-    "Thunder Compute"
+    "Cactus Compute"
    ],
    "tools": [
-    "vLLM",
-    "SGLang",
-    "TensorRT-LLM",
-    "NVIDIA Dynamo",
-    "Hugging Face TGI"
+    "llama.cpp",
+    "Ollama",
+    "MLX (Apple silicon)"
    ],
    "iconFile": "/icons/local-ai.svg",
    "whatItIs": "Local and on-device AI means running a trained neural network directly on a personal computer, smartphone, or embedded gadget instead of sending requests to a remote cloud server. Because consumer devices have far less memory and battery power than data centres, local AI relies on smaller language models and quantisation, a compression method that stores model weights using fewer bits. Modern laptops and phones pair these compressed models with dedicated neural processing units (NPUs) or unified memory chips so answers stay private, fast, and usable offline.",
@@ -8266,8 +8405,8 @@
    "name": "Protein Structure & Design",
    "region": "applied",
    "icon": "dot",
-   "u": 0.605,
-   "v": 0.72,
+   "u": 0.601,
+   "v": 0.711,
    "oneLiner": "Predicting the 3D shape of proteins from their sequence, and designing new ones; won the 2024 Chemistry Nobel.",
    "subTerms": [
     "AlphaFold",
@@ -8301,10 +8440,10 @@
    ],
    "roles": [],
    "startups": [
-    "Tamarind Bio",
-    "Yoneda Labs",
-    "Anto Biosciences",
-    "Silurian"
+    "Chai Discovery",
+    "Boltz",
+    "Isomorphic Labs",
+    "Tamarind Bio"
    ],
    "tools": [],
    "iconFile": "/icons/protein-structure.svg",
@@ -8322,8 +8461,8 @@
    "name": "Drug Discovery",
    "region": "applied",
    "icon": "dot",
-   "u": 0.553,
-   "v": 0.403,
+   "u": 0.556,
+   "v": 0.405,
    "oneLiner": "Using AI to find and design new medicines faster, with AI-designed drugs now in late clinical trials.",
    "subTerms": [
     "virtual screening",
@@ -8356,10 +8495,9 @@
    ],
    "roles": [],
    "startups": [
+    "Isomorphic Labs",
     "Tamarind Bio",
-    "Yoneda Labs",
-    "Anto Biosciences",
-    "Silurian"
+    "Chai Discovery"
    ],
    "tools": [],
    "iconFile": "/icons/drug-discovery.svg",
@@ -8377,7 +8515,7 @@
    "name": "Materials Discovery",
    "region": "applied",
    "icon": "dot",
-   "u": 0.272,
+   "u": 0.271,
    "v": 0.698,
    "oneLiner": "Using AI to propose and test new materials for batteries, solar cells and chips.",
    "subTerms": [
@@ -8409,10 +8547,9 @@
    ],
    "roles": [],
    "startups": [
-    "Tamarind Bio",
-    "Yoneda Labs",
-    "Anto Biosciences",
-    "Silurian"
+    "Periodic Labs",
+    "CuspAI",
+    "Yoneda Labs"
    ],
    "tools": [],
    "iconFile": "/icons/materials-discovery.svg",
@@ -8466,12 +8603,7 @@
     "https://www.stateof.ai/2026-explore/"
    ],
    "roles": [],
-   "startups": [
-    "Tamarind Bio",
-    "Yoneda Labs",
-    "Anto Biosciences",
-    "Silurian"
-   ],
+   "startups": [],
    "tools": [],
    "iconFile": "/icons/ai-for-maths.svg",
    "whatItIs": "AI for maths builds systems that solve hard mathematical problems, write step-by-step proofs, and discover new mathematical constructions or algorithms. Because maths follows exact rules, AI outputs can often be checked automatically by proof assistants (software that verifies every logical step with zero ambiguity) or by computer code. That makes mathematics both a strict test of AI reasoning and a domain where AI can assist working researchers.",
@@ -8523,9 +8655,6 @@
    ],
    "roles": [],
    "startups": [
-    "Tamarind Bio",
-    "Yoneda Labs",
-    "Anto Biosciences",
     "Silurian"
    ],
    "tools": [],
@@ -8544,7 +8673,7 @@
    "name": "AI for Science",
    "region": "applied",
    "icon": "bot",
-   "u": 0.304,
+   "u": 0.31,
    "v": 0.518,
    "oneLiner": "AI as a lab partner across physics, chemistry, biology and astronomy: simulating, analysing and proposing experiments.",
    "subTerms": [
@@ -8580,8 +8709,10 @@
     "Research Scientist"
    ],
    "startups": [
-    "Tamarind Bio",
-    "Yoneda Labs",
+    "Periodic Labs",
+    "Godela",
+    "Conductor Quantum",
+    "Piramidal",
     "Anto Biosciences",
     "Silurian"
    ],
@@ -8601,8 +8732,8 @@
    "name": "Medical Imaging & Diagnosis",
    "region": "applied",
    "icon": "dot",
-   "u": 0.779,
-   "v": 0.538,
+   "u": 0.777,
+   "v": 0.531,
    "oneLiner": "AI reading X-rays, scans and slides to spot disease, used in hundreds of approved medical devices.",
    "subTerms": [
     "radiology AI",
@@ -8634,12 +8765,7 @@
    ],
    "roles": [],
    "startups": [
-    "Dragoneye",
-    "EdgeTrace",
-    "OnDeck AI",
-    "Deepnight",
-    "Arini",
-    "Andy AI"
+    "Mecha Health"
    ],
    "tools": [],
    "iconFile": "/icons/medical-imaging.svg",
@@ -8666,7 +8792,8 @@
     "medical chatbots",
     "triage",
     "genomics",
-    "electronic health records"
+    "electronic health records",
+    "mental health chatbots"
    ],
    "connections": [
     {
@@ -8691,10 +8818,12 @@
    ],
    "roles": [],
    "startups": [
-    "Arini",
+    "Abridge",
+    "OpenEvidence",
+    "Vera Health",
     "Andy AI",
-    "Mecha Health",
-    "Vera Health"
+    "Hippocratic AI",
+    "CareSwift"
    ],
    "tools": [],
    "iconFile": "/icons/clinical-ai.svg",
@@ -8712,8 +8841,8 @@
    "name": "Code Generation & Software Engineering",
    "region": "applied",
    "icon": "art",
-   "u": 0.62,
-   "v": 0.248,
+   "u": 0.619,
+   "v": 0.258,
    "oneLiner": "AI writing, explaining, reviewing and fixing code; one of the biggest real uses of AI.",
    "subTerms": [
     "code completion",
@@ -8722,7 +8851,8 @@
     "vibe coding",
     "SWE-bench",
     "test generation",
-    "code models"
+    "code models",
+    "program synthesis"
    ],
    "connections": [
     {
@@ -8752,7 +8882,8 @@
     "Greptile",
     "Momentic",
     "cubic",
-    "Tusk"
+    "Tusk",
+    "Emergent"
    ],
    "tools": [
     "Claude Code",
@@ -8777,8 +8908,8 @@
    "name": "AI in Education",
    "region": "applied",
    "icon": "chat",
-   "u": 0.744,
-   "v": 0.853,
+   "u": 0.828,
+   "v": 0.681,
    "oneLiner": "AI tutors, study helpers and grading tools, and the debate about cheating and learning.",
    "subTerms": [
     "AI tutors",
@@ -8832,8 +8963,8 @@
    "name": "AI in Finance",
    "region": "applied",
    "icon": "art",
-   "u": 0.812,
-   "v": 0.377,
+   "u": 0.714,
+   "v": 0.844,
    "oneLiner": "Fraud detection, credit scoring, trading and risk models; finance was an early heavy user of ML.",
    "subTerms": [
     "fraud detection",
@@ -8867,15 +8998,17 @@
     "Applied Scientist"
    ],
    "startups": [
-    "Legora",
+    "Rogo",
+    "Hebbia",
+    "Clarum",
+    "Eloquent AI",
     "FurtherAI",
-    "Tergle",
-    "Crimson"
+    "Harper"
    ],
    "tools": [],
    "iconFile": "/icons/finance.svg",
    "whatItIs": "Finance uses machine learning to detect payment fraud, estimate credit risk, flag money laundering, and analyse markets. Long before generative AI arrived, banks relied on classic statistical and decision-tree models trained on structured tables of transactions and account histories. Today, institutions pair those fast numerical risk models with language models that summarise financial filings, compliance rules, and research reports.",
-   "inRealLife": "Every time you tap a payment card, network systems such as Visa Advanced Authorisation evaluate over 500 risk attributes in about a millisecond to score whether the transaction looks fraudulent before approving it. Lenders and insurers also rely on automated scoring models when assessing credit applications and claims.",
+   "inRealLife": "Every time you tap a payment card, network systems such as Visa Advanced Authorization evaluate over 500 risk attributes in about a millisecond to score whether the transaction looks fraudulent before approving it. Lenders and insurers also rely on automated scoring models when assessing credit applications and claims.",
    "howItWorks": [
     "Models train on millions of past transactions, loan outcomes, or market records.",
     "When a new payment or application arrives, the model scores fraud or default risk instantly.",
@@ -8888,8 +9021,8 @@
    "name": "AI in Law",
    "region": "applied",
    "icon": "dot",
-   "u": 0.238,
-   "v": 0.363,
+   "u": 0.812,
+   "v": 0.377,
    "oneLiner": "AI for contract review, legal research and drafting, and the hazards of invented case citations.",
    "subTerms": [
     "contract review",
@@ -8925,8 +9058,7 @@
    ],
    "startups": [
     "Legora",
-    "FurtherAI",
-    "Tergle",
+    "Harvey",
     "Crimson"
    ],
    "tools": [],
@@ -8945,8 +9077,8 @@
    "name": "Creative Work & Media",
    "region": "applied",
    "icon": "bot",
-   "u": 0.887,
-   "v": 0.711,
+   "u": 0.242,
+   "v": 0.361,
    "oneLiner": "AI in art, writing, film, music, design and games, as a tool and as a disruption.",
    "subTerms": [
     "AI art",
@@ -9001,7 +9133,7 @@
    "name": "Recommender Systems",
    "region": "applied",
    "icon": "dot",
-   "u": 0.378,
+   "u": 0.363,
    "v": 0.231,
    "oneLiner": "The AI behind feeds, shopping suggestions and ads, quietly the most widely used AI of all.",
    "subTerms": [
@@ -9054,8 +9186,8 @@
    "name": "Business & Enterprise AI",
    "region": "applied",
    "icon": "bot",
-   "u": 0.088,
-   "v": 0.593,
+   "u": 0.94,
+   "v": 0.814,
    "oneLiner": "AI inside companies: customer support bots, document processing, analytics and office copilots.",
    "subTerms": [
     "customer support bots",
@@ -9063,7 +9195,9 @@
     "workflow automation",
     "forward-deployed engineers",
     "AI adoption",
-    "ROI"
+    "ROI",
+    "marketing and sales",
+    "recruiting"
    ],
    "connections": [
     {
@@ -9095,12 +9229,11 @@
     "Forward-Deployed Engineer"
    ],
    "startups": [
-    "Legora",
-    "FurtherAI",
-    "Tergle",
-    "Crimson",
+    "Glean",
+    "Sierra",
     "Artisan",
-    "Open"
+    "Tergle",
+    "Gumloop"
    ],
    "tools": [],
    "iconFile": "/icons/enterprise-ai.svg",
@@ -9118,8 +9251,8 @@
    "name": "AI for Cybersecurity",
    "region": "applied",
    "icon": "dot",
-   "u": 0.537,
-   "v": 0.565,
+   "u": 0.09,
+   "v": 0.593,
    "oneLiner": "AI finding software vulnerabilities and detecting attacks, and attackers using AI too.",
    "subTerms": [
     "vulnerability discovery",
@@ -9168,8 +9301,8 @@
    "name": "AI Search & Answer Engines",
    "region": "applied",
    "icon": "dot",
-   "u": 0.851,
-   "v": 0.197,
+   "u": 0.533,
+   "v": 0.558,
    "oneLiner": "Search that answers questions directly with cited summaries instead of a list of links.",
    "subTerms": [
     "answer engines",
@@ -9211,6 +9344,115 @@
     "A language model synthesises a plain-English answer with links pointing back to each source."
    ],
    "whyItMatters": "AI summaries are changing how people browse the web and how publishers earn traffic. A July 2025 Pew Research Center study of 900 U.S. adults across nearly 69,000 Google searches found users clicked a traditional search link in only 8% of visits when an AI summary appeared, compared with 15% without one, and clicked a link inside the summary just 1% of the time. Keeping citations faithful, reducing subtle summary errors, and sustaining an economic model for the websites supplying the underlying facts remain major open challenges in 2025 and 2026."
+  },
+  {
+   "id": "industry-logistics",
+   "name": "AI in Industry, Logistics & Farming",
+   "region": "applied",
+   "icon": "eye",
+   "u": 0.866,
+   "v": 0.96,
+   "oneLiner": "AI in factories, warehouses, supply chains and fields: inspecting parts, routing robots and spraying only the weeds.",
+   "subTerms": [
+    "predictive maintenance",
+    "visual quality inspection",
+    "warehouse robots",
+    "route optimisation",
+    "supply chain planning",
+    "precision agriculture",
+    "digital twins"
+   ],
+   "connections": [
+    {
+     "to": "robotics",
+     "relation": "puts to work"
+    },
+    {
+     "to": "computer-vision",
+     "relation": "inspects with"
+    },
+    {
+     "to": "time-series",
+     "relation": "plans with"
+    }
+   ],
+   "born": "1980",
+   "hot": false,
+   "sources": [
+    "https://www.deere.com/en-us/john-deere-news/see-spray-59-percent-herbicide-savings",
+    "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+    "https://www.amazon.science/blog/amazon-builds-first-foundation-model-for-multirobot-coordination",
+    "https://en.wikipedia.org/wiki/Predictive_maintenance"
+   ],
+   "roles": [],
+   "startups": [
+    "Red Barn Robotics",
+    "Relling",
+    "Pivot Robotics"
+   ],
+   "tools": [],
+   "iconFile": "/icons/industry-logistics.svg",
+   "whatItIs": "Industrial AI applies vision, forecasting and optimisation to physical operations. Cameras check products for defects on production lines, sensor models predict when a machine will break so it can be fixed first, and planning software routes vehicles and warehouse robots. On farms, the same ideas guide machines that treat each plant individually instead of a whole field at once.",
+   "inRealLife": "John Deere's See & Spray sprayers use cameras to spot weeds among crops and spray herbicide only where it is needed. Inside Amazon's warehouses, fleets of mobile robots carry shelves and parcels to workers, coordinated by software that plans their routes.",
+   "howItWorks": [
+    "Sensors, cameras and machine logs stream data from equipment, vehicles, warehouses or fields.",
+    "Models spot defects, predict failures or forecast demand from those readings.",
+    "Planning software turns predictions into schedules, robot routes or precise machine actions."
+   ],
+   "whyItMatters": "Physical industries are where AI turns into real savings in materials, fuel and time. John Deere reported that See & Spray cut herbicide use by an average of 59% across more than 1 million acres in the 2024 season, saving an estimated 8 million gallons of herbicide mix. In 2025, Amazon said it had deployed its millionth robot and introduced DeepFleet, a foundation model that coordinates robot traffic and cut fleet travel time by 10%."
+  },
+  {
+   "id": "neuro-ai",
+   "name": "AI & Neuroscience",
+   "region": "applied",
+   "icon": "dot",
+   "u": 0.833,
+   "v": 0.202,
+   "oneLiner": "Brains inspired AI, and now AI helps decode and map brains, from speech implants to wiring diagrams.",
+   "subTerms": [
+    "brain-computer interfaces",
+    "neural decoding",
+    "connectomics",
+    "NeuroAI",
+    "computational neuroscience",
+    "brain foundation models",
+    "neural implants"
+   ],
+   "connections": [
+    {
+     "to": "neural-network",
+     "relation": "inspired"
+    },
+    {
+     "to": "speech-recognition",
+     "relation": "borrows decoders from"
+    },
+    {
+     "to": "interpretability",
+     "relation": "shares methods with"
+    }
+   ],
+   "born": "1959",
+   "hot": false,
+   "sources": [
+    "https://www.nature.com/articles/s41586-023-06377-x",
+    "https://www.nature.com/articles/s41586-025-08790-w",
+    "https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface"
+   ],
+   "roles": [],
+   "startups": [
+    "Piramidal"
+   ],
+   "tools": [],
+   "iconFile": "/icons/neuro-ai.svg",
+   "whatItIs": "AI and neuroscience have shaped each other from the start: artificial neurons and convolutional networks were loosely modelled on the brain. Today the influence also runs the other way, with machine learning used to read brain signals, map neurons and test theories of how the brain computes. Brain-computer interfaces (BCIs) use AI to turn recorded brain activity into text, speech or cursor movements.",
+   "inRealLife": "People paralysed by illness or injury have used experimental brain implants to type, move a computer cursor or produce speech just by attempting to move or speak. Hospitals also use increasingly AI-based software to analyse brainwave (EEG) recordings when diagnosing conditions such as epilepsy.",
+   "howItWorks": [
+    "Electrodes or scanners record activity from many neurons while a person thinks, moves or speaks.",
+    "A neural network learns to map those activity patterns to intended words, sounds or movements.",
+    "The decoded output drives a screen, speaker or device, improving as the user practises."
+   ],
+   "whyItMatters": "Medical BCIs are one of AI's most direct ways to restore lost abilities. In a 2023 Nature study, a speech implant let a person with ALS communicate at 62 words per minute, 3.4 times faster than the previous record, with a 23.8% word error rate on a 125,000-word vocabulary. In 2025, the MICrONS project published a map of mouse visual cortex covering more than 200,000 cells and about half a billion synapses, giving researchers a detailed look at real neural circuits."
   }
  ]
 }

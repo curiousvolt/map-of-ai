@@ -1,0 +1,14 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="56" y="48" width="400" height="288" rx="24" fill="#FFF6E0" stroke-width="6" stroke="#1D1D1B" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 142H420M104 192H420M104 242H420" stroke="#E8DCC0" stroke-width="4" stroke-linecap="round"/>
+<path d="M290 192L414 128V212Z" fill="#FFE9A8"/>
+<path d="M290 104V292" stroke-width="4" stroke-dasharray="2 14" stroke="#1D1D1B" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 92V292H420" stroke-width="6" stroke="#1D1D1B" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 250L144 220L174 236L204 190L234 206L264 170L290 192" stroke-width="16" stroke="#1D1D1B" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 250L144 220L174 236L204 190L234 206L264 170L290 192" stroke="#3FA7D6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 192L352 180L414 168" stroke="#FA8F3E" stroke-width="9" stroke-dasharray="6 20" stroke-linecap="round"/>
+<circle cx="204" cy="190" r="9" fill="#3FA7D6" stroke-width="4" stroke="#1D1D1B" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="264" cy="170" r="9" fill="#3FA7D6" stroke-width="4" stroke="#1D1D1B" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="290" cy="192" r="11" fill="#FFD23F" stroke-width="5" stroke="#1D1D1B" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="414" cy="168" r="10" fill="#FA8F3E" stroke-width="5" stroke="#1D1D1B" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

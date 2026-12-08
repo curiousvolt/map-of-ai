@@ -12,7 +12,7 @@
     ]
   },
   "agent-harness": {
-    "whyItMatters": "In 2025–2026, builders realized that the harness can matter as much as the model. In a controlled study reported in the State of AI Report 2026, the open model GLM-5.1 kept identical weights (its trained settings), yet upgrading its tools, context and feedback from a minimal to a full setup lifted success on 100 SWE-bench Verified coding tasks from 52.5% to 65.5%. Research now focuses on long-running harnesses, such as Anthropic's pairing of an initializer agent and a coding agent, that let agents carry multi-day projects across fresh sessions.",
+    "whyItMatters": "In 2025–2026, builders realised that the harness can matter as much as the model. In a controlled study reported in the State of AI Report 2026, the open model GLM-5.1 kept identical weights (its trained settings), yet upgrading its tools, context and feedback from a minimal to a full setup lifted success on 100 SWE-bench Verified coding tasks from 52.5% to 65.5%. Research now focuses on long-running harnesses, such as Anthropic's pairing of an initializer agent and a coding agent, that let agents carry multi-day projects across fresh sessions.",
     "sources": [
       "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
       "https://www.stateof.ai/2026-explore/agents",
@@ -48,7 +48,7 @@
     ]
   },
   "coding-agents": {
-    "whyItMatters": "Software engineering became the breakout commercial category for AI agents because code has fast, automated checks, such as compilers and unit tests, that tell an agent right away whether its work succeeded. Menlo Ventures estimated annualized enterprise spending on AI coding tools at $34 billion by September 2026, and Stanford's 2026 AI Index reports top models solving roughly three in four tasks on SWE-bench Verified, a test built from real GitHub bug fixes. Research is now shifting toward harder benchmarks that models have not already seen, large multi-repository systems, and catching subtle security flaws in AI-written code."
+    "whyItMatters": "Software engineering became the breakout commercial category for AI agents because code has fast, automated checks, such as compilers and unit tests, that tell an agent right away whether its work succeeded. Menlo Ventures estimated annualised enterprise spending on AI coding tools at $34 billion by September 2026, and Stanford's 2026 AI Index reports top models solving roughly three in four tasks on SWE-bench Verified, a test built from real GitHub bug fixes. Research is now shifting toward harder benchmarks that models have not already seen, large multi-repository systems, and catching subtle security flaws in AI-written code."
   },
   "sandboxes": {
     "whyItMatters": "As agents moved from writing text to running shell commands and browsing live sites, secure sandboxing became core production infrastructure; Menlo Ventures found that code-sandbox use among AI builders jumped from 11% to 40% in a year. Platforms like E2B build on Firecracker, an open-source tool from AWS that runs microVMs (stripped-down virtual machines with their own Linux kernel) designed to start in about 125 milliseconds, giving agents strong isolation without long waits. Sandboxes also became central to AI training, with labs running large fleets of simulated environments to train and safety-test agents at scale.",
@@ -59,7 +59,7 @@
     ]
   },
   "agent-skills": {
-    "whyItMatters": "Agent skills solve a practical bottleneck in context engineering: teams want agents to know dozens of specialized company workflows without wasting tokens or confusing the model with irrelevant instructions. Launched by Anthropic in 2025 and published as an open standard at agentskills.io, the SKILL.md format complements protocols like MCP, where MCP connects an agent to tools and skills teach it how to use them well. As public skill libraries grow, vetting third-party skills for hidden malicious instructions is an emerging security focus: a study cited in the State of AI Report 2026 found vulnerabilities in 26.1% of 31,132 marketplace skills.",
+    "whyItMatters": "Agent skills solve a practical bottleneck in context engineering: teams want agents to know dozens of specialised company workflows without wasting tokens or confusing the model with irrelevant instructions. Launched by Anthropic in 2025 and published as an open standard at agentskills.io, the SKILL.md format complements protocols like MCP: MCP connects an agent to tools, and skills teach it how to use them well. As public skill libraries grow, vetting third-party skills for hidden malicious instructions is an emerging security focus: a study cited in the State of AI Report 2026 found vulnerabilities in 26.1% of 31,132 marketplace skills.",
     "sources": [
       "https://agentskills.io/home",
       "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",

@@ -1,11 +1,11 @@
 {
   "ai-agent": {
-    "whatItIs": "An AI agent is a language model given a goal and permission to take multiple steps on its own until the job is done. Unlike a basic chatbot that answers once and stops, an agent can use software, inspect what happened, and adjust its next move when something goes wrong. Most agents keep a human in the loop—pausing for approval—before taking risky actions like sending money or deleting files.",
+    "whatItIs": "An AI agent is a language model given a goal and permission to take multiple steps on its own until the job is done. Unlike a basic chatbot that answers once and stops, an agent can use software, inspect what happened, and adjust its next move when something goes wrong. Most agents keep a human in the loop, pausing for approval, before taking risky actions like sending money or deleting files.",
     "inRealLife": "You meet AI agents when a customer-support bot like Intercom Fin checks your order status and processes a refund without handing you to a person. Developers also use agents like Claude Code to fix bugs and run tests across an entire project while they focus on other work.",
     "howItWorks": [
       "The agent receives a goal and decides which step or tool to try first.",
       "It takes an action, such as searching data or running code, and reads the result.",
-      "It repeats this cycle—adjusting when errors appear—until the goal is met or it stops."
+      "It repeats this cycle, adjusting when errors appear, until the goal is met or it stops."
     ],
     "whyItMatters": "Agents have turned AI from a tool you chat with into software that completes multi-step work on its own. According to Menlo Ventures' 2026 enterprise report, autonomous agents accounted for 80% of all model tokens on OpenRouter, and METR's 2025 benchmark study found the length of software tasks frontier models can complete half the time has been doubling roughly every seven months. Keeping agents reliable, affordable, and safe across hour-long runs remains the field's central challenge.",
     "sources": [
@@ -15,14 +15,14 @@
     ]
   },
   "tool-use": {
-    "whatItIs": "Tool use, also called function calling, gives an AI model a way to interact with outside software instead of relying only on what it memorized during training. The developer provides a tool schema—a short description of each available function and the inputs it expects—and the model outputs a neatly formatted request when it needs help. The surrounding application runs the tool and hands the result back so the model can finish its answer.",
+    "whatItIs": "Tool use, also called function calling, gives an AI model a way to interact with outside software instead of relying only on what it memorised during training. The developer provides a tool schema, a short description of each available function and the inputs it expects, and the model outputs a neatly formatted request when it needs help. The surrounding application runs the tool and hands the result back so the model can finish its answer.",
     "inRealLife": "When you ask ChatGPT for today's weather or a live flight price, it uses tool calling behind the scenes to query a web search or weather service. Spreadsheets and coding assistants also use function calling to run Python code so calculations are exact rather than guessed.",
     "howItWorks": [
       "The app sends the model a list of available tools and their required inputs.",
       "The model outputs a structured request, usually in JSON, naming the tool and arguments.",
       "The app runs that function and returns the output so the model can continue."
     ],
-    "whyItMatters": "Tool use connects language models to live facts, exact math, and real business software, turning text predictors into capable assistants. Following foundational work like Meta's 2023 Toolformer paper, models in 2025–2026 are trained directly to handle multi-step tool chains and recover from API errors, tracked on benchmarks like the Berkeley Function Calling Leaderboard. Open problems include stopping models from calling the wrong tool, handling dozens of overlapping tools cleanly, and preventing untrusted tool outputs from hijacking the model.",
+    "whyItMatters": "Tool use connects language models to live facts, exact maths, and real business software, turning text predictors into capable assistants. Following foundational work like Meta's 2023 Toolformer paper, models in 2025–2026 are trained directly to handle multi-step tool chains and recover from API errors, tracked on benchmarks like the Berkeley Function Calling Leaderboard. Open problems include stopping models from calling the wrong tool, handling dozens of overlapping tools cleanly, and preventing untrusted tool outputs from hijacking the model.",
     "sources": [
       "https://arxiv.org/abs/2302.04761",
       "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
@@ -30,14 +30,14 @@
     ]
   },
   "agent-harness": {
-    "whatItIs": "A language model on its own only takes in text and returns text; an agent harness is the wrapper software that actually runs the loop, executes tools, manages files, and enforces permissions. Engineers sometimes call this scaffolding, because it holds the model in place and controls what information enters its context window—the model's limited working memory—at each turn. Good harnesses also compact old logs and check results so the agent stays on track over long jobs.",
+    "whatItIs": "A language model on its own only takes in text and returns text; an agent harness is the wrapper software that actually runs the loop, executes tools, manages files, and enforces permissions. Engineers sometimes call this scaffolding, because it holds the model in place and controls what information enters its context window, the model's limited working memory, at each turn. Good harnesses also compact old logs and check results so the agent stays on track over long jobs.",
     "inRealLife": "When you use a coding product like Claude Code or OpenAI Codex in your terminal, the app itself is the harness: it reads your files, asks permission before running shell commands, and shows you each edit. Changing that app wrapper changes how useful the exact same underlying model feels.",
     "howItWorks": [
       "The harness packs the system prompt, task details, and tool list for the model.",
       "It executes any tool calls the model requests while checking permission and safety rules.",
       "It saves progress, trims old context, and feeds fresh results into the next turn."
     ],
-    "whyItMatters": "In 2025–2026, builders realized that harness engineering can matter as much as upgrading the model itself. In a controlled experiment reported in the State of AI Report 2026, keeping the exact same model weights fixed while upgrading from a minimal to a full harness lifted success on a 100-task SWE-bench Verified subset from 52.5% to 65.5%. Research is now focused on long-running harnesses—like Anthropic's initializer-and-worker pattern—that let agents pick up multi-day projects cleanly across fresh sessions.",
+    "whyItMatters": "In 2025–2026, builders realised that harness engineering can matter as much as upgrading the model itself. In a controlled experiment reported in the State of AI Report 2026, keeping the exact same model weights fixed while upgrading from a minimal to a full harness lifted success on a 100-task SWE-bench Verified subset from 52.5% to 65.5%. Research is now focused on long-running harnesses, like Anthropic's initializer-and-worker pattern, that let agents pick up multi-day projects cleanly across fresh sessions.",
     "sources": [
       "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
       "https://www.stateof.ai/2026-explore/",
@@ -45,7 +45,7 @@
     ]
   },
   "mcp": {
-    "whatItIs": "The Model Context Protocol (MCP) is an open technical specification that gives AI applications a single, consistent way to plug into external tools and data. People often compare it to USB-C for AI: instead of writing custom glue code for every combination of model and app, developers build one MCP server—a small connector program—that any compatible AI client can use. It standardizes how agents discover available tools, read files or database records, and request reusable prompt templates.",
+    "whatItIs": "The Model Context Protocol (MCP) is an open technical specification that gives AI applications a single, consistent way to plug into external tools and data. People often compare it to USB-C for AI: instead of writing custom glue code for every combination of model and app, developers build one MCP server, a small connector program, that any compatible AI client can use. It standardises how agents discover available tools, read files or database records, and request reusable prompt templates.",
     "inRealLife": "If you connect Claude Desktop, Cursor, or ChatGPT to your Slack messages, Google Drive, or Notion workspace with a one-click connector, MCP is often the shared plug doing the work underneath. Companies also expose internal databases as MCP servers so staff can query them safely from their preferred AI app.",
     "howItWorks": [
       "An AI app connects as a client to one or more MCP tool servers.",
@@ -60,7 +60,7 @@
     ]
   },
   "agent-memory": {
-    "whatItIs": "Language models start every new conversation with a blank slate, so agent memory is the system of external storage that lets an agent keep facts, preferences, and past lessons over time. Short-term memory lives inside the current conversation's scratchpad, while long-term memory saves summaries, notes files, or searchable database entries that persist across sessions. Some designs separate factual knowledge from episodic memory—records of what happened in specific past tasks—so an agent can learn from earlier mistakes.",
+    "whatItIs": "Language models start every new conversation with a blank slate, so agent memory is the system of external storage that lets an agent keep facts, preferences, and past lessons over time. Short-term memory lives inside the current conversation's scratchpad, while long-term memory saves summaries, notes files, or searchable database entries that persist across sessions. Some designs separate factual knowledge from episodic memory, records of what happened in specific past tasks, so an agent can learn from earlier mistakes.",
     "inRealLife": "When ChatGPT or Claude remembers that you are a vegetarian, prefer concise replies, or work in Python without you repeating yourself next week, that is user memory at work. Coding agents also keep project notes and progress files on disk so a new session can pick up where yesterday's left off.",
     "howItWorks": [
       "During a task, the agent writes key facts or progress updates to external storage.",
@@ -75,8 +75,8 @@
     ]
   },
   "agent-planning": {
-    "whatItIs": "Planning and task decomposition are the techniques agents use to split a vague, multi-hour goal into smaller, concrete subtasks they can actually solve. Rather than charging ahead blindly, a planning agent drafts an ordered checklist, carries out steps, and uses reflection—reviewing its own results—to spot mistakes and replan when reality surprises it. It draws on decades of classical AI planning, updated for flexible language models that operate in messy, open-ended environments.",
-    "inRealLife": "When you ask a travel or research assistant to plan a five-day trip within a budget, it first maps out sub-tasks—flights, hotels, transit, and opening hours—before tackling them one by one. Coding agents like Cursor and Claude Code similarly write out an explicit to-do plan and check items off as tests pass.",
+    "whatItIs": "Planning and task decomposition are the techniques agents use to split a vague, multi-hour goal into smaller, concrete subtasks they can actually solve. Rather than charging ahead blindly, a planning agent drafts an ordered checklist, carries out steps, and uses reflection, reviewing its own results, to spot mistakes and replan when reality surprises it. It draws on decades of classical AI planning, updated for flexible language models that operate in messy, open-ended environments.",
+    "inRealLife": "When you ask a travel or research assistant to plan a five-day trip within a budget, it first maps out sub-tasks (flights, hotels, transit, and opening hours) before tackling them one by one. Coding agents like Cursor and Claude Code similarly write out an explicit to-do plan and check items off as tests pass.",
     "howItWorks": [
       "The agent breaks a broad objective into smaller, ordered sub-tasks or milestones.",
       "It executes the next step and checks whether the outcome matches expectations.",
@@ -97,7 +97,7 @@
       "Specialist subagents run in parallel, each using its own tools and clean context.",
       "Subagents return condensed findings, which the lead agent combines into a final answer."
     ],
-    "whyItMatters": "Multi-agent designs unlock parallel speed and let systems explore far more information than a single context window can hold. In Anthropic's June 2025 evaluation of its multi-agent research system, a lead Claude Opus 4 agent coordinating Claude Sonnet 4 subagents outperformed a single Opus 4 agent by 90.2%—though it used roughly 15 times more tokens than a standard chat. Open standards like the Agent2Agent (A2A) protocol aim to let agents built by different companies collaborate, while researchers work to curb runaway costs and coordination errors.",
+    "whyItMatters": "Multi-agent designs unlock parallel speed and let systems explore far more information than a single context window can hold. In Anthropic's June 2025 evaluation of its multi-agent research system, a lead Claude Opus 4 agent coordinating Claude Sonnet 4 subagents outperformed a single Opus 4 agent by 90.2%, though it used roughly 15 times more tokens than a standard chat. Open standards like the Agent2Agent (A2A) protocol aim to let agents built by different companies collaborate, while researchers work to curb runaway costs and coordination errors.",
     "sources": [
       "https://www.anthropic.com/engineering/multi-agent-research-system",
       "https://a2a-protocol.org/",
@@ -105,14 +105,14 @@
     ]
   },
   "computer-use": {
-    "whatItIs": "Computer-use and browser agents interact with software through the same graphical interface humans use—reading screenshots of the screen, moving a virtual cursor, clicking buttons, and typing on a keyboard. Because they rely on vision-language models (AI models that understand both images and text), they can operate legacy desktop programs and websites that have no developer API. This lets agents bridge older business software that was never built for automation.",
+    "whatItIs": "Computer-use and browser agents interact with software through the same graphical interface humans use, reading screenshots of the screen, moving a virtual cursor, clicking buttons, and typing on a keyboard. Because they rely on vision-language models (AI models that understand both images and text), they can operate legacy desktop programs and websites that have no developer API. This lets agents bridge older business software that was never built for automation.",
     "inRealLife": "You encounter browser and computer-use agents in tools that can open a web browser, compare hotel prices across several sites, fill out an expense form, or copy invoices from email into accounting software. IT and quality-assurance teams also use them to click through apps and verify that buttons and menus still work.",
     "howItWorks": [
       "The agent captures a screenshot of the current desktop or browser window.",
       "A vision-language model picks the next mouse click, scroll, or keystroke to make.",
       "The system executes that input, takes a fresh screenshot, and checks what changed."
     ],
-    "whyItMatters": "Computer use greatly expands what AI can automate, reaching virtually any digital task a human can do on a screen. On the OSWorld desktop benchmark—where humans succeed on about 72.4% of open-ended tasks—agents jumped from roughly 12% accuracy when the benchmark launched in 2024 to approaching human-level completion rates in 2025–2026, though they remain slower and take far more steps than people. Because clicking through untrusted web pages exposes agents to prompt injection (hidden instructions planted on websites to hijack the agent), security and sandboxing are top priorities.",
+    "whyItMatters": "Computer use greatly expands what AI can automate, reaching virtually any digital task a human can do on a screen. On the OSWorld desktop benchmark, where humans succeed on about 72.4% of open-ended tasks, agents jumped from roughly 12% accuracy when the benchmark launched in 2024 to approaching human-level completion rates in 2025–2026, though they remain slower and take far more steps than people. Because clicking through untrusted web pages exposes agents to prompt injection (hidden instructions planted on websites to hijack the agent), security and sandboxing are top priorities.",
     "sources": [
       "https://arxiv.org/abs/2404.07972",
       "https://os-world.github.io",
@@ -120,14 +120,14 @@
     ]
   },
   "coding-agents": {
-    "whatItIs": "Coding agents are specialized AI agents wired directly into a software developer's workspace, where they can browse folders, edit multiple files, run terminal commands, and inspect test results. Earlier coding assistants merely suggested the next line of code as you typed; coding agents take an entire bug report or feature request and work through it iteratively until tests pass. They can run interactively in a developer's editor or asynchronously in the background to submit pull requests—proposed bundles of code changes—for human review.",
+    "whatItIs": "Coding agents are specialised AI agents wired directly into a software developer's workspace, where they can browse folders, edit multiple files, run terminal commands, and inspect test results. Earlier coding assistants merely suggested the next line of code as you typed; coding agents take an entire bug report or feature request and work through it iteratively until tests pass. They can run interactively in a developer's editor or asynchronously in the background to submit pull requests, proposed bundles of code changes, for human review.",
     "inRealLife": "Software engineers use tools like Claude Code, OpenAI Codex, Cursor, and GitHub Copilot's coding agent daily to fix bugs, write tests, and upgrade old libraries. Non-programmers also use app-building agents like Replit and Lovable to build working websites and internal tools by describing what they want in plain English.",
     "howItWorks": [
       "The agent searches the repository to understand existing code and relevant files.",
       "It writes edits across one or more files and runs the test suite.",
       "It reads any error messages, fixes failures, and prepares the finished code change."
     ],
-    "whyItMatters": "Software engineering became the breakout commercial category for AI agents because code has fast, automated checks—compilers and unit tests—that tell an agent immediately whether its work succeeded. Menlo Ventures estimated enterprise spending on AI coding tools reached $34 billion in 2026, while top models on the SWE-bench Verified benchmark climbed into the 75%–79% range under standardized bash harnesses, according to the SWE-bench leaderboard and Stanford's 2026 AI Index. Research is now shifting toward harder, less contaminated benchmarks, large multi-repository systems, and catching subtle security flaws in AI-written code.",
+    "whyItMatters": "Software engineering became the breakout commercial category for AI agents because code has fast, automated checks, compilers and unit tests, that tell an agent immediately whether its work succeeded. Menlo Ventures estimated enterprise spending on AI coding tools reached $34 billion in 2026, while top models on the SWE-bench Verified benchmark climbed into the 75%–79% range under standardised bash harnesses, according to the SWE-bench leaderboard and Stanford's 2026 AI Index. Research is now shifting toward harder, less contaminated benchmarks, large multi-repository systems, and catching subtle security flaws in AI-written code.",
     "sources": [
       "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
       "https://www.swebench.com/",
@@ -135,14 +135,14 @@
     ]
   },
   "sandboxes": {
-    "whatItIs": "An agent sandbox is a locked-down, disposable computer environment—often a container or a lightweight virtual machine—where an AI agent can run code, edit files, and browse without risking your real machine or company network. If the agent makes a mistake or gets tricked into running harmful commands, the damage stays trapped inside the box and disappears when it resets. The same isolated environments double as practice arenas where models learn new agent skills through reinforcement learning—trial-and-error training guided by automated checks.",
-    "inRealLife": "Whenever ChatGPT runs Python to chart your spreadsheet, or a cloud coding agent tests a fix before opening a pull request, that code executes inside a temporary sandbox. Startups and labs also run thousands of mock workplaces—clones of email, chat, and ticketing apps—inside sandboxes to test and train agents safely.",
+    "whatItIs": "An agent sandbox is a locked-down, disposable computer environment, often a container or a lightweight virtual machine, where an AI agent can run code, edit files, and browse without risking your real machine or company network. If the agent makes a mistake or gets tricked into running harmful commands, the damage stays trapped inside the box and disappears when it resets. The same isolated environments double as practice arenas where models learn new agent skills through reinforcement learning, trial-and-error training guided by automated checks.",
+    "inRealLife": "Whenever ChatGPT runs Python to chart your spreadsheet, or a cloud coding agent tests a fix before opening a pull request, that code executes inside a temporary sandbox. Startups and labs also run thousands of mock workplaces (clones of email, chat, and ticketing apps) inside sandboxes to test and train agents safely.",
     "howItWorks": [
       "The system spins up an isolated virtual machine or container with strict permissions.",
       "The agent runs commands, edits files, or clicks apps inside that walled box.",
       "Outputs are returned to the user, and the environment resets or shuts down."
     ],
-    "whyItMatters": "As agents moved from writing text to executing shell commands and browsing live sites, secure sandboxing became core production infrastructure. Platforms like E2B built on AWS Firecracker microVMs—stripped-down virtual machines with their own Linux kernel that boot in roughly 125–150 milliseconds—give agents strong isolation without sluggish wait times. In 2025–2026, sandboxes also became central to AI training, with labs spinning up massive fleets of simulated environments to train and safety-test autonomous agents at scale.",
+    "whyItMatters": "As agents moved from writing text to executing shell commands and browsing live sites, secure sandboxing became core production infrastructure. Platforms like E2B built on AWS Firecracker microVMs, stripped-down virtual machines with their own Linux kernel that boot in roughly 125–150 milliseconds, give agents strong isolation without sluggish wait times. In 2025–2026, sandboxes also became central to AI training, with labs spinning up massive fleets of simulated environments to train and safety-test autonomous agents at scale.",
     "sources": [
       "https://www.stateof.ai/2026-explore/safety",
       "https://e2b.dev",
@@ -150,28 +150,28 @@
     ]
   },
   "agent-skills": {
-    "whatItIs": "Agent skills are reusable folders containing step-by-step instructions (typically in a SKILL.md file), optional helper scripts, and reference templates that teach an AI agent how to follow a specific procedure. Instead of stuffing every rule into a giant prompt up front, skills rely on progressive disclosure—the agent sees only short summaries at startup and loads a skill's full instructions only when a task matches. Think of them as a binder of onboarding playbooks an agent pulls off the shelf on demand.",
+    "whatItIs": "Agent skills are reusable folders containing step-by-step instructions (typically in a SKILL.md file), optional helper scripts, and reference templates that teach an AI agent how to follow a specific procedure. Instead of stuffing every rule into a giant prompt up front, skills rely on progressive disclosure, the agent sees only short summaries at startup and loads a skill's full instructions only when a task matches. Think of them as a binder of onboarding playbooks an agent pulls off the shelf on demand.",
     "inRealLife": "A software team can drop a release-checklist skill into its code repository so Claude Code, Cursor, or GitHub Copilot follows the exact same deployment steps every time. Designers and marketers similarly share skill folders that encode brand style guides, spreadsheet formatting rules, or slide-deck templates.",
     "howItWorks": [
       "At startup, the agent reads only each skill's short name and description.",
       "When a request matches a skill, the agent loads its full instruction file.",
       "The agent follows those steps and runs any bundled scripts to finish cleanly."
     ],
-    "whyItMatters": "Agent skills solve a practical bottleneck in context engineering: teams want agents to know dozens of specialized company workflows without wasting tokens or confusing the model with irrelevant instructions. Launched by Anthropic in 2025 and published as an open standard at agentskills.io, the SKILL.md format complements protocols like MCP—where MCP connects an agent to tools, skills teach it how to use them well. As public skill libraries grow across coding editors and assistants, vetting third-party skills for hidden malicious instructions is an emerging security focus.",
+    "whyItMatters": "Agent skills solve a practical bottleneck in context engineering: teams want agents to know dozens of specialised company workflows without wasting tokens or confusing the model with irrelevant instructions. Launched by Anthropic in 2025 and published as an open standard at agentskills.io, the SKILL.md format complements protocols like MCP, where MCP connects an agent to tools, skills teach it how to use them well. As public skill libraries grow across coding editors and assistants, vetting third-party skills for hidden malicious instructions is an emerging security focus.",
     "sources": [
       "https://agentskills.io/home",
       "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"
     ]
   },
   "agent-frameworks": {
-    "whatItIs": "Agent frameworks are software libraries that supply ready-made building blocks for connecting language models, tools, memory, and retry logic into working apps. They span a spectrum from structured workflows—where a developer hardcodes the exact order of steps, such as routing a question or chaining prompts—to open-ended agents that choose their own next step dynamically. Choosing the right point on that spectrum trades off predictability and low cost against flexibility.",
+    "whatItIs": "Agent frameworks are software libraries that supply ready-made building blocks for connecting language models, tools, memory, and retry logic into working apps. They span a spectrum from structured workflows (where a developer hardcodes the exact order of steps, such as routing a question or chaining prompts) to open-ended agents that choose their own next step dynamically. Choosing the right point on that spectrum trades off predictability and low cost against flexibility.",
     "inRealLife": "When a company builds an automated invoice processor or customer-support pipeline, engineers often wire it together using libraries like LangGraph, the OpenAI Agents SDK, or visual workflow tools like n8n. Smaller teams sometimes skip heavy frameworks altogether and write a lightweight loop directly on top of a model API.",
     "howItWorks": [
       "Developers define nodes or steps that call models, tools, or human approval checks.",
       "The framework routes data between steps, tracking state and retrying failed calls.",
       "Built-in tracing logs every step so engineers can debug and measure performance."
     ],
-    "whyItMatters": "Frameworks lowered the barrier to shipping multi-step AI apps, while teaching the industry an important lesson popularized by Anthropic's engineering guide: start with simple, composable workflows before giving a model full autonomy. In 2025–2026, a crowded field of early frameworks began consolidating around durable, graph-based runtimes and model-provider SDKs—for instance, Microsoft merged AutoGen and Semantic Kernel into the Microsoft Agent Framework 1.0 in April 2026, while LangGraph and the OpenAI Agents SDK became staples. Teams still debate when a framework helps versus when a hundred lines of plain code is easier to debug.",
+    "whyItMatters": "Frameworks lowered the barrier to shipping multi-step AI apps, while teaching the industry an important lesson popularised by Anthropic's engineering guide: start with simple, composable workflows before giving a model full autonomy. In 2025–2026, a crowded field of early frameworks began consolidating around durable, graph-based runtimes and model-provider SDKs, for instance, Microsoft merged AutoGen and Semantic Kernel into the Microsoft Agent Framework 1.0 in April 2026, while LangGraph and the OpenAI Agents SDK became staples. Teams still debate when a framework helps versus when a hundred lines of plain code is easier to debug.",
     "sources": [
       "https://www.anthropic.com/engineering/building-effective-agents",
       "https://github.com/langchain-ai/langgraph",
@@ -179,14 +179,14 @@
     ]
   },
   "deep-research": {
-    "whatItIs": "Research agents are autonomous systems built to spend minutes or hours reading sources, synthesizing evidence, and running experiments to answer hard open-ended questions. Consumer web-research agents browse dozens of pages and PDFs to write cited reports, while scientific and AI R&D agents go further by proposing hypotheses, writing experiment code, and analyzing the results. At the frontier, labs study automated AI R&D—agents that help improve AI models and training code themselves.",
-    "inRealLife": "You can try a web-research agent today using Deep Research in ChatGPT, Gemini, or Claude to produce a cited market brief, literature review, or complex product comparison in five to thirty minutes. In science labs, biomedical researchers have begun testing collaborative systems like Google DeepMind's AI co-scientist to help generate and prioritize drug-repurposing hypotheses.",
+    "whatItIs": "Research agents are autonomous systems built to spend minutes or hours reading sources, synthesising evidence, and running experiments to answer hard open-ended questions. Consumer web-research agents browse dozens of pages and PDFs to write cited reports, while scientific and AI R&D agents go further by proposing hypotheses, writing experiment code, and analysing the results. At the frontier, labs study automated AI R&D, agents that help improve AI models and training code themselves.",
+    "inRealLife": "You can try a web-research agent today using Deep Research in ChatGPT, Gemini, or Claude to produce a cited market brief, literature review, or complex product comparison in five to thirty minutes. In science labs, biomedical researchers have begun testing collaborative systems like Google DeepMind's AI co-scientist to help generate and prioritise drug-repurposing hypotheses.",
     "howItWorks": [
       "The agent plans a research strategy and searches papers, web pages, or data.",
       "It reads findings, runs follow-up queries or code experiments, and spots gaps.",
       "It verifies claims against sources and writes a structured, cited final report."
     ],
-    "whyItMatters": "Research agents turn hours of tedious desk work into minutes and hint at a future where AI accelerates scientific discovery itself. Systems like Sakana AI's The AI Scientist (2024)—which generated end-to-end machine-learning papers for under $15 in compute—and Google DeepMind's multi-agent AI co-scientist (2025) showed that agents can draft, critique, and refine real hypotheses. At the same time, frontier safety teams closely monitor automated AI R&D because agents that speed up AI development could accelerate capability jumps faster than human oversight can keep up.",
+    "whyItMatters": "Research agents turn hours of tedious desk work into minutes and hint at a future where AI accelerates scientific discovery itself. Systems like Sakana AI's The AI Scientist (2024), which generated end-to-end machine-learning papers for under $15 in compute, and Google DeepMind's multi-agent AI co-scientist (2025) showed that agents can draft, critique, and refine real hypotheses. At the same time, frontier safety teams closely monitor automated AI R&D because agents that speed up AI development could accelerate capability jumps faster than human oversight can keep up.",
     "sources": [
       "https://openai.com/index/introducing-deep-research/",
       "https://arxiv.org/abs/2408.06292",

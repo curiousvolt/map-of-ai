@@ -148,7 +148,7 @@
   },
   "finance": {
     "whatItIs": "Finance uses machine learning to detect payment fraud, estimate credit risk, flag money laundering, and analyse markets. Long before generative AI arrived, banks relied on classic statistical and decision-tree models trained on structured tables of transactions and account histories. Today, institutions pair those fast numerical risk models with language models that summarise financial filings, compliance rules, and research reports.",
-    "inRealLife": "Every time you tap a payment card, network systems such as Visa Advanced Authorisation evaluate over 500 risk attributes in about a millisecond to score whether the transaction looks fraudulent before approving it. Lenders and insurers also rely on automated scoring models when assessing credit applications and claims.",
+    "inRealLife": "Every time you tap a payment card, network systems such as Visa Advanced Authorization evaluate over 500 risk attributes in about a millisecond to score whether the transaction looks fraudulent before approving it. Lenders and insurers also rely on automated scoring models when assessing credit applications and claims.",
     "howItWorks": [
       "Models train on millions of past transactions, loan outcomes, or market records.",
       "When a new payment or application arrives, the model scores fraud or default risk instantly.",

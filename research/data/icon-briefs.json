@@ -1118,5 +1118,40 @@
     "size": "512x384",
     "risk": "low",
     "note": "No garbled text inside search bar or summary card; use clean horizontal bars"
+  },
+  "time-series": {
+    "prompt": "A cream chart panel with axes; a solid blue line of past values with dots, continuing past a dotted 'now' line as a dashed orange forecast inside a soft yellow wedge-shaped uncertainty band. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  },
+  "robustness": {
+    "prompt": "Two small framed photos stacked on the left, one sunny landscape and one snowy landscape, each with an arrow pointing to a friendly blue robot on the right that wears a green tick badge. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  },
+  "military-ai": {
+    "prompt": "A grey quadcopter drone with four pale-blue rotors and a round camera underneath, looking down at a dashed orange targeting circle with four short crosshair ticks. No people, no weapons fire. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  },
+  "industry-logistics": {
+    "prompt": "A dark conveyor belt with round rollers carrying two cardboard boxes; an overhead camera shines a pale scan beam onto one box, which has a small green tick; a young green crop sprout grows from a soil mound beside the belt. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  },
+  "neuro-ai": {
+    "prompt": "A pink brain with simple fold lines, wired by a thin circuit trace to a small blue microchip, which connects to a cream speech bubble containing blue text lines. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
   }
 }
