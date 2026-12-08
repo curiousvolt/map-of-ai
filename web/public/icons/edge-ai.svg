@@ -1,0 +1,9 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="166" y="42" width="180" height="300" rx="28" fill="#4E5D6C" stroke="#1D1D1B" stroke-width="6" stroke-linejoin="round"/>
+<rect x="184" y="68" width="144" height="236" rx="14" fill="#FFF6E0" stroke="#1D1D1B" stroke-width="5" stroke-linejoin="round"/>
+<rect x="218" y="144" width="76" height="76" rx="14" fill="#3FA7D6" stroke="#1D1D1B" stroke-width="5" stroke-linejoin="round"/>
+<rect x="236" y="162" width="40" height="40" rx="6" fill="#FFD23F" stroke="#1D1D1B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M236 144V128M256 144V128M276 144V128M236 220V236M256 220V236M276 220V236M218 164H202M218 182H202M218 200H202M294 164H310M294 182H310M294 200H310" stroke="#1D1D1B" stroke-width="5" stroke-linecap="round"/>
+<circle cx="256" cy="322" r="8" fill="#B8C4CC" stroke="#1D1D1B" stroke-width="4"/>
+<path d="M96 144C76 164 76 220 96 240M124 164C110 178 110 206 124 220M416 144C436 164 436 220 416 240M388 164C402 178 402 206 388 220" stroke="#59CD90" stroke-width="7" stroke-linecap="round"/>
+</svg>

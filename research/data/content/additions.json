@@ -71,5 +71,90 @@
       "https://www.nature.com/articles/s41586-023-06377-x",
       "https://www.nature.com/articles/s41586-025-08790-w"
     ]
+  },
+  "recommender-systems": {
+    "whatItIs": "Recommender systems rank which video, song, product or post to show each person next. They combine collaborative filtering (spotting people with similar tastes), content features and deep neural ranking models that score millions of candidates in milliseconds. Modern systems run in stages: fast retrieval narrows millions of items to hundreds, then a heavier ranking model orders the final list.",
+    "inRealLife": "Your YouTube home feed, Spotify Discover Weekly, TikTok For You page and Amazon product carousels are all powered by large-scale recommender and ranking engines.",
+    "howItWorks": [
+      "Turn users and items into embeddings, compact lists of numbers capturing preferences and topics.",
+      "Retrieve a few hundred promising candidates quickly using vector search and two-tower models.",
+      "Score and rank those candidates for clicks, watch time or satisfaction while keeping results diverse."
+    ],
+    "whyItMatters": "Recommendation is arguably the most widely encountered machine learning system on Earth, shaping attention and revenue across media, commerce and advertising. Large platforms now replace hand-crafted ranking rules with generative and sequence-based recommenders that read a user's full interaction history like tokens in a language model, while researchers work to balance engagement against filter bubbles and long-term user satisfaction.",
+    "sources": [
+      "https://dl.acm.org/doi/10.1145/2959100.2959190",
+      "https://arxiv.org/abs/2402.17152"
+    ]
+  },
+  "edge-ai": {
+    "whatItIs": "Edge AI runs machine learning models directly on user devices (phones, laptops, cars, cameras and tiny microcontrollers) instead of sending every request to a cloud data centre. Because devices have tight limits on battery, memory and heat, engineers compress models through quantisation, pruning and distillation so they fit onto on-device neural processing units (NPUs).",
+    "inRealLife": "When your phone unlocks with Face ID, transcribes voice notes in aeroplane mode, or spots a person at a smart doorbell without waiting for the internet, an edge AI model is running locally on the chip.",
+    "howItWorks": [
+      "Shrink a trained model using quantisation, pruning or knowledge distillation to cut memory and compute.",
+      "Compile the compact model for the device's NPU, mobile GPU or microcontroller runtime.",
+      "Run inference directly on the device with low latency, offline reliability and stronger privacy."
+    ],
+    "whyItMatters": "Moving inference to the edge slashes cloud serving costs, removes network delay for safety-critical systems like vehicles and drones, and keeps personal data on the user's hardware. Modern smartphones and laptops now ship with dedicated NPUs capable of running multi-billion-parameter small language models locally, bridging cloud frontier models with private, always-available assistants.",
+    "sources": [
+      "https://arxiv.org/abs/2103.13630",
+      "https://github.com/pytorch/executorch"
+    ]
+  },
+  "data-curation": {
+    "whatItIs": "Data curation is the craft of cleaning, deduplicating, filtering and balancing the massive text, image and code datasets used to train AI models. Raw web scrapes are full of boilerplate, duplicate pages, spam, personal data and leaked test questions, so careful filtering pipelines decide what a model actually learns from.",
+    "inRealLife": "Before a lab trains a new open-weight language model, data engineers run multi-stage filters across tens of terabytes of web archives to remove duplicate text, strip private details and upweight textbooks, code and high-quality prose.",
+    "howItWorks": [
+      "Extract clean text or media from raw archives and remove exact and near-duplicate documents.",
+      "Run quality, language and safety classifiers to drop spam, gibberish and personal information.",
+      "Check for benchmark contamination and mix domains like code, web and reference material in balanced ratios."
+    ],
+    "whyItMatters": "Chinchilla scaling and open dataset projects like Hugging Face's FineWeb and Ai2's Dolma proved that data quality can beat raw size: training on cleaner, well-curated tokens produces stronger models with far less compute. Controlling data contamination (making sure evaluation test sets do not leak into training corpora) is also essential for trusting benchmark scores.",
+    "sources": [
+      "https://arxiv.org/abs/2406.17557",
+      "https://arxiv.org/abs/2402.00159"
+    ]
+  },
+  "ai-red-teaming": {
+    "whatItIs": "AI red-teaming is structured adversarial testing where human experts and automated tools actively try to break an AI system before launch. Teams probe models for harmful advice, jailbreaks, prompt injections, bias, data leakage and unsafe tool use so weaknesses are found and patched before real attackers exploit them.",
+    "inRealLife": "Before releasing a frontier model or an enterprise customer-support agent, labs bring in security researchers, domain specialists and automated attack suites to test whether clever prompts can trick the system into leaking private records or bypassing safeguards.",
+    "howItWorks": [
+      "Define the threat model: which harms, policy breaches or security failures matter most.",
+      "Attack the model systematically using human red-teamers and automated adversarial prompts.",
+      "Log failures, patch the model or guardrails, and turn discovered exploits into permanent regression tests."
+    ],
+    "whyItMatters": "Standard accuracy benchmarks rarely catch edge-case failures or determined misuse. Red-teaming has become a core requirement in frontier safety frameworks, government AI safety institute evaluations and enterprise governance standards such as the NIST AI Risk Management Framework, with automated red-teaming tools now scaling testing across thousands of multi-turn scenarios.",
+    "sources": [
+      "https://arxiv.org/abs/2202.03286",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ]
+  },
+  "content-provenance": {
+    "whatItIs": "Content provenance tracks where a digital image, video, audio clip or document came from and how it was created or edited. It relies on two complementary layers: cryptographically signed metadata manifests (such as C2PA Content Credentials) that act like a tamper-evident nutrition label, and invisible watermarks (such as Google DeepMind's SynthID) woven directly into pixels, audio waves or generated text.",
+    "inRealLife": "When a newsroom checks whether a breaking-news photo came from a real camera or an AI generator, verification tools inspect its C2PA signature and scan for invisible watermarks embedded by platforms like Google Gemini or OpenAI ChatGPT.",
+    "howItWorks": [
+      "At creation or edit time, the camera or AI tool attaches a signed provenance manifest and/or invisible watermark.",
+      "Each subsequent edit appends a signed record of what changed, forming a verifiable chain of custody.",
+      "Downstream apps and verification portals check the signature and watermark to surface the file's origin."
+    ],
+    "whyItMatters": "As synthetic media becomes indistinguishable to the human eye, provenance infrastructure is replacing guesswork with verifiable origin signals. C2PA metadata carries rich creator and edit history but can be stripped by screenshots or re-encoding, while invisible watermarks like SynthID survive crops and compression better, leading major labs and platforms to pair both layers together.",
+    "sources": [
+      "https://c2pa.org/",
+      "https://deepmind.google/technologies/synthid/",
+      "https://www.nature.com/articles/s41586-024-08025-4"
+    ]
+  },
+  "speech-generation": {
+    "whatItIs": "Speech generation, or neural text-to-speech (TTS), converts written text into natural-sounding human speech with realistic rhythm, emphasis and emotion. Modern models predict acoustic tokens or waveforms directly with transformers and diffusion, enabling real-time streaming voices and few-second voice cloning from a short audio sample.",
+    "inRealLife": "Screen readers, audiobook narrators, language-learning apps, video dubbing tools and real-time voice assistants all rely on neural speech synthesis to turn text into lifelike spoken audio in milliseconds.",
+    "howItWorks": [
+      "Analyse the input text for pronunciation, punctuation, pacing and emotional cues.",
+      "Predict a sequence of compact speech tokens or an acoustic spectrogram matching the target voice.",
+      "Pass those features through a neural vocoder to synthesise a smooth, playable audio waveform."
+    ],
+    "whyItMatters": "Low-latency neural TTS crossed the threshold from robotic announcements to expressive, conversational speech, unlocking voice-first AI assistants and accessible reading tools worldwide. At the same time, realistic voice cloning from just a few seconds of audio has raised urgent questions around consent, performer rights and audio watermarking to prevent impersonation scams.",
+    "sources": [
+      "https://arxiv.org/abs/1609.03499",
+      "https://arxiv.org/abs/2301.02111"
+    ]
   }
 }
