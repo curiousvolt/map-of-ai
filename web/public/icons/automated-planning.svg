@@ -1,0 +1,39 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="clipboard">
+<path id="Vector" d="M402 54H110C96.7452 54 86 64.7452 86 78V456C86 469.255 96.7452 480 110 480H402C415.255 480 426 469.255 426 456V78C426 64.7452 415.255 54 402 54Z" fill="#FFF6E0" stroke-width="6" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M190 36H224C224 22 235 14 256 14C277 14 288 22 288 36H322V76H190V36Z" fill="#3FA7D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M256 42C259.866 42 263 38.866 263 35C263 31.134 259.866 28 256 28C252.134 28 249 31.134 249 35C249 38.866 252.134 42 256 42Z" fill="#FFF6E0" stroke-width="5" stroke="#1D1D1B"/>
+</g>
+<g id="goal-flag">
+<path id="Vector_4" d="M256 91H349L331 108L349 125H256V91Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M256 89V140" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="sequence-arrows">
+<path id="Vector_6" d="M256 358V337M265 346L256 337L247 346" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M256 254V233M265 242L256 233L247 242" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M256 150V137M247 145L256 136L265 145" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="step-three">
+<path id="Vector_9" d="M372 158H140C132.268 158 126 164.268 126 172V214C126 221.732 132.268 228 140 228H372C379.732 228 386 221.732 386 214V172C386 164.268 379.732 158 372 158Z" fill="#59CD90" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M166 216C178.703 216 189 205.703 189 193C189 180.297 178.703 170 166 170C153.297 170 143 180.297 143 193C143 205.703 153.297 216 166 216Z" fill="#FFF6E0" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M159 182C173 177 180 192 166 193C180 193 175 209 159 203" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M211 184H288M211 203H271" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+<path id="Vector_13" d="M319 193L329 203L351 181" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="step-two">
+<path id="Vector_14" d="M372 262H140C132.268 262 126 268.268 126 276V318C126 325.732 132.268 332 140 332H372C379.732 332 386 325.732 386 318V276C386 268.268 379.732 262 372 262Z" fill="#FFD23F" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M166 320C178.703 320 189 309.703 189 297C189 284.297 178.703 274 166 274C153.297 274 143 284.297 143 297C143 309.703 153.297 320 166 320Z" fill="#FFF6E0" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M158 289C159 279 176 282 174 291C173 296 162 302 158 308H175" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_17" d="M211 288H288M211 307H271" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+<path id="Vector_18" d="M319 297L329 307L351 285" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="step-one">
+<path id="Vector_19" d="M372 366H140C132.268 366 126 372.268 126 380V422C126 429.732 132.268 436 140 436H372C379.732 436 386 429.732 386 422V380C386 372.268 379.732 366 372 366Z" fill="#3FA7D6" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_20" d="M166 424C178.703 424 189 413.703 189 401C189 388.297 178.703 378 166 378C153.297 378 143 388.297 143 401C143 413.703 153.297 424 166 424Z" fill="#FFF6E0" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_21" d="M160 393L168 389V413M160 413H176" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_22" d="M211 392H288M211 411H271" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+<path id="Vector_23" d="M319 401L329 411L351 389" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

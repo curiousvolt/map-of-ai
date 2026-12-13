@@ -1,0 +1,34 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="chalkboard-frame">
+<path id="Vector" d="M448 43H64C55.7157 43 49 49.7157 49 58V310C49 318.284 55.7157 325 64 325H448C456.284 325 463 318.284 463 310V58C463 49.7157 456.284 43 448 43Z" fill="#FA8F3E" stroke-width="7" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M438 62H74C70.6863 62 68 64.6863 68 68V298C68 301.314 70.6863 304 74 304H438C441.314 304 444 301.314 444 298V68C444 64.6863 441.314 62 438 62Z" fill="#4E5D6C" stroke-width="6" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="equation-a-equals-b">
+<path id="Vector_3" d="M139 123L151 91C151.667 89 152.667 89.3333 154 92L166 123M144 111L161 110" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+<path id="Vector_4" d="M188 102H211M188 114H211" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+<path id="Vector_5" d="M235 123L236 91C250 88.3333 257.333 90.6667 258 98C258.667 102.667 251.667 105.667 237 107C253.667 104.333 262 107 262 115C260.667 122.333 251.667 125 235 123Z" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+</g>
+<g id="equation-x-plus-y">
+<path id="Vector_6" d="M140 162L160 184M160 161L140 184" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+<path id="Vector_7" d="M184 172H208M196 160V184" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+<path id="Vector_8" d="M234 160L245 178M255 160L240 192" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+</g>
+<g id="equation-two-plus-two">
+<path id="Vector_9" d="M116 232C118.667 224.667 123.333 222.333 130 225C137.333 227.667 138.333 232.333 133 239L116 256H138" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+<path id="Vector_10" d="M156 241H178M167 230V252" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+<path id="Vector_11" d="M195 232C198.333 224.667 203 222.333 209 225C216.333 227.667 217.333 232.333 212 239L195 256H218" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+<path id="Vector_12" d="M238 235H260M238 247H260" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+<path id="Vector_13" d="M294 225L280 245H305M299 225L298 257" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF6E0"/>
+</g>
+<g id="green-checkmarks">
+<path id="Vector_14" d="M354 108L365 120L389 92" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#59CD90"/>
+<path id="Vector_15" d="M354 174L365 186L389 158" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#59CD90"/>
+<path id="Vector_16" d="M354 240L365 252L389 224" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#59CD90"/>
+</g>
+<g id="chalk-tray">
+<path id="Vector_17" d="M349 303H310C307.791 303 306 304.791 306 307V310C306 312.209 307.791 314 310 314H349C351.209 314 353 312.209 353 310V307C353 304.791 351.209 303 349 303Z" fill="#FFF6E0" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_18" d="M102 315H410L401 337H111L102 315Z" fill="#FA8F3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,122 @@
+{
+  "generative-ai": {
+    "whatItIs": "Generative AI refers to models that produce original text, pictures, sound, video, or software code instead of just sorting existing items into categories. Rather than assigning a single label like 'cat' or 'spam,' a generative model learns the statistical patterns behind millions of examples. When you give it a prompt, it draws from those learned patterns to assemble something new.",
+    "inRealLife": "You meet generative AI when drafting an email in ChatGPT, Claude, or Gemini, creating a slide illustration in Adobe Firefly, or autocompleting code in GitHub Copilot. It also powers the AI summaries at the top of search results and photo-editing tools built into modern smartphones.",
+    "howItWorks": [
+      "The model trains on vast collections of examples to learn how words, pixels, or sounds fit together.",
+      "A user types or uploads a prompt describing the output they want.",
+      "The model predicts new pieces step by step or clears noise until a finished output appears."
+    ],
+    "whyItMatters": "Generative AI shifted the field from analysing data to producing it, attracting $170.9 billion in global private investment in 2025 according to Stanford's 2026 AI Index. The same report found that organisational AI adoption reached 88%, with generative tools reaching nearly 53% of the public within three years. In 2025 and 2026, research has moved from standalone text or picture generators toward unified multimodal systems that combine language, media, and action, while copyright disputes and factual reliability remain open problems.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Generative_artificial_intelligence",
+      "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "https://arxiv.org/abs/2303.04226"
+    ]
+  },
+  "gan": {
+    "whatItIs": "A Generative Adversarial Network (GAN) trains two neural networks against each other to produce realistic synthetic data, most famously sharp photographs. One network, the generator, invents new examples from random numbers, while the second, the discriminator, tries to tell those inventions apart from real training images. Because both improve in lockstep, the generator eventually creates outputs that can fool the discriminator.",
+    "inRealLife": "GANs powered the first wave of lifelike synthetic portraits on sites like This Person Does Not Exist, as well as early photo-aging filters, face-swapping apps, and video-game texture upscalers. Today, their adversarial training trick still runs behind the scenes in super-resolution tools and ultra-fast image generators.",
+    "howItWorks": [
+      "The generator turns a list of random numbers into a candidate image.",
+      "The discriminator inspects real and generated images, scoring how likely each one is to be genuine.",
+      "Both networks update their weights from the score until generated images look convincingly real."
+    ],
+    "whyItMatters": "Introduced by Ian Goodfellow and colleagues in 2014 and refined by NVIDIA's StyleGAN in 2018, GANs proved neural networks could synthesise photorealistic faces and kickstarted modern generative media. They were tricky to train and prone to mode collapse, repeating a few safe outputs instead of covering full diversity, so diffusion models largely replaced them as standalone generators. In 2025 and 2026, however, adversarial losses are widely used inside hybrid methods like Adversarial Diffusion Distillation, compressing slow multi-step diffusion models into crisp 1-to-4-step generators.",
+    "sources": [
+      "https://arxiv.org/abs/1406.2661",
+      "https://arxiv.org/abs/1812.04948",
+      "https://arxiv.org/abs/2311.17042"
+    ]
+  },
+  "diffusion-models": {
+    "whatItIs": "Diffusion models generate images, video, audio, and even molecular structures by reversing a gradual scrambling process. During training, the model sees real examples slowly buried under static until nothing recognisable remains, and learns how to undo each tiny step of corruption. At generation time, it starts from pure static and repeatedly cleans it up, guided by your prompt, until a coherent result takes shape.",
+    "inRealLife": "Diffusion models power the image and video creators people use every day, including Midjourney, Adobe Firefly, Stable Diffusion, FLUX, and Google Veo. They also run inside scientific tools like RFdiffusion that biologists use to design brand-new proteins.",
+    "howItWorks": [
+      "During training, random noise is gradually added to real data in small steps until only static remains.",
+      "A neural network learns to predict and subtract the noise at each step, guided by a prompt.",
+      "To create something new, the model starts from pure static and denoises it across several steps."
+    ],
+    "whyItMatters": "Diffusion models overtook GANs because they train reliably and capture rich visual variety without collapsing onto a narrow set of outputs. In 2025 and 2026, most frontier visual systems have adopted flow matching (a faster, straighter-path formulation) while theorists made major progress explaining why diffusion models generalise instead of memorising training images, winning a NeurIPS 2025 Best Paper award. Shrinking generation down to a handful of steps and adapting diffusion to discrete text remain active research frontiers.",
+    "sources": [
+      "https://arxiv.org/abs/2006.11239",
+      "https://arxiv.org/abs/2210.02747",
+      "https://arxiv.org/abs/2505.17638"
+    ]
+  },
+  "text-to-image": {
+    "whatItIs": "Image generation and editing models turn written instructions, and often reference photos, into new pictures or precise modifications of existing ones. Beyond drawing a scene from scratch, they can fill in missing areas (called inpainting), swap objects, keep a character consistent across panels, or change lighting on command. Today, this work is handled both by specialised diffusion models and by multimodal language models with built-in visual output.",
+    "inRealLife": "Designers and everyday users rely on tools like ChatGPT's image generator, Google Gemini's Nano Banana, Midjourney, Adobe Firefly, and open-weight FLUX models to mock up ads, retouch photos, and illustrate presentations. Smartphone photo apps also use these models to erase background objects or extend cropped borders.",
+    "howItWorks": [
+      "An encoder converts your text prompt and any reference image into numbers capturing their meaning.",
+      "Guided by those numbers, the model builds a compact visual blueprint from noise or visual tokens.",
+      "A decoder expands that compact blueprint into a full-resolution picture."
+    ],
+    "whyItMatters": "After latent diffusion models like Stable Diffusion brought AI imagery to consumer GPUs in 2022, 2025 and 2026 saw a shift toward unified generation-and-editing models that follow conversational instructions and spell text reliably inside pictures. Systems such as OpenAI's native GPT-4o image generation and Black Forest Labs' FLUX.2, which supports up to 10 reference images and 4-megapixel output, made iterative design practical without manual masking. Open challenges include preserving exact brand layouts, verifying authenticity, and resolving copyright disputes over training art.",
+    "sources": [
+      "https://arxiv.org/abs/2112.10752",
+      "https://openai.com/index/introducing-4o-image-generation/",
+      "https://bfl.ai/blog/flux-2"
+    ]
+  },
+  "video-generation": {
+    "whatItIs": "Video generation models synthesise short moving clips from a text prompt, a starting still frame, or reference shots. Generating video is far harder than generating a single picture because objects, faces, shadows, and camera motion must stay physically consistent from one frame to the next (known as temporal consistency). The newest models generate synchronised speech, sound effects, and background audio alongside the visuals in a single pass.",
+    "inRealLife": "Filmmakers, marketers, and social-media creators use tools like Google Veo, Runway Gen-4, Kling, and open-weight models like Wan to produce storyboards, product commercials, and visual-effects shots in minutes. Media apps also use lip-sync video models to dub speakers into new languages with matching mouth movements.",
+    "howItWorks": [
+      "A video encoder compresses raw clips into a compact grid of space-and-time patches.",
+      "A diffusion transformer denoises those patches together, guided by text, reference frames, or camera cues.",
+      "A decoder reconstructs the cleaned patches into smooth video frames, often paired with synced audio."
+    ],
+    "whyItMatters": "Video models jumped from brief, wobbly clips in 2023 to crisp 1080p-and-above footage in 2025–2026, highlighted by Runway Gen-4 maintaining consistent characters across camera angles and Google DeepMind's Veo generating synchronised dialogue and sound effects natively. Researchers increasingly view video generators as early physical simulators that learn gravity, lighting, and motion straight from footage, bridging directly into world models. Keeping multi-minute scenes coherent, preventing subtle physics glitches, and detecting convincing deepfakes remain unsolved hurdles.",
+    "sources": [
+      "https://openai.com/index/video-generation-models-as-world-simulators/",
+      "https://deepmind.google/models/veo/",
+      "https://runwayml.com/research/introducing-runway-gen-4"
+    ]
+  },
+  "3d-generation": {
+    "whatItIs": "3D and scene generation models create digital objects and whole rooms that you can view and light from any angle, starting from a text description or a single photograph. Instead of a flat pixel grid, they output usable 3D formats such as polygon meshes (networks of tiny triangles), painted surface textures, or 3D Gaussian splats (clouds of soft, coloured 3D blobs that render fast). This turns work that once took a 3D artist hours of sculpting into a prompt.",
+    "inRealLife": "Game studios, e-commerce brands, and architects use 3D generators like Microsoft's TRELLIS and Tencent's Hunyuan3D to turn concept art or product photos into rotatable assets and virtual props. Robotics teams also generate diverse 3D rooms to train robots in simulation before putting them in real buildings.",
+    "howItWorks": [
+      "The model analyses a text prompt or photo to infer the object's hidden back and sides.",
+      "A generative transformer predicts a compact 3D structure representing both geometry and surface appearance.",
+      "Decoders convert that structure into an editable mesh with textures or a renderable 3D scene."
+    ],
+    "whyItMatters": "Early 2022 text-to-3D methods took tens of minutes per object by optimising a 3D shape against a 2D image model, often producing melted geometry or extra faces. By 2025 and 2026, native 3D models trained directly on large 3D datasets, such as TRELLIS and Hunyuan3D 2.0, produce clean, textured meshes in seconds, and 3D generative modelling featured prominently among CVPR 2026's award-winning papers. Research is now shifting from single isolated props to full, physically plausible multi-object scenes that robots and game engines can interact with.",
+    "sources": [
+      "https://arxiv.org/abs/2412.01506",
+      "https://arxiv.org/abs/2501.12202",
+      "https://cvpr.thecvf.com/Conferences/2026/News/Best_Papers"
+    ]
+  },
+  "music-audio-generation": {
+    "whatItIs": "Music and audio generation models compose full songs (complete with instruments, melodies, and singing) or custom sound effects from a written prompt. Because raw audio vibrates tens of thousands of times per second, these models first compress sound into compact digital building blocks (called audio tokens) or visual frequency maps before generating new tracks. Some tools also split a finished song into separate vocal, drum, and instrument tracks (known as stems) so musicians can remix them.",
+    "inRealLife": "Video creators, podcasters, and hobbyists use apps like Suno, Udio, and Google's Lyria to score short films, make custom jingles, or turn written lyrics into demo songs in seconds. Sound designers also generate tailored footsteps, weather, and ambient audio for games and animations.",
+    "howItWorks": [
+      "An audio encoder shrinks sound waves into short sequences of compact tokens or visual spectrograms.",
+      "A transformer or diffusion model generates new audio patterns matching your mood, genre, or lyrics.",
+      "A neural decoder turns those generated patterns back into a playable stereo audio file."
+    ],
+    "whyItMatters": "Following open-weight research milestones like Meta's MusicGen, audio models now produce 48 kHz studio-grade stereo tracks and real-time interactive jams such as Google DeepMind's Lyria. A defining shift in 2025–2026 has been moving from copyright litigation toward licensed partnerships, marked by Warner Music Group's November 2025 settlement and opt-in artist licensing deal with Suno. Giving musicians fine-grained control over arrangement and tempo, and deciding how artists are credited and compensated, remains the central challenge.",
+    "sources": [
+      "https://arxiv.org/abs/2306.05284",
+      "https://deepmind.google/models/lyria/",
+      "https://www.wmg.com/news/warner-music-group-and-suno-forge-groundbreaking-partnership"
+    ]
+  },
+  "world-models": {
+    "whatItIs": "A world model is an AI system that builds an internal simulation of how an environment works, predicting what will happen next in response to an action. Unlike a standard video generator that plays a fixed clip, a world model reacts in real time when a player presses a key or a robot moves its arm. Some world models generate pixel-by-pixel video frames, while others, like Joint Embedding Predictive Architectures (JEPA), predict compact, abstract summaries of the scene instead.",
+    "inRealLife": "You can see early world models in playable AI demos like Google DeepMind's Genie 3, where typing a prompt drops you into a virtual landscape you can explore. Behind the scenes, robotics labs and self-driving car teams use world models as virtual practice arenas so machines can rehearse tricky tasks safely before trying them in reality.",
+    "howItWorks": [
+      "The model watches vast amounts of video to learn how objects move, collide, and change.",
+      "Given a current scene and a chosen action, it predicts the next state of the world.",
+      "Repeating that loop every fraction of a second creates a responsive simulation agents can explore."
+    ],
+    "whyItMatters": "Pioneered in 2018 by David Ha and Jürgen Schmidhuber for game agents, world models became one of AI's hottest frontiers in 2025–2026 as researchers pursued physical common sense beyond text. Google DeepMind's Genie 3 demonstrated real-time interactive worlds at 720p and 24 frames per second with memory spanning minutes, while Meta's V-JEPA 2 trained on over 1 million hours of video and used under 62 hours of robot footage to plan real-world arm tasks. Maintaining long-term memory and accurate physics over hours rather than minutes remains a major open problem.",
+    "sources": [
+      "https://arxiv.org/abs/1803.10122",
+      "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+      "https://arxiv.org/abs/2506.09985"
+    ]
+  }
+}

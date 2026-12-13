@@ -1,0 +1,184 @@
+{
+  "computer-vision": {
+    "whatItIs": "Computer vision is the branch of AI that extracts meaning from digital images and video. A camera sees only a grid of pixels, tiny coloured squares stored as numbers, so vision systems learn to turn those grids into labels, shapes, and scenes. It spans tasks from sorting photo libraries to reading road signs and inspecting factory parts.",
+    "inRealLife": "When you type 'beach' or 'dog' into Google Photos and matching pictures appear automatically, computer vision indexed every image for you. Self-driving fleets like the Waymo Driver also pair cameras with vision models to read traffic lights, road signs, and pedestrian movements.",
+    "howItWorks": [
+      "A camera turns a scene into a numeric grid of pixel colours and brightness.",
+      "Neural network layers scan the grid, combining simple edges into textures, parts, and whole objects.",
+      "The model outputs a prediction, such as a category label or a map of objects."
+    ],
+    "whyItMatters": "Computer vision sparked modern deep learning in 2012, when the AlexNet neural network cut top-5 error on the ImageNet 1,000-category classification competition to 15.3%, well below the 26.2% runner-up. By 2025, self-supervised models that learn without human labels had scaled sharply, with Meta's DINOv3 training a 7-billion-parameter model (parameters are a network's learned numbers) on roughly 1.7 billion web images. Current research is shifting from naming single objects in flat photos toward 3D spatial reasoning and reliable eyes for multimodal assistants and robots.",
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf",
+      "https://arxiv.org/abs/2508.10104",
+      "https://waymo.com/the-waymo-driver/"
+    ]
+  },
+  "object-detection": {
+    "whatItIs": "Object detection locates each item in an image and draws a bounding box, a tight rectangle, around it with a label. Segmentation goes a step further by tracing the exact pixel outline, or mask, of every object or background region. Together, they tell a computer not just what is in a scene, but precisely where each thing begins and ends.",
+    "inRealLife": "When you touch and hold a person or pet in Apple Photos on an iPhone to lift them cleanly off the background as a sticker, a segmentation model is tracing their outline. Autonomous vehicles such as the Waymo Driver also run live detection to track nearby pedestrians, cyclists, and cars.",
+    "howItWorks": [
+      "A vision network scans the image and builds a feature map of shapes and textures.",
+      "Detection layers predict box coordinates and class labels for every candidate object at once.",
+      "Segmentation layers label each individual pixel to produce clean, exact object outlines."
+    ],
+    "whyItMatters": "Fast single-pass detectors like YOLO (2015) made live object tracking practical, while Meta's Segment Anything (SAM, 2023) showed one general model could cut out unfamiliar objects from a single click. In November 2025, Meta's SAM 3 moved from clicks to text concepts like 'yellow school bus', doubling accuracy over prior baselines on its SA-Co/Gold public benchmark and reaching 48.8 mask average precision (a standard overlap score) without task-specific retraining on the LVIS dataset. Open research focuses on keeping open-vocabulary detectors, which spot objects named in plain text, fast and dependable in crowded video.",
+    "sources": [
+      "https://arxiv.org/abs/1506.02640",
+      "https://arxiv.org/abs/2304.02643",
+      "https://arxiv.org/abs/2511.16719"
+    ]
+  },
+  "vision-transformer": {
+    "whatItIs": "A Vision Transformer (ViT) applies the Transformer architecture, originally built for text, directly to images by slicing a picture into a grid of small square patches and treating each patch like a word. Vision foundation models are large networks built this way and pretrained on vast image collections so they can be reused across many visual jobs. Today, they serve as the visual encoder, the component that converts pictures into numbers a language model can read.",
+    "inRealLife": "Whenever you upload a photo to a multimodal assistant or search a photo library with everyday words, a vision encoder is usually the first layer reading the picture. The same pretrained visual backbones are also adapted for medical scans, satellite mapping, and robot cameras.",
+    "howItWorks": [
+      "The image is sliced into equal square patches, such as 16 by 16 pixels.",
+      "Each patch becomes a list of numbers tagged with its spot on the grid.",
+      "Self-attention layers compare every patch with every other patch to grasp the whole scene."
+    ],
+    "whyItMatters": "Introduced by Google researchers in 2020, the Vision Transformer outpaced older convolutional networks on large datasets and unified vision with language modelling. In 2025, Google DeepMind's SigLIP 2 (up to 1 billion learned parameters, trained across 109 languages) added native aspect-ratio support so images need not be squashed into squares, while Meta's DINOv3 solved feature degradation during long unlabelled training runs to scale to 7 billion parameters. Open challenges include capturing tiny details in high-resolution images without driving up compute costs.",
+    "sources": [
+      "https://arxiv.org/abs/2010.11929",
+      "https://arxiv.org/abs/2502.14786",
+      "https://arxiv.org/abs/2508.10104"
+    ]
+  },
+  "ocr-documents": {
+    "whatItIs": "Optical character recognition (OCR) turns pictures of printed or handwritten words into editable digital text. Document understanding goes further by reading page layout, including columns, tables, footnotes, charts, and maths equations, so the structure is not scrambled. This turns static scans and PDFs into clean, searchable data that software and AI assistants can work with.",
+    "inRealLife": "When you point an iPhone camera at a receipt or street sign and copy the words directly with Apple's Live Text, OCR is reading the image on your screen. Banks, insurers, and legal teams also rely on document parsing to pull figures out of scanned invoices, tax forms, and contracts.",
+    "howItWorks": [
+      "A scanned page or PDF is converted into clean images and checked for layout blocks.",
+      "A vision-language model reads text, tables, and formulas while tracking the natural reading order.",
+      "The system outputs structured text, such as formatted headings and tables, ready for search."
+    ],
+    "whyItMatters": "Messy PDFs are a major bottleneck for enterprise search and retrieval-augmented AI (systems that look up documents before answering), because multi-column layouts and tables break traditional text extractors. In 2025, the Allen Institute for AI's open olmOCR model converted PDFs into Markdown, a clean plain-text format, for roughly $176 to $190 per million pages, scoring 77.4 on its 1,400-PDF olmOCR-Bench evaluation. Public benchmarks such as OmniDocBench (published in late 2024 and accepted at CVPR 2025) continue to test models across academic papers, financial reports, dense formulas, and handwriting.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Optical_character_recognition",
+      "https://arxiv.org/abs/2502.18443",
+      "https://arxiv.org/abs/2412.07626",
+      "https://doi.org/10.1109/5.726791"
+    ]
+  },
+  "video-understanding": {
+    "whatItIs": "Video understanding teaches AI to interpret moving footage over time, not just single still frames. A model must track how people and objects move, connect cause and effect across minutes, and combine what it sees with spoken audio and on-screen text. It covers tasks such as recognising actions, writing summaries, and answering questions about specific moments in a clip.",
+    "inRealLife": "Developers using Google's Gemini API can upload a recording or pass a YouTube link to summarise a lecture, transcribe dialogue, or ask what happened at a specific timestamp. Security cameras, sports broadcasters, and moderation teams also use video models to flag incidents and find highlight clips automatically.",
+    "howItWorks": [
+      "The video is sampled into image frames alongside its audio track and any subtitles.",
+      "Encoders, modules that compress input, turn frames and sound into timestamped data chunks called tokens.",
+      "A sequence model connects clues across time to answer questions or describe the action."
+    ],
+    "whyItMatters": "Video carries far more raw data than still images, so long recordings quickly fill a model's working memory unless frames are compressed or sampled sparsely. Public benchmarks like Video-MME (900 curated videos totalling 254 hours and 2,700 expert-written questions) and LongVideoBench (3,763 videos up to an hour long) now test whether multimodal models truly follow long footage rather than guessing from a single frame. In 2025 and 2026, research is pushing toward live streaming video analysis and using video comprehension as a foundation for world models and robots.",
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/video-understanding",
+      "https://arxiv.org/abs/2405.21075",
+      "https://arxiv.org/abs/2407.15754"
+    ]
+  },
+  "3d-vision": {
+    "whatItIs": "3D vision turns flat two-dimensional photographs or video into three-dimensional geometry, depth, and navigable digital scenes. Because a single picture loses distance information, models infer how far away surfaces sit by comparing camera angles, lighting, and learned cues about object shapes. Techniques range from 3D point clouds (collections of spatial dots) to Neural Radiance Fields (NeRFs) and 3D Gaussian splatting, which paints a scene with millions of tiny translucent blobs.",
+    "inRealLife": "Google Maps Immersive View uses NeRF-based 3D reconstruction to fuse billions of aerial and Street View photos into explorable models of cities, landmarks, and indoor venues. Autonomous vehicles like the Waymo Driver also build live 3D maps of streets by combining camera feeds with laser-based lidar depth scans.",
+    "howItWorks": [
+      "Cameras capture a place or object from several angles, or a continuous video sweep.",
+      "A model estimates camera positions and surface depth for every visible point in space.",
+      "It builds a 3D mesh, point cloud, or splat scene you can view freely."
+    ],
+    "whyItMatters": "3D Gaussian splatting (2023) made photorealistic novel-view rendering run in real time, yet still needed slow per-scene optimisation. That bottleneck broke open when Oxford and Meta's VGGT (CVPR 2025 Best Paper) predicted cameras, depth, and 3D point tracks from one to hundreds of photos in a single pass taking a fraction of a second. At CVPR 2026, Google DeepMind, UCL, and Oxford's D4RT won Best Paper for extending this unified approach to moving, dynamic scenes from ordinary video, bringing fast 4D mapping closer to robotics and augmented reality.",
+    "sources": [
+      "https://arxiv.org/abs/2308.04079",
+      "https://arxiv.org/abs/2503.11651",
+      "https://cvpr.thecvf.com/Conferences/2026/News/Best_Papers"
+    ]
+  },
+  "speech-recognition": {
+    "whatItIs": "Automatic speech recognition (ASR) listens to spoken audio and converts it into written text. Broader audio recognition also separates who spoke when (called speaker diarisation), spots wake words that activate an assistant, and classifies everyday sounds like sirens or music. Modern systems replaced decades of hand-built pronunciation dictionaries with single neural networks trained directly on raw audio.",
+    "inRealLife": "YouTube uses speech recognition to generate automatic captions for uploaded videos so viewers can follow along without sound. People also meet it daily when dictating messages on a phone, recording meeting transcripts, or when doctors use clinical scribing tools to draft visit notes.",
+    "howItWorks": [
+      "Audio waves are sliced into short clips and turned into a spectrogram, a frequency picture.",
+      "An acoustic encoder spots speech patterns across noise, accents, and changing speaking speeds.",
+      "A decoder predicts the matching sequence of words, punctuation, and sometimes speaker labels."
+    ],
+    "whyItMatters": "OpenAI's Whisper (2022), trained on 680,000 hours of multilingual web audio, proved that large-scale speech models could handle diverse accents and background noise without custom fine-tuning. By 2025, open models tracked on Hugging Face's Open ASR Leaderboard pushed both accuracy and speed further, with compact designs like NVIDIA's Parakeet-TDT-0.6B-v3 (600 million parameters, the network's learned numbers) cutting transcription delay (latency) across 25 European languages alongside Whisper's wider 99-language reach. Hard open problems remain in overlapping multi-speaker rooms, heavy background noise, and languages with little recorded training audio.",
+    "sources": [
+      "https://arxiv.org/abs/2212.04356",
+      "https://arxiv.org/abs/2509.14128",
+      "https://arxiv.org/abs/2510.06961"
+    ]
+  },
+  "voice-ai": {
+    "whatItIs": "Speech synthesis, or text-to-speech (TTS), turns written words into natural-sounding human speech, complete with rhythm, stress, and intonation (known as prosody). Modern voice AI extends this to voice cloning from short audio clips and live conversational agents that listen and speak back smoothly. Instead of sounding robotic, neural models generate realistic pacing, breaths, and emotional tone.",
+    "inRealLife": "Features like Gemini Live and ChatGPT Voice let people hold back-and-forth spoken conversations with an assistant and interrupt it mid-sentence, much like a phone call. Businesses also deploy voice agents to answer customer support lines, narrate audiobooks, and power natural-sounding screen readers.",
+    "howItWorks": [
+      "Traditional voice pipelines transcribe speech to text, generate a reply, then synthesise audio.",
+      "Newer speech-to-speech models map incoming sound directly to outgoing audio chunks, skipping text.",
+      "A neural sound generator turns those predictions into smooth audio waves streamed in real time."
+    ],
+    "whyItMatters": "DeepMind's WaveNet (2016) replaced stiff stitched-together speech recordings with neural networks that generate raw sound waves directly. In 2025 and 2026, voice AI shifted toward native speech-to-speech interfaces like OpenAI's Realtime API and Google's Gemini Live API, which stream audio over live connections to support natural interruptions and adaptive tone. Because realistic voice cloning can also power phone scams and deepfakes, consent controls, speaker authentication, and invisible audio watermarks remain urgent open challenges.",
+    "sources": [
+      "https://arxiv.org/abs/1609.03499",
+      "https://platform.openai.com/docs/guides/realtime",
+      "https://ai.google.dev/gemini-api/docs/live"
+    ]
+  },
+  "multimodal-models": {
+    "whatItIs": "Multimodal models are AI systems that process more than one type of information, such as text, photographs, audio, and video, inside a single model. Early vision-language models bolted an image reader onto a language model, while newer 'omni' models are trained from the start to handle several senses together. This lets one system see a diagram, hear a question, and answer in words or speech.",
+    "inRealLife": "You use a multimodal model when you snap a photo of a bike part, a maths problem, or a foreign menu and ask an assistant like ChatGPT or Gemini to explain it. In Gemini Live on supported phones, you can also share your live camera view and talk through what is in front of you.",
+    "howItWorks": [
+      "Each input (words, image patches, or sound) is turned into shared numeric chunks called tokens.",
+      "One core neural network compares all tokens together to connect what it sees and reads.",
+      "Output layers decode the result into text, spoken audio, or generated images as needed."
+    ],
+    "whyItMatters": "OpenAI's CLIP (2021), trained on 400 million internet image-text pairs, showed how closely visual and written concepts could share one mathematical space. By late 2025, open omni-models such as Alibaba's Qwen3-Omni (September 2025) handled text, images, audio, and video natively while streaming spoken replies without degrading text performance. Tougher public benchmarks like MMMU-Pro (10 answer choices per question, with text-only shortcuts removed and questions embedded inside images) show that reliable visual reasoning, counting, and chart reading remain active research frontiers.",
+    "sources": [
+      "https://arxiv.org/abs/2103.00020",
+      "https://arxiv.org/abs/2509.17765",
+      "https://arxiv.org/abs/2409.02813"
+    ]
+  },
+  "nlp": {
+    "whatItIs": "Natural language processing (NLP) is the field of AI focused on helping computers analyse, structure, and generate human language. It covers classic building-block tasks such as splitting text into pieces (tokenisation), pulling out names and dates (named entity recognition), classifying sentiment, and summarising documents. For decades it relied on hand-written grammar rules and statistical models before deep neural networks reshaped the discipline.",
+    "inRealLife": "Gmail's Smart Compose uses NLP to predict the next few words as you type an email, while spam filters sort unwanted messages before they reach your inbox. Search engines, grammar checkers, and customer-feedback dashboards also rely on NLP to organise and understand billions of everyday messages.",
+    "howItWorks": [
+      "Text is split into tokens, short words or word pieces, and mapped to numbers.",
+      "A language model reads surrounding context to capture each word's meaning in that sentence.",
+      "Task layers output labels, extracted names, search rankings, or a freshly written summary."
+    ],
+    "whyItMatters": "Google's BERT (2018) showed that one pretrained bidirectional encoder (a model reading both left and right context) could lift results across nearly every classic NLP task. While large language models now handle many language jobs through prompting, compact encoders remain widely used for fast, low-cost classification and search: ModernBERT (late 2024, 149 million to 395 million learned parameters) upgraded the BERT design to an 8,192-token context window (how much text it reads at once) trained on 2 trillion tokens of text and code. Current research focuses on reliable structured extraction, long documents, and serving the thousands of world languages with scarce online text.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Natural_language_processing",
+      "https://arxiv.org/abs/1810.04805",
+      "https://arxiv.org/abs/2412.13663",
+      "https://web.stanford.edu/~jurafsky/slp3/"
+    ]
+  },
+  "machine-translation": {
+    "whatItIs": "Machine translation uses software to convert text or speech from one human language into another without a human translator. Early systems matched words through bilingual dictionaries and phrase statistics, whereas modern neural machine translation reads whole sentences and paragraphs to preserve meaning and tone. It was the core task that pushed researchers to invent attention, a way to weigh relevant words, and the Transformer architecture.",
+    "inRealLife": "Travellers point Google Translate at a menu or street sign, or type a message across languages, to communicate abroad. Built-in browser translation bars, multilingual customer support, and live video subtitles also depend on automatic translation behind the scenes.",
+    "howItWorks": [
+      "The source sentence is split into word pieces and turned into numeric representations.",
+      "Attention layers weigh which source words matter most for each part of the translation.",
+      "The model writes the target language word by word, keeping grammar and context intact."
+    ],
+    "whyItMatters": "Machine translation research in 2017 introduced the Transformer architecture, which went on to power nearly all modern AI. By the WMT24 public translation benchmark, general-purpose large language models rivalled dedicated translation engines on major languages, though evaluators still recorded hallucinations (invented details) and omitted phrases. To test quality beyond a handful of high-resource languages, Google Research's WMT24++ benchmark (2025) expanded evaluation to 55 languages and dialects, highlighting how much harder translating languages with scarce online text remains.",
+    "sources": [
+      "https://arxiv.org/abs/1706.03762",
+      "https://aclanthology.org/2024.wmt-1.1/",
+      "https://arxiv.org/abs/2502.12404"
+    ]
+  },
+  "face-recognition": {
+    "whatItIs": "Biometric recognition identifies or verifies who someone is from measurable physical traits, such as a face, voiceprint, fingerprint, or iris pattern. Verification checks a one-to-one claim ('is this the phone's owner?'), whereas identification searches a one-to-many database to pick a person out of a crowd. Because biometric traits cannot be reset like a password, the technology raises major privacy and civil-liberties concerns.",
+    "inRealLife": "Apple's Face ID projects thousands of invisible infrared dots to build a 3D map of your face and unlock your iPhone or approve payments. Travellers also meet facial verification at automated airport passport gates, where a camera compares a live photo against the chip inside their passport.",
+    "howItWorks": [
+      "A camera or sensor locates the face and aligns key landmarks like eyes and nose.",
+      "A neural network converts the aligned face into a compact numeric signature called an embedding.",
+      "The system measures how close that signature is to stored signatures to decide a match."
+    ],
+    "whyItMatters": "Accuracy on clean photos has climbed sharply in the U.S. National Institute of Standards and Technology (NIST) ongoing evaluations, yet NIST's landmark 2019 study of 189 algorithms from 99 developers found higher false-match rates across demographic groups in most systems tested, especially for women, older people, and darker-skinned faces. In response to mass surveillance risks, the European Union's AI Act banned untargeted scraping of facial images from the internet or CCTV and prohibited workplace and school emotion recognition starting in February 2025, with fines up to €35 million or 7% of global turnover. Research in 2025 and 2026 focuses on closing demographic error gaps and defending biometric checks against realistic deepfake spoofing.",
+    "sources": [
+      "https://www.nist.gov/programs-projects/face-recognition",
+      "https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202401689"
+    ]
+  }
+}

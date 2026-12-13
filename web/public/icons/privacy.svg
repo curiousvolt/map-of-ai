@@ -1,0 +1,13 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="sealed-envelope">
+<path id="Vector" d="M438 100H74C65.1634 100 58 107.163 58 116V352C58 360.837 65.1634 368 74 368H438C446.837 368 454 360.837 454 352V116C454 107.163 446.837 100 438 100Z" fill="#FFF6E0" stroke-width="8" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M65 359L211 232M447 359L301 232" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M64 108L239 250C250.333 259.333 261.667 259.333 273 250L448 108" fill="#FFF6E0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="protective-shield">
+<path id="Vector_4" d="M147 231C184.333 233 220.667 225 256 207C291.333 225 327.667 233 365 231V311C365 377 313 429 256 456C199 429 147 377 147 311V231Z" fill="#3FA7D6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M244 316.19C238.545 313.484 234.165 309.013 231.572 303.503C228.978 297.994 228.323 291.769 229.713 285.841C231.103 279.912 234.456 274.627 239.228 270.844C244 267.062 249.911 265.003 256 265.003C262.089 265.003 268 267.062 272.772 270.844C277.544 274.627 280.897 279.912 282.287 285.841C283.677 291.769 283.022 297.994 280.429 303.503C277.835 309.013 273.455 313.484 268 316.19L280 365H232L244 316.19Z" fill="#FFD23F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

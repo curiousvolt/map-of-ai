@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/timeline.json';
+import { ART } from '../data/timeline-art';
+import { u } from '../scripts/base';
+
+const { eras, chapters } = data;
+const topicHref = (id: string | null, label: string) =>
+  id ? u(`/#t=${id}`) : u(`/?q=${encodeURIComponent(label)}`);
+---
+<Base title="The moments that changed AI · Map of AI" description={`${chapters.length} turning points in AI, from the first artificial neuron to agents, and why each happened when it did.`} active="timeline" bodyClass="grid-bg" ogImage="/og/timeline.png">
+<header class="intro">
+  <h1>The moments that changed AI</h1>
+  <p>{chapters.length} turning points, from a brain cell drawn on paper to agents that do the work. Each one, and why it happened when it did.</p>
+  <div class="gaps"><span class="glass">Ideas waited decades…</span><span class="glass">…then years…</span><span class="glass">…now months</span></div>
+</header>
+<nav class="eras glass" id="eras">
+  {eras.map((e, k) => <a href={`#era-${e.id}`} class={k === 0 ? 'on' : undefined}>{e.name}</a>)}
+</nav>
+<main class="story">
+  <div class="pin"><div class="stagecard glass" id="stage">
+    {chapters.map((c, i) => (
+      <div class={i === 0 ? 'ill on' : 'ill'} data-i={i}>
+        <Fragment set:html={ART[c.art]} />
+        <div class="yr">{c.year}<small>{c.title}</small></div>
+      </div>
+    ))}
+  </div></div>
+  <div class="chapters" id="chapters">
+    {eras.map((e) => (
+      <>
+        <h3 class="era" id={`era-${e.id}`}>{e.name}</h3>
+        {chapters.map((c, i) => c.era === e.id && (
+          <section class={`ch${c.negative ? ' neg' : ''}${i === 0 ? ' on' : ''}`} data-i={i}>
+            <div class="dot">{c.year.slice(2)}</div>
+            <div class="txt glass">
+              <div class="mini"><Fragment set:html={ART[c.art]} /><span>{c.year}</span></div>
+              <div class="when">{c.year} · {c.when}</div>
+              <h2>{c.title}</h2>
+              <div class="ba"><div><b>Before</b>{c.before}</div><div class="after"><b>After</b>{c.after}</div></div>
+              {c.wait && <div class="wait">⏳ {c.wait}</div>}
+              <p class="why"><b>Why then?</b>{c.why}</p>
+              <div class="chips">
+                {c.mapLabels.map((m, k) => <a href={topicHref(c.mapTopics[k], m)}>{m} on the map</a>)}
+              </div>
+              <div class="src">{c.sources.length > 1 ? 'Sources: ' : 'Source: '}{c.sources.map((s, k) => <>{k > 0 && ' · '}{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : s.label}</>)}</div>
+            </div>
+          </section>
+        ))}
+      </>
+    ))}
+  </div>
+</main>
+<noscript><style>.txt{opacity:1}.pin{display:none}.story{grid-template-columns:minmax(0,1fr)}.mini{display:flex;align-items:center;gap:14px;margin-bottom:12px}.mini svg{width:84px;height:66px;flex:none}.mini span{font:34px/1 var(--hand)}</style></noscript>
+</Base>
+<script is:inline>
+/* Content is rendered at build time (data/timeline.json); this only drives scroll-pinning, the active chapter and the era bar. */
+const stage=document.getElementById('stage'),wrap=document.getElementById('chapters'),eras=document.getElementById('eras');
+const ills=[...stage.children],chs=[...wrap.querySelectorAll('.ch')],eraLinks=[...eras.children],eraHeads=[...wrap.querySelectorAll('.era')];
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* keeps the active era visible inside the bar when the bar scrolls sideways (phones) */
+const keepInView=a=>{if(eras.scrollWidth<=eras.clientWidth)return;
+  const left=a.offsetLeft-(eras.clientWidth-a.offsetWidth)/2;
+  eras.scrollTo({left:Math.max(0,left),behavior:reduceMotion?'auto':'smooth'})};
+let lastEra=-1;
+const setOn=i=>{ills.forEach((e,k)=>e.classList.toggle('on',k===i));chs.forEach((e,k)=>e.classList.toggle('on',k===i));
+  const ch=chs[i];let cur=0;eraHeads.forEach((h,k)=>{if(h.compareDocumentPosition(ch)&Node.DOCUMENT_POSITION_FOLLOWING)cur=k});
+  eraLinks.forEach((a,k)=>a.classList.toggle('on',k===cur));
+  if(cur!==lastEra){lastEra=cur;keepInView(eraLinks[cur])}};
+setOn(0);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setOn(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+chs.forEach(c=>io.observe(c));
+</script>
+<style is:global>
+
+
+html{scroll-behavior:smooth}
+
+
+
+
+
+
+
+
+
+
+/* intro */
+.intro{max-width:760px;margin:0 auto;padding:150px 24px 30px;text-align:center}
+.intro h1{font:clamp(34px,6vw,58px)/1.05 var(--hand);margin:0 0 14px}
+.intro p{font-size:18px;line-height:1.55;margin:0 auto;max-width:560px;opacity:.8}
+.gaps{display:inline-flex;gap:8px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.gaps span{font:600 13px var(--ui);padding:7px 14px;border-radius:999px}
+/* eras jump bar: fixed glass pill at the bottom of the screen */
+.eras{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:8;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;padding:8px;margin:0;width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;border-radius:999px}
+.eras a{flex:none;text-decoration:none;color:var(--ink);font:600 12.5px var(--ui);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.eras a.on{background:var(--yellow)}
+/* story layout (desktop): pinned illustration left, chapters right */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:0 24px 160px}
+.pin{position:sticky;top:150px;height:calc(100vh - 240px);display:flex;align-items:center;justify-content:center}
+.stagecard{position:relative;width:100%;max-width:480px;max-height:100%;aspect-ratio:1/1;border-radius:36px;overflow:hidden}
+.ill{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;transform:translate3d(0,14px,0) scale(.97);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.ill.on{opacity:1;transform:none}
+.ill svg{width:58%;height:auto;max-height:58%}
+.ill .yr{font:clamp(40px,6vw,68px)/1 var(--hand);margin-top:10px;text-align:center}
+.ill .yr small{display:block;font:600 13px var(--ui);opacity:.6;margin-top:8px;letter-spacing:.3px}
+.chapters{position:relative;padding:10vh 0 30vh}
+.chapters::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:3px;border-radius:3px;background:repeating-linear-gradient(#1d1d1b 0 10px,transparent 10px 18px);opacity:.35}
+.era{position:relative;margin:56px 0 8px 62px;font:22px var(--hand);opacity:.7;scroll-margin-top:150px}
+.ch{position:relative;padding:5vh 0 5vh 62px;min-height:60vh;display:flex;align-items:center;scroll-margin-top:150px}
+.dot{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:999px;background:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font:15px var(--hand);transition:background .3s,transform .4s var(--ease)}
+.ch.on .dot{background:#FFD23F;transform:translateY(-50%) scale(1.12)}
+.ch.neg .dot{background:#d9e4ea}
+.txt{width:100%;border-radius:28px;padding:26px 26px 22px;opacity:.55;transition:opacity .5s}
+.ch.on .txt{opacity:1}
+.mini{display:none}
+.when{font:600 13px var(--ui);opacity:.6;letter-spacing:.3px}
+.txt h2{font:30px/1.1 var(--hand);margin:4px 0 14px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.ba div{border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.45;background:rgba(255,255,255,.6)}
+.ba b,.why b{display:block;font:15px var(--hand);margin-bottom:3px}
+.ba .after{background:rgba(255,231,160,.7)}
+.ch.neg .ba .after{background:rgba(206,215,224,.8)}
+.why{font-size:14.5px;line-height:1.5;margin:0 0 12px}
+.wait{display:inline-block;font:600 12px var(--ui);background:#1d1d1b;color:#fff;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.chips a{display:inline-block;text-decoration:none;color:var(--ink);font:600 12px var(--ui);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.75);margin:4px 4px 0 0}
+.chips a::before{content:"↗ ";opacity:.5}
+.src{font-size:12px;opacity:.55;margin-top:12px}
+/* tablets & phones: no pinned panel (it covered the cards); each card carries its own picture */
+@media (max-width:900px){
+  .story{grid-template-columns:minmax(0,1fr);gap:0;padding:0 16px 140px}
+  .pin{display:none}
+  .chapters{padding-top:2vh}.chapters::before{left:17px}
+  .era{margin-left:50px;scroll-margin-top:140px}
+  .ch{min-height:0;padding:14px 0 14px 50px;scroll-margin-top:140px}
+  .dot{width:38px;height:38px;font-size:13px;top:44px;transform:none}.ch.on .dot{transform:scale(1.08)}
+  .txt{opacity:1;padding:20px 18px 18px}
+  .mini{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .mini svg{width:84px;height:66px;flex:none}
+  .mini span{font:34px/1 var(--hand)}
+  .eras{justify-content:flex-start;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;width:calc(100% - 32px);max-width:calc(100% - 32px)}
+  .intro{padding-top:120px}}
+@media (max-width:600px){.ba{grid-template-columns:minmax(0,1fr)}.txt h2{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.ill,.txt,.dot{transition:none}html{scroll-behavior:auto}.eras{scroll-behavior:auto}}
+</style>

@@ -1,0 +1,36 @@
+{
+ "year": 2025,
+ "source": "OpenAlex title_and_abstract.search",
+ "queries": {
+  "foundations": "(\"learning theory\" OR \"stochastic gradient\" OR \"optimization algorithm\" OR \"bayesian inference\" OR \"probabilistic model\" OR \"generalization bound\") AND (\"machine learning\" OR \"deep learning\" OR \"neural network\" OR \"language model\" OR \"artificial intelligence\")",
+  "classical": "\"knowledge representation\" OR \"automated planning\" OR \"constraint satisfaction\" OR \"expert system\" OR \"theorem proving\" OR \"heuristic search\" OR \"knowledge graph\"",
+  "architectures": "\"transformer architecture\" OR \"convolutional neural network\" OR \"recurrent neural network\" OR \"mixture of experts\" OR \"state space model\" OR \"graph neural network\" OR \"attention mechanism\"",
+  "pretraining": "\"pretraining\" OR \"pre-training\" OR \"scaling law\" OR \"large language model\" OR \"foundation model\"",
+  "shaping": "(\"fine-tuning\" OR \"instruction tuning\" OR \"reinforcement learning from human feedback\" OR \"preference optimization\" OR \"benchmark\" OR \"distillation\") AND (\"language model\" OR \"foundation model\")",
+  "engineering": "(\"inference\" OR \"serving\" OR \"quantization\" OR \"retrieval-augmented generation\" OR \"deployment\" OR \"latency\") AND (\"language model\" OR \"foundation model\")",
+  "agents": "(\"AI agent\" OR \"LLM agent\" OR \"agentic\" OR \"multi-agent\" OR \"tool use\" OR \"autonomous agent\" OR \"function calling\") AND (\"large language model\" OR \"LLM\" OR \"language model\" OR \"reinforcement learning\" OR \"artificial intelligence\")",
+  "perception": "\"computer vision\" OR \"image classification\" OR \"object detection\" OR \"image segmentation\" OR \"speech recognition\" OR \"natural language processing\" OR \"machine translation\"",
+  "generation": "\"diffusion model\" OR \"generative adversarial\" OR \"text-to-image\" OR \"image generation\" OR \"video generation\" OR \"world model\"",
+  "reasoning": "\"reinforcement learning\" OR \"chain-of-thought\" OR \"reasoning model\" OR \"game playing\" OR \"monte carlo tree search\"",
+  "robotics": "\"robot learning\" OR \"robotic manipulation\" OR \"autonomous driving\" OR \"embodied AI\" OR \"legged locomotion\" OR \"motion planning\"",
+  "safety": "(\"AI safety\" OR \"AI alignment\" OR \"interpretability\" OR \"explainable AI\" OR \"adversarial attack\" OR \"algorithmic fairness\" OR \"AI governance\" OR \"jailbreak\") AND (\"machine learning\" OR \"deep learning\" OR \"neural network\" OR \"language model\" OR \"artificial intelligence\")",
+  "infrastructure": "(\"GPU\" OR \"accelerator\" OR \"distributed training\" OR \"model serving\" OR \"data center\") AND (\"deep learning\" OR \"neural network\" OR \"language model\")",
+  "applied": "(\"medical imaging\" OR \"clinical\" OR \"drug discovery\" OR \"protein structure\" OR \"materials discovery\" OR \"climate\" OR \"education\" OR \"finance\" OR \"code generation\") AND (\"machine learning\" OR \"deep learning\" OR \"neural network\" OR \"language model\" OR \"artificial intelligence\")"
+ },
+ "counts": {
+  "foundations": 12880,
+  "classical": 15887,
+  "architectures": 128741,
+  "pretraining": 104695,
+  "shaping": 34588,
+  "engineering": 26669,
+  "agents": 33308,
+  "perception": 99446,
+  "generation": 33730,
+  "reasoning": 49619,
+  "robotics": 15618,
+  "safety": 74422,
+  "infrastructure": 7882,
+  "applied": 167780
+ }
+}

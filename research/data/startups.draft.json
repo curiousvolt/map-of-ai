@@ -1,0 +1,1756 @@
+{
+ "meta": {
+  "generated": "2026-11-30",
+  "status": "draft",
+  "ycSample": {
+   "batches": "W24–F26 (11 batches)",
+   "companiesListed": 2063,
+   "companiesRetrieved": 2007,
+   "aiRelated": 1641,
+   "aiShareByBatch": {
+    "W24": 78,
+    "S24": 79,
+    "F24": 80,
+    "W25": 81,
+    "X25": 87,
+    "S25": 87,
+    "F25": 86,
+    "W26": 76,
+    "X26": 75,
+    "S26": 84,
+    "F26": 88
+   },
+   "source": "https://www.ycombinator.com/companies",
+   "note": "Counts are keyword-based estimates from each company's one-liner and tags; a company can sit in several segments; about 3% of listed companies were not retrieved because the directory's paging shifted between calls."
+  },
+  "fundingContext": [
+   {
+    "text": "Record $225.8B raised by private AI companies in 2025 (CB Insights)",
+    "source": "https://www.cbinsights.com/research/report/ai-trends-2025/"
+   },
+   {
+    "text": "$202.3B invested in AI in 2025, close to 50% of all global venture funding (Crunchbase)",
+    "source": "https://news.crunchbase.com/ai/big-funding-trends-charts-eoy-2025/"
+   },
+   {
+    "text": "$344.7B global private AI investment in 2025, of which $170.9B generative AI; 3,499 newly funded AI companies (Stanford AI Index 2026)",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   {
+    "text": "Enterprise AI deployment spend $177B in 2026, up from $33B in 2025 (Menlo Ventures)",
+    "source": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+   }
+  ]
+ },
+ "segments": [
+  {
+   "id": "foundation-models",
+   "name": "Foundation models & frontier labs",
+   "regions": [
+    "pretraining",
+    "architectures"
+   ],
+   "mapTopics": [
+    "Frontier Models & Labs",
+    "Large Language Models (LLMs)",
+    "Pretraining",
+    "Open-weight Models",
+    "Scaling Laws"
+   ],
+   "ycCount": {
+    "value": 54,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 7,
+     "S24": 2,
+     "F24": 1,
+     "W25": 8,
+     "X25": 8,
+     "S25": 6,
+     "F25": 5,
+     "W26": 6,
+     "X26": 2,
+     "S26": 7,
+     "F26": 2
+    },
+    "in2024Batches": 10,
+    "in2026Batches": 17,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "LLM developers took 41% of a record $225.8B in 2025 AI funding; OpenAI, Anthropic and xAI alone raised $86.3B (38%)",
+    "source": "https://www.cbinsights.com/research/report/ai-trends-2025/"
+   },
+   "fundingMore": [
+    {
+     "text": "Crunchbase: about $80B of $202.3B in 2025 AI funding went to foundation-model companies",
+     "source": "https://news.crunchbase.com/ai/big-funding-trends-charts-eoy-2025/"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Guide Labs",
+     "url": "https://www.guidelabs.ai/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Frontier models and agents you can learn from, audit, and steer."
+    },
+    {
+     "name": "Paper Instruments",
+     "url": "https://www.paperinstruments.com/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "Open-source frontier models for knowledge work"
+    },
+    {
+     "name": "Silurian",
+     "url": "https://silurian.ai/",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "Foundation models to simulate Earth, starting with weather."
+    },
+    {
+     "name": "Trim",
+     "url": "https://trimresearch.com",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "A foundation model for physics."
+    },
+    {
+     "name": "Agentin AI",
+     "url": "https://www.agentin.ai",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Foundational model research"
+    },
+    {
+     "name": "Cactus Compute",
+     "url": "https://www.cactuscompute.com/",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Automation Foundation Models For Tiny Devices"
+    },
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com",
+     "yc": false
+    },
+    {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com",
+     "yc": false
+    },
+    {
+     "name": "xAI",
+     "url": "https://x.ai",
+     "yc": false
+    },
+    {
+     "name": "Mistral AI",
+     "url": "https://mistral.ai",
+     "yc": false
+    },
+    {
+     "name": "Thinking Machines Lab",
+     "url": "https://thinkingmachines.ai",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "compute-inference",
+   "name": "Chips, data centres & inference",
+   "regions": [
+    "infrastructure"
+   ],
+   "mapTopics": [
+    "Inference",
+    "Model Serving & Inference Engines",
+    "GPUs",
+    "TPUs & Custom AI Chips",
+    "Data Centres",
+    "GPU Kernels & Compilers",
+    "Energy & Power for AI",
+    "Local & On-device AI"
+   ],
+   "ycCount": {
+    "value": 80,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 5,
+     "S24": 10,
+     "F24": 1,
+     "W25": 5,
+     "X25": 7,
+     "S25": 9,
+     "F25": 0,
+     "W26": 5,
+     "X26": 4,
+     "S26": 19,
+     "F26": 15
+    },
+    "in2024Batches": 16,
+    "in2026Batches": 43,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Stanford AI Index: about $10B to AI cloud computing, $3.5B to semiconductors and $4B to energy management in 2025 (read from chart)",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   "fundingMore": [
+    {
+     "text": "Menlo: enterprise AI infrastructure spend of $99.5B in 2026 (spend, not venture funding)",
+     "source": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Starcloud",
+     "url": "https://www.starcloud.com/",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "Data centers in space"
+    },
+    {
+     "name": "Luminal",
+     "url": "https://luminal.com",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Making AI run fast on any hardware."
+    },
+    {
+     "name": "Wafer",
+     "url": "https://www.wafer.ai",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "AI that makes AI fast"
+    },
+    {
+     "name": "Thunder Compute",
+     "url": "https://www.thundercompute.com",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "The GPU sandbox company"
+    },
+    {
+     "name": "TensorPool",
+     "url": "https://tensorpool.dev",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Vercel For GPUs"
+    },
+    {
+     "name": "Zettascale Computing",
+     "url": "https://zscc.ai",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "Chips for frontier AI"
+    },
+    {
+     "name": "RightNow",
+     "url": "https://www.rightnowai.co",
+     "yc": true,
+     "batch": "F26",
+     "oneLiner": "Automated GPU kernel tuning and hosting for any AI model"
+    },
+    {
+     "name": "Cerebras",
+     "url": "https://www.cerebras.ai",
+     "yc": false
+    },
+    {
+     "name": "Groq",
+     "url": "https://groq.com",
+     "yc": false
+    },
+    {
+     "name": "Etched",
+     "url": "https://www.etched.com",
+     "yc": false
+    },
+    {
+     "name": "Positron",
+     "url": "https://www.positron.ai",
+     "yc": false
+    },
+    {
+     "name": "Crusoe",
+     "url": "https://www.crusoe.ai",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "training-data-rl",
+   "name": "Training data, RL environments & post-training",
+   "regions": [
+    "pretraining",
+    "shaping"
+   ],
+   "mapTopics": [
+    "Training Data",
+    "Data Labelling & Human Data",
+    "Synthetic Data",
+    "Post-training",
+    "RL with Verifiable Rewards (RLVR)",
+    "Reinforcement Learning"
+   ],
+   "ycCount": {
+    "value": 96,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 5,
+     "S24": 6,
+     "F24": 2,
+     "W25": 7,
+     "X25": 10,
+     "S25": 9,
+     "F25": 7,
+     "W26": 11,
+     "X26": 3,
+     "S26": 21,
+     "F26": 15
+    },
+    "in2024Batches": 13,
+    "in2026Batches": 50,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Menlo: $15.3B of 2026 enterprise AI spend went to training data and services, and $87.2B to training compute (spend, not venture funding)",
+    "source": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+   },
+   "fundingMore": [],
+   "examples": [
+    {
+     "name": "Datacurve",
+     "url": "https://datacurve.ai/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Frontier coding data for training and evaluating LLMs"
+    },
+    {
+     "name": "HUD",
+     "url": "https://www.hud.ai",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Platform and marketplace for RL environments and AI data"
+    },
+    {
+     "name": "Sherpa Labs",
+     "url": "https://www.sherpalabs.ai",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Frontier Data"
+    },
+    {
+     "name": "AfterQuery",
+     "url": "https://afterquery.com",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Applied research lab curating data solutions for foundation model…"
+    },
+    {
+     "name": "Halluminate",
+     "url": "https://halluminate.ai/",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Data and RL environments to automate knowledge work"
+    },
+    {
+     "name": "Klavis AI",
+     "url": "https://www.klavis.ai/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "RL environments and training data for frontier AI labs"
+    },
+    {
+     "name": "Mundo AI",
+     "url": "https://mundoai.world",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "The data layer for perceptual intelligence"
+    },
+    {
+     "name": "Scale AI",
+     "url": "https://scale.com",
+     "yc": false
+    },
+    {
+     "name": "Surge AI",
+     "url": "https://www.surgehq.ai",
+     "yc": false
+    },
+    {
+     "name": "Mercor",
+     "url": "https://www.mercor.com",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "agent-infra",
+   "name": "Agent infrastructure (sandboxes, browsers, memory, RAG)",
+   "regions": [
+    "agents",
+    "engineering"
+   ],
+   "mapTopics": [
+    "AI Agents",
+    "Sandboxes & Agent Environments",
+    "Computer & Browser Use",
+    "Agent Memory",
+    "Retrieval-Augmented Generation (RAG)",
+    "Vector Databases",
+    "Model Context Protocol (MCP)",
+    "Agent Frameworks & Workflows"
+   ],
+   "ycCount": {
+    "value": 105,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 10,
+     "S24": 8,
+     "F24": 2,
+     "W25": 9,
+     "X25": 10,
+     "S25": 14,
+     "F25": 9,
+     "W26": 3,
+     "X26": 15,
+     "S26": 9,
+     "F26": 16
+    },
+    "in2024Batches": 20,
+    "in2026Batches": 43,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Stanford AI Index: about $8B private investment in AI agents in 2025 (read from chart)",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   "fundingMore": [
+    {
+     "text": "CB Insights: agent markets led deal and M&A activity in Q3 2025",
+     "source": "https://www.cbinsights.com/research/report/ai-trends-q3-2025/"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Browser Use",
+     "url": "https://browser-use.com",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Agents that use the browser."
+    },
+    {
+     "name": "Mastra",
+     "url": "https://mastra.ai",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "The Javascript framework for building AI agents, from the Gatsby devs"
+    },
+    {
+     "name": "Zep AI",
+     "url": "https://www.getzep.com/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "The unified context layer for enterprise data"
+    },
+    {
+     "name": "Reducto",
+     "url": "https://reducto.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "The complete agentic document platform"
+    },
+    {
+     "name": "Trieve",
+     "url": "https://trieve.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "All-in-one API for search, RAG, & recommendations"
+    },
+    {
+     "name": "KERNEL",
+     "url": "https://www.kernel.sh",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Crazy fast, open source infra for AI agents to use the Internet"
+    },
+    {
+     "name": "Freestyle",
+     "url": "https://www.freestyle.sh",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "The most powerful sandboxes for AI Agents"
+    },
+    {
+     "name": "AgentMail",
+     "url": "https://agentmail.to",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Email Inboxes for AI Agents"
+    },
+    {
+     "name": "Dedalus Labs",
+     "url": "https://www.dedaluslabs.ai/",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Persistent computers for AI agents"
+    },
+    {
+     "name": "LangChain",
+     "url": "https://www.langchain.com",
+     "yc": false
+    },
+    {
+     "name": "E2B",
+     "url": "https://e2b.dev",
+     "yc": false
+    },
+    {
+     "name": "LlamaIndex",
+     "url": "https://www.llamaindex.ai",
+     "yc": false
+    },
+    {
+     "name": "Parallel",
+     "url": "https://parallel.ai",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "coding-agents",
+   "name": "Coding assistants & coding agents",
+   "regions": [
+    "agents",
+    "applied"
+   ],
+   "mapTopics": [
+    "Coding Agents",
+    "Code Generation & Software Engineering",
+    "AI Agents"
+   ],
+   "ycCount": {
+    "value": 107,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 16,
+     "S24": 12,
+     "F24": 9,
+     "W25": 9,
+     "X25": 10,
+     "S25": 8,
+     "F25": 10,
+     "W26": 8,
+     "X26": 9,
+     "S26": 7,
+     "F26": 9
+    },
+    "in2024Batches": 37,
+    "in2026Batches": 33,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Menlo: coding is the largest AI app category, $4.0B enterprise spend in 2025 rising to $34.0B in 2026 (spend, not venture funding)",
+    "source": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+   },
+   "fundingMore": [
+    {
+     "text": "Cursor (Anysphere) raised a $2.3B Series D in Nov 2025 at a $29.3B valuation",
+     "source": "https://news.crunchbase.com/venture/cursor-financing-ai-coding-automation/"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Greptile",
+     "url": "https://www.greptile.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI code review agent with complete context of your codebase"
+    },
+    {
+     "name": "Momentic",
+     "url": "https://momentic.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Mo, the AI QA engineer that bug-bashes your app before every release"
+    },
+    {
+     "name": "cubic",
+     "url": "https://cubic.dev/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "AI-powered code review platform"
+    },
+    {
+     "name": "Tusk",
+     "url": "https://usetusk.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI agent that generates unit and integration tests"
+    },
+    {
+     "name": "Void",
+     "url": "https://useglass.ai",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "The open source Cursor alternative"
+    },
+    {
+     "name": "Emergent",
+     "url": "https://emergent.sh",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "AI app builder that turns your ideas into monetizable software."
+    },
+    {
+     "name": "a0.dev",
+     "url": "https://a0.dev",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "We make mobile apps using AI."
+    },
+    {
+     "name": "Firebender",
+     "url": "https://firebender.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Most powerful coding agent for Android engineers"
+    },
+    {
+     "name": "Cursor (Anysphere)",
+     "url": "https://cursor.com",
+     "yc": false
+    },
+    {
+     "name": "Cognition",
+     "url": "https://cognition.ai",
+     "yc": false
+    },
+    {
+     "name": "Lovable",
+     "url": "https://lovable.dev",
+     "yc": false
+    },
+    {
+     "name": "Reflection AI",
+     "url": "https://reflection.ai",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "evals-safety",
+   "name": "Evals, observability & AI security",
+   "regions": [
+    "safety",
+    "engineering"
+   ],
+   "mapTopics": [
+    "Evals",
+    "Benchmarks & Leaderboards",
+    "LLM Observability & Monitoring",
+    "Guardrails & Content Moderation",
+    "AI Security: Jailbreaks & Prompt Injection",
+    "Interpretability"
+   ],
+   "ycCount": {
+    "value": 59,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 9,
+     "S24": 5,
+     "F24": 4,
+     "W25": 2,
+     "X25": 3,
+     "S25": 12,
+     "F25": 1,
+     "W26": 9,
+     "X26": 4,
+     "S26": 5,
+     "F26": 5
+    },
+    "in2024Batches": 18,
+    "in2026Batches": 23,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "No clean segment total found. CB Insights AI 100 2026 has 9 winners in 'observability & evaluation' (LMArena, Virtue AI, Straiker, Keycard and others)",
+    "source": "https://www.cbinsights.com/research/report/artificial-intelligence-top-startups-2026/"
+   },
+   "fundingMore": [],
+   "examples": [
+    {
+     "name": "Raindrop",
+     "url": "https://www.raindrop.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Sentry for AI Agents"
+    },
+    {
+     "name": "Laminar",
+     "url": "https://laminar.sh",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "Understand why your AI agent breaks. Iterate fast to fix it."
+    },
+    {
+     "name": "Confident AI",
+     "url": "https://confident-ai.com",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Production Monitoring & Evals for AI Agents"
+    },
+    {
+     "name": "PromptArmor",
+     "url": "https://promptarmor.com/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "LLM Security and Compliance"
+    },
+    {
+     "name": "Bluejay",
+     "url": "https://getbluejay.ai/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "Test, monitor, and improve your voice and chat AI agents"
+    },
+    {
+     "name": "Roark",
+     "url": "https://roark.ai",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Test, monitor, and improve your voice agents"
+    },
+    {
+     "name": "LLM Stats",
+     "url": "https://llm-stats.com",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Independent AI evaluations lab"
+    },
+    {
+     "name": "LMArena",
+     "url": "https://lmarena.ai",
+     "yc": false
+    },
+    {
+     "name": "Braintrust",
+     "url": "https://www.braintrust.dev",
+     "yc": false
+    },
+    {
+     "name": "Goodfire",
+     "url": "https://www.goodfire.ai",
+     "yc": false
+    },
+    {
+     "name": "Virtue AI",
+     "url": "https://www.virtueai.com",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "voice-speech",
+   "name": "Voice & speech",
+   "regions": [
+    "perception",
+    "generation"
+   ],
+   "mapTopics": [
+    "Speech & Audio Recognition",
+    "Voice AI & Speech Synthesis",
+    "Music & Audio Generation"
+   ],
+   "ycCount": {
+    "value": 85,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 14,
+     "S24": 12,
+     "F24": 6,
+     "W25": 12,
+     "X25": 5,
+     "S25": 10,
+     "F25": 6,
+     "W26": 4,
+     "X26": 5,
+     "S26": 2,
+     "F26": 9
+    },
+    "in2024Batches": 32,
+    "in2026Batches": 20,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Crunchbase: voice-AI startups raised $9.5B by 11 Nov 2026, 67% more than in all of 2025 (so roughly $5.7B in 2025)",
+    "source": "https://news.crunchbase.com/venture/voice-ai-startup-funding-peaks-2026/"
+   },
+   "fundingMore": [],
+   "examples": [
+    {
+     "name": "Retell AI",
+     "url": "https://retellai.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Supercharge Your Contact Center Operations with AI Phone Agents"
+    },
+    {
+     "name": "Aqua Voice",
+     "url": "https://aquavoice.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Frontier Voice Input - write 4x faster than typing."
+    },
+    {
+     "name": "Willow",
+     "url": "https://willowvoice.com/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "The voice interface replacing your keyboard"
+    },
+    {
+     "name": "Uplift AI",
+     "url": "https://upliftai.org/",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Foundational Voice Models for regional languages"
+    },
+    {
+     "name": "Kalpa Labs",
+     "url": "https://kalpalabs.ai/",
+     "yc": true,
+     "batch": "F25",
+     "oneLiner": "Scaling Generalist Speech models"
+    },
+    {
+     "name": "David AI",
+     "url": "https://www.withdavid.ai/",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "Data for audio AI"
+    },
+    {
+     "name": "sync.",
+     "url": "https://sync.so/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI lipsync tool for video content creators"
+    },
+    {
+     "name": "ElevenLabs",
+     "url": "https://elevenlabs.io",
+     "yc": false
+    },
+    {
+     "name": "Deepgram",
+     "url": "https://deepgram.com",
+     "yc": false
+    },
+    {
+     "name": "Cartesia",
+     "url": "https://cartesia.ai",
+     "yc": false
+    },
+    {
+     "name": "Sesame",
+     "url": "https://www.sesame.com",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "generative-media",
+   "name": "Image, video & music generation",
+   "regions": [
+    "generation"
+   ],
+   "mapTopics": [
+    "Diffusion Models",
+    "Image Generation & Editing",
+    "Video Generation",
+    "Music & Audio Generation",
+    "Creative Work & Media",
+    "Generative AI"
+   ],
+   "ycCount": {
+    "value": 104,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 24,
+     "S24": 15,
+     "F24": 6,
+     "W25": 8,
+     "X25": 6,
+     "S25": 8,
+     "F25": 11,
+     "W26": 5,
+     "X26": 8,
+     "S26": 3,
+     "F26": 10
+    },
+    "in2024Batches": 45,
+    "in2026Batches": 26,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Stanford AI Index: about $3.5B to creative, music and video content AI in 2025 (read from chart)",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   "fundingMore": [],
+   "examples": [
+    {
+     "name": "Magic Hour",
+     "url": "https://magichour.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI media creation platform for creators and developers"
+    },
+    {
+     "name": "Argil",
+     "url": "https://www.argil.ai/",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "The video generation engine for the creator economy "
+    },
+    {
+     "name": "Focal",
+     "url": "https://focalml.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI video creation tool for TV shows and movies"
+    },
+    {
+     "name": "Treblo",
+     "url": "https://treblo.com/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Create hit songs with AI"
+    },
+    {
+     "name": "Lucid",
+     "url": "https://lucid.ai",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "interactive video models"
+    },
+    {
+     "name": "Mosaic",
+     "url": "https://mosaic.inc",
+     "yc": true,
+     "batch": "S26",
+     "oneLiner": "Defining the frontier of multiplayer AI."
+    },
+    {
+     "name": "Hera",
+     "url": "https://hera.video/",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "The AI-native creative canvas"
+    },
+    {
+     "name": "Black Forest Labs",
+     "url": "https://bfl.ai",
+     "yc": false
+    },
+    {
+     "name": "Runway",
+     "url": "https://runwayml.com",
+     "yc": false
+    },
+    {
+     "name": "Suno",
+     "url": "https://suno.com",
+     "yc": false
+    },
+    {
+     "name": "Moonvalley",
+     "url": "https://www.moonvalley.com",
+     "yc": false
+    },
+    {
+     "name": "Pika",
+     "url": "https://pika.art",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "robotics-physical-ai",
+   "name": "Robotics, drones & physical AI",
+   "regions": [
+    "robotics"
+   ],
+   "mapTopics": [
+    "Robot Foundation Models (VLAs)",
+    "Humanoid Robots",
+    "Robot Manipulation",
+    "Autonomous Vehicles & Drones",
+    "World Models",
+    "Simulation & Sim-to-Real",
+    "Imitation Learning"
+   ],
+   "ycCount": {
+    "value": 162,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 7,
+     "S24": 13,
+     "F24": 1,
+     "W25": 8,
+     "X25": 9,
+     "S25": 11,
+     "F25": 10,
+     "W26": 16,
+     "X26": 20,
+     "S26": 34,
+     "F26": 33
+    },
+    "in2024Batches": 21,
+    "in2026Batches": 103,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Stanford AI Index: about $7.5B robotics, $7.5B autonomous vehicles and $1.5B drones in 2025 (read from chart)",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   "fundingMore": [
+    {
+     "text": "Crunchbase: robotics startups raised $9.9B in Q3 2026 alone, vs $4.3B in Q3 2025",
+     "source": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/"
+    }
+   ],
+   "examples": [
+    {
+     "name": "K-Scale Labs",
+     "url": "https://kscale.dev/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Open-source humanoid robots"
+    },
+    {
+     "name": "Pivot Robotics",
+     "url": "https://pivotrobotics.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI for Robot Arms in Factories"
+    },
+    {
+     "name": "Proception Inc",
+     "url": "https://proception.ai/",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Making humanoids dexterous enough to thread a needle"
+    },
+    {
+     "name": "Mbodi AI",
+     "url": "https://www.mbodi.ai/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "Industrial Robots that Learn and Operate Like Humans"
+    },
+    {
+     "name": "Verne Robotics",
+     "url": "https://vernerobotics.com/",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "AI models that teach robots new skills in hours"
+    },
+    {
+     "name": "Red Barn Robotics",
+     "url": "https://www.redbarnrobotics.com",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "A Roomba for weeds on a farm. "
+    },
+    {
+     "name": "Relling",
+     "url": "https://relling.co",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "deploying the first billion robots for manufacturing"
+    },
+    {
+     "name": "Philon",
+     "url": "https://philon.ai/",
+     "yc": true,
+     "batch": "F25",
+     "oneLiner": "General Purpose Robots"
+    },
+    {
+     "name": "Figure",
+     "url": "https://www.figure.ai",
+     "yc": false
+    },
+    {
+     "name": "Physical Intelligence",
+     "url": "https://www.physicalintelligence.company",
+     "yc": false
+    },
+    {
+     "name": "Skild AI",
+     "url": "https://www.skild.ai",
+     "yc": false
+    },
+    {
+     "name": "Apptronik",
+     "url": "https://apptronik.com",
+     "yc": false
+    },
+    {
+     "name": "Generalist AI",
+     "url": "https://generalistai.com",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "computer-vision",
+   "name": "Computer vision & video understanding",
+   "regions": [
+    "perception"
+   ],
+   "mapTopics": [
+    "Computer Vision",
+    "Detection & Segmentation",
+    "Video Understanding",
+    "OCR & Document Understanding",
+    "Medical Imaging & Diagnosis"
+   ],
+   "ycCount": {
+    "value": 39,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 5,
+     "S24": 4,
+     "F24": 1,
+     "W25": 4,
+     "X25": 2,
+     "S25": 1,
+     "F25": 3,
+     "W26": 5,
+     "X26": 1,
+     "S26": 6,
+     "F26": 7
+    },
+    "in2024Batches": 10,
+    "in2026Batches": 19,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "No standalone 2025 total found; vision money mostly sits inside the robotics, healthcare and security totals in the AI Index chart",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   "fundingMore": [],
+   "examples": [
+    {
+     "name": "Dragoneye",
+     "url": "https://dragoneye.ai/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Custom video detection models in less than 5 minutes"
+    },
+    {
+     "name": "EdgeTrace",
+     "url": "https://edgetrace.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Describe It. Find It. Act On It."
+    },
+    {
+     "name": "OnDeck AI",
+     "url": "https://www.ondeckai.com",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "Analyze any footage, without training a model"
+    },
+    {
+     "name": "Deepnight",
+     "url": "https://www.deepnight.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Building The Next Generation of Night Vision Devices"
+    },
+    {
+     "name": "Conntour",
+     "url": "https://www.conntour.com/",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Query mission-critical video"
+    },
+    {
+     "name": "Aedilic",
+     "url": "https://www.nonescape.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Open-Source AI-generated image/deepfake detection"
+    },
+    {
+     "name": "Lumana",
+     "url": "https://www.lumana.ai",
+     "yc": false
+    },
+    {
+     "name": "Roboflow",
+     "url": "https://roboflow.com",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "healthcare-ai",
+   "name": "Healthcare & clinical AI",
+   "regions": [
+    "applied"
+   ],
+   "mapTopics": [
+    "Clinical & Health AI",
+    "Medical Imaging & Diagnosis"
+   ],
+   "ycCount": {
+    "value": 221,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 40,
+     "S24": 28,
+     "F24": 13,
+     "W25": 18,
+     "X25": 13,
+     "S25": 15,
+     "F25": 14,
+     "W26": 18,
+     "X26": 21,
+     "S26": 20,
+     "F26": 21
+    },
+    "in2024Batches": 81,
+    "in2026Batches": 80,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Stanford AI Index: about $11.5B to medical and healthcare AI in 2025 (read from chart)",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   "fundingMore": [
+    {
+     "text": "Rock Health: AI-enabled startups took 54% of US digital-health funding in 2025 ($14.2B total)",
+     "source": "https://rockhealth.com/insights/2025-year-end-digital-health-funding-overview-a-tale-of-two-markets/"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Arini",
+     "url": "https://www.arini.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "The single platform to run all healthcare operations"
+    },
+    {
+     "name": "Andy AI",
+     "url": "https://with-andy.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Faster clinical documentation for home health nurses"
+    },
+    {
+     "name": "Mecha Health",
+     "url": "https://www.mecha-health.ai/",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "Foundation models to automate x-ray analysis for radiologists"
+    },
+    {
+     "name": "Vera Health",
+     "url": "https://www.vera-health.ai",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "Medical search engine built to reason like a clinician."
+    },
+    {
+     "name": "Saga AI",
+     "url": "https://usesaga.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI agents for patient access: referral intake, eligibility, and prior…"
+    },
+    {
+     "name": "Parallel",
+     "url": "https://www.beparallel.com/?utm_source=ycombinator&utm_medium=directory",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI agents for healthcare admin"
+    },
+    {
+     "name": "CareSwift",
+     "url": "https://www.careswift.com/",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "AI scribe for Ambulance Reports"
+    },
+    {
+     "name": "Abridge",
+     "url": "https://www.abridge.com",
+     "yc": false
+    },
+    {
+     "name": "OpenEvidence",
+     "url": "https://www.openevidence.com",
+     "yc": false
+    },
+    {
+     "name": "Hippocratic AI",
+     "url": "https://www.hippocraticai.com",
+     "yc": false
+    },
+    {
+     "name": "Assort Health",
+     "url": "https://www.assorthealth.com",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "ai-for-science",
+   "name": "AI for science, biology & engineering design",
+   "regions": [
+    "applied"
+   ],
+   "mapTopics": [
+    "AI for Science",
+    "Protein Structure & Design",
+    "Drug Discovery",
+    "Materials Discovery",
+    "Weather & Climate",
+    "AI for Maths"
+   ],
+   "ycCount": {
+    "value": 101,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 13,
+     "S24": 17,
+     "F24": 2,
+     "W25": 6,
+     "X25": 7,
+     "S25": 12,
+     "F25": 6,
+     "W26": 8,
+     "X26": 5,
+     "S26": 12,
+     "F26": 13
+    },
+    "in2024Batches": 32,
+    "in2026Batches": 38,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Stanford AI Index: about $10.5B pharmaceutical and $4.5B biotech AI investment in 2025 (read from chart)",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   "fundingMore": [
+    {
+     "text": "Isomorphic Labs raised a $2.1B Series B in May 2026",
+     "source": "https://www.isomorphiclabs.com/press/isomorphic-labs-funding"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Tamarind Bio",
+     "url": "https://www.tamarind.bio",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI Inference Platform for Drug Discovery"
+    },
+    {
+     "name": "Yoneda Labs",
+     "url": "https://www.yonedalabs.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Foundation Model for Chemical Manufacturing"
+    },
+    {
+     "name": "Anto Biosciences",
+     "url": "https://www.anto.bio/",
+     "yc": true,
+     "batch": "F25",
+     "oneLiner": "A Foundation Model for Microbial Communities."
+    },
+    {
+     "name": "Silurian",
+     "url": "https://silurian.ai/",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "Foundation models to simulate Earth, starting with weather."
+    },
+    {
+     "name": "Conductor Quantum",
+     "url": "https://www.conductorquantum.com",
+     "yc": true,
+     "batch": "S24",
+     "oneLiner": "AI that operates quantum computers for scientific discovery"
+    },
+    {
+     "name": "Godela",
+     "url": "http://godela.ai",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "AI Physics Engine to replace simulations and prototypes"
+    },
+    {
+     "name": "Piramidal",
+     "url": "https://piramidal.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Foundation Models for the Brain"
+    },
+    {
+     "name": "Isomorphic Labs",
+     "url": "https://www.isomorphiclabs.com",
+     "yc": false
+    },
+    {
+     "name": "Periodic Labs",
+     "url": "https://periodic.com",
+     "yc": false
+    },
+    {
+     "name": "Chai Discovery",
+     "url": "https://www.chaidiscovery.com",
+     "yc": false
+    },
+    {
+     "name": "Boltz",
+     "url": "https://boltz.bio",
+     "yc": false
+    },
+    {
+     "name": "CuspAI",
+     "url": "https://www.cusp.ai",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "professional-agents",
+   "name": "Vertical agents for law, finance & insurance",
+   "regions": [
+    "applied",
+    "agents"
+   ],
+   "mapTopics": [
+    "AI in Law",
+    "AI in Finance",
+    "AI Agents",
+    "Business & Enterprise AI"
+   ],
+   "ycCount": {
+    "value": 312,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 38,
+     "S24": 44,
+     "F24": 11,
+     "W25": 27,
+     "X25": 17,
+     "S25": 20,
+     "F25": 26,
+     "W26": 35,
+     "X26": 25,
+     "S26": 37,
+     "F26": 32
+    },
+    "in2024Batches": 93,
+    "in2026Batches": 129,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Menlo: vertical AI enterprise spend grew from $3.5B (2025) to $10.1B (2026); legal was $1.8B in 2026 (spend, not venture funding)",
+    "source": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+   },
+   "fundingMore": [
+    {
+     "text": "Stanford AI Index: about $6B fintech, $3B legal tech and $2.5B accounting/finance AI investment in 2025 (read from chart)",
+     "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Legora",
+     "url": "https://www.legora.com/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "The agentic operating system for legal work"
+    },
+    {
+     "name": "FurtherAI",
+     "url": "https://www.furtherai.com/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI Workforce for the Insurance Industry"
+    },
+    {
+     "name": "Tergle",
+     "url": "https://tergle.com",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "AI Agents for Audit"
+    },
+    {
+     "name": "Crimson",
+     "url": "https://crimson.law",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "The AI Associate for Litigation Lawyers"
+    },
+    {
+     "name": "Clarum",
+     "url": "https://clarum.ai",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI agents for private market diligence, monitoring, and reporting"
+    },
+    {
+     "name": "Harper",
+     "url": "https://www.harperinsure.com/",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "AI-native commercial insurance brokerage"
+    },
+    {
+     "name": "Eloquent AI",
+     "url": "https://www.eloquentai.co/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "The AI Operator for Financial Services"
+    },
+    {
+     "name": "Harvey",
+     "url": "https://www.harvey.ai",
+     "yc": false
+    },
+    {
+     "name": "Hebbia",
+     "url": "https://www.hebbia.com",
+     "yc": false
+    },
+    {
+     "name": "Rogo",
+     "url": "https://rogo.ai",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "business-agents",
+   "name": "Agents for sales, support & operations",
+   "regions": [
+    "applied",
+    "agents"
+   ],
+   "mapTopics": [
+    "Business & Enterprise AI",
+    "AI Agents",
+    "Chat Assistants",
+    "Voice AI & Speech Synthesis"
+   ],
+   "ycCount": {
+    "value": 356,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 55,
+     "S24": 45,
+     "F24": 12,
+     "W25": 37,
+     "X25": 30,
+     "S25": 31,
+     "F25": 32,
+     "W26": 33,
+     "X26": 29,
+     "S26": 23,
+     "F26": 29
+    },
+    "in2024Batches": 112,
+    "in2026Batches": 114,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Menlo: horizontal AI apps outside coding and chatbots were $8.8B in 2026; customer success $2.7B, sales $1.4B, marketing $1.2B (spend, not venture funding)",
+    "source": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+   },
+   "fundingMore": [],
+   "examples": [
+    {
+     "name": "Artisan",
+     "url": "https://artisan.co/?utm_source=ycombinator",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI employees that take on real work, starting with sales"
+    },
+    {
+     "name": "Open",
+     "url": "https://open.cx",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Enterprise AI customer support"
+    },
+    {
+     "name": "Duckie",
+     "url": "https://duckie.ai/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Build AI Support Agents in Minutes"
+    },
+    {
+     "name": "Gumloop",
+     "url": "https://www.gumloop.com/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "The multiplayer AI agent builder. Let anyone build, IT controls access"
+    },
+    {
+     "name": "Conduit",
+     "url": "https://conduit.ai/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "AI Agents for Hospitality"
+    },
+    {
+     "name": "Alex",
+     "url": "https://alex.com",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Alex is the AI recruiter for hiring great people."
+    },
+    {
+     "name": "throxy",
+     "url": "https://throxy.com/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "Vertical AI agents running B2B outbound on autopilot, with human SDRs"
+    },
+    {
+     "name": "Sierra",
+     "url": "https://sierra.ai",
+     "yc": false
+    },
+    {
+     "name": "Decagon",
+     "url": "https://decagon.ai",
+     "yc": false
+    },
+    {
+     "name": "Glean",
+     "url": "https://www.glean.com",
+     "yc": false
+    }
+   ]
+  },
+  {
+   "id": "ai-education",
+   "name": "AI tutors & education",
+   "regions": [
+    "applied"
+   ],
+   "mapTopics": [
+    "AI in Education"
+   ],
+   "ycCount": {
+    "value": 25,
+    "batches": "W24–F26",
+    "perBatch": {
+     "W24": 4,
+     "S24": 3,
+     "F24": 2,
+     "W25": 5,
+     "X25": 4,
+     "S25": 4,
+     "F25": 1,
+     "W26": 0,
+     "X26": 0,
+     "S26": 2,
+     "F26": 0
+    },
+    "in2024Batches": 9,
+    "in2026Batches": 2,
+    "method": "keyword match on YC one-liner + tags (multi-label estimate)",
+    "source": "https://www.ycombinator.com/companies"
+   },
+   "funding": {
+    "text": "Stanford AI Index: about $1.5B to AI ed tech in 2025 (read from chart)",
+    "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+   },
+   "fundingMore": [],
+   "examples": [
+    {
+     "name": "Mathos",
+     "url": "https://info.mathos.ai/",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Ultimate AI Math Problem Solver to Revolutionize Personalized Learning"
+    },
+    {
+     "name": "Shepherd",
+     "url": "https://www.shepherd.study",
+     "yc": true,
+     "batch": "W24",
+     "oneLiner": "Every student's personalized learning assistant"
+    },
+    {
+     "name": "Edexia",
+     "url": "https://www.edexia.com/",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "AI Teacher Assistant for Grading Essays"
+    },
+    {
+     "name": "Alice.tech",
+     "url": "https://www.alice.tech/",
+     "yc": true,
+     "batch": "W25",
+     "oneLiner": "AI-driven exam prep"
+    },
+    {
+     "name": "YouLearn",
+     "url": "https://www.youlearn.ai/",
+     "yc": true,
+     "batch": "X25",
+     "oneLiner": "AI tutor for each student. "
+    },
+    {
+     "name": "Frizzle",
+     "url": "https://www.frizzle.com",
+     "yc": true,
+     "batch": "S25",
+     "oneLiner": "AI Grading for Teachers"
+    },
+    {
+     "name": "Speak",
+     "url": "https://www.speak.com",
+     "yc": false
+    },
+    {
+     "name": "MagicSchool",
+     "url": "https://www.magicschool.ai",
+     "yc": false
+    }
+   ]
+  }
+ ]
+}

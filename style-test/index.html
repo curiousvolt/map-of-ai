@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of AI · Style Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d1d1b; --paper:#f4efe4; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Patrick Hand', system-ui, sans-serif; }
+  header { max-width:1400px; margin:0 auto; padding:24px 16px 8px; }
+  h1 { font-family:'Patrick Hand SC','Ink Free','Segoe Print',cursive; font-size:34px; margin:0; }
+  header p { margin:4px 0 0; font-size:19px; opacity:.75; }
+  .map { max-width:1400px; margin:12px auto 32px; padding:0 16px; }
+  .map svg { width:100%; height:auto; display:block; border:3px solid var(--ink); border-radius:10px; }
+  .lbl { font-family:'Patrick Hand SC','Ink Free','Segoe Print',cursive; font-size:24px; fill:var(--ink); text-anchor:middle; letter-spacing:.5px; }
+  .ttl { font-family:'Patrick Hand SC','Ink Free','Segoe Print',cursive; font-size:28px; fill:var(--ink); paint-order:stroke; stroke:var(--ink); stroke-width:.7px; }
+  .eq  { font-family:'Patrick Hand','Ink Free','Segoe Print',cursive; font-size:19px; fill:#4a4a46; text-anchor:middle; }
+  svg * { stroke-linecap:round; stroke-linejoin:round; }
+  .ink { stroke:var(--ink); stroke-width:3.5; stroke-linejoin:round; stroke-linecap:round; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Map of AI · Style test #3 (rounded lines, no wobble)</h1>
+  <p>Literal icons, rounded line ends and corners, perfect circles, flat fills, hand-lettered caps. One small section of the map.</p>
+</header>
+<div class="map">
+<svg viewBox="0 0 1400 870" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Style test section of the Map of AI">
+<defs>
+  <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="3"/>
+  </filter>
+  <filter id="wobbleBig"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
+
+  <!-- GPU -->
+  <symbol id="gpu" viewBox="0 0 140 100">
+    <g class="ink">
+      <rect x="4" y="14" width="10" height="66" rx="2" fill="#D9DEE3"/>
+      <rect x="12" y="18" width="122" height="58" rx="8" fill="#B8C4CC"/>
+      <rect x="18" y="23" width="110" height="7" rx="3" fill="#EE4B3E" stroke-width="2.5"/>
+      <rect x="40" y="76" width="70" height="10" fill="#FFD23F" stroke-width="3" rx="2.5"/>
+      <circle cx="48" cy="53" r="19" fill="#3a3f44"/><circle cx="98" cy="53" r="19" fill="#3a3f44"/>
+    </g>
+    <g stroke="#1d1d1b" stroke-width="2" fill="#9aa5ad">
+      <ellipse cx="48" cy="43" rx="5" ry="9"/><ellipse cx="48" cy="43" rx="5" ry="9" transform="rotate(90 48 53)"/>
+      <ellipse cx="48" cy="43" rx="5" ry="9" transform="rotate(180 48 53)"/><ellipse cx="48" cy="43" rx="5" ry="9" transform="rotate(270 48 53)"/>
+      <ellipse cx="98" cy="43" rx="5" ry="9" transform="rotate(45 98 53)"/><ellipse cx="98" cy="43" rx="5" ry="9" transform="rotate(135 98 53)"/>
+      <ellipse cx="98" cy="43" rx="5" ry="9" transform="rotate(225 98 53)"/><ellipse cx="98" cy="43" rx="5" ry="9" transform="rotate(315 98 53)"/>
+    </g>
+    <g class="ink" fill="#FFD23F" stroke-width="2.5"><circle cx="48" cy="53" r="5"/><circle cx="98" cy="53" r="5"/></g>
+    <g stroke="#1d1d1b" stroke-width="1.5"><path d="M48 77v9M56 77v9M64 77v9M72 77v9M80 77v9M88 77v9M96 77v9M104 77v9"/></g>
+  </symbol>
+
+  <!-- Data centre -->
+  <symbol id="dc" viewBox="0 0 140 110">
+    <g class="ink" fill="#4E5D6C">
+      <rect x="8" y="12" width="38" height="88" rx="4"/><rect x="51" y="12" width="38" height="88" rx="4"/><rect x="94" y="12" width="38" height="88" rx="4"/>
+    </g>
+    <g stroke="#1d1d1b" stroke-width="2.5" fill="#93A3B1">
+      <rect x="13" y="20" width="28" height="11" rx="2"/><rect x="13" y="36" width="28" height="11" rx="2"/><rect x="13" y="52" width="28" height="11" rx="2"/><rect x="13" y="68" width="28" height="11" rx="2"/><rect x="13" y="84" width="28" height="11" rx="2"/>
+      <rect x="56" y="20" width="28" height="11" rx="2"/><rect x="56" y="36" width="28" height="11" rx="2"/><rect x="56" y="52" width="28" height="11" rx="2"/><rect x="56" y="68" width="28" height="11" rx="2"/><rect x="56" y="84" width="28" height="11" rx="2"/>
+      <rect x="99" y="20" width="28" height="11" rx="2"/><rect x="99" y="36" width="28" height="11" rx="2"/><rect x="99" y="52" width="28" height="11" rx="2"/><rect x="99" y="68" width="28" height="11" rx="2"/><rect x="99" y="84" width="28" height="11" rx="2"/>
+    </g>
+    <g>
+      <circle cx="35" cy="25.5" r="2.6" fill="#59CD90"/><circle cx="35" cy="41.5" r="2.6" fill="#59CD90"/><circle cx="35" cy="57.5" r="2.6" fill="#FFD23F"/><circle cx="35" cy="73.5" r="2.6" fill="#59CD90"/><circle cx="35" cy="89.5" r="2.6" fill="#EE4B3E"/>
+      <circle cx="78" cy="25.5" r="2.6" fill="#59CD90"/><circle cx="78" cy="41.5" r="2.6" fill="#EE4B3E"/><circle cx="78" cy="57.5" r="2.6" fill="#59CD90"/><circle cx="78" cy="73.5" r="2.6" fill="#59CD90"/><circle cx="78" cy="89.5" r="2.6" fill="#FFD23F"/>
+      <circle cx="121" cy="25.5" r="2.6" fill="#FFD23F"/><circle cx="121" cy="41.5" r="2.6" fill="#59CD90"/><circle cx="121" cy="57.5" r="2.6" fill="#59CD90"/><circle cx="121" cy="73.5" r="2.6" fill="#EE4B3E"/><circle cx="121" cy="89.5" r="2.6" fill="#59CD90"/>
+    </g>
+    <path class="ink" d="M2 103H138" fill="none"/>
+  </symbol>
+
+  <!-- CNN reading a handwritten 9 -->
+  <symbol id="cnn" viewBox="0 0 200 120">
+    <rect class="ink" x="8" y="28" width="45" height="63" rx="4" fill="#fff"/>
+    <g stroke="#c9c9c9" stroke-width="1"><path d="M17 30v59M26 30v59M35 30v59M44 30v59M10 37h41M10 46h41M10 55h41M10 64h41M10 73h41M10 82h41"/></g>
+    <path d="M44 44C42 33 22 32 19 43C17 53 32 58 43 50C44 62 42 76 37 86" fill="none" stroke="#1d1d1b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="ink" x="8" y="28" width="45" height="63" rx="4" fill="none"/>
+    <g class="ink">
+      <path d="M60 60h14M68 54l7 6-7 6" fill="none"/>
+      <polygon points="82,30 106,22 106,90 82,98" fill="#3FA7D6"/>
+      <polygon points="112,40 128,34 128,82 112,88" fill="#59CD90"/>
+      <polygon points="134,50 144,46 144,74 134,78" fill="#FA8F3E"/>
+      <path d="M150 62h12M156 56l7 6-7 6" fill="none"/>
+      <circle cx="183" cy="62" r="15" fill="#FFD23F"/>
+    </g>
+    <text x="183" y="71" font-family="Patrick Hand, Ink Free, Segoe Print, cursive" font-size="26" text-anchor="middle" fill="#1d1d1b">9</text>
+  </symbol>
+
+  <!-- Attention / Transformer -->
+  <symbol id="attn" viewBox="0 0 180 110">
+    <g fill="none" stroke-linecap="round">
+      <path d="M113 76C113 55 69 55 69 34" stroke="#EE4B3E" stroke-width="7"/>
+      <path d="M113 76C113 55 25 55 25 34" stroke="#3FA7D6" stroke-width="2.5"/>
+      <path d="M113 76C113 60 113 50 113 34" stroke="#FA8F3E" stroke-width="4"/>
+      <path d="M113 76C113 55 157 55 157 34" stroke="#59CD90" stroke-width="3"/>
+      <path d="M69 76C69 55 25 55 25 34" stroke="#9B72CF" stroke-width="4"/>
+    </g>
+    <g class="ink" fill="#FFF6E0" stroke-width="3">
+      <rect x="6" y="10" width="38" height="24" rx="4"/><rect x="50" y="10" width="38" height="24" rx="4"/><rect x="94" y="10" width="38" height="24" rx="4"/><rect x="138" y="10" width="38" height="24" rx="4"/>
+      <rect x="6" y="76" width="38" height="24" rx="4"/><rect x="50" y="76" width="38" height="24" rx="4"/><rect x="94" y="76" width="38" height="24" rx="4" fill="#FFD23F"/><rect x="138" y="76" width="38" height="24" rx="4"/>
+    </g>
+    <g font-family="Patrick Hand SC, Ink Free, Segoe Print, cursive" font-size="15" text-anchor="middle" fill="#1d1d1b">
+      <text x="25" y="27">the</text><text x="69" y="27">cat</text><text x="113" y="27">sat</text><text x="157" y="27">down</text>
+      <text x="25" y="93">the</text><text x="69" y="93">cat</text><text x="113" y="93">sat</text><text x="157" y="93">down</text>
+    </g>
+  </symbol>
+
+  <!-- LLM chat on a phone -->
+  <symbol id="chat" viewBox="0 0 120 130">
+    <g class="ink">
+      <rect x="22" y="6" width="76" height="118" rx="12" fill="#3a3f44"/>
+      <rect x="28" y="18" width="64" height="94" rx="4" fill="#FFF6E0" stroke-width="2.5"/>
+      <rect x="50" y="26" width="38" height="14" rx="6" fill="#3FA7D6" stroke-width="2.5"/>
+      <rect x="32" y="46" width="48" height="26" rx="6" fill="#fff" stroke-width="2.5"/>
+      <rect x="58" y="78" width="30" height="12" rx="6" fill="#3FA7D6" stroke-width="2.5"/>
+      <rect x="32" y="95" width="26" height="12" rx="6" fill="#fff" stroke-width="2.5"/>
+      <path d="M37 54h34M37 63h24" stroke-width="2.5" fill="none"/>
+      <path d="M12 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFD23F" stroke-width="2.5"/>
+    </g>
+    <g fill="#1d1d1b"><circle cx="39" cy="101" r="2"/><circle cx="45" cy="101" r="2"/><circle cx="51" cy="101" r="2"/></g>
+  </symbol>
+
+  <!-- Diffusion: noise to picture -->
+  <symbol id="diff" viewBox="0 0 200 80">
+    <rect class="ink" x="4" y="14" width="52" height="52" fill="#fff" rx="2.5"/>
+    <g>
+      <rect x="9" y="18" width="5" height="5" fill="#EE4B3E" rx="2.5"/><rect x="22" y="21" width="5" height="5" fill="#3FA7D6" rx="2.5"/><rect x="38" y="18" width="5" height="5" fill="#59CD90" rx="2.5"/><rect x="46" y="27" width="5" height="5" fill="#FFD23F" rx="2.5"/>
+      <rect x="12" y="31" width="5" height="5" fill="#9B72CF" rx="2.5"/><rect x="28" y="33" width="5" height="5" fill="#FA8F3E" rx="2.5"/><rect x="40" y="38" width="5" height="5" fill="#3FA7D6" rx="2.5"/><rect x="18" y="44" width="5" height="5" fill="#59CD90" rx="2.5"/>
+      <rect x="9" y="54" width="5" height="5" fill="#FFD23F" rx="2.5"/><rect x="30" y="50" width="5" height="5" fill="#EE4B3E" rx="2.5"/><rect x="45" y="55" width="5" height="5" fill="#9B72CF" rx="2.5"/><rect x="24" y="58" width="5" height="5" fill="#3FA7D6" rx="2.5"/>
+      <rect x="35" y="26" width="4" height="4" fill="#1d1d1b" rx="2.5"/><rect x="14" y="40" width="4" height="4" fill="#1d1d1b" rx="2.5"/><rect x="47" y="45" width="4" height="4" fill="#1d1d1b" rx="2.5"/>
+    </g>
+    <rect class="ink" x="74" y="14" width="52" height="52" fill="#DCEFF9" rx="2.5"/>
+    <g opacity=".55"><circle cx="113" cy="28" r="7" fill="#FFD23F"/><polygon points="76,64 96,38 112,64" fill="#59CD90"/><polygon points="98,64 112,46 124,64" fill="#3d9a68"/></g>
+    <g><rect x="80" y="20" width="4" height="4" fill="#EE4B3E" rx="2.5"/><rect x="100" y="24" width="4" height="4" fill="#9B72CF" rx="2.5"/><rect x="88" y="50" width="4" height="4" fill="#3FA7D6" rx="2.5"/><rect x="116" y="52" width="4" height="4" fill="#FA8F3E" rx="2.5"/><rect x="106" y="40" width="4" height="4" fill="#1d1d1b" rx="2.5"/></g>
+    <rect class="ink" x="74" y="14" width="52" height="52" fill="none" rx="2.5"/>
+    <g class="ink">
+      <rect x="144" y="14" width="52" height="52" fill="#BDE3F7" rx="2.5"/>
+      <circle cx="183" cy="28" r="7" fill="#FFD23F" stroke-width="2.5"/>
+      <polygon points="146,64 166,36 182,64" fill="#59CD90" stroke-width="2.5"/>
+      <polygon points="168,64 182,46 194,64" fill="#3d9a68" stroke-width="2.5"/>
+      <path d="M59 40h10M65 35l5 5-5 5M129 40h10M135 35l5 5-5 5" fill="none" stroke-width="3"/>
+    </g>
+  </symbol>
+
+  <!-- Go board -->
+  <symbol id="go" viewBox="0 0 110 110">
+    <rect class="ink" x="8" y="8" width="94" height="94" rx="4" fill="#E3B76A"/>
+    <g stroke="#1d1d1b" stroke-width="1.6"><path d="M20 20v70M34 20v70M48 20v70M62 20v70M76 20v70M90 20v70M20 20h70M20 34h70M20 48h70M20 62h70M20 76h70M20 90h70"/></g>
+    <g fill="#1d1d1b"><circle cx="34" cy="34" r="6.5"/><circle cx="48" cy="48" r="6.5"/><circle cx="62" cy="34" r="6.5"/><circle cx="48" cy="76" r="6.5"/><circle cx="76" cy="48" r="6.5"/></g>
+    <g fill="#fff" stroke="#1d1d1b" stroke-width="2.5"><circle cx="48" cy="34" r="6"/><circle cx="62" cy="48" r="6"/><circle cx="76" cy="62" r="6"/><circle cx="34" cy="62" r="6"/></g>
+  </symbol>
+
+  <!-- Protein ribbon -->
+  <symbol id="protein" viewBox="0 0 140 120"><g fill="none" stroke-linecap="round"><path d="M27.75 72C40 72 30 28 41.5 28" stroke="#1d1d1b" stroke-width="15"/><path d="M27.75 72C40 72 30 28 41.5 28" stroke="#B9466C" stroke-width="9"/><path d="M55.25 72C67.5 72 57.5 28 69 28" stroke="#1d1d1b" stroke-width="15"/><path d="M55.25 72C67.5 72 57.5 28 69 28" stroke="#B9466C" stroke-width="9"/><path d="M82.75 72C95 72 85 28 96.5 28" stroke="#1d1d1b" stroke-width="15"/><path d="M82.75 72C95 72 85 28 96.5 28" stroke="#B9466C" stroke-width="9"/><path d="M110.25 72C122.5 72 112.5 28 124 28" stroke="#1d1d1b" stroke-width="15"/><path d="M110.25 72C122.5 72 112.5 28 124 28" stroke="#B9466C" stroke-width="9"/><path d="M14 28C26 28 16 72 27.75 72" stroke="#1d1d1b" stroke-width="15"/><path d="M14 28C26 28 16 72 27.75 72" stroke="#F28C9B" stroke-width="9"/><path d="M41.5 28C53.5 28 43.5 72 55.25 72" stroke="#1d1d1b" stroke-width="15"/><path d="M41.5 28C53.5 28 43.5 72 55.25 72" stroke="#F28C9B" stroke-width="9"/><path d="M69 28C81 28 71 72 82.75 72" stroke="#1d1d1b" stroke-width="15"/><path d="M69 28C81 28 71 72 82.75 72" stroke="#F28C9B" stroke-width="9"/><path d="M96.5 28C108.5 28 98.5 72 110.25 72" stroke="#1d1d1b" stroke-width="15"/><path d="M96.5 28C108.5 28 98.5 72 110.25 72" stroke="#F28C9B" stroke-width="9"/></g><path class="ink" d="M22 98h44v-6l14 11-14 11v-6H22z" fill="#FFD23F" stroke-width="3"/><path class="ink" d="M118 102h-24v-5l-11 8 11 8v-5h24z" fill="#3FA7D6" stroke-width="3"/></symbol>
+
+  <!-- Robot arm -->
+  <symbol id="arm" viewBox="0 0 130 120">
+    <g stroke-linecap="round">
+      <path d="M36 92L54 46L96 40" fill="none" stroke="#1d1d1b" stroke-width="16" stroke-linejoin="round"/>
+      <path d="M36 92L54 46L96 40" fill="none" stroke="#FA8F3E" stroke-width="10" stroke-linejoin="round"/>
+    </g>
+    <g class="ink">
+      <rect x="14" y="98" width="44" height="14" rx="3" fill="#6C7A89"/>
+      <circle cx="36" cy="92" r="10" fill="#6C7A89"/>
+      <circle cx="54" cy="46" r="7" fill="#6C7A89"/>
+      <circle cx="96" cy="40" r="7" fill="#6C7A89"/>
+      <path d="M100 45l6 14M103 36l14 6" fill="none" stroke-width="4.5"/>
+      <rect x="104" y="58" width="18" height="18" fill="#3FA7D6" transform="rotate(8 113 67)" rx="2.5"/>
+      <path d="M2 113H128" fill="none"/>
+    </g>
+  </symbol>
+
+  <!-- Neural network -->
+  <symbol id="nn" viewBox="0 0 130 100">
+    <g stroke="#1d1d1b" stroke-width="1.6" opacity=".75">
+      <path d="M18 22L65 14M18 22L65 38M18 22L65 62M18 22L65 86M18 50L65 14M18 50L65 38M18 50L65 62M18 50L65 86M18 78L65 14M18 78L65 38M18 78L65 62M18 78L65 86"/>
+      <path d="M65 14L112 36M65 38L112 36M65 62L112 36M65 86L112 36M65 14L112 64M65 38L112 64M65 62L112 64M65 86L112 64"/>
+    </g>
+    <g class="ink" stroke-width="3">
+      <g fill="#59CD90"><circle cx="18" cy="22" r="8"/><circle cx="18" cy="50" r="8"/><circle cx="18" cy="78" r="8"/></g>
+      <g fill="#3FA7D6"><circle cx="65" cy="14" r="8"/><circle cx="65" cy="38" r="8"/><circle cx="65" cy="62" r="8"/><circle cx="65" cy="86" r="8"/></g>
+      <g fill="#FFD23F"><circle cx="112" cy="36" r="8"/><circle cx="112" cy="64" r="8"/></g>
+    </g>
+  </symbol>
+  <symbol id="person" viewBox="0 0 64 116">
+    <g class="ink" fill="none" stroke-width="6"><path d="M25 80L21 106M37 80L41 106"/><path d="M18 54L11 76"/><path d="M44 54L60 42"/></g>
+    <g class="ink"><ellipse cx="18" cy="108" rx="7" ry="4" fill="#1d1d1b"/><ellipse cx="44" cy="108" rx="7" ry="4" fill="#1d1d1b"/>
+      <rect x="16" y="44" width="30" height="40" rx="9" fill="#59CD90"/>
+      <circle cx="31" cy="27" r="14" fill="#F5C89B"/>
+      <path d="M17 25C17 8 45 8 45 25C39 17 24 17 17 25Z" fill="#3a2a1e"/></g>
+    <g fill="#1d1d1b"><circle cx="26" cy="28" r="1.8"/><circle cx="36" cy="28" r="1.8"/></g>
+    <path d="M26 34Q31 38 36 34" stroke="#1d1d1b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</defs>
+
+<!-- regions -->
+<rect width="1400" height="870" fill="#FFF6E0"/>
+<g stroke="#fff" stroke-width="6">
+  <path d="M0 0H480C450 140 520 260 470 380C430 480 500 560 460 650H0Z" fill="#C7ECE4"/>
+  <path d="M480 0H950C910 120 990 250 940 360C900 460 970 560 930 650H460C500 560 430 480 470 380C520 260 450 140 480 0Z" fill="#FFE7A0"/>
+  <path d="M950 0H1400V330C1300 360 1200 300 1100 350C1030 380 980 350 945 360C990 250 910 120 950 0Z" fill="#F8C8DC"/>
+  <path d="M945 360C980 350 1030 380 1100 350C1200 300 1300 360 1400 330V650H930C970 560 900 460 945 360Z" fill="#D6EDC2"/>
+  <path d="M-20 660C200 625 400 690 700 650C1000 612 1200 675 1420 645V890H-20Z" fill="#CED7E0"/>
+</g>
+
+<!-- region titles -->
+<g class="ink titles" fill="#FFD23F" stroke-width="3">
+  <rect x="24" y="26" width="290" height="44" rx="3"/>
+  <rect x="565" y="26" width="190" height="44" rx="3"/>
+  <rect x="1020" y="26" width="315" height="44" rx="3"/>
+  <rect x="965" y="378" width="420" height="44" rx="3" fill="#8FE3B0"/>
+  <rect x="24" y="680" width="290" height="44" rx="3" fill="#9CC9F0"/>
+</g>
+<text class="ttl" x="169" y="57" text-anchor="middle">VISION &amp; ROBOTS</text>
+<text class="ttl" x="660" y="57" text-anchor="middle">LANGUAGE</text>
+<text class="ttl" x="1177" y="57" text-anchor="middle">GENERATIVE MODELS</text>
+<text class="ttl" x="1175" y="409" text-anchor="middle">GAMES &amp; SCIENCE (RL)</text>
+<text class="ttl" x="169" y="711" text-anchor="middle">INFRASTRUCTURE</text>
+
+<!-- icons -->
+<g>
+  <use href="#cnn"     x="40"   y="88"  width="340" height="204"/>
+  <use href="#nn"      x="50"   y="390" width="200" height="154"/>
+  <use href="#arm"     x="290"  y="395" width="160" height="148"/>
+  <use href="#attn"    x="520"  y="96"  width="340" height="208"/>
+  <use href="#chat"    x="630"  y="380" width="150" height="162"/>
+  <use href="#diff"    x="985"  y="88"  width="370" height="148"/>
+  <use href="#go"      x="985"  y="440" width="140" height="140"/>
+  <use href="#protein" x="1195" y="438" width="180" height="154"/>
+  <use href="#gpu"     x="360"  y="695" width="190" height="136"/>
+  <use href="#person"  x="600"  y="712" width="66" height="120"/>
+  <use href="#dc"      x="700"  y="690" width="170" height="134"/>
+</g>
+
+<!-- labels -->
+<text class="lbl" x="210" y="316">CONVOLUTIONAL NETS</text>
+<text class="eq"  x="210" y="340">1989: reading zip codes</text>
+<text class="lbl" x="150" y="572">NEURAL NETWORKS</text>
+<text class="eq"  x="150" y="596">y = f(Wx + b)</text>
+<text class="lbl" x="370" y="572">ROBOTICS</text>
+<text class="lbl" x="690" y="326">TRANSFORMERS</text>
+<text class="eq"  x="690" y="350">softmax(QKᵀ/√d)·V</text>
+<text class="lbl" x="705" y="572">LARGE LANGUAGE MODELS</text>
+<text class="lbl" x="1170" y="262">DIFFUSION</text>
+<text class="eq"  x="1170" y="286">noise → picture, step by step</text>
+<text class="lbl" x="1040" y="606">GAME PLAYING</text>
+<text class="lbl" x="1278" y="606">PROTEIN FOLDING</text>
+<text class="lbl" x="455" y="852">GPUS</text>
+<text class="lbl" x="785" y="852">DATA CENTRES</text>
+<text class="eq"  x="1120" y="780">maths this way ↓</text>
+</svg>
+</div>
+
+
+</body>
+</html>

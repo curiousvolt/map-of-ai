@@ -1,0 +1,213 @@
+{
+  "linear-algebra": {
+    "whatItIs": "Linear algebra is the branch of maths that manipulates vectors (ordered lists of numbers) and matrices (rectangular grids of numbers). In AI, images, audio clips, and words are turned into these grids, and neural networks process them mostly by multiplying grids together. Tensors extend the same idea into three or more dimensions so batches of data can be processed all at once.",
+    "inRealLife": "Every time a phone unlocks with Face ID or a streaming app ranks shows for you, it is comparing lists of numbers using linear algebra. Even rotating a 3D map in Google Maps relies on multiplying your screen coordinates by a matrix.",
+    "howItWorks": [
+      "Convert an input, such as a sentence or photo, into a vector, an ordered list of numbers.",
+      "Multiply that list by a matrix, a rectangular grid of learned weights that transforms the values.",
+      "Repeat those multiplications across stacked layers to turn raw data into a useful prediction."
+    ],
+    "whyItMatters": "Because AI workloads are dominated by matrix multiplication, modern AI chips such as GPUs are built specifically to run billions of these operations in parallel. In 2025–2026, hardware and algorithm research is pushing matrix maths into ever smaller number formats to cut energy and memory costs. Notably, NVIDIA researchers trained a 12-billion-parameter language model on 10 trillion tokens using 4-bit floating-point (NVFP4) matrix multiplications while matching 8-bit accuracy.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Linear_algebra",
+      "https://arxiv.org/abs/2509.25149",
+      "https://www.deeplearningbook.org/contents/linear_algebra.html"
+    ]
+  },
+  "probability-statistics": {
+    "whatItIs": "Probability and statistics provide the mathematical rules for reasoning under uncertainty and drawing conclusions from noisy data. Rather than giving rigid yes-or-no facts, AI models estimate how likely each possible outcome is, for instance, assigning a probability to every word that could come next in a sentence. Statistics also underpins how researchers measure whether a model's score on a test reflects real skill or lucky chance.",
+    "inRealLife": "Your weather app's '60% chance of rain' and a credit card company's fraud alert both come from statistical models weighing uncertainty. When a chatbot answers the same question slightly differently twice, it is sampling from a probability distribution over words.",
+    "howItWorks": [
+      "Collect a representative sample of past examples and count how often different patterns occur.",
+      "Turn those patterns into a probability distribution that scores every possible outcome from zero to one.",
+      "Pick or sample an answer from those scores, then update the probabilities when new evidence arrives."
+    ],
+    "whyItMatters": "Probability turns raw data into calibrated predictions, yet large language models are still notoriously overconfident when they are wrong. In 2025–2026, a major research push applies conformal prediction, a statistical method that provides mathematical guarantees on error rates, to language models. Approaches like Adaptive Conformal Semantic Entropy (2026) help systems know when to abstain rather than hallucinate in high-stakes settings.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Probability_theory",
+      "https://arxiv.org/abs/2107.07511",
+      "https://arxiv.org/abs/2605.04295",
+      "https://www.deeplearningbook.org/contents/prob.html"
+    ]
+  },
+  "information-theory": {
+    "whatItIs": "Information theory, founded by Claude Shannon in 1948, measures how much surprise or information a message carries, counted in bits. In machine learning, it supplies cross-entropy, the main score used to judge how far a model's predicted probabilities sit from the real answer, and KL divergence, which measures how much two probability distributions differ. Better prediction and tighter data compression turn out to be two sides of the same coin.",
+    "inRealLife": "When you zip a folder on your laptop or stream crisp video over patchy mobile data, information theory dictates how tightly those files can be squeezed. Inside AI assistants, the same maths grades every single word prediction during training.",
+    "howItWorks": [
+      "Assign shorter codes to common events and longer codes to surprising ones, measured in bits.",
+      "Score a model's guess with cross-entropy, which penalises confident wrong predictions heavily.",
+      "Lower that score during training so the model predicts real data with fewer wasted bits."
+    ],
+    "whyItMatters": "Cross-entropy loss is the engine behind pretraining nearly every modern language model, and KL divergence keeps models from drifting too far during alignment. DeepMind researchers showed that a text-trained language model (Chinchilla 70B) could compress ImageNet image patches to 43.4% of raw size (beating PNG's 58.5%) and audio clips to 16.4% (beating FLAC's 30.3%). In 2025–2026, researchers are using entropy measures to filter training data and trim redundant steps from long reasoning chains.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Information_theory",
+      "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+      "https://arxiv.org/abs/2309.10668"
+    ]
+  },
+  "optimisation": {
+    "whatItIs": "Optimisation is the process of tuning a model's millions or billions of internal numbers, called weights, to make its mistakes as small as possible. Gradient descent is the workhorse method: picture standing blindfolded on a foggy hillside (the error landscape) and repeatedly taking small steps in the steepest downward direction. Modern optimisers like Adam adapt step sizes automatically for every weight so training stays fast and steady.",
+    "inRealLife": "Whenever a navigation app adjusts route estimates from live traffic or a music app refines your recommendation model overnight, optimisation algorithms are nudging internal parameters to cut prediction errors.",
+    "howItWorks": [
+      "Run a batch of examples through the model and measure its total error using a loss function.",
+      "Calculate the gradient, which tells each weight which direction lowers the error fastest.",
+      "Step every weight slightly downhill by a controlled learning rate, then repeat thousands of times."
+    ],
+    "whyItMatters": "For a decade, Adam and its variant AdamW were the undisputed defaults for training deep neural networks, directly determining how much compute a frontier run costs. In 2025, Moonshot AI broke that monopoly by scaling the Muon optimiser, which updates weight matrices as structured grids rather than isolated numbers, to train its Moonlight model on 5.7 trillion tokens at roughly 2x the compute efficiency of AdamW. Better optimisers are now one of the fastest ways to cut training bills without buying new chips.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gradient_descent",
+      "https://arxiv.org/abs/1412.6980",
+      "https://arxiv.org/abs/2502.16982"
+    ]
+  },
+  "learning-theory": {
+    "whatItIs": "Learning theory asks a deceptively simple question: how can a model trained on a finite set of examples make good predictions on brand-new data it has never seen? It studies the tension between underfitting (a model too simple to capture the pattern) and overfitting (memorising training quirks instead of general rules). The goal is generalisation, performing reliably outside the textbook.",
+    "inRealLife": "When a voice assistant understands an accent it rarely heard during training, that is good generalisation. When a spam filter blocks a real parcel update just because it contains the word 'free', it has overfit to a surface shortcut.",
+    "howItWorks": [
+      "Split available data into a training set for learning and a held-out test set for checking.",
+      "Compare training error against test error to spot underfitting or memorisation of noise.",
+      "Add regularisation (penalties against complexity) or more data so the model learns durable rules."
+    ],
+    "whyItMatters": "Classical textbooks predicted that huge models with far more weights than data points should overfit badly, yet modern deep networks defy this rule, a phenomenon called double descent. Another puzzle is grokking, where a model suddenly generalises long after memorising its training data. In 2025, researchers demonstrated grokking inside real 7-billion-parameter language model pretraining, showing how internal pathways gradually shift from memorisation to shared generalisation.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Statistical_learning_theory",
+      "https://arxiv.org/abs/1912.02292",
+      "https://arxiv.org/abs/2506.21551"
+    ]
+  },
+  "supervised-learning": {
+    "whatItIs": "Supervised learning trains a model by showing it thousands or millions of examples paired with the right answer, called a label. It handles two everyday jobs: classification (sorting items into categories like 'cat' or 'dog') and regression (predicting a number like a house price). Like studying with flashcards that have answers on the back, the model checks its guess and corrects itself until it gets the pattern.",
+    "inRealLife": "Gmail's spam filter, bank cheque scanners that read handwritten digits, and hospital tools that flag suspicious spots on X-rays all rely on supervised learning trained on labelled history.",
+    "howItWorks": [
+      "Gather input examples paired with trusted answer labels, such as emails tagged spam or safe.",
+      "Have the model guess each label and compare its answer against the true one.",
+      "Adjust the model's parameters after each mistake until it labels unseen test examples accurately."
+    ],
+    "whyItMatters": "Supervised learning powered the 2010s AI boom in computer vision and speech, and it remains essential in 2025–2026 as the first post-training step, called supervised fine-tuning (SFT), that teaches raw language models how to follow instructions. Because public data is largely exhausted, labs now invest heavily in curated mixes of expert human demonstrations and verified synthetic examples; Ai2's open Tülu 3 recipe, for instance, combined 939,344 cleaned SFT prompts to match much larger proprietary systems.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Supervised_learning",
+      "https://scikit-learn.org/stable/supervised_learning.html",
+      "https://arxiv.org/abs/2411.15124"
+    ]
+  },
+  "unsupervised-learning": {
+    "whatItIs": "Unsupervised learning asks a computer to discover hidden patterns in raw data without anyone providing answer labels. Common techniques include clustering (grouping similar items together), dimensionality reduction (squashing messy data onto a simpler 2D map), and anomaly detection (spotting unusual outliers). It is like sorting a box of mixed buttons by colour and size without being told what the groups should be called.",
+    "inRealLife": "Retailers use clustering to group shoppers with similar habits for tailored offers, and banks use anomaly detection to freeze a card the moment a purchase breaks your usual spending pattern.",
+    "howItWorks": [
+      "Feed raw, unlabelled data points into the algorithm without telling it what categories exist.",
+      "Measure how close or similar the items are across their features or learned representations.",
+      "Group neighbours into clusters, compress redundant dimensions, or flag points that sit far apart."
+    ],
+    "whyItMatters": "Because most real-world data arrives unlabelled, unsupervised learning remains a cornerstone of data exploration, fraud detection, and visualising high-dimensional embeddings. In 2025–2026, it has also taken a central role in AI interpretability: researchers train unsupervised sparse autoencoders on the internal activations of language models to uncover thousands of human-readable concepts and test whether they form clean conceptual hierarchies.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Unsupervised_learning",
+      "https://scikit-learn.org/stable/unsupervised_learning.html",
+      "https://arxiv.org/abs/2606.22994"
+    ]
+  },
+  "self-supervised-learning": {
+    "whatItIs": "Self-supervised learning lets a model create its own teaching exercises straight from raw, unlabelled data by hiding part of an input and trying to predict it. In text, a model hides the next word in a sentence; in images or video, it hides patches or future frames and predicts what belongs there. That trick removes the bottleneck of paying humans to tag every example.",
+    "inRealLife": "Every mainstream AI assistant (including ChatGPT, Claude, and Gemini) learned grammar, facts, and coding syntax primarily through self-supervised next-word prediction on internet-scale text.",
+    "howItWorks": [
+      "Take raw text, images, or video and automatically hide part of each item, like the next word.",
+      "Ask the model to predict the missing piece or its internal representation from the rest.",
+      "Repeat across billions of examples so the model absorbs rich structure without human tagging."
+    ],
+    "whyItMatters": "Self-supervised learning unlocked foundation models by turning the entire public web into training material. In 2025–2026, the frontier has expanded beyond text into physical video and vision: Meta's V-JEPA 2 (2025) trained on over 1 million hours of unlabelled video by predicting abstract representations rather than raw pixels, enabling zero-shot robotic planning and physical understanding.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Self-supervised_learning",
+      "https://arxiv.org/abs/1810.04805",
+      "https://arxiv.org/abs/2506.09985"
+    ]
+  },
+  "neural-network": {
+    "whatItIs": "A neural network is a computing system built from layers of simple mathematical units, loosely inspired by neurons in a brain. Each unit takes numbers in, multiplies them by adjustable weights, adds them up, and passes the result through a small threshold rule called an activation function. Stacking many layers, known as deep learning, lets the network build complex concepts from simple ones, like turning pixels into edges, shapes, and faces.",
+    "inRealLife": "Neural networks transcribe your voice notes in real time, blur the background on video calls, and power the language models behind modern chat and translation apps.",
+    "howItWorks": [
+      "Pass input numbers into layers of connected units, each multiplying its inputs by learned weights.",
+      "Pass each sum through an activation function so the network can learn curved patterns.",
+      "Combine outputs through deeper layers until the final layer produces a score, label, or word."
+    ],
+    "whyItMatters": "Deep neural networks replaced hand-crafted rules across vision, speech, and language, growing from tiny experimental perceptrons to systems with hundreds of billions of parameters. In 2025–2026, researchers are asking how lean those weights can actually be: Microsoft's BitNet b1.58 2B4T (2025) trained a 2-billion-parameter network on 4 trillion tokens using only three possible weight values (-1, 0, and +1), matching full-precision peers in a fraction of the memory and energy.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)",
+      "https://doi.org/10.1038/nature14539",
+      "https://arxiv.org/abs/2504.12285"
+    ]
+  },
+  "backpropagation": {
+    "whatItIs": "Backpropagation is the bookkeeping algorithm that lets a multi-layer neural network learn from its mistakes. When a prediction is wrong, backpropagation works backwards from the output to the input using calculus (specifically the chain rule) to calculate how much every single weight contributed to the error. Modern frameworks like PyTorch automate this step through automatic differentiation.",
+    "inRealLife": "You never see backpropagation directly as a user, yet it ran millions of times behind the scenes to train the models behind Google Translate, smartphone photo enhancement, and every modern AI chatbot.",
+    "howItWorks": [
+      "Run a forward pass to produce a prediction, saving intermediate layer values along the way.",
+      "Measure the final error and apply the chain rule from calculus to trace responsibility backwards.",
+      "Hand each weight its exact error gradient so an optimiser can update the whole network together."
+    ],
+    "whyItMatters": "Popularised by Rumelhart, Hinton, and Williams in 1986, backpropagation remains the irreplaceable engine of deep learning nearly forty years later. Its biggest limitation in 2025–2026 is memory: storing intermediate layer values across long documents quickly overflows GPU memory. New techniques like StreamBP (2025) break exact backpropagation into streamed chunks, extending maximum training sequence lengths by 2.8x to 5.5x over standard gradient checkpointing on an 80GB GPU.",
+    "sources": [
+      "https://www.nature.com/articles/323533a0",
+      "https://arxiv.org/abs/1502.05767",
+      "https://arxiv.org/abs/2506.03077"
+    ]
+  },
+  "classic-ml": {
+    "whatItIs": "Classic machine learning refers to proven algorithms developed before the deep learning era, including linear regression, decision trees, random forests, gradient-boosted trees like XGBoost, and support vector machines. Instead of massive neural layers, they find crisp mathematical boundaries or branching if-then splits across structured tables of numbers. They are fast to train, easy to inspect, and run comfortably on ordinary CPUs.",
+    "inRealLife": "When a bank scores a mortgage application, an insurer prices car cover, or an online shop predicts which subscribers might cancel next month, a gradient-boosted tree model is usually making the call.",
+    "howItWorks": [
+      "Arrange records into clean rows and columns of meaningful features, like age, balance, or tenure.",
+      "Fit a structured algorithm, such as a boosted ensemble of decision trees, to split the data cleanly.",
+      "Score new rows in milliseconds by routing them through the learned rules or equations."
+    ],
+    "whyItMatters": "Even in the era of giant language models, gradient-boosted trees like XGBoost remain the default workhorse for massive enterprise spreadsheets and tabular databases. However, 2025 brought a major shake-up: a Nature paper introduced TabPFN, a pretrained tabular foundation model that outperformed heavily tuned tree baselines on datasets of up to 10,000 rows in seconds without per-dataset training. The boundary between classic tabular ML and foundation models is now actively shifting.",
+    "sources": [
+      "https://scikit-learn.org/stable/user_guide.html",
+      "https://arxiv.org/abs/1603.02754",
+      "https://www.nature.com/articles/s41586-024-08328-6"
+    ]
+  },
+  "probabilistic-models": {
+    "whatItIs": "Probabilistic and Bayesian models represent knowledge explicitly as probability distributions and update those beliefs mathematically whenever new evidence arrives. Families such as Bayesian networks, hidden Markov models, and Gaussian processes do not just give a single answer, they tell you how confident they are and why. Because exact Bayesian maths can be slow, practitioners rely on smart approximations like Markov chain Monte Carlo (MCMC) or variational inference.",
+    "inRealLife": "Clinical trial designs that adapt dosages as patient data rolls in, and A/B testing tools that tell product teams whether a website change truly raised sales, both rely on Bayesian models.",
+    "howItWorks": [
+      "Write down prior beliefs and how variables depend on each other as a probability model.",
+      "Observe real data and apply Bayes' rule, often via fast approximations like variational inference.",
+      "Output a full distribution of plausible answers, showing both the best guess and its uncertainty."
+    ],
+    "whyItMatters": "Before deep learning took over, probabilistic models drove early speech recognition, and their maths later inspired variational autoencoders and modern diffusion image generators. In 2025–2026, Bayesian optimisation, which uses uncertainty estimates to choose the most informative next test, is powering self-driving laboratories in chemistry and alloy discovery, slashing the number of expensive physical experiments needed to find new materials.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Graphical_model",
+      "https://arxiv.org/abs/1601.00670",
+      "https://arxiv.org/abs/2502.05735"
+    ]
+  },
+  "transfer-learning": {
+    "whatItIs": "Transfer learning reuses knowledge a model gained on one broad task to solve a new, narrower task with far less data. Few-shot learning pushes this further by adapting from just a handful of examples, while continual learning tackles the harder goal of learning new skills over time without suffering catastrophic forgetting, accidentally erasing older abilities as weights change.",
+    "inRealLife": "A medical startup can take a general vision model trained on millions of everyday photos and adapt it to spot eye disease from just a few hundred clinical scans. Giving a chatbot two sample emails so it copies your tone is everyday few-shot learning.",
+    "howItWorks": [
+      "Start with a base model that already absorbed general skills from a huge dataset.",
+      "Adapt it to a new task using fine-tuning, a few examples, or live test-time updates.",
+      "Constrain how weights move so the model gains new skills without erasing older knowledge."
+    ],
+    "whyItMatters": "Transfer learning made modern AI economical: instead of training from scratch for every job, organisations pretrain once and adapt many times. Yet continual learning remains one of AI's biggest unsolved problems because today's deployed models stay frozen after training. In late 2025 and 2026, test-time training (TTT) methods, such as End-to-End Test-Time Training for Long Context, began blurring that line by letting models briefly update their own weights during inference to absorb new information on the fly.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Transfer_learning",
+      "https://arxiv.org/abs/2005.14165",
+      "https://arxiv.org/abs/2512.23675"
+    ]
+  },
+  "causality": {
+    "whatItIs": "Causal inference is the science of distinguishing true cause and effect from mere correlation, knowing that ice-cream sales and sunburn rise together because of hot weather, not because one causes the other. Pioneered in AI by Judea Pearl, it uses causal graphs to trace how variables influence one another, allowing systems to ask 'what if we intervene?' and 'what would have happened instead?' (counterfactuals).",
+    "inRealLife": "Doctors and public-health agencies use causal inference to check whether a new drug genuinely lowers blood pressure rather than simply being prescribed to healthier patients. Tech platforms use it to judge whether an advert actually drove a purchase.",
+    "howItWorks": [
+      "Draw a causal graph mapping which variables influence others, including hidden common causes.",
+      "Simulate an intervention, changing one variable directly, instead of merely observing past patterns.",
+      "Estimate the causal effect or counterfactual outcome to judge what a different action would produce."
+    ],
+    "whyItMatters": "Pure pattern-matching models often break when the world changes because they rely on fragile correlations rather than underlying mechanisms. Benchmarks like CLadder showed that language models struggle with formal causal reasoning once phrasing shifts away from memorised textbook examples. In 2025–2026, researchers are pairing language models with formal causal graphs and executable statistical code so AI can draft hypotheses while rigorous maths tests cause and effect.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Causal_inference",
+      "https://arxiv.org/abs/2312.04350",
+      "https://arxiv.org/abs/2409.09822"
+    ]
+  }
+}

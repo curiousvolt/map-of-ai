@@ -1,0 +1,29 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="sentence-strip">
+<path id="Vector" d="M474 137H38C30.268 137 24 143.268 24 151V239C24 246.732 30.268 253 38 253H474C481.732 253 488 246.732 488 239V151C488 143.268 481.732 137 474 137Z" fill="#FFF6E0" stroke-width="6" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="word-block-one">
+<path id="Vector_2" d="M108 163H52C47.5817 163 44 166.582 44 171V219C44 223.418 47.5817 227 52 227H108C112.418 227 116 223.418 116 219V171C116 166.582 112.418 163 108 163Z" fill="#3FA7D6" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="word-block-two">
+<path id="Vector_3" d="M188 163H140C135.582 163 132 166.582 132 171V219C132 223.418 135.582 227 140 227H188C192.418 227 196 223.418 196 219V171C196 166.582 192.418 163 188 163Z" fill="#3FA7D6" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="covered-word-block">
+<path id="Vector_4" d="M284 163H228C223.582 163 220 166.582 220 171V219C220 223.418 223.582 227 228 227H284C288.418 227 292 223.418 292 219V171C292 166.582 288.418 163 284 163Z" fill="#3FA7D6" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="word-block-four">
+<path id="Vector_5" d="M372 163H324C319.582 163 316 166.582 316 171V219C316 223.418 319.582 227 324 227H372C376.418 227 380 223.418 380 219V171C380 166.582 376.418 163 372 163Z" fill="#3FA7D6" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="word-block-five">
+<path id="Vector_6" d="M460 163H404C399.582 163 396 166.582 396 171V219C396 223.418 399.582 227 404 227H460C464.418 227 468 223.418 468 219V171C468 166.582 464.418 163 460 163Z" fill="#3FA7D6" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="sticky-note">
+<path id="Vector_7" d="M301.884 97.901L202.264 106.617C200.063 106.809 198.435 108.749 198.628 110.95L209.697 237.467C209.889 239.667 211.829 241.295 214.03 241.103L313.65 232.387C315.85 232.195 317.478 230.255 317.286 228.054L306.217 101.537C306.024 99.3364 304.084 97.7084 301.884 97.901Z" fill="#FFD23F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<g id="question-mark">
+<path id="Vector_8" d="M238.238 150.649C237.105 137.698 246.719 132.842 254.688 132.145C267.639 131.012 276.219 137.288 277.177 148.246C278.049 158.208 270.515 163.886 263.977 169.477C259.345 173.898 258.698 177.97 259.308 184.943" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_9" d="M261.835 213.833C265.686 213.496 268.535 210.1 268.198 206.249C267.861 202.398 264.466 199.549 260.615 199.886C256.764 200.223 253.915 203.618 254.252 207.469C254.589 211.321 257.984 214.17 261.835 213.833Z" fill="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,984 @@
+{
+ "eras": [
+  {
+   "id": "beginnings",
+   "name": "Beginnings"
+  },
+  {
+   "id": "winters",
+   "name": "Winters and quiet progress"
+  },
+  {
+   "id": "deep-learning",
+   "name": "The deep learning boom"
+  },
+  {
+   "id": "transformer",
+   "name": "The transformer era"
+  },
+  {
+   "id": "frontier",
+   "name": "The frontier"
+  }
+ ],
+ "chapters": [
+  {
+   "era": "beginnings",
+   "year": "1943",
+   "title": "A brain cell on paper",
+   "when": "McCulloch & Pitts · the artificial neuron",
+   "before": "Thinking was something only living brains did.",
+   "after": "A neuron can be described as simple maths: add up the inputs, fire if they pass a threshold.",
+   "why": "Logic and brain science had matured enough to meet in one idea.",
+   "wait": null,
+   "negative": false,
+   "art": "neuron",
+   "mapTopics": [
+    "neural-network"
+   ],
+   "mapLabels": [
+    "Neural networks"
+   ],
+   "source": {
+    "label": "McCulloch & Pitts 1943",
+    "url": "https://doi.org/10.1007/BF02478259"
+   },
+   "sources": [
+    {
+     "label": "McCulloch & Pitts 1943",
+     "url": "https://doi.org/10.1007/BF02478259"
+    }
+   ]
+  },
+  {
+   "era": "beginnings",
+   "year": "1950",
+   "title": "\"Can machines think?\"",
+   "when": "Alan Turing · the imitation game",
+   "before": "Nobody had a way to even ask the question properly.",
+   "after": "A test: if you can't tell a machine from a person in conversation, does it matter?",
+   "why": "The first computers had just been built, and Turing had already shown what they could compute in principle.",
+   "wait": null,
+   "negative": false,
+   "art": "turing",
+   "mapTopics": [
+    "ai-history-philosophy"
+   ],
+   "mapLabels": [
+    "Philosophy of AI"
+   ],
+   "source": {
+    "label": "Turing 1950",
+    "url": "https://doi.org/10.1093/mind/LIX.236.433"
+   },
+   "sources": [
+    {
+     "label": "Turing 1950",
+     "url": "https://doi.org/10.1093/mind/LIX.236.433"
+    }
+   ]
+  },
+  {
+   "era": "beginnings",
+   "year": "1956",
+   "title": "AI gets its name",
+   "when": "The Dartmouth workshop",
+   "before": "Scattered researchers worked on \"thinking machines\" under many names.",
+   "after": "\"Artificial intelligence\" becomes a field, with labs, funding and big promises.",
+   "why": "A 1955 proposal gathered the key people for one summer and gave them a shared goal.",
+   "wait": null,
+   "negative": false,
+   "art": "dartmouth",
+   "mapTopics": [
+    "logic-knowledge"
+   ],
+   "mapLabels": [
+    "Symbolic AI"
+   ],
+   "source": {
+    "label": "McCarthy et al. 1955 (AI Magazine reprint)",
+    "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904"
+   },
+   "sources": [
+    {
+     "label": "McCarthy et al. 1955 (AI Magazine reprint)",
+     "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904"
+    }
+   ]
+  },
+  {
+   "era": "beginnings",
+   "year": "1958",
+   "title": "A machine that learns",
+   "when": "Frank Rosenblatt · the perceptron",
+   "before": "Computers only did what they were told, step by hand-written step.",
+   "after": "A machine adjusts its own settings from examples until it gets the answer right.",
+   "why": "Early computers could finally simulate the 1943 artificial neuron and train it.",
+   "wait": null,
+   "negative": false,
+   "art": "neuron",
+   "mapTopics": [
+    "neural-network"
+   ],
+   "mapLabels": [
+    "Neural networks"
+   ],
+   "source": {
+    "label": "Rosenblatt 1958",
+    "url": "https://doi.org/10.1037/h0042519"
+   },
+   "sources": [
+    {
+     "label": "Rosenblatt 1958",
+     "url": "https://doi.org/10.1037/h0042519"
+    }
+   ]
+  },
+  {
+   "era": "winters",
+   "year": "1973",
+   "title": "The first AI winter",
+   "when": "Perceptrons (1969) · the Lighthill report (1973)",
+   "before": "Big promises: human-level AI within a generation.",
+   "after": "Funding shrank, first in the UK after the Lighthill report and then in the US, as reviews showed the methods couldn't scale to real problems.",
+   "why": "Single-layer networks had proven limits, and rule-based programs exploded in complexity.",
+   "wait": null,
+   "negative": true,
+   "art": "winter",
+   "mapTopics": [
+    "logic-knowledge"
+   ],
+   "mapLabels": [
+    "Symbolic AI"
+   ],
+   "source": {
+    "label": "Minsky & Papert 1969; Lighthill 1973",
+    "url": "https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm"
+   },
+   "sources": [
+    {
+     "label": "Minsky & Papert 1969",
+     "url": "https://direct.mit.edu/books/monograph/3132/PerceptronsAn-Introduction-to-Computational"
+    },
+    {
+     "label": "Lighthill 1973",
+     "url": "https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm"
+    }
+   ]
+  },
+  {
+   "era": "winters",
+   "year": "1986",
+   "title": "Networks learn from their mistakes",
+   "when": "Rumelhart, Hinton & Williams · backpropagation",
+   "before": "There was no well-known way to train networks with more than one layer.",
+   "after": "Networks with many layers learn by passing each mistake backwards and nudging every connection.",
+   "why": "The maths existed since 1970, but this paper showed it working and made it famous.",
+   "wait": "Idea 1970 → famous 1986 · 16 years",
+   "negative": false,
+   "art": "backprop",
+   "mapTopics": [
+    "backpropagation"
+   ],
+   "mapLabels": [
+    "Training"
+   ],
+   "source": {
+    "label": "Nature, 1986",
+    "url": "https://www.nature.com/articles/323533a0"
+   },
+   "sources": [
+    {
+     "label": "Rumelhart, Hinton & Williams 1986",
+     "url": "https://www.nature.com/articles/323533a0"
+    }
+   ]
+  },
+  {
+   "era": "winters",
+   "year": "1989",
+   "title": "A network reads handwriting",
+   "when": "Yann LeCun · convolutional networks",
+   "before": "Reading handwriting meant hand-coding rules for every curve.",
+   "after": "A network learned to read zip codes on its own; by 1998 similar systems read bank cheques.",
+   "why": "Backprop plus a design inspired by the visual cortex. Then it waited 23 years for enough compute and data.",
+   "wait": null,
+   "negative": false,
+   "art": "cnn",
+   "mapTopics": [
+    "computer-vision"
+   ],
+   "mapLabels": [
+    "Computer vision"
+   ],
+   "source": {
+    "label": "LeCun et al. 1989",
+    "url": "https://doi.org/10.1162/neco.1989.1.4.541"
+   },
+   "sources": [
+    {
+     "label": "LeCun et al. 1989",
+     "url": "https://doi.org/10.1162/neco.1989.1.4.541"
+    }
+   ]
+  },
+  {
+   "era": "winters",
+   "year": "1997",
+   "title": "A computer beats the world chess champion",
+   "when": "IBM Deep Blue vs Garry Kasparov",
+   "before": "Chess was the symbol of human intellect.",
+   "after": "Brute-force search on custom hardware beat the best player alive.",
+   "why": "Decades of search algorithms finally met fast enough special-purpose chips.",
+   "wait": null,
+   "negative": false,
+   "art": "chess",
+   "mapTopics": [
+    "search-algorithms",
+    "game-playing"
+   ],
+   "mapLabels": [
+    "Search",
+    "Game playing"
+   ],
+   "source": {
+    "label": "IBM 1997",
+    "url": "https://www.ibm.com/history/deep-blue"
+   },
+   "sources": [
+    {
+     "label": "IBM 1997",
+     "url": "https://www.ibm.com/history/deep-blue"
+    }
+   ]
+  },
+  {
+   "era": "winters",
+   "year": "1997",
+   "title": "Networks that remember",
+   "when": "Hochreiter & Schmidhuber · the LSTM",
+   "before": "Networks that read in order forgot what came a few steps earlier.",
+   "after": "Memory cells with little gates decide what to keep and what to forget, so a network can follow a long sentence or a long recording.",
+   "why": "A clever fix for a maths problem: learning signals no longer faded away over long sequences.",
+   "wait": null,
+   "negative": false,
+   "art": "lstm",
+   "mapTopics": [
+    "rnn-lstm"
+   ],
+   "mapLabels": [
+    "RNNs & LSTMs"
+   ],
+   "source": {
+    "label": "Hochreiter & Schmidhuber 1997",
+    "url": "https://doi.org/10.1162/neco.1997.9.8.1735"
+   },
+   "sources": [
+    {
+     "label": "Hochreiter & Schmidhuber 1997",
+     "url": "https://doi.org/10.1162/neco.1997.9.8.1735"
+    }
+   ]
+  },
+  {
+   "era": "deep-learning",
+   "year": "2009",
+   "title": "Data becomes the fuel",
+   "when": "Fei-Fei Li's team · ImageNet",
+   "before": "Image datasets had thousands of pictures, too few to learn from.",
+   "after": "Millions of photos, each labelled by people online, organised into thousands of categories.",
+   "why": "The web had billions of photos, and crowdsourcing made labelling them affordable.",
+   "wait": null,
+   "negative": false,
+   "art": "imagenet",
+   "mapTopics": [
+    "training-data"
+   ],
+   "mapLabels": [
+    "Datasets"
+   ],
+   "source": {
+    "label": "Deng et al. 2009",
+    "url": "https://doi.org/10.1109/CVPR.2009.5206848"
+   },
+   "sources": [
+    {
+     "label": "Deng et al. 2009",
+     "url": "https://doi.org/10.1109/CVPR.2009.5206848"
+    }
+   ]
+  },
+  {
+   "era": "deep-learning",
+   "year": "2012",
+   "title": "Deep learning's big bang",
+   "when": "AlexNet wins ImageNet",
+   "before": "Neural networks were a niche idea; hand-designed features ruled vision.",
+   "after": "A deep network trained on 2 GPUs cut errors to 15.3%, against 26.2% for the next best entry.",
+   "why": "Three things finally met: an old idea (CNNs), a huge photo set (ImageNet) and fast graphics chips (CUDA, 2007).",
+   "wait": "Idea 1989 → breakthrough 2012 · 23 years",
+   "negative": false,
+   "art": "alexnet",
+   "mapTopics": [
+    "computer-vision",
+    "gpu"
+   ],
+   "mapLabels": [
+    "Computer vision",
+    "GPUs"
+   ],
+   "source": {
+    "label": "Krizhevsky et al. 2012",
+    "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+   },
+   "sources": [
+    {
+     "label": "Krizhevsky et al. 2012",
+     "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+    }
+   ]
+  },
+  {
+   "era": "deep-learning",
+   "year": "2014",
+   "title": "Machines that imagine",
+   "when": "Ian Goodfellow · GANs",
+   "before": "AI could recognise things, but its attempts at making new images were crude.",
+   "after": "Two networks compete: one forges images, the other spots fakes, until the fakes look real.",
+   "why": "Deep networks had just become trainable at scale.",
+   "wait": null,
+   "negative": false,
+   "art": "gan",
+   "mapTopics": [
+    "generative-ai"
+   ],
+   "mapLabels": [
+    "Generative models"
+   ],
+   "source": {
+    "label": "Goodfellow et al. 2014",
+    "url": "https://arxiv.org/abs/1406.2661"
+   },
+   "sources": [
+    {
+     "label": "Goodfellow et al. 2014",
+     "url": "https://arxiv.org/abs/1406.2661"
+    }
+   ]
+  },
+  {
+   "era": "deep-learning",
+   "year": "2014",
+   "title": "Words become numbers, and attention arrives",
+   "when": "Word2Vec (2013) · Bahdanau et al. (2014)",
+   "before": "A translation model had to squeeze a whole sentence into one short list of numbers, and long sentences fell apart.",
+   "after": "Words got positions in a \"meaning space\", and attention let the model look back at the words that mattered for each word it wrote.",
+   "why": "Bigger text collections and GPUs made it practical to learn word meanings from data. Attention became the core of the Transformer three years later.",
+   "wait": null,
+   "negative": false,
+   "art": "seq2seq",
+   "mapTopics": [
+    "embeddings",
+    "attention"
+   ],
+   "mapLabels": [
+    "Embeddings",
+    "Attention"
+   ],
+   "source": {
+    "label": "Bahdanau et al. 2014; Mikolov et al. 2013",
+    "url": "https://arxiv.org/abs/1409.0473"
+   },
+   "sources": [
+    {
+     "label": "Bahdanau et al. 2014",
+     "url": "https://arxiv.org/abs/1409.0473"
+    },
+    {
+     "label": "Mikolov et al. 2013",
+     "url": "https://arxiv.org/abs/1301.3781"
+    }
+   ]
+  },
+  {
+   "era": "deep-learning",
+   "year": "2015",
+   "title": "One network learns dozens of video games",
+   "when": "DeepMind · Deep Q-Networks play Atari",
+   "before": "Learning by trial and error only worked on small, simple problems.",
+   "after": "One network learned 49 Atari games from the screen pixels and the score alone, matching skilled human players on more than half.",
+   "why": "Image-reading networks met trial-and-error learning, plus a trick of replaying past moves to learn from them again.",
+   "wait": null,
+   "negative": false,
+   "art": "dqn",
+   "mapTopics": [
+    "deep-rl",
+    "reinforcement-learning"
+   ],
+   "mapLabels": [
+    "Deep reinforcement learning",
+    "Reinforcement learning"
+   ],
+   "source": {
+    "label": "Mnih et al. 2015 (Nature)",
+    "url": "https://doi.org/10.1038/nature14236"
+   },
+   "sources": [
+    {
+     "label": "Mnih et al. 2015 (Nature)",
+     "url": "https://doi.org/10.1038/nature14236"
+    }
+   ]
+  },
+  {
+   "era": "deep-learning",
+   "year": "2015",
+   "title": "Networks get really deep",
+   "when": "Microsoft Research · ResNet",
+   "before": "Stacking more layers should help, but very deep networks actually got worse and stopped learning.",
+   "after": "Shortcut connections let each layer add to the one before. A 152-layer network won ImageNet 2015 with 3.57% top-5 error.",
+   "why": "A simple trick: pass the input around each block and add it back, so learning signals flow through hundreds of layers.",
+   "wait": null,
+   "negative": false,
+   "art": "resnet",
+   "mapTopics": [
+    "cnn",
+    "transformer"
+   ],
+   "mapLabels": [
+    "Convolutional networks",
+    "Transformers"
+   ],
+   "source": {
+    "label": "He et al. 2015",
+    "url": "https://arxiv.org/abs/1512.03385"
+   },
+   "sources": [
+    {
+     "label": "He et al. 2015",
+     "url": "https://arxiv.org/abs/1512.03385"
+    }
+   ]
+  },
+  {
+   "era": "deep-learning",
+   "year": "2016",
+   "title": "Move 37",
+   "when": "DeepMind's AlphaGo vs Lee Sedol",
+   "before": "Experts expected a computer Go champion to be a decade away.",
+   "after": "AlphaGo won 4 games to 1, with moves no human had considered.",
+   "why": "Deep networks to judge positions, plus learning by playing millions of games against itself.",
+   "wait": null,
+   "negative": false,
+   "art": "go",
+   "mapTopics": [
+    "reinforcement-learning"
+   ],
+   "mapLabels": [
+    "Reinforcement learning"
+   ],
+   "source": {
+    "label": "DeepMind, AlphaGo (2016); Silver et al. 2016",
+    "url": "https://deepmind.google/research/alphago/"
+   },
+   "sources": [
+    {
+     "label": "DeepMind, AlphaGo (2016)",
+     "url": "https://deepmind.google/research/alphago/"
+    },
+    {
+     "label": "Silver et al. 2016 (Nature)",
+     "url": "https://www.nature.com/articles/nature16961"
+    }
+   ]
+  },
+  {
+   "era": "transformer",
+   "year": "2017",
+   "title": "\"Attention Is All You Need\"",
+   "when": "Google researchers · the Transformer",
+   "before": "Language models read one word at a time: slow to train, forgetful over long text.",
+   "after": "Every word looks at every other word at once. Training runs in parallel on GPUs, so models can grow huge.",
+   "why": "It finally matched the hardware: GPUs are built to do many things at the same time.",
+   "wait": null,
+   "negative": false,
+   "art": "attn",
+   "mapTopics": [
+    "transformer",
+    "large-language-model"
+   ],
+   "mapLabels": [
+    "Transformers",
+    "LLMs"
+   ],
+   "source": {
+    "label": "Vaswani et al. 2017",
+    "url": "https://arxiv.org/abs/1706.03762"
+   },
+   "sources": [
+    {
+     "label": "Vaswani et al. 2017",
+     "url": "https://arxiv.org/abs/1706.03762"
+    }
+   ]
+  },
+  {
+   "era": "transformer",
+   "year": "2018",
+   "title": "Pretrain once, adapt to anything",
+   "when": "OpenAI GPT-1 (June) · Google BERT (October)",
+   "before": "Every language task (translation, question answering, sentiment) needed its own model trained mostly from scratch.",
+   "after": "One model learns language from a huge pile of text, then a little fine-tuning adapts it to each task. BERT set new records on 11 language tasks.",
+   "why": "The Transformer (2017) could soak up vast amounts of unlabelled text, and the web supplied it.",
+   "wait": null,
+   "negative": false,
+   "art": "bert",
+   "mapTopics": [
+    "pretraining",
+    "fine-tuning"
+   ],
+   "mapLabels": [
+    "Pretraining",
+    "Fine-tuning"
+   ],
+   "source": {
+    "label": "Devlin et al. 2018; Radford et al. 2018",
+    "url": "https://arxiv.org/abs/1810.04805"
+   },
+   "sources": [
+    {
+     "label": "Devlin et al. 2018 (BERT)",
+     "url": "https://arxiv.org/abs/1810.04805"
+    },
+    {
+     "label": "Radford et al. 2018 (GPT-1)",
+     "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf"
+    }
+   ]
+  },
+  {
+   "era": "transformer",
+   "year": "2019",
+   "title": "The model that was held back",
+   "when": "OpenAI · GPT-2",
+   "before": "AI research was published openly by default.",
+   "after": "OpenAI held back the full model at first, then released it in stages over nine months, starting today's debate on how to release powerful AI.",
+   "why": "Generated text had become convincing enough to worry about.",
+   "wait": null,
+   "negative": false,
+   "art": "lock",
+   "mapTopics": [
+    "ai-alignment"
+   ],
+   "mapLabels": [
+    "AI safety"
+   ],
+   "source": {
+    "label": "OpenAI 2019",
+    "url": "https://openai.com/index/better-language-models/"
+   },
+   "sources": [
+    {
+     "label": "OpenAI Feb 2019",
+     "url": "https://openai.com/index/better-language-models/"
+    },
+    {
+     "label": "OpenAI Nov 2019 (1.5B release)",
+     "url": "https://openai.com/index/gpt-2-1-5b-release/"
+    }
+   ]
+  },
+  {
+   "era": "transformer",
+   "year": "2020",
+   "title": "Bigger really is better",
+   "when": "GPT-3 and scaling laws",
+   "before": "Each task needed its own specially trained model.",
+   "after": "One huge model does new tasks from a few examples in the prompt. Loss falls predictably as you add compute.",
+   "why": "Transformers, the whole web as text, and much bigger GPU clusters.",
+   "wait": null,
+   "negative": false,
+   "art": "books",
+   "mapTopics": [
+    "large-language-model",
+    "scaling-laws"
+   ],
+   "mapLabels": [
+    "LLMs",
+    "Scaling"
+   ],
+   "source": {
+    "label": "Kaplan et al. 2020; Brown et al. 2020",
+    "url": "https://arxiv.org/abs/2001.08361"
+   },
+   "sources": [
+    {
+     "label": "Kaplan et al. 2020",
+     "url": "https://arxiv.org/abs/2001.08361"
+    },
+    {
+     "label": "Brown et al. 2020 (GPT-3)",
+     "url": "https://arxiv.org/abs/2005.14165"
+    }
+   ]
+  },
+  {
+   "era": "transformer",
+   "year": "2020",
+   "title": "Protein folding, solved",
+   "when": "DeepMind's AlphaFold 2",
+   "before": "Working out one protein's 3D shape could take a lab years.",
+   "after": "AlphaFold predicts shapes with accuracy close to experiments, in hours.",
+   "why": "Fifty years of shapes in the Protein Data Bank, plus attention-based networks and compute.",
+   "wait": null,
+   "negative": false,
+   "art": "protein",
+   "mapTopics": [
+    "protein-structure"
+   ],
+   "mapLabels": [
+    "Protein structure"
+   ],
+   "source": {
+    "label": "DeepMind 2020; Jumper et al. 2021",
+    "url": "https://deepmind.google/discover/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/"
+   },
+   "sources": [
+    {
+     "label": "DeepMind 2020 (CASP14)",
+     "url": "https://deepmind.google/discover/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/"
+    },
+    {
+     "label": "Jumper et al. 2021 (Nature)",
+     "url": "https://www.nature.com/articles/s41586-021-03819-2"
+    }
+   ]
+  },
+  {
+   "era": "transformer",
+   "year": "2022",
+   "title": "More data, not just bigger models",
+   "when": "DeepMind · Chinchilla",
+   "before": "Labs raced to add parameters, assuming bigger models were the main way to get better.",
+   "after": "A 70-billion-parameter model trained on 1.4 trillion tokens beat one four times its size. Models had been trained on too little data.",
+   "why": "Careful experiments across hundreds of training runs showed model size and data should grow together, roughly 20 tokens per parameter.",
+   "wait": null,
+   "negative": false,
+   "art": "chinchilla",
+   "mapTopics": [
+    "scaling-laws",
+    "training-data"
+   ],
+   "mapLabels": [
+    "Scaling laws",
+    "Training data"
+   ],
+   "source": {
+    "label": "Hoffmann et al. 2022",
+    "url": "https://arxiv.org/abs/2203.15556"
+   },
+   "sources": [
+    {
+     "label": "Hoffmann et al. 2022",
+     "url": "https://arxiv.org/abs/2203.15556"
+    }
+   ]
+  },
+  {
+   "era": "transformer",
+   "year": "2022",
+   "title": "Pictures from a sentence",
+   "when": "DALL·E 2 · Stable Diffusion",
+   "before": "AI could make realistic faces, but couldn't draw what you asked for in words.",
+   "after": "Type a sentence, get a striking image. Stable Diffusion's open release let anyone with a decent graphics card run it at home.",
+   "why": "Diffusion (an idea from 2015) plus CLIP linking text and images, and enough compute.",
+   "wait": "Idea 2015 → breakthrough 2022 · 7 years",
+   "negative": false,
+   "art": "diffusion",
+   "mapTopics": [
+    "diffusion-models"
+   ],
+   "mapLabels": [
+    "Diffusion"
+   ],
+   "source": {
+    "label": "Ramesh et al. 2022; Rombach et al. 2022",
+    "url": "https://openai.com/index/dall-e-2/"
+   },
+   "sources": [
+    {
+     "label": "OpenAI DALL·E 2 (2022)",
+     "url": "https://openai.com/index/dall-e-2/"
+    },
+    {
+     "label": "Rombach et al. 2022 (Latent Diffusion)",
+     "url": "https://arxiv.org/abs/2112.10752"
+    }
+   ]
+  },
+  {
+   "era": "transformer",
+   "year": "2022",
+   "title": "AI goes mainstream",
+   "when": "OpenAI releases ChatGPT · 30 Nov 2022",
+   "before": "Powerful language models existed, but mostly developers and researchers used them.",
+   "after": "Anyone could talk to AI in plain language. It became one of the fastest-growing apps ever, by most outside estimates.",
+   "why": "A large model, trained with human feedback to be helpful (RLHF), in a simple chat window.",
+   "wait": "Human-feedback idea 2017 → ChatGPT 2022 · 5 years",
+   "negative": false,
+   "art": "chat",
+   "mapTopics": [
+    "large-language-model",
+    "rlhf"
+   ],
+   "mapLabels": [
+    "LLMs",
+    "RLHF"
+   ],
+   "source": {
+    "label": "OpenAI 2022 (ChatGPT); Ouyang et al. 2022",
+    "url": "https://openai.com/index/chatgpt/"
+   },
+   "sources": [
+    {
+     "label": "OpenAI 2022 (ChatGPT)",
+     "url": "https://openai.com/index/chatgpt/"
+    },
+    {
+     "label": "Ouyang et al. 2022 (InstructGPT)",
+     "url": "https://arxiv.org/abs/2203.02155"
+    }
+   ]
+  },
+  {
+   "era": "frontier",
+   "year": "2023",
+   "title": "Models pass human exams",
+   "when": "GPT-4",
+   "before": "AI was a clever text predictor.",
+   "after": "OpenAI reported a score around the top 10% on a simulated bar exam (later independent checks put it nearer the top 30-40%). It could also accept images.",
+   "why": "Scale plus careful post-training, and natively combining text and images.",
+   "wait": null,
+   "negative": false,
+   "art": "exam",
+   "mapTopics": [
+    "multimodal-models",
+    "evals"
+   ],
+   "mapLabels": [
+    "Multimodal",
+    "Evals"
+   ],
+   "source": {
+    "label": "OpenAI 2023; Martínez 2024",
+    "url": "https://cdn.openai.com/papers/gpt-4.pdf"
+   },
+   "sources": [
+    {
+     "label": "OpenAI 2023 (GPT-4)",
+     "url": "https://cdn.openai.com/papers/gpt-4.pdf"
+    },
+    {
+     "label": "Martínez 2024 (bar exam re-evaluation)",
+     "url": "https://link.springer.com/article/10.1007/s10506-024-09396-9"
+    }
+   ]
+  },
+  {
+   "era": "frontier",
+   "year": "2023",
+   "title": "Open models for everyone",
+   "when": "Meta's LLaMA and Llama 2, and the open-weights wave",
+   "before": "The best models lived behind company APIs.",
+   "after": "Anyone could download a capable model, run it and fine-tune it (first by leak, then officially), sparking a huge open community.",
+   "why": "Training recipes were well known, and smaller models trained on more data turned out strong.",
+   "wait": null,
+   "negative": false,
+   "art": "open",
+   "mapTopics": [
+    "open-weight-models",
+    "fine-tuning"
+   ],
+   "mapLabels": [
+    "Open models",
+    "Fine-tuning"
+   ],
+   "source": {
+    "label": "Touvron et al. 2023; Meta Llama 2",
+    "url": "https://arxiv.org/abs/2302.13971"
+   },
+   "sources": [
+    {
+     "label": "Touvron et al. 2023 (LLaMA)",
+     "url": "https://arxiv.org/abs/2302.13971"
+    },
+    {
+     "label": "Meta 2023 (Llama 2)",
+     "url": "https://ai.meta.com/blog/llama-2/"
+    }
+   ]
+  },
+  {
+   "era": "frontier",
+   "year": "2024",
+   "title": "AI wins Nobel Prizes",
+   "when": "Physics: Hopfield & Hinton · Chemistry: Baker, with Hassabis & Jumper",
+   "before": "AI was seen as an engineering tool.",
+   "after": "Science's top prize honoured neural networks (physics) and AlphaFold plus protein design (chemistry).",
+   "why": "Decades of work became impossible to ignore once AlphaFold transformed biology.",
+   "wait": null,
+   "negative": false,
+   "art": "medal",
+   "mapTopics": [
+    "neural-network",
+    "protein-structure"
+   ],
+   "mapLabels": [
+    "Neural networks",
+    "Protein structure"
+   ],
+   "source": {
+    "label": "Nobel Prize 2024 (Physics & Chemistry)",
+    "url": "https://www.nobelprize.org/prizes/physics/2024/press-release/"
+   },
+   "sources": [
+    {
+     "label": "Nobel Prize in Physics 2024",
+     "url": "https://www.nobelprize.org/prizes/physics/2024/press-release/"
+    },
+    {
+     "label": "Nobel Prize in Chemistry 2024",
+     "url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/"
+    }
+   ]
+  },
+  {
+   "era": "frontier",
+   "year": "2024",
+   "title": "Models that think before answering",
+   "when": "OpenAI o1",
+   "before": "Models answered instantly and often slipped on hard maths or code.",
+   "after": "Models work through problems step by step first; thinking longer makes them smarter.",
+   "why": "Reinforcement learning taught the model to produce a long chain of thought before answering (OpenAI has not published the full recipe).",
+   "wait": "Idea 2022 → breakthrough 2024 · 2 years",
+   "negative": false,
+   "art": "think",
+   "mapTopics": [
+    "reasoning-models",
+    "inference"
+   ],
+   "mapLabels": [
+    "Reasoning models",
+    "Inference"
+   ],
+   "source": {
+    "label": "OpenAI 2024",
+    "url": "https://openai.com/index/learning-to-reason-with-llms/"
+   },
+   "sources": [
+    {
+     "label": "OpenAI 2024",
+     "url": "https://openai.com/index/learning-to-reason-with-llms/"
+    }
+   ]
+  },
+  {
+   "era": "frontier",
+   "year": "2025",
+   "title": "Open reasoning shakes the market",
+   "when": "DeepSeek-R1",
+   "before": "Frontier reasoning seemed to need the biggest budgets.",
+   "after": "DeepSeek released an open-weights model it said matched OpenAI's o1 on maths and coding tests. On 27 Jan 2025 Nvidia lost about $590 billion in value in one day, a Wall Street record.",
+   "why": "Reinforcement learning with verifiable rewards worked even on a smaller budget.",
+   "wait": null,
+   "negative": false,
+   "art": "chart",
+   "mapTopics": [
+    "open-weight-models",
+    "reasoning-models"
+   ],
+   "mapLabels": [
+    "Open models",
+    "Reasoning models"
+   ],
+   "source": {
+    "label": "DeepSeek 2025; Reuters 27 Jan 2025",
+    "url": "https://arxiv.org/abs/2501.12948"
+   },
+   "sources": [
+    {
+     "label": "DeepSeek 2025 (R1)",
+     "url": "https://arxiv.org/abs/2501.12948"
+    },
+    {
+     "label": "Reuters 27 Jan 2025",
+     "url": "https://www.reuters.com/technology/chinas-deepseek-sets-off-ai-market-rout-2025-01-27/"
+    }
+   ]
+  },
+  {
+   "era": "frontier",
+   "year": "2025",
+   "title": "AI that takes actions",
+   "when": "Agents, tools and the Model Context Protocol",
+   "before": "AI could answer and write, but a person had to do every step.",
+   "after": "Agents plan, use tools, browse, write and run code, finishing multi-step tasks on their own.",
+   "why": "Reasoning models, long memory, and open standards (like MCP, 2024) for plugging models into tools.",
+   "wait": null,
+   "negative": false,
+   "art": "agent",
+   "mapTopics": [
+    "ai-agent",
+    "tool-use"
+   ],
+   "mapLabels": [
+    "Agents",
+    "Tool use"
+   ],
+   "source": {
+    "label": "Anthropic 2024 (MCP)",
+    "url": "https://www.anthropic.com/news/model-context-protocol"
+   },
+   "sources": [
+    {
+     "label": "Anthropic 2024 (MCP)",
+     "url": "https://www.anthropic.com/news/model-context-protocol"
+    }
+   ]
+  },
+  {
+   "era": "frontier",
+   "year": "2026",
+   "title": "The harness matters as much as the model",
+   "when": "The inference era · YC Paper Club",
+   "before": "Progress meant training a bigger model.",
+   "after": "Much of the gain now comes from the system around the model (tools, memory, context) and from spending more compute when answering.",
+   "why": "Serving is where much of the compute goes: a YC Paper Club estimate (based on DeepSeek-V3 numbers) puts it at about six FLOPs of serving per training FLOP, per model, per year.",
+   "wait": null,
+   "negative": false,
+   "art": "harness",
+   "mapTopics": [
+    "agent-harness",
+    "inference"
+   ],
+   "mapLabels": [
+    "Harness",
+    "Inference"
+   ],
+   "source": {
+    "label": "YC Paper Club 2026; Anthropic 2025 (agent harnesses)",
+    "url": "https://www.ycombinator.com/library/g5-why-inference-matters-12x-more-than-training"
+   },
+   "sources": [
+    {
+     "label": "YC Paper Club 2026",
+     "url": "https://www.ycombinator.com/library/g5-why-inference-matters-12x-more-than-training"
+    },
+    {
+     "label": "Anthropic 2025 (agent harnesses)",
+     "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="blue-speech-bubble">
+<path id="Vector" d="M76 48H254C274 48 290 64 290 84V194C290 214 274 230 254 230H138L88 269L98 230H76C56 230 40 214 40 194V84C40 64 56 48 76 48Z" fill="#3FA7D6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M119 187L151 94H168L200 187H183L175 163H143L135 187H119ZM148 148H170L159 114L148 148Z" fill-rule="evenodd" clip-rule="evenodd" fill="#1D1D1B"/>
+</g>
+<g id="pink-speech-bubble">
+<path id="Vector_3" d="M258 129H436C456 129 472 145 472 165V275C472 295 456 311 436 311H420L428 345L382 311H258C238 311 222 295 222 275V165C222 145 238 129 258 129Z" fill="#F28C9B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<g id="chinese-character">
+<path id="Vector_4" d="M348 170L355 182" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M314 194H391" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M331 195C339 222 360 243 392 253" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M375 195C365 222 345 242 314 253" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+<g id="two-way-translation-arrow">
+<path id="Vector_8" d="M170 271L197 247V260H278V247L305 271L278 295V282H197V295L170 271Z" fill="#FFD23F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

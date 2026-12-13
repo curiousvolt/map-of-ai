@@ -1,0 +1,26 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="plain-card">
+<path id="Vector" d="M226 64H42C32.0589 64 24 72.0589 24 82V302C24 311.941 32.0589 320 42 320H226C235.941 320 244 311.941 244 302V82C244 72.0589 235.941 64 226 64Z" fill="#FFF6E0" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="watermarked-card">
+<path id="Vector_2" d="M470 64H286C276.059 64 268 72.0589 268 82V302C268 311.941 276.059 320 286 320H470C479.941 320 488 311.941 488 302V82C488 72.0589 479.941 64 470 64Z" fill="#FFF6E0" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="blue-portrait">
+<path id="Vector_3" d="M134 274C174.869 274 208 240.869 208 200C208 159.131 174.869 126 134 126C93.1309 126 60 159.131 60 200C60 240.869 93.1309 274 134 274Z" fill="#3FA7D6" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M110 193C113.314 193 116 190.314 116 187C116 183.686 113.314 181 110 181C106.686 181 104 183.686 104 187C104 190.314 106.686 193 110 193Z" fill="#1D1D1B"/>
+<path id="Vector_5" d="M158 193C161.314 193 164 190.314 164 187C164 183.686 161.314 181 158 181C154.686 181 152 183.686 152 187C152 190.314 154.686 193 158 193Z" fill="#1D1D1B"/>
+<path id="Vector_6" d="M109 215C119 237 149 237 159 215" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="pink-portrait">
+<path id="Vector_7" d="M378 274C418.869 274 452 240.869 452 200C452 159.131 418.869 126 378 126C337.131 126 304 159.131 304 200C304 240.869 337.131 274 378 274Z" fill="#F28C9B" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M354 193C357.314 193 360 190.314 360 187C360 183.686 357.314 181 354 181C350.686 181 348 183.686 348 187C348 190.314 350.686 193 354 193Z" fill="#1D1D1B"/>
+<path id="Vector_9" d="M402 193C405.314 193 408 190.314 408 187C408 183.686 405.314 181 402 181C398.686 181 396 183.686 396 187C396 190.314 398.686 193 402 193Z" fill="#1D1D1B"/>
+<path id="Vector_10" d="M353 215C363 237 393 237 403 215" stroke-width="5" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="corner-watermark">
+<path id="Vector_11" d="M406 64H470C482 64 488 70 488 82V146L406 64Z" fill="#EE4B3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M458 83V109M445 96H471M449 87L467 105M449 105L467 87" stroke-width="5" stroke-linecap="round" stroke="#FFF6E0"/>
+</g>
+</g>
+</svg>

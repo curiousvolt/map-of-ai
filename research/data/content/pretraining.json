@@ -1,0 +1,120 @@
+{
+  "training-data": {
+    "whatItIs": "Training data is the huge collection of text, code, images and audio that an AI model studies during learning. Instead of following hand-written rules, the model absorbs patterns, grammar and facts from billions of examples gathered from public websites, books and repositories. Cleaning and balancing this collection matters as much as its size, because duplicates, spam and low-quality pages drag down what the model learns.",
+    "inRealLife": "When you see a news publisher sign a licensing deal with an AI company, or notice websites updating their robots.txt rules to block web crawlers, that is a dispute over training data. Everyday online writing, such as public forum posts, Wikipedia articles and open-source code, forms the raw material behind modern assistants.",
+    "howItWorks": [
+      "Automated crawlers gather billions of public web pages, books and code files into a raw archive.",
+      "Filters strip out boilerplate, duplicates, toxic content and machine-generated spam, keeping clear and informative text.",
+      "Researchers mix sources in careful proportions so the model sees enough code, maths and general prose."
+    ],
+    "whyItMatters": "Better curation now rivals adding more hardware: Hugging Face's open FineWeb dataset distilled 96 Common Crawl web snapshots into 15 trillion tokens (short word pieces), and its 1.3-trillion-token educational subset improved scores on public knowledge tests such as MMLU and ARC. Yet public human writing is finite. Epoch AI estimated in its updated 2024 study that usable public human text totals roughly 300 trillion tokens and could be fully used by frontier runs between 2026 and 2032, pushing labs towards licensing deals, multimodal data and synthetic examples.",
+    "sources": [
+      "https://arxiv.org/abs/2406.17557",
+      "https://arxiv.org/abs/2211.04325"
+    ]
+  },
+  "data-labelling": {
+    "whatItIs": "Data labelling is the human work of tagging raw files, writing model answers and ranking which AI replies are best. Early machine learning needed people to label photos or audio clips so software could recognise objects and speech. For modern language models, human data also includes experts writing step-by-step solutions and judging tone, accuracy and safety.",
+    "inRealLife": "When ChatGPT displays two replies side by side and asks which response you prefer, your click creates human preference data that helps shape future behaviour. Earlier generations of image recognition were trained in a similar way by thousands of workers tagging everyday objects in online photos.",
+    "howItWorks": [
+      "Teams write detailed guidelines explaining what counts as an accurate label or a helpful, safe response.",
+      "Trained annotators or domain experts tag items, write example solutions or rank pairs of model replies.",
+      "Quality checks resolve disagreements before the labelled examples train the model or measure its accuracy."
+    ],
+    "whyItMatters": "Human data sparked two major shifts in AI: ImageNet's more than 14 million hand-labelled photos launched modern computer vision, and OpenAI's 2022 InstructGPT paper showed that feedback from about 40 screened contractors made a model with 1.3 billion parameters (learned internal numbers) preferred by human evaluators over a 175-billion-parameter GPT-3 model. By 2025 and 2026, this work shifted from crowdsourced image tagging to specialists writing hard reasoning tasks and simulated work environments. Menlo Ventures estimated in November 2026 that enterprise spending on training-data services reached $15.3 billion in 2026.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/ImageNet",
+      "https://arxiv.org/abs/2203.02155",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/",
+      "https://doi.org/10.1109/CVPR.2009.5206848"
+    ]
+  },
+  "tokens": {
+    "whatItIs": "Tokenisation is the step that chops text into small chunks called tokens and assigns each chunk a unique number so a neural network can process it. A token can be a whole common word, part of a longer word, a punctuation mark or a leading space. Splitting text into reusable subwords keeps a model's vocabulary compact while still letting it handle rare words, misspellings and code.",
+    "inRealLife": "When developers pay to call OpenAI's API (programming interface) or check how long a prompt can be, both the bill and the input limit are counted in tokens rather than words. OpenAI's token guide gives a rough English rule of thumb of 100 tokens per 75 words, while noting that non-English languages and source code often require more tokens.",
+    "howItWorks": [
+      "Before training, byte-pair encoding scans sample text and repeatedly merges the most frequent character pairs.",
+      "This builds a fixed vocabulary mapping tens or hundreds of thousands of common pieces to integer IDs.",
+      "When you prompt a model, the tokeniser converts text into IDs, then converts output IDs back."
+    ],
+    "whyItMatters": "Subword tokenisation, popularised for neural translation by Sennrich and colleagues in 2016, solved how to handle unfamiliar words and became standard across modern language models. Yet fixed vocabularies create quirks: models struggle with spelling or character counting and charge speakers of non-English languages more tokens for the same meaning. To move past those limits, Meta researchers introduced the Byte Latent Transformer in December 2024, grouping raw bytes dynamically by local predictability and matching tokenised models up to 8 billion parameters (learned internal numbers) trained on 4 trillion bytes.",
+    "sources": [
+      "https://arxiv.org/abs/1508.07909",
+      "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+      "https://arxiv.org/abs/2412.09871"
+    ]
+  },
+  "pretraining": {
+    "whatItIs": "Pretraining is the initial learning phase that gives an AI model its broad knowledge of language, facts and patterns. Over weeks or months on thousands of specialist chips, the model reads vast collections of text and repeatedly guesses the next token (a short word piece), adjusting its internal weights (also called parameters) whenever it is wrong. What comes out is a raw base model that can continue any text smoothly, though it has not yet been trained to act as a helpful assistant.",
+    "inRealLife": "When a chat assistant like ChatGPT cannot answer a question about yesterday's news without running a web search, you are seeing its knowledge cutoff, the point where its pretraining data ended. Its fluency across dozens of languages and topics also comes from this first stage.",
+    "howItWorks": [
+      "A model starts with random numerical weights and reads batches of tokenised text from its dataset.",
+      "At every position, it predicts the next token and calculates an error score against the real text.",
+      "An optimiser nudges billions of weights slightly downwards in error, repeating across trillions of tokens."
+    ],
+    "whyItMatters": "Modern pretraining runs now span roughly 15 trillion tokens, including Meta's Llama 3 family and DeepSeek-V3's 14.8-trillion-token run. Both projects split pretraining into phases, adding dedicated long-context stages up to 128,000 tokens and late-stage upsampling of high-quality maths and code before post-training. Efficiency is also advancing rapidly: DeepSeek-V3 completed its base pretraining in 2.664 million H800 GPU (graphics chip) hours, and its entire training pipeline in 2.788 million hours, for a 671-billion-parameter model activating 37 billion parameters per token.",
+    "sources": [
+      "https://arxiv.org/abs/2407.21783",
+      "https://arxiv.org/abs/2412.19437"
+    ]
+  },
+  "large-language-model": {
+    "whatItIs": "A large language model (LLM) is a deep neural network built on the Transformer architecture (a design that lets every word piece weigh all others in context) and trained on huge volumes of text and code. By learning which token (short word piece) comes next across billions of internal parameters (learned numbers), it develops general abilities in writing, summarising, translating and programming. Once refined after pretraining, the same underlying model can handle tasks it was never explicitly programmed for simply by following instructions in plain language.",
+    "inRealLife": "Whenever you draft an email in ChatGPT, ask Claude to explain a spreadsheet formula or generate software code with Gemini, an LLM is producing the reply one token at a time. Developers also plug LLMs behind customer support chats, search summaries and coding tools.",
+    "howItWorks": [
+      "Your prompt is split into tokens and turned into lists of numbers called embeddings capturing meaning.",
+      "Stacked Transformer layers pass those numbers through attention blocks, weighing how every token relates to others.",
+      "The final layer scores every possible next token, picks one and repeats until the reply finishes."
+    ],
+    "whyItMatters": "OpenAI's 2020 GPT-3 paper showed that scaling a language model to 175 billion parameters unlocked few-shot learning, where a handful of examples in the prompt guide new tasks without retraining. By 2025 and 2026, LLMs have become the core engine of coding tools and software agents, though everyday reliability remains an active research problem.",
+    "sources": [
+      "https://arxiv.org/abs/2005.14165",
+      "https://arxiv.org/abs/2303.18223",
+      "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+    ]
+  },
+  "frontier-models": {
+    "whatItIs": "Frontier models are the largest, most capable general-purpose AI systems available at any point in time, sitting at the leading edge of reasoning, coding and multimodal skills. Only a handful of well-funded organisations, known as frontier labs, can afford the specialised computer chips, electricity and research teams needed to train them. These labs release model families through paid APIs (programming interfaces) or downloadable weights (the model's learned numbers), alongside safety reports called system cards.",
+    "inRealLife": "When a new flagship model from Anthropic, OpenAI, Google, xAI or DeepSeek launches and sparks headlines about top scores on public leaderboards, you are watching the frontier shift. Many everyday AI apps route harder questions to these flagship models and simpler ones to smaller, cheaper models.",
+    "howItWorks": [
+      "Labs assemble giant chip clusters, curate vast datasets and spend months pretraining and post-training a flagship model.",
+      "Internal teams and external evaluators run capability tests and safety checks before publishing a system card.",
+      "The lab ships the model via cloud APIs or downloadable weights while training the next generation."
+    ],
+    "whyItMatters": "Frontier development has concentrated sharply in private companies: Stanford HAI's 2026 AI Index reported that industry produced more than 90% of notable AI models, while transparency over training data and weights declined. According to Epoch AI's trends tracker, frontier language-model training compute has grown roughly fivefold per year since 2020. Competition in 2026 is tight between closed Western labs and open-weight challengers, with Menlo Ventures estimating in November 2026 that Anthropic held 55% of enterprise LLM API spending, ahead of OpenAI at 31% and Google at 9%.",
+    "sources": [
+      "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "https://epoch.ai/trends",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    ]
+  },
+  "scaling-laws": {
+    "whatItIs": "Scaling laws are mathematical rules showing that a neural network's prediction error falls smoothly and predictably as you increase three ingredients: model size (number of parameters, or learned internal numbers), training data (number of tokens, or word pieces) and total compute (measured in FLOPs, or basic arithmetic operations). Instead of guessing blindly before funding a huge training run, researchers train small pilot models and project how a much larger one will perform. These curves turned AI progress from trial-and-error tinkering into a predictable engineering budget.",
+    "inRealLife": "Scaling laws are the reason tech companies commit billions of dollars to new data centres years before a model finishes training. You also feel a newer scaling law whenever a reasoning assistant pauses for extra seconds to think through a tough maths or coding question before replying.",
+    "howItWorks": [
+      "Researchers train small pilot models across different parameter counts and dataset sizes, recording their prediction error.",
+      "Plotted on a logarithmic chart, error falls along predictable straight power-law lines as compute grows.",
+      "Teams extrapolate those lines to choose the best model size and data budget before full training."
+    ],
+    "whyItMatters": "OpenAI's 2020 scaling-laws paper first mapped these power-law curves, and DeepMind's 2022 Chinchilla study revised the recipe, showing that compute-optimal pretraining scales parameters and tokens equally at roughly 20 tokens per parameter. Many labs now deliberately train smaller models past that ratio so they cost less to run for millions of users. Since late 2024, scaling has expanded to inference (running a trained model) too: in an ICLR 2025 paper, Snell and colleagues showed that dynamically allocating extra test-time compute let a smaller model beat a model 14 times larger on the public MATH benchmark at matched total compute.",
+    "sources": [
+      "https://arxiv.org/abs/2001.08361",
+      "https://arxiv.org/abs/2203.15556",
+      "https://arxiv.org/abs/2408.03314"
+    ]
+  },
+  "synthetic-data": {
+    "whatItIs": "Synthetic data is training material created by AI models rather than written or recorded by humans. It can include practice maths problems with step-by-step solutions, rewritten textbook explanations, simulated software tasks or generated images. Teams use it to fill gaps where real-world data is scarce, private or too messy to learn from directly.",
+    "inRealLife": "Many compact AI models that run smoothly on a laptop owe much of their skill in maths and coding to synthetic textbook-style lessons generated by larger models. Self-driving car teams also train vision software in simulated 3D streets to practise rare hazards that drivers seldom encounter.",
+    "howItWorks": [
+      "A strong AI model or simulator generates candidate examples, solutions or dialogues from curated seed prompts.",
+      "Automated checks, like running code tests or verifying maths answers, filter out wrong or repetitive outputs.",
+      "The verified examples are blended with real human data to train or refine the next model."
+    ],
+    "whyItMatters": "As frontier runs approach the limits of public human text, synthetic data has become a primary way to keep improving models. Microsoft's December 2024 Phi-4 technical report showed that blending heavy synthetic reasoning data into pretraining and post-training let a 14-billion-parameter model (parameters are a model's learned internal numbers) reach an average score of 91.8 out of 150 across 100 runs on the November 2024 AMC 10 and 12 maths competitions, beating its teacher GPT-4o at 77.9. The open challenge is avoiding model collapse: a July 2024 Nature study by Shumailov and colleagues proved that training models blindly on recursively generated AI outputs erases rare details until quality degrades, making verification and fresh real data essential.",
+    "sources": [
+      "https://arxiv.org/abs/2412.08905",
+      "https://www.nature.com/articles/s41586-024-07566-y"
+    ]
+  }
+}

@@ -1,0 +1,1183 @@
+{
+  "meta": {
+    "generated": "2026-11-30",
+    "description": "AI job roles for the Map of AI jobs layer. mapTopics use ids from research/data/topics.draft.json. sampleSize = job postings sampled with Firecrawl jobs_search on 2026-11-30 (mostly US; only ~5 per role had full descriptions). Salaries are posted base-pay ranges, not verified offers.",
+    "pipelineStages": {
+      "research": "Create the model (pretraining, new methods) - also used for robotics model training",
+      "shaping": "Shape the model after pretraining (fine-tuning, RLHF, RLVR, safety training, evals)",
+      "infrastructure": "Chips, data centres, serving, data pipelines and ML platforms underneath",
+      "engineering": "Build and ship models or model-powered features (incl. the classic-ML track)",
+      "agentic": "Build multi-step, tool-using agents and their harnesses",
+      "product": "Decide, design and deploy for users and customers",
+      "policy": "Rules, governance and regulation alongside every stage"
+    },
+    "sources": {
+      "jobSampleMethod": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample",
+      "aiIndex2026": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "lightcast2026": "https://lightcast.io/resources/reports/stanford-ai-index-2026",
+      "linkedin2026": "https://www.linkedin.com/posts/linkedin-news_linkedin-jobs-on-the-rise-2026-the-25-fastest-growing-activity-7414667138516471809-BOJn",
+      "linkedinQ3_2026": "https://news.linkedin.com/2026/linkedin-data-shows-where-opportunity-is-emerging-as-work-changes",
+      "indeedAITracker": "https://data.indeed.com/"
+    }
+  },
+  "roles": [
+    {
+      "id": "research-scientist",
+      "name": "Research Scientist",
+      "pipelineStage": "research",
+      "summary": "Invents and tests new ways to build or improve AI models, and publishes what they learn.",
+      "dayToDay": [
+        "Form a hypothesis and design experiments",
+        "Train and compare models",
+        "Read and write research papers",
+        "Set research direction for a team"
+      ],
+      "skills": [
+        "Deep ML theory and maths",
+        "Experimental design",
+        "PyTorch",
+        "Scientific writing",
+        "Often a PhD (not always required)"
+      ],
+      "mapTopics": [
+        "pretraining",
+        "transformer",
+        "scaling-laws",
+        "post-training",
+        "reinforcement-learning",
+        "evals",
+        "benchmarks",
+        "ai-for-science",
+        "interpretability"
+      ],
+      "demand": {
+        "signal": "Hired mainly by frontier labs, big tech and science-AI startups; at one frontier lab only about 7 of the 100 newest postings were research-titled (2026-11-30).",
+        "source": "https://job-boards.greenhouse.io/anthropic"
+      },
+      "salary": {
+        "text": "US postings in sample mostly $120k-$310k base (e.g. $175k-$308.5k at a big-tech lab).",
+        "source": "https://jobs.ashbyhq.com/onepot/f8bb44c4-091e-4e4f-89b6-1729d67d5129"
+      },
+      "sampleSize": 20,
+      "stageDetail": "1 create, 2 shape"
+    },
+    {
+      "id": "research-engineer",
+      "name": "Research Engineer",
+      "pipelineStage": "research",
+      "summary": "Builds the code, infrastructure and test harnesses that let research run at scale and be measured.",
+      "dayToDay": [
+        "Write and scale training code",
+        "Build evaluation harnesses and benchmarks",
+        "Run and debug large experiments",
+        "Build RL environments and robot-data pipelines"
+      ],
+      "skills": [
+        "Strong Python",
+        "PyTorch",
+        "Distributed training",
+        "Reinforcement learning (PPO etc.)",
+        "Benchmark and grader design"
+      ],
+      "mapTopics": [
+        "pretraining",
+        "post-training",
+        "distributed-training",
+        "evals",
+        "benchmarks",
+        "rlvr",
+        "sandboxes",
+        "vla-models",
+        "world-models"
+      ],
+      "demand": {
+        "signal": "Many 2026 postings centre on evals and agent harnesses; frontier labs often merge the title with Research Scientist.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "US postings in sample mostly $160k-$350k base (an evals RE for 0-3 yrs: $180k-$350k).",
+        "source": "https://jobs.ashbyhq.com/clera/da39db6c-323b-487d-80bb-655eefd22d77"
+      },
+      "sampleSize": 20,
+      "stageDetail": "1 create, 2 shape"
+    },
+    {
+      "id": "post-training-engineer",
+      "name": "Post-training Research Engineer",
+      "pipelineStage": "shaping",
+      "summary": "Takes a pretrained model and shapes how it behaves, using fine-tuning, human feedback and reinforcement learning, then measures the result.",
+      "dayToDay": [
+        "Fine-tune models on curated data",
+        "Run RLHF / RL with verifiable rewards",
+        "Design training environments and graders",
+        "Evaluate behaviour and safety after training"
+      ],
+      "skills": [
+        "PyTorch",
+        "RLHF / DPO / RLVR",
+        "Reward modelling",
+        "Data curation",
+        "Evals"
+      ],
+      "mapTopics": [
+        "post-training",
+        "fine-tuning",
+        "peft-lora",
+        "rlhf",
+        "constitutional-ai",
+        "dpo",
+        "rlvr",
+        "reward-models",
+        "synthetic-data",
+        "evals"
+      ],
+      "demand": {
+        "signal": "Appears at frontier labs (finetuning, cyber-safety training, RL teams) and consultancies training small language models.",
+        "source": "https://job-boards.greenhouse.io/anthropic"
+      },
+      "salary": {
+        "text": "$110.7k-$379.2k (consultancy) up to $380k-$500k (frontier-lab safety training) in sample.",
+        "source": "https://openai.com/careers/researcher-cyber-safety-training-san-francisco/"
+      },
+      "sampleSize": 5,
+      "thin": true
+    },
+    {
+      "id": "ai-safety-researcher",
+      "name": "AI Safety / Alignment Researcher",
+      "pipelineStage": "shaping",
+      "summary": "Finds out how AI systems could fail or be misused, and builds tests and training methods that make them safer.",
+      "dayToDay": [
+        "Red-team models",
+        "Build dangerous-capability evals",
+        "Design safeguards and guardrails",
+        "Do safety post-training and interpretability research"
+      ],
+      "skills": [
+        "Evals design",
+        "Red-teaming",
+        "RL / RLHF",
+        "ML engineering",
+        "Threat modelling",
+        "Domain science (bio, chem, cyber)"
+      ],
+      "mapTopics": [
+        "ai-alignment",
+        "interpretability",
+        "ai-control",
+        "frontier-safety",
+        "ai-security",
+        "guardrails",
+        "evals",
+        "rlhf",
+        "constitutional-ai"
+      ],
+      "demand": {
+        "signal": "Hired by frontier labs, chipmakers, banks, science-AI startups, nonprofits and philanthropy; AI ethics/governance skills still a tiny share of postings.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "$150k-$500k in sample (big-tech safeguards $174k-$252k; frontier-lab safety training $380k-$500k).",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "sampleSize": 17,
+      "stageDetail": "alongside all stages, mostly shaping",
+      "thin": true
+    },
+    {
+      "id": "human-data-specialist",
+      "name": "Human-Data Specialist / AI Trainer",
+      "pipelineStage": "shaping",
+      "summary": "Experts who write, grade and test model answers so models can be trained and evaluated.",
+      "dayToDay": [
+        "Write expert demonstrations",
+        "Rank and grade model outputs",
+        "Build expert tasks and RL environments",
+        "Check AI-generated code and maths"
+      ],
+      "skills": [
+        "Domain expertise (coding, maths, medicine, law)",
+        "Careful judgement",
+        "Clear writing"
+      ],
+      "mapTopics": [
+        "data-labelling",
+        "rlhf",
+        "reward-models",
+        "evals",
+        "benchmarks",
+        "synthetic-data",
+        "sandboxes"
+      ],
+      "demand": {
+        "signal": "LinkedIn lists Data Annotators among the fastest-growing US jobs of 2026; work is mostly contract, paid per task.",
+        "source": "https://www.linkedin.com/posts/linkedin-news_linkedin-jobs-on-the-rise-2026-the-25-fastest-growing-activity-7414667138516471809-BOJn"
+      },
+      "salary": {
+        "text": "$40-$120 per hour in sample (contract).",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "sampleSize": 6,
+      "thin": true
+    },
+    {
+      "id": "robotics-ml-engineer",
+      "name": "Robotics ML Engineer",
+      "pipelineStage": "research",
+      "summary": "Trains the models that let robots and vehicles see, grasp, drive and move, in simulation and in the real world.",
+      "dayToDay": [
+        "Build data engines from fleets and simulation",
+        "Train perception and control models",
+        "Train in simulation and transfer to real robots",
+        "Deploy models on robot hardware"
+      ],
+      "skills": [
+        "PyTorch",
+        "Computer vision",
+        "Reinforcement learning",
+        "Simulation",
+        "Sensor fusion (LiDAR, depth)",
+        "C++ / ROS",
+        "Edge inference (Jetson, TensorRT)"
+      ],
+      "mapTopics": [
+        "robotics",
+        "manipulation",
+        "humanoid-robots",
+        "self-driving",
+        "sim-to-real",
+        "imitation-learning",
+        "vla-models",
+        "world-models",
+        "computer-vision",
+        "object-detection",
+        "3d-vision"
+      ],
+      "demand": {
+        "signal": "Strong postings from autonomous driving, warehouse and humanoid robotics; vision-language-action and world models are the new keywords.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "$100k-$420k in sample (autonomous-driving MLE $311k-$420k; new-grad $122.8k-$184.2k).",
+        "source": "https://jobs.lever.co/picklerobot/403803e1-68a0-4225-b657-a46e72b64d73"
+      },
+      "sampleSize": 19,
+      "stageDetail": "1-2 for robot models, edge overlap with 3"
+    },
+    {
+      "id": "inference-engineer",
+      "name": "Inference / AI Infrastructure Engineer",
+      "pipelineStage": "infrastructure",
+      "summary": "Makes trained models run fast, reliably and cheaply on GPUs and other AI chips, from single kernels to whole clusters.",
+      "dayToDay": [
+        "Profile and optimise GPU kernels",
+        "Tune batching, KV cache, quantisation and speculative decoding",
+        "Run serving engines and autoscaling",
+        "Schedule GPU clusters and cut cost per token"
+      ],
+      "skills": [
+        "C++ and Python",
+        "CUDA / Triton",
+        "vLLM, SGLang, TensorRT-LLM",
+        "Kubernetes GPU scheduling",
+        "Profiling (Nsight, roofline)",
+        "Observability (Prometheus, DCGM)"
+      ],
+      "mapTopics": [
+        "inference",
+        "model-serving",
+        "kv-cache",
+        "quantization",
+        "gpu-kernels",
+        "gpu",
+        "ai-accelerators",
+        "distributed-training",
+        "data-centres",
+        "cloud-deployment",
+        "energy"
+      ],
+      "demand": {
+        "signal": "Highest-paid engineering niche in the sample; employers are chipmakers, GPU clouds, inference platforms and frontier labs.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "Typical $165k-$364k base (chipmaker $120k-$364k; GPU cloud staff $188k-$275k); one aggregator row shows $350k-$850k at a frontier lab (unverified).",
+        "source": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Inference-Engineer--GPU-Kernel-Optimization_JR2021962"
+      },
+      "sampleSize": 20,
+      "stageDetail": "3 engineer/serve"
+    },
+    {
+      "id": "mlops-engineer",
+      "name": "MLOps / ML Platform Engineer",
+      "pipelineStage": "infrastructure",
+      "summary": "Builds the pipelines and platform that let teams ship, monitor and retrain models reliably.",
+      "dayToDay": [
+        "Build CI/CD for models",
+        "Manage model versions and feature stores",
+        "Monitor drift and model health",
+        "Automate retraining and secure deployment"
+      ],
+      "skills": [
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Cloud (AWS, GCP, Azure)",
+        "Python",
+        "Pipeline orchestration",
+        "Monitoring"
+      ],
+      "mapTopics": [
+        "mlops",
+        "cloud-deployment",
+        "observability",
+        "model-serving",
+        "frameworks",
+        "data-centres"
+      ],
+      "demand": {
+        "signal": "Steady demand from government contractors, universities, health systems and IT services; 'LLMOps' now appears beside MLOps.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "$77k-$250k in sample (university lab $150k-$225k; IT services $59k-$108k).",
+        "source": "https://umd.wd1.myworkdayjobs.com/UMCP/job/University-of-Maryland-College-Park/Machine-Learning-Operations--MLOps--Engineer_JR104177"
+      },
+      "sampleSize": 20,
+      "stageDetail": "3 engineer/serve"
+    },
+    {
+      "id": "data-engineer",
+      "name": "Data Engineer (AI)",
+      "pipelineStage": "infrastructure",
+      "summary": "Builds the pipelines that collect, clean and organise data, and increasingly turns messy documents into data that models and agents can search.",
+      "dayToDay": [
+        "Build ETL/ELT pipelines",
+        "Keep data quality high",
+        "Extract structured data with LLMs",
+        "Index data and embeddings for retrieval"
+      ],
+      "skills": [
+        "SQL",
+        "Python",
+        "Spark / PySpark",
+        "Databricks / Delta Lake",
+        "Snowflake",
+        "Embeddings and vector indexes"
+      ],
+      "mapTopics": [
+        "training-data",
+        "data-labelling",
+        "vector-database",
+        "rag",
+        "embeddings",
+        "mlops",
+        "synthetic-data"
+      ],
+      "demand": {
+        "signal": "Python and SQL are among the top skills in 2.5% of US postings that mention AI (AI Index 2026 / Lightcast).",
+        "source": "https://lightcast.io/resources/reports/stanford-ai-index-2026"
+      },
+      "salary": {
+        "text": "$100k-$250k in sample; contracts $50-$65/hr.",
+        "source": "https://jobs.ashbyhq.com/mercator/ea6168e0-ed3b-4a3c-8e3d-e3ccf8f961d2"
+      },
+      "sampleSize": 14,
+      "stageDetail": "underneath all stages",
+      "sampleBias": "query was 'Data Engineer AI'"
+    },
+    {
+      "id": "ml-engineer",
+      "name": "Machine Learning Engineer",
+      "pipelineStage": "engineering",
+      "summary": "Trains and ships models for specific jobs, like search ranking, recommendations or vision, and now often adds LLM features too.",
+      "dayToDay": [
+        "Prepare datasets and features",
+        "Train and tune models",
+        "Run experiments and track metrics",
+        "Deploy and monitor models (quality, latency, cost)"
+      ],
+      "skills": [
+        "Python",
+        "PyTorch / TensorFlow / scikit-learn",
+        "SQL",
+        "Data and feature pipelines",
+        "Backend code (Java, Kotlin, Go)",
+        "Search engines (OpenSearch)"
+      ],
+      "mapTopics": [
+        "supervised-learning",
+        "neural-network",
+        "recommender-systems",
+        "fine-tuning",
+        "evals",
+        "model-serving",
+        "mlops",
+        "training-data",
+        "computer-vision",
+        "nlp"
+      ],
+      "demand": {
+        "signal": "Postings increasingly span classical ML through LLM retrieval and generation workflows.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "Mostly $130k-$230k (job-platform MLE $130k-$196k; senior up to $289k).",
+        "source": "https://careers-indeed.icims.com/jobs/46644/machine-learning-engineer/job"
+      },
+      "sampleSize": 27,
+      "stageDetail": "classic-ML track, touches 2-4"
+    },
+    {
+      "id": "applied-scientist",
+      "name": "Applied Scientist",
+      "pipelineStage": "engineering",
+      "summary": "A research-trained scientist who applies new AI methods to one business and ships the result.",
+      "dayToDay": [
+        "Turn business problems into ML problems",
+        "Design RAG and agent systems",
+        "Run rigorous evaluations",
+        "Ship models and mentor scientists"
+      ],
+      "skills": [
+        "ML / NLP depth (often PhD)",
+        "Experiment design",
+        "Production coding",
+        "Evaluation"
+      ],
+      "mapTopics": [
+        "rag",
+        "ai-agent",
+        "evals",
+        "fine-tuning",
+        "recommender-systems",
+        "causality",
+        "enterprise-ai",
+        "legal",
+        "finance"
+      ],
+      "demand": {
+        "signal": "Common at Amazon, Reddit, legal/tax publishers, lenders; frontier labs use it for domain experts who design evals and training environments.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "$143k-$326k in sample; a frontier-lab role posts $320k-$405k.",
+        "source": "https://job-boards.greenhouse.io/anthropic/jobs/5468939008"
+      },
+      "sampleSize": 14,
+      "stageDetail": "classic-ML track plus 4 (2 in labs)",
+      "sampleBias": "20 rows, ~6 non-AI"
+    },
+    {
+      "id": "data-scientist",
+      "name": "Data Scientist",
+      "pipelineStage": "engineering",
+      "summary": "Uses statistics and machine learning to find patterns in data and help people make decisions.",
+      "dayToDay": [
+        "Clean and explore data",
+        "Build predictive models",
+        "Run experiments and A/B tests",
+        "Present findings with charts"
+      ],
+      "skills": [
+        "Python (pandas, NumPy, scikit-learn)",
+        "SQL",
+        "Statistics and probability",
+        "Visualisation",
+        "Model evaluation"
+      ],
+      "mapTopics": [
+        "probability-statistics",
+        "classic-ml",
+        "supervised-learning",
+        "unsupervised-learning",
+        "causality",
+        "evals",
+        "training-data"
+      ],
+      "demand": {
+        "signal": "BLS projects +35% employment 2025-35 ('much faster than average'); some titles now say 'Agentic AI' or 'GenAI'.",
+        "source": "https://www.bls.gov/ooh/math/data-scientists.htm"
+      },
+      "salary": {
+        "text": "BLS median $120,230; few ranges posted in the sample.",
+        "source": "https://www.bls.gov/ooh/math/data-scientists.htm"
+      },
+      "sampleSize": 20,
+      "stageDetail": "classic-ML track (decisions)"
+    },
+    {
+      "id": "ai-engineer",
+      "name": "AI Engineer",
+      "pipelineStage": "engineering",
+      "summary": "Builds products on top of ready-made AI models: chat features, document search, and agents that take real actions, plus the tests that prove they work.",
+      "dayToDay": [
+        "Connect apps to model APIs",
+        "Build RAG over company documents",
+        "Build agents with tools",
+        "Write evals and watch quality, cost and latency",
+        "Guard against prompt injection and data leaks"
+      ],
+      "skills": [
+        "Python",
+        "SQL",
+        "LLM APIs (OpenAI, Anthropic, Gemini)",
+        "RAG and vector search",
+        "Tool / function calling",
+        "LangGraph / LangChain / LlamaIndex",
+        "MCP",
+        "Evals and observability (Langfuse, LangSmith)",
+        "Docker and cloud"
+      ],
+      "mapTopics": [
+        "rag",
+        "ai-agent",
+        "tool-use",
+        "evals",
+        "llm-api",
+        "context-engineering",
+        "vector-database",
+        "guardrails",
+        "observability",
+        "mcp",
+        "agent-frameworks"
+      ],
+      "demand": {
+        "signal": "LinkedIn's #1 fastest-growing US job (2025 and 2026); in Q3 2026 still top-10, with entry-level AI Engineer hiring up 68%.",
+        "source": "https://news.linkedin.com/2026/linkedin-data-shows-where-opportunity-is-emerging-as-work-changes"
+      },
+      "salary": {
+        "text": "US postings mostly $120k-$215k base; small-startup outliers $40k-$60k; London up to GBP 90k.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "sampleSize": 25,
+      "stageDetail": "4 build with it"
+    },
+    {
+      "id": "applied-ai-engineer",
+      "name": "Applied AI Engineer",
+      "pipelineStage": "agentic",
+      "summary": "Much like an AI Engineer, but owns the outcome in one domain: turning a company's knowledge and systems into reliable AI apps and agents.",
+      "dayToDay": [
+        "Turn business processes into agents",
+        "Own a company AI knowledge base",
+        "Engineer context and harnesses",
+        "Measure results with evals"
+      ],
+      "skills": [
+        "Python",
+        "LLM APIs",
+        "Context engineering",
+        "Harness engineering",
+        "RAG",
+        "Evals"
+      ],
+      "mapTopics": [
+        "rag",
+        "ai-agent",
+        "context-engineering",
+        "agent-harness",
+        "evals",
+        "enterprise-ai",
+        "llm-api"
+      ],
+      "demand": {
+        "signal": "Frontier labs use the title for engineers helping customers build on their models; elsewhere it is a synonym for AI Engineer.",
+        "source": "https://job-boards.greenhouse.io/anthropic"
+      },
+      "salary": {
+        "text": "$150k-$300k in sample; contract $65-$80/hr.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "sampleSize": 14,
+      "stageDetail": "4 build with it",
+      "thin": true
+    },
+    {
+      "id": "agent-engineer",
+      "name": "Agent / Harness Engineer",
+      "pipelineStage": "agentic",
+      "summary": "Specialises in making AI agents reliable: how they gather context, pick tools, ask permission, recover from errors and finish long tasks safely.",
+      "dayToDay": [
+        "Build the agent runtime (tools, memory, planning)",
+        "Add approval gates for risky actions",
+        "Own eval and regression suites for agent behaviour",
+        "Make long tasks survive retries and failures"
+      ],
+      "skills": [
+        "Python / TypeScript backend",
+        "Tool orchestration",
+        "Structured outputs",
+        "Eval harnesses and tracing",
+        "MCP servers",
+        "Prompt-injection and multi-tenant security"
+      ],
+      "mapTopics": [
+        "ai-agent",
+        "agent-harness",
+        "tool-use",
+        "agent-memory",
+        "agent-planning",
+        "multi-agent",
+        "mcp",
+        "evals",
+        "sandboxes",
+        "coding-agents",
+        "computer-use"
+      ],
+      "demand": {
+        "signal": "The Agentic AI skill cluster grew over 280% in a year (0.06% to 0.23% of US postings, about 90k postings, 2024-2025).",
+        "source": "https://lightcast.io/resources/reports/stanford-ai-index-2026"
+      },
+      "salary": {
+        "text": "$120k-$285k in sample (data-platform agent engineer $180k-$225k).",
+        "source": "https://job-boards.greenhouse.io/starburst/jobs/5430686008"
+      },
+      "sampleSize": 20,
+      "stageDetail": "4 agentic",
+      "new2026": true
+    },
+    {
+      "id": "prompt-engineer",
+      "name": "Prompt Engineer",
+      "pipelineStage": "agentic",
+      "summary": "Designs and tests the instructions given to AI models; today mostly turns rules and rubrics into testable prompts and workflows.",
+      "dayToDay": [
+        "Write and version prompts",
+        "Test prompts against labelled examples",
+        "Keep a shared prompt library",
+        "Help teams adopt AI tools"
+      ],
+      "skills": [
+        "Prompting",
+        "Evaluation on labelled data",
+        "Workflow tools (n8n, Make, Zapier)",
+        "RAG basics",
+        "Clear writing"
+      ],
+      "mapTopics": [
+        "prompting",
+        "context-engineering",
+        "evals",
+        "rag",
+        "agent-frameworks"
+      ],
+      "demand": {
+        "signal": "The title survives in 2026, mainly at IT services firms, government contractors and agencies, often merged with 'Agentic AI Engineer'.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "$55k-$190k in sample (midpoint around $100k-$130k).",
+        "source": "https://job-boards.greenhouse.io/authenticx/jobs/4455836009"
+      },
+      "sampleSize": 20,
+      "stageDetail": "4 build with it",
+      "trend": "shrinking/transformed"
+    },
+    {
+      "id": "forward-deployed-engineer",
+      "name": "Forward-Deployed Engineer",
+      "pipelineStage": "product",
+      "summary": "Works inside a customer's company to build AI that solves their real problem, then brings the lessons back to the product team.",
+      "dayToDay": [
+        "Map how the customer's work gets done",
+        "Build agents and workflows on their systems",
+        "Test against the customer's own acceptance criteria",
+        "Run workshops and support go-live"
+      ],
+      "skills": [
+        "Python scripting",
+        "REST APIs and auth",
+        "SQL",
+        "RAG and agents",
+        "Evals",
+        "Customer communication",
+        "Travel"
+      ],
+      "mapTopics": [
+        "ai-agent",
+        "rag",
+        "tool-use",
+        "mcp",
+        "evals",
+        "enterprise-ai",
+        "agent-frameworks",
+        "legal",
+        "cloud-deployment"
+      ],
+      "demand": {
+        "signal": "The title has spread from Palantir and AI labs to airlines, aerospace, car makers and consumer tech.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "salary": {
+        "text": "$118k-$400k in sample (airline $117.6k-$153.1k; frontier lab $185k-$300k; chip-startup lead $325k-$400k).",
+        "source": "https://openai.com/careers/forward-deployed-engineer-(fde)-life-sciences-nyc-new-york-city/"
+      },
+      "sampleSize": 20,
+      "stageDetail": "4 at the customer"
+    },
+    {
+      "id": "ai-solutions-architect",
+      "name": "AI Solutions Architect / Applied AI Architect",
+      "pipelineStage": "product",
+      "summary": "Designs which AI models, data and infrastructure a customer should use, either for GPU data centres or for LLM apps and agents.",
+      "dayToDay": [
+        "Map customer workloads to a design",
+        "Build proofs of concept",
+        "Advise on model choice and token cost",
+        "Design GPU / data-centre deployments (infrastructure kind)"
+      ],
+      "skills": [
+        "Solution architecture",
+        "Customer communication",
+        "Cloud",
+        "RAG / knowledge graphs",
+        "Agent workflow design",
+        "HPC and networking (infrastructure kind)"
+      ],
+      "mapTopics": [
+        "enterprise-ai",
+        "rag",
+        "llm-api",
+        "cloud-deployment",
+        "data-centres",
+        "gpu",
+        "networking",
+        "ai-agent"
+      ],
+      "demand": {
+        "signal": "About 10 of one frontier lab's 100 newest postings were Applied AI Architect roles (industries, nonprofits, public sector).",
+        "source": "https://job-boards.greenhouse.io/anthropic"
+      },
+      "salary": {
+        "text": "Applied kind $140k-$310k; chipmaker infrastructure architects $187.5k-$442k (sample).",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "sampleSize": 17,
+      "stageDetail": "3 (infrastructure kind) or 4 (applied kind)"
+    },
+    {
+      "id": "ai-product-manager",
+      "name": "AI Product Manager",
+      "pipelineStage": "product",
+      "summary": "Decides which AI features to build and when they are good enough to ship, balancing quality, safety and cost.",
+      "dayToDay": [
+        "Set AI product strategy",
+        "Write evals and read real conversations",
+        "Prototype with AI coding tools",
+        "Decide model choice and cost to serve"
+      ],
+      "skills": [
+        "Product management",
+        "Evals",
+        "Agent and tool-use fluency",
+        "Data-driven prioritisation",
+        "AI-tool prototyping"
+      ],
+      "mapTopics": [
+        "evals",
+        "ai-agent",
+        "chat-assistants",
+        "tool-use",
+        "hallucination",
+        "guardrails",
+        "llm-api",
+        "human-ai-interaction"
+      ],
+      "demand": {
+        "signal": "2026 postings expect PMs to write evals themselves and build prototypes with tools like Claude, Cursor or Codex.",
+        "source": "https://jobs.ashbyhq.com/mural/249e37aa-9fd2-47be-b0db-dbf54162ea8c"
+      },
+      "salary": {
+        "text": "Mostly $130k-$290k in sample; lower at IT services and nonprofits.",
+        "source": "research/08-jobs.md#0-method-and-honest-limits-of-the-job-sample"
+      },
+      "sampleSize": 20
+    },
+    {
+      "id": "ai-policy-governance",
+      "name": "AI Policy & Governance",
+      "pipelineStage": "policy",
+      "summary": "Works out the rules for AI: company usage policies, regulation, risk frameworks and dealing with governments.",
+      "dayToDay": [
+        "Write model-use policies",
+        "Engage governments and regulators",
+        "Run compliance programmes",
+        "Research AI's social and economic effects"
+      ],
+      "skills": [
+        "Law and policy",
+        "Risk management",
+        "Economics",
+        "Communication",
+        "Enough technical literacy to talk to engineers"
+      ],
+      "mapTopics": [
+        "ai-governance",
+        "privacy",
+        "copyright",
+        "fairness-bias",
+        "societal-impact",
+        "deepfakes",
+        "frontier-safety"
+      ],
+      "demand": {
+        "signal": "AI ethics/governance skills are a tiny share of US postings (about 0.05% in 2025 per AI Index 2026, to be verified), but frontier labs post public-policy, national-security and compliance roles.",
+        "source": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+      },
+      "salary": {
+        "text": "No salary data collected.",
+        "source": null
+      },
+      "sampleSize": 0,
+      "thin": true
+    }
+  ],
+  "topicToRoles": {
+    "3d-vision": [
+      "robotics-ml-engineer"
+    ],
+    "agent-frameworks": [
+      "ai-engineer",
+      "prompt-engineer",
+      "forward-deployed-engineer"
+    ],
+    "agent-harness": [
+      "applied-ai-engineer",
+      "agent-engineer"
+    ],
+    "agent-memory": [
+      "agent-engineer"
+    ],
+    "agent-planning": [
+      "agent-engineer"
+    ],
+    "ai-accelerators": [
+      "inference-engineer"
+    ],
+    "ai-agent": [
+      "applied-scientist",
+      "ai-engineer",
+      "applied-ai-engineer",
+      "agent-engineer",
+      "forward-deployed-engineer",
+      "ai-solutions-architect",
+      "ai-product-manager"
+    ],
+    "ai-alignment": [
+      "ai-safety-researcher"
+    ],
+    "ai-control": [
+      "ai-safety-researcher"
+    ],
+    "ai-for-science": [
+      "research-scientist"
+    ],
+    "ai-governance": [
+      "ai-policy-governance"
+    ],
+    "ai-security": [
+      "ai-safety-researcher"
+    ],
+    "benchmarks": [
+      "research-scientist",
+      "research-engineer",
+      "human-data-specialist"
+    ],
+    "causality": [
+      "applied-scientist",
+      "data-scientist"
+    ],
+    "chat-assistants": [
+      "ai-product-manager"
+    ],
+    "classic-ml": [
+      "data-scientist"
+    ],
+    "cloud-deployment": [
+      "inference-engineer",
+      "mlops-engineer",
+      "forward-deployed-engineer",
+      "ai-solutions-architect"
+    ],
+    "coding-agents": [
+      "agent-engineer"
+    ],
+    "computer-use": [
+      "agent-engineer"
+    ],
+    "computer-vision": [
+      "robotics-ml-engineer",
+      "ml-engineer"
+    ],
+    "constitutional-ai": [
+      "post-training-engineer",
+      "ai-safety-researcher"
+    ],
+    "context-engineering": [
+      "ai-engineer",
+      "applied-ai-engineer",
+      "prompt-engineer"
+    ],
+    "copyright": [
+      "ai-policy-governance"
+    ],
+    "data-centres": [
+      "inference-engineer",
+      "mlops-engineer",
+      "ai-solutions-architect"
+    ],
+    "data-labelling": [
+      "human-data-specialist",
+      "data-engineer"
+    ],
+    "deepfakes": [
+      "ai-policy-governance"
+    ],
+    "distributed-training": [
+      "research-engineer",
+      "inference-engineer"
+    ],
+    "dpo": [
+      "post-training-engineer"
+    ],
+    "embeddings": [
+      "data-engineer"
+    ],
+    "energy": [
+      "inference-engineer"
+    ],
+    "enterprise-ai": [
+      "applied-scientist",
+      "applied-ai-engineer",
+      "forward-deployed-engineer",
+      "ai-solutions-architect"
+    ],
+    "evals": [
+      "research-scientist",
+      "research-engineer",
+      "post-training-engineer",
+      "ai-safety-researcher",
+      "human-data-specialist",
+      "ml-engineer",
+      "applied-scientist",
+      "data-scientist",
+      "ai-engineer",
+      "applied-ai-engineer",
+      "agent-engineer",
+      "prompt-engineer",
+      "forward-deployed-engineer",
+      "ai-product-manager"
+    ],
+    "fairness-bias": [
+      "ai-policy-governance"
+    ],
+    "finance": [
+      "applied-scientist"
+    ],
+    "fine-tuning": [
+      "post-training-engineer",
+      "ml-engineer",
+      "applied-scientist"
+    ],
+    "frameworks": [
+      "mlops-engineer"
+    ],
+    "frontier-safety": [
+      "ai-safety-researcher",
+      "ai-policy-governance"
+    ],
+    "gpu": [
+      "inference-engineer",
+      "ai-solutions-architect"
+    ],
+    "gpu-kernels": [
+      "inference-engineer"
+    ],
+    "guardrails": [
+      "ai-safety-researcher",
+      "ai-engineer",
+      "ai-product-manager"
+    ],
+    "hallucination": [
+      "ai-product-manager"
+    ],
+    "human-ai-interaction": [
+      "ai-product-manager"
+    ],
+    "humanoid-robots": [
+      "robotics-ml-engineer"
+    ],
+    "imitation-learning": [
+      "robotics-ml-engineer"
+    ],
+    "inference": [
+      "inference-engineer"
+    ],
+    "interpretability": [
+      "research-scientist",
+      "ai-safety-researcher"
+    ],
+    "kv-cache": [
+      "inference-engineer"
+    ],
+    "legal": [
+      "applied-scientist",
+      "forward-deployed-engineer"
+    ],
+    "llm-api": [
+      "ai-engineer",
+      "applied-ai-engineer",
+      "ai-solutions-architect",
+      "ai-product-manager"
+    ],
+    "manipulation": [
+      "robotics-ml-engineer"
+    ],
+    "mcp": [
+      "ai-engineer",
+      "agent-engineer",
+      "forward-deployed-engineer"
+    ],
+    "mlops": [
+      "mlops-engineer",
+      "data-engineer",
+      "ml-engineer"
+    ],
+    "model-serving": [
+      "inference-engineer",
+      "mlops-engineer",
+      "ml-engineer"
+    ],
+    "multi-agent": [
+      "agent-engineer"
+    ],
+    "networking": [
+      "ai-solutions-architect"
+    ],
+    "neural-network": [
+      "ml-engineer"
+    ],
+    "nlp": [
+      "ml-engineer"
+    ],
+    "object-detection": [
+      "robotics-ml-engineer"
+    ],
+    "observability": [
+      "mlops-engineer",
+      "ai-engineer"
+    ],
+    "peft-lora": [
+      "post-training-engineer"
+    ],
+    "post-training": [
+      "research-scientist",
+      "research-engineer",
+      "post-training-engineer"
+    ],
+    "pretraining": [
+      "research-scientist",
+      "research-engineer"
+    ],
+    "privacy": [
+      "ai-policy-governance"
+    ],
+    "probability-statistics": [
+      "data-scientist"
+    ],
+    "prompting": [
+      "prompt-engineer"
+    ],
+    "quantization": [
+      "inference-engineer"
+    ],
+    "rag": [
+      "data-engineer",
+      "applied-scientist",
+      "ai-engineer",
+      "applied-ai-engineer",
+      "prompt-engineer",
+      "forward-deployed-engineer",
+      "ai-solutions-architect"
+    ],
+    "recommender-systems": [
+      "ml-engineer",
+      "applied-scientist"
+    ],
+    "reinforcement-learning": [
+      "research-scientist"
+    ],
+    "reward-models": [
+      "post-training-engineer",
+      "human-data-specialist"
+    ],
+    "rlhf": [
+      "post-training-engineer",
+      "ai-safety-researcher",
+      "human-data-specialist"
+    ],
+    "rlvr": [
+      "research-engineer",
+      "post-training-engineer"
+    ],
+    "robotics": [
+      "robotics-ml-engineer"
+    ],
+    "sandboxes": [
+      "research-engineer",
+      "human-data-specialist",
+      "agent-engineer"
+    ],
+    "scaling-laws": [
+      "research-scientist"
+    ],
+    "self-driving": [
+      "robotics-ml-engineer"
+    ],
+    "sim-to-real": [
+      "robotics-ml-engineer"
+    ],
+    "societal-impact": [
+      "ai-policy-governance"
+    ],
+    "supervised-learning": [
+      "ml-engineer",
+      "data-scientist"
+    ],
+    "synthetic-data": [
+      "post-training-engineer",
+      "human-data-specialist",
+      "data-engineer"
+    ],
+    "tool-use": [
+      "ai-engineer",
+      "agent-engineer",
+      "forward-deployed-engineer",
+      "ai-product-manager"
+    ],
+    "training-data": [
+      "data-engineer",
+      "ml-engineer",
+      "data-scientist"
+    ],
+    "transformer": [
+      "research-scientist"
+    ],
+    "unsupervised-learning": [
+      "data-scientist"
+    ],
+    "vector-database": [
+      "data-engineer",
+      "ai-engineer"
+    ],
+    "vla-models": [
+      "research-engineer",
+      "robotics-ml-engineer"
+    ],
+    "world-models": [
+      "research-engineer",
+      "robotics-ml-engineer"
+    ]
+  }
+}

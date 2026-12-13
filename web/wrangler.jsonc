@@ -1,0 +1,8 @@
+// Cloudflare deploy: the built static site (dist/) served as Worker static assets.
+// Deploy: npm run build && npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "map-of-ai",
+  "compatibility_date": "2026-12-08",
+  "assets": { "directory": "./dist" }
+}

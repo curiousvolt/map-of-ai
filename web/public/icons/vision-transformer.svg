@@ -1,0 +1,368 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="sliced-landscape">
+<g id="patch-1">
+<g id="Clip path group">
+<mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="152" y="24" width="64" height="64">
+<g id="patch-clip">
+<path id="Vector" d="M211 24H157C154.239 24 152 26.2386 152 29V83C152 85.7614 154.239 88 157 88H211C213.761 88 216 85.7614 216 83V29C216 26.2386 213.761 24 211 24Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="Group">
+<g id="landscape">
+<path id="Vector_2" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+<path id="Vector_3" d="M224 124C243.882 124 260 107.882 260 88C260 68.1177 243.882 52 224 52C204.118 52 188 68.1177 188 88C188 107.882 204.118 124 224 124Z" fill="#FFD23F" stroke-width="4" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_4" d="M157 24H211C213.761 24 216 26.2386 216 29V83C216 85.7614 213.761 88 211 88H157C154.239 88 152 85.7614 152 83V29C152 26.2386 154.239 24 157 24Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="patch-2">
+<g id="Clip path group_2">
+<mask id="mask1_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="224" y="24" width="64" height="64">
+<g id="patch-clip_2">
+<path id="Vector_5" d="M283 24H229C226.239 24 224 26.2386 224 29V83C224 85.7614 226.239 88 229 88H283C285.761 88 288 85.7614 288 83V29C288 26.2386 285.761 24 283 24Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask1_0_1)">
+<g id="Group_2">
+<g id="landscape_2">
+<path id="Vector_6" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+<path id="Vector_7" d="M224 124C243.882 124 260 107.882 260 88C260 68.1177 243.882 52 224 52C204.118 52 188 68.1177 188 88C188 107.882 204.118 124 224 124Z" fill="#FFD23F" stroke-width="4" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_8" d="M229 24H283C285.761 24 288 26.2386 288 29V83C288 85.7614 285.761 88 283 88H229C226.239 88 224 85.7614 224 83V29C224 26.2386 226.239 24 229 24Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="patch-3">
+<g id="Clip path group_3">
+<mask id="mask2_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="296" y="24" width="64" height="64">
+<g id="patch-clip_3">
+<path id="Vector_9" d="M355 24H301C298.239 24 296 26.2386 296 29V83C296 85.7614 298.239 88 301 88H355C357.761 88 360 85.7614 360 83V29C360 26.2386 357.761 24 355 24Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask2_0_1)">
+<g id="Group_3">
+<g id="landscape_3">
+<path id="Vector_10" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_11" d="M301 24H355C357.761 24 360 26.2386 360 29V83C360 85.7614 357.761 88 355 88H301C298.239 88 296 85.7614 296 83V29C296 26.2386 298.239 24 301 24Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="patch-4">
+<g id="Clip path group_4">
+<mask id="mask3_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="152" y="96" width="64" height="64">
+<g id="patch-clip_4">
+<path id="Vector_12" d="M211 96H157C154.239 96 152 98.2386 152 101V155C152 157.761 154.239 160 157 160H211C213.761 160 216 157.761 216 155V101C216 98.2386 213.761 96 211 96Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask3_0_1)">
+<g id="Group_4">
+<g id="landscape_4">
+<path id="Vector_13" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+<path id="Vector_14" d="M224 124C243.882 124 260 107.882 260 88C260 68.1177 243.882 52 224 52C204.118 52 188 68.1177 188 88C188 107.882 204.118 124 224 124Z" fill="#FFD23F" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M144 158C176 117 199 115 229 141C256 164 271 101 309 108C333 110 351 135 368 143V240H144V158Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_16" d="M157 96H211C213.761 96 216 98.2386 216 101V155C216 157.761 213.761 160 211 160H157C154.239 160 152 157.761 152 155V101C152 98.2386 154.239 96 157 96Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="patch-5">
+<g id="Clip path group_5">
+<mask id="mask4_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="224" y="96" width="64" height="64">
+<g id="patch-clip_5">
+<path id="Vector_17" d="M283 96H229C226.239 96 224 98.2386 224 101V155C224 157.761 226.239 160 229 160H283C285.761 160 288 157.761 288 155V101C288 98.2386 285.761 96 283 96Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask4_0_1)">
+<g id="Group_5">
+<g id="landscape_5">
+<path id="Vector_18" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+<path id="Vector_19" d="M224 124C243.882 124 260 107.882 260 88C260 68.1177 243.882 52 224 52C204.118 52 188 68.1177 188 88C188 107.882 204.118 124 224 124Z" fill="#FFD23F" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_20" d="M144 158C176 117 199 115 229 141C256 164 271 101 309 108C333 110 351 135 368 143V240H144V158Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_21" d="M229 96H283C285.761 96 288 98.2386 288 101V155C288 157.761 285.761 160 283 160H229C226.239 160 224 157.761 224 155V101C224 98.2386 226.239 96 229 96Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="patch-6">
+<g id="Clip path group_6">
+<mask id="mask5_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="296" y="96" width="64" height="64">
+<g id="patch-clip_6">
+<path id="Vector_22" d="M355 96H301C298.239 96 296 98.2386 296 101V155C296 157.761 298.239 160 301 160H355C357.761 160 360 157.761 360 155V101C360 98.2386 357.761 96 355 96Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask5_0_1)">
+<g id="Group_6">
+<g id="landscape_6">
+<path id="Vector_23" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+<path id="Vector_24" d="M144 158C176 117 199 115 229 141C256 164 271 101 309 108C333 110 351 135 368 143V240H144V158Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_25" d="M301 96H355C357.761 96 360 98.2386 360 101V155C360 157.761 357.761 160 355 160H301C298.239 160 296 157.761 296 155V101C296 98.2386 298.239 96 301 96Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="patch-7">
+<g id="Clip path group_7">
+<mask id="mask6_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="152" y="168" width="64" height="64">
+<g id="patch-clip_7">
+<path id="Vector_26" d="M211 168H157C154.239 168 152 170.239 152 173V227C152 229.761 154.239 232 157 232H211C213.761 232 216 229.761 216 227V173C216 170.239 213.761 168 211 168Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask6_0_1)">
+<g id="Group_7">
+<g id="landscape_7">
+<path id="Vector_27" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+<path id="Vector_28" d="M144 158C176 117 199 115 229 141C256 164 271 101 309 108C333 110 351 135 368 143V240H144V158Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_29" d="M144 195C183 163 222 169 262 188C300 207 330 171 368 175V240H144V195Z" fill="#59CD90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_30" d="M157 168H211C213.761 168 216 170.239 216 173V227C216 229.761 213.761 232 211 232H157C154.239 232 152 229.761 152 227V173C152 170.239 154.239 168 157 168Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="patch-8">
+<g id="Clip path group_8">
+<mask id="mask7_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="224" y="168" width="64" height="64">
+<g id="patch-clip_8">
+<path id="Vector_31" d="M283 168H229C226.239 168 224 170.239 224 173V227C224 229.761 226.239 232 229 232H283C285.761 232 288 229.761 288 227V173C288 170.239 285.761 168 283 168Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask7_0_1)">
+<g id="Group_8">
+<g id="landscape_8">
+<path id="Vector_32" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+<path id="Vector_33" d="M144 158C176 117 199 115 229 141C256 164 271 101 309 108C333 110 351 135 368 143V240H144V158Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_34" d="M144 195C183 163 222 169 262 188C300 207 330 171 368 175V240H144V195Z" fill="#59CD90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_35" d="M229 168H283C285.761 168 288 170.239 288 173V227C288 229.761 285.761 232 283 232H229C226.239 232 224 229.761 224 227V173C224 170.239 226.239 168 229 168Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="patch-9">
+<g id="Clip path group_9">
+<mask id="mask8_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="296" y="168" width="64" height="64">
+<g id="patch-clip_9">
+<path id="Vector_36" d="M355 168H301C298.239 168 296 170.239 296 173V227C296 229.761 298.239 232 301 232H355C357.761 232 360 229.761 360 227V173C360 170.239 357.761 168 355 168Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask8_0_1)">
+<g id="Group_9">
+<g id="landscape_9">
+<path id="Vector_37" d="M360 24H152V232H360V24Z" fill="#9B72CF"/>
+<path id="Vector_38" d="M144 158C176 117 199 115 229 141C256 164 271 101 309 108C333 110 351 135 368 143V240H144V158Z" fill="#3FA7D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_39" d="M144 195C183 163 222 169 262 188C300 207 330 171 368 175V240H144V195Z" fill="#59CD90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_40" d="M301 168H355C357.761 168 360 170.239 360 173V227C360 229.761 357.761 232 355 232H301C298.239 232 296 229.761 296 227V173C296 170.239 298.239 168 301 168Z" stroke-width="4" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+<g id="sequence-arrow">
+<path id="Vector_41" d="M249 250H263V269H274L256 287L238 269H249V250Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="token-1">
+<g id="patch-1_2">
+<g id="Clip path group_10">
+<mask id="mask9_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="18" y="312" width="44" height="44">
+<g id="patch-clip_10">
+<path id="Vector_42" d="M58.5625 312H21.4375C19.539 312 18 313.539 18 315.438V352.562C18 354.461 19.539 356 21.4375 356H58.5625C60.461 356 62 354.461 62 352.562V315.438C62 313.539 60.461 312 58.5625 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask9_0_1)">
+<g id="Group_10">
+<g id="landscape_10">
+<path id="Vector_43" d="M161 312H18V455H161V312Z" fill="#9B72CF"/>
+<path id="Vector_44" d="M67.5 380.75C81.169 380.75 92.25 369.669 92.25 356C92.25 342.331 81.169 331.25 67.5 331.25C53.831 331.25 42.75 342.331 42.75 356C42.75 369.669 53.831 380.75 67.5 380.75Z" fill="#FFD23F" stroke-width="2.75" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_45" d="M21.4375 312H58.5625C60.461 312 62 313.539 62 315.438V352.562C62 354.461 60.461 356 58.5625 356H21.4375C19.539 356 18 354.461 18 352.562V315.438C18 313.539 19.539 312 21.4375 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_46" d="M21.4375 312H58.5625C60.461 312 62 313.539 62 315.438V352.562C62 354.461 60.461 356 58.5625 356H21.4375C19.539 356 18 354.461 18 352.562V315.438C18 313.539 19.539 312 21.4375 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+<g id="token-2">
+<g id="patch-2_2">
+<g id="Clip path group_11">
+<mask id="mask10_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="72" y="312" width="44" height="44">
+<g id="patch-clip_11">
+<path id="Vector_47" d="M112.562 312H75.4375C73.539 312 72 313.539 72 315.438V352.562C72 354.461 73.539 356 75.4375 356H112.562C114.461 356 116 354.461 116 352.562V315.438C116 313.539 114.461 312 112.562 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask10_0_1)">
+<g id="Group_11">
+<g id="landscape_11">
+<path id="Vector_48" d="M165.5 312H22.5V455H165.5V312Z" fill="#9B72CF"/>
+<path id="Vector_49" d="M72 380.75C85.669 380.75 96.75 369.669 96.75 356C96.75 342.331 85.669 331.25 72 331.25C58.331 331.25 47.25 342.331 47.25 356C47.25 369.669 58.331 380.75 72 380.75Z" fill="#FFD23F" stroke-width="2.75" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_50" d="M75.4375 312H112.562C114.461 312 116 313.539 116 315.438V352.562C116 354.461 114.461 356 112.562 356H75.4375C73.539 356 72 354.461 72 352.562V315.438C72 313.539 73.539 312 75.4375 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_51" d="M75.4375 312H112.562C114.461 312 116 313.539 116 315.438V352.562C116 354.461 114.461 356 112.562 356H75.4375C73.539 356 72 354.461 72 352.562V315.438C72 313.539 73.539 312 75.4375 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+<g id="token-3">
+<g id="patch-3_2">
+<g id="Clip path group_12">
+<mask id="mask11_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="126" y="312" width="44" height="44">
+<g id="patch-clip_12">
+<path id="Vector_52" d="M166.562 312H129.438C127.539 312 126 313.539 126 315.438V352.562C126 354.461 127.539 356 129.438 356H166.562C168.461 356 170 354.461 170 352.562V315.438C170 313.539 168.461 312 166.562 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask11_0_1)">
+<g id="Group_12">
+<g id="landscape_12">
+<path id="Vector_53" d="M170 312H27V455H170V312Z" fill="#9B72CF"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_54" d="M129.438 312H166.562C168.461 312 170 313.539 170 315.438V352.562C170 354.461 168.461 356 166.562 356H129.438C127.539 356 126 354.461 126 352.562V315.438C126 313.539 127.539 312 129.438 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_55" d="M129.438 312H166.562C168.461 312 170 313.539 170 315.438V352.562C170 354.461 168.461 356 166.562 356H129.438C127.539 356 126 354.461 126 352.562V315.438C126 313.539 127.539 312 129.438 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+<g id="token-4">
+<g id="patch-4_2">
+<g id="Clip path group_13">
+<mask id="mask12_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="180" y="312" width="44" height="44">
+<g id="patch-clip_13">
+<path id="Vector_56" d="M220.562 312H183.438C181.539 312 180 313.539 180 315.438V352.562C180 354.461 181.539 356 183.438 356H220.562C222.461 356 224 354.461 224 352.562V315.438C224 313.539 222.461 312 220.562 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask12_0_1)">
+<g id="Group_13">
+<g id="landscape_13">
+<path id="Vector_57" d="M323 262.5H180V405.5H323V262.5Z" fill="#9B72CF"/>
+<path id="Vector_58" d="M229.5 331.25C243.169 331.25 254.25 320.169 254.25 306.5C254.25 292.831 243.169 281.75 229.5 281.75C215.831 281.75 204.75 292.831 204.75 306.5C204.75 320.169 215.831 331.25 229.5 331.25Z" fill="#FFD23F" stroke-width="2.75" stroke="#1D1D1B"/>
+<path id="Vector_59" d="M174.5 354.625C196.5 326.437 212.312 325.062 232.938 342.937C251.5 358.75 261.812 315.437 287.938 320.25C304.438 321.625 316.812 338.812 328.5 344.312V411H174.5V354.625Z" fill="#3FA7D6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_60" d="M183.438 312H220.562C222.461 312 224 313.539 224 315.438V352.562C224 354.461 222.461 356 220.562 356H183.438C181.539 356 180 354.461 180 352.562V315.438C180 313.539 181.539 312 183.438 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_61" d="M183.438 312H220.562C222.461 312 224 313.539 224 315.438V352.562C224 354.461 222.461 356 220.562 356H183.438C181.539 356 180 354.461 180 352.562V315.438C180 313.539 181.539 312 183.438 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+<g id="token-5">
+<g id="patch-5_2">
+<g id="Clip path group_14">
+<mask id="mask13_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="234" y="312" width="44" height="44">
+<g id="patch-clip_14">
+<path id="Vector_62" d="M274.562 312H237.438C235.539 312 234 313.539 234 315.438V352.562C234 354.461 235.539 356 237.438 356H274.562C276.461 356 278 354.461 278 352.562V315.438C278 313.539 276.461 312 274.562 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask13_0_1)">
+<g id="Group_14">
+<g id="landscape_14">
+<path id="Vector_63" d="M327.5 262.5H184.5V405.5H327.5V262.5Z" fill="#9B72CF"/>
+<path id="Vector_64" d="M234 331.25C247.669 331.25 258.75 320.169 258.75 306.5C258.75 292.831 247.669 281.75 234 281.75C220.331 281.75 209.25 292.831 209.25 306.5C209.25 320.169 220.331 331.25 234 331.25Z" fill="#FFD23F" stroke-width="2.75" stroke="#1D1D1B"/>
+<path id="Vector_65" d="M179 354.625C201 326.437 216.812 325.062 237.438 342.937C256 358.75 266.312 315.437 292.438 320.25C308.938 321.625 321.312 338.812 333 344.312V411H179V354.625Z" fill="#3FA7D6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_66" d="M237.438 312H274.562C276.461 312 278 313.539 278 315.438V352.562C278 354.461 276.461 356 274.562 356H237.438C235.539 356 234 354.461 234 352.562V315.438C234 313.539 235.539 312 237.438 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_67" d="M237.438 312H274.562C276.461 312 278 313.539 278 315.438V352.562C278 354.461 276.461 356 274.562 356H237.438C235.539 356 234 354.461 234 352.562V315.438C234 313.539 235.539 312 237.438 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+<g id="token-6">
+<g id="patch-6_2">
+<g id="Clip path group_15">
+<mask id="mask14_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="288" y="312" width="44" height="44">
+<g id="patch-clip_15">
+<path id="Vector_68" d="M328.562 312H291.438C289.539 312 288 313.539 288 315.438V352.562C288 354.461 289.539 356 291.438 356H328.562C330.461 356 332 354.461 332 352.562V315.438C332 313.539 330.461 312 328.562 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask14_0_1)">
+<g id="Group_15">
+<g id="landscape_15">
+<path id="Vector_69" d="M332 262.5H189V405.5H332V262.5Z" fill="#9B72CF"/>
+<path id="Vector_70" d="M183.5 354.625C205.5 326.437 221.312 325.062 241.938 342.937C260.5 358.75 270.812 315.437 296.938 320.25C313.438 321.625 325.812 338.812 337.5 344.312V411H183.5V354.625Z" fill="#3FA7D6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_71" d="M291.438 312H328.562C330.461 312 332 313.539 332 315.438V352.562C332 354.461 330.461 356 328.562 356H291.438C289.539 356 288 354.461 288 352.562V315.438C288 313.539 289.539 312 291.438 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_72" d="M291.438 312H328.562C330.461 312 332 313.539 332 315.438V352.562C332 354.461 330.461 356 328.562 356H291.438C289.539 356 288 354.461 288 352.562V315.438C288 313.539 289.539 312 291.438 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+<g id="token-7">
+<g id="patch-7_2">
+<g id="Clip path group_16">
+<mask id="mask15_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="342" y="312" width="44" height="44">
+<g id="patch-clip_16">
+<path id="Vector_73" d="M382.562 312H345.438C343.539 312 342 313.539 342 315.438V352.562C342 354.461 343.539 356 345.438 356H382.562C384.461 356 386 354.461 386 352.562V315.438C386 313.539 384.461 312 382.562 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask15_0_1)">
+<g id="Group_16">
+<g id="landscape_16">
+<path id="Vector_74" d="M485 213H342V356H485V213Z" fill="#9B72CF"/>
+<path id="Vector_75" d="M336.5 305.125C358.5 276.937 374.312 275.562 394.938 293.437C413.5 309.25 423.812 265.937 449.938 270.75C466.438 272.125 478.812 289.312 490.5 294.812V361.5H336.5V305.125Z" fill="#3FA7D6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_76" d="M336.5 330.562C363.312 308.562 390.125 312.687 417.625 325.75C443.75 338.812 464.375 314.062 490.5 316.812V361.5H336.5V330.562Z" fill="#59CD90" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_77" d="M345.438 312H382.562C384.461 312 386 313.539 386 315.438V352.562C386 354.461 384.461 356 382.562 356H345.438C343.539 356 342 354.461 342 352.562V315.438C342 313.539 343.539 312 345.438 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_78" d="M345.438 312H382.562C384.461 312 386 313.539 386 315.438V352.562C386 354.461 384.461 356 382.562 356H345.438C343.539 356 342 354.461 342 352.562V315.438C342 313.539 343.539 312 345.438 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+<g id="token-8">
+<g id="patch-8_2">
+<g id="Clip path group_17">
+<mask id="mask16_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="396" y="312" width="44" height="44">
+<g id="patch-clip_17">
+<path id="Vector_79" d="M436.562 312H399.438C397.539 312 396 313.539 396 315.438V352.562C396 354.461 397.539 356 399.438 356H436.562C438.461 356 440 354.461 440 352.562V315.438C440 313.539 438.461 312 436.562 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask16_0_1)">
+<g id="Group_17">
+<g id="landscape_17">
+<path id="Vector_80" d="M489.5 213H346.5V356H489.5V213Z" fill="#9B72CF"/>
+<path id="Vector_81" d="M341 305.125C363 276.937 378.812 275.562 399.438 293.437C418 309.25 428.312 265.937 454.438 270.75C470.938 272.125 483.312 289.312 495 294.812V361.5H341V305.125Z" fill="#3FA7D6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_82" d="M341 330.562C367.812 308.562 394.625 312.687 422.125 325.75C448.25 338.812 468.875 314.062 495 316.812V361.5H341V330.562Z" fill="#59CD90" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_83" d="M399.438 312H436.562C438.461 312 440 313.539 440 315.438V352.562C440 354.461 438.461 356 436.562 356H399.438C397.539 356 396 354.461 396 352.562V315.438C396 313.539 397.539 312 399.438 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_84" d="M399.438 312H436.562C438.461 312 440 313.539 440 315.438V352.562C440 354.461 438.461 356 436.562 356H399.438C397.539 356 396 354.461 396 352.562V315.438C396 313.539 397.539 312 399.438 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+<g id="token-9">
+<g id="patch-9_2">
+<g id="Clip path group_18">
+<mask id="mask17_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="450" y="312" width="44" height="44">
+<g id="patch-clip_18">
+<path id="Vector_85" d="M490.562 312H453.438C451.539 312 450 313.539 450 315.438V352.562C450 354.461 451.539 356 453.438 356H490.562C492.461 356 494 354.461 494 352.562V315.438C494 313.539 492.461 312 490.562 312Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask17_0_1)">
+<g id="Group_18">
+<g id="landscape_18">
+<path id="Vector_86" d="M494 213H351V356H494V213Z" fill="#9B72CF"/>
+<path id="Vector_87" d="M345.5 305.125C367.5 276.937 383.312 275.562 403.938 293.437C422.5 309.25 432.812 265.937 458.938 270.75C475.438 272.125 487.812 289.312 499.5 294.812V361.5H345.5V305.125Z" fill="#3FA7D6" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_88" d="M345.5 330.562C372.312 308.562 399.125 312.687 426.625 325.75C452.75 338.812 473.375 314.062 499.5 316.812V361.5H345.5V330.562Z" fill="#59CD90" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</g>
+<path id="Vector_89" d="M453.438 312H490.562C492.461 312 494 313.539 494 315.438V352.562C494 354.461 492.461 356 490.562 356H453.438C451.539 356 450 354.461 450 352.562V315.438C450 313.539 451.539 312 453.438 312Z" stroke-width="2.75" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<path id="Vector_90" d="M453.438 312H490.562C492.461 312 494 313.539 494 315.438V352.562C494 354.461 492.461 356 490.562 356H453.438C451.539 356 450 354.461 450 352.562V315.438C450 313.539 451.539 312 453.438 312Z" stroke-width="3.99987" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

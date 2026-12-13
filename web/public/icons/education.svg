@@ -1,0 +1,29 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="laptop">
+<path id="Vector" d="M132 130H389C397.667 130 402 134.333 402 143V295H120V143C120 134.333 124 130 132 130Z" fill="#B8C4CC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M139 149H383V278H139V149Z" fill="#4E5D6C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M119.997 295H401.997L438.997 322C440.33 324 439.663 326.333 436.997 329C434.997 331.667 431.997 333 427.997 333H85.9967C81.33 333 77.6633 331.333 74.9967 328C72.9967 325.333 73.33 323 75.9967 321L119.997 295Z" fill="#B8C4CC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M77 322H439" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M222 295H300L310 310H211L222 295Z" fill="#B8C4CC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="tutor-chat">
+<path id="Vector_6" d="M220 184H343C353 184 358 189 358 199V235C358 245 353 250 343 250H254L233 266V250H220C210 250 205 245 205 235V199C205 189 210 184 220 184Z" fill="#59CD90" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M261 214.5C263.485 214.5 265.5 212.485 265.5 210C265.5 207.515 263.485 205.5 261 205.5C258.515 205.5 256.5 207.515 256.5 210C256.5 212.485 258.515 214.5 261 214.5Z" fill="#1D1D1B"/>
+<path id="Vector_8" d="M303 214.5C305.485 214.5 307.5 212.485 307.5 210C307.5 207.515 305.485 205.5 303 205.5C300.515 205.5 298.5 207.515 298.5 210C298.5 212.485 300.515 214.5 303 214.5Z" fill="#1D1D1B"/>
+<path id="Vector_9" d="M267 226C277 235.333 287 235.333 297 226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="graduation-cap">
+<path id="Vector_10" d="M131 124V166C179.667 192 228.333 192 277 166V124H131Z" fill="#4E5D6C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M68 107L204 54L341 107L204 160L68 107Z" fill="#4E5D6C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<g id="tassel">
+<path id="Vector_12" d="M204 107L314 120V174" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_13" d="M204 107L314 120V174" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFD23F"/>
+<path id="Vector_14" d="M308 176C312 173.333 316 173.333 320 176L326 204C318 208.667 310 208.667 302 204L308 176Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M314 186V201" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M314 181C317.314 181 320 178.314 320 175C320 171.686 317.314 169 314 169C310.686 169 308 171.686 308 175C308 178.314 310.686 181 314 181Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_17" d="M204 113C208.971 113 213 110.314 213 107C213 103.686 208.971 101 204 101C199.029 101 195 103.686 195 107C195 110.314 199.029 113 204 113Z" fill="#FFD23F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

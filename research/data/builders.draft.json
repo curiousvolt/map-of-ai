@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "status": "draft",
+    "researchDate": "2026-11-30",
+    "report": "research/07-builders-stack.md",
+    "note": "Tool URLs are official product/repo pages. Claims and numbers are sourced in the report (S-numbers). Items flagged unverified there should be checked before publishing."
+  },
+  "layers": [
+    {
+      "id": "compute",
+      "name": "Compute (chips and clouds)",
+      "description": "The GPUs, TPUs and data centres that every AI model is trained and run on.",
+      "tools": [
+        {"name": "NVIDIA GPUs (Blackwell, Jetson Thor)", "kind": "commercial", "url": "https://www.nvidia.com/en-us/data-center/"},
+        {"name": "Google Cloud TPU", "kind": "commercial", "url": "https://cloud.google.com/tpu"},
+        {"name": "CoreWeave", "kind": "commercial", "url": "https://www.coreweave.com/"},
+        {"name": "AWS / Azure / Google Cloud", "kind": "commercial", "url": "https://aws.amazon.com/ai/"}
+      ],
+      "mapTopics": ["AI hardware", "Scaling", "Data centres & energy"]
+    },
+    {
+      "id": "data-labelling",
+      "name": "Data and labelling",
+      "description": "Experts, contractors and simulated work environments that produce training, preference and evaluation data, mainly for post-training and reinforcement learning.",
+      "tools": [
+        {"name": "Scale AI", "kind": "commercial", "url": "https://scale.com/"},
+        {"name": "Surge AI", "kind": "commercial", "url": "https://www.surgehq.ai/"},
+        {"name": "Mercor", "kind": "commercial", "url": "https://www.mercor.com/"},
+        {"name": "Handshake AI", "kind": "commercial", "url": "https://joinhandshake.com/"},
+        {"name": "micro1", "kind": "commercial", "url": "https://www.micro1.ai/"},
+        {"name": "Hugging Face Datasets", "kind": "open-source", "url": "https://huggingface.co/docs/datasets"}
+      ],
+      "mapTopics": ["Training data", "RLHF", "Synthetic data", "Evals"]
+    },
+    {
+      "id": "training-fine-tuning",
+      "name": "Training and fine-tuning tooling",
+      "description": "Libraries for pretraining models from scratch and for adapting existing models with fine-tuning, LoRA and reinforcement learning.",
+      "tools": [
+        {"name": "PyTorch", "kind": "open-source", "url": "https://pytorch.org/"},
+        {"name": "JAX", "kind": "open-source", "url": "https://github.com/jax-ml/jax"},
+        {"name": "DeepSpeed", "kind": "open-source", "url": "https://github.com/deepspeedai/DeepSpeed"},
+        {"name": "Megatron-LM", "kind": "open-source", "url": "https://github.com/NVIDIA/Megatron-LM"},
+        {"name": "Hugging Face TRL", "kind": "open-source", "url": "https://github.com/huggingface/trl"},
+        {"name": "Hugging Face PEFT (LoRA)", "kind": "open-source", "url": "https://github.com/huggingface/peft"},
+        {"name": "Unsloth", "kind": "open-source", "url": "https://github.com/unslothai/unsloth"},
+        {"name": "Axolotl", "kind": "open-source", "url": "https://github.com/axolotl-ai-cloud/axolotl"},
+        {"name": "LLaMA-Factory", "kind": "open-source", "url": "https://github.com/hiyouga/LLaMA-Factory"},
+        {"name": "Together AI fine-tuning", "kind": "commercial", "url": "https://www.together.ai/"},
+        {"name": "Microsoft Foundry fine-tuning", "kind": "commercial", "url": "https://ai.azure.com/"}
+      ],
+      "mapTopics": ["Pretraining", "Fine-tuning", "LoRA", "RLHF", "Reinforcement learning", "Distillation"]
+    },
+    {
+      "id": "foundation-models",
+      "name": "Foundation model providers",
+      "description": "Companies and labs that train large general-purpose models. Closed models are reached only through an API; open-weight models can be downloaded and run anywhere.",
+      "tools": [
+        {"name": "Anthropic Claude", "kind": "commercial", "url": "https://www.anthropic.com/claude"},
+        {"name": "OpenAI GPT", "kind": "commercial", "url": "https://openai.com/api/"},
+        {"name": "Google Gemini", "kind": "commercial", "url": "https://deepmind.google/models/gemini/"},
+        {"name": "xAI Grok", "kind": "commercial", "url": "https://x.ai/"},
+        {"name": "Moonshot Kimi (open weights)", "kind": "open-source", "url": "https://huggingface.co/moonshotai"},
+        {"name": "DeepSeek (open weights)", "kind": "open-source", "url": "https://huggingface.co/deepseek-ai"},
+        {"name": "Z.ai GLM (open weights)", "kind": "open-source", "url": "https://huggingface.co/zai-org"},
+        {"name": "Alibaba Qwen (open weights)", "kind": "open-source", "url": "https://huggingface.co/Qwen"},
+        {"name": "Meta Llama (open weights)", "kind": "open-source", "url": "https://www.llama.com/"},
+        {"name": "Mistral", "kind": "open-source", "url": "https://mistral.ai/"},
+        {"name": "OpenAI gpt-oss (open weights)", "kind": "open-source", "url": "https://huggingface.co/openai"}
+      ],
+      "mapTopics": ["Large language models", "Transformers", "Open-weight models", "Multimodal models", "Reasoning models"]
+    },
+    {
+      "id": "inference-serving",
+      "name": "Inference engines",
+      "description": "Software that loads model weights and serves answers fast and cheaply, using tricks like batching, KV-cache reuse and quantization. Ranges from data-centre servers to one-command laptop runners.",
+      "tools": [
+        {"name": "vLLM", "kind": "open-source", "url": "https://github.com/vllm-project/vllm"},
+        {"name": "SGLang", "kind": "open-source", "url": "https://github.com/sgl-project/sglang"},
+        {"name": "TensorRT-LLM", "kind": "open-source", "url": "https://github.com/NVIDIA/TensorRT-LLM"},
+        {"name": "NVIDIA Dynamo", "kind": "open-source", "url": "https://github.com/ai-dynamo/dynamo"},
+        {"name": "Hugging Face TGI", "kind": "open-source", "url": "https://huggingface.co/docs/text-generation-inference/index"},
+        {"name": "llama.cpp", "kind": "open-source", "url": "https://github.com/ggml-org/llama.cpp"},
+        {"name": "Ollama", "kind": "open-source", "url": "https://github.com/ollama/ollama"},
+        {"name": "MLX (Apple silicon)", "kind": "open-source", "url": "https://github.com/ml-explore/mlx"}
+      ],
+      "mapTopics": ["Inference", "Quantization", "KV cache", "On-device AI"]
+    },
+    {
+      "id": "inference-clouds",
+      "name": "Inference clouds and model APIs",
+      "description": "Rented, managed endpoints for calling models: lab APIs, hosts for open models, hyperscaler AI platforms and routers that pick between many models.",
+      "tools": [
+        {"name": "OpenRouter", "kind": "commercial", "url": "https://openrouter.ai/"},
+        {"name": "Together AI", "kind": "commercial", "url": "https://www.together.ai/"},
+        {"name": "Fireworks AI", "kind": "commercial", "url": "https://fireworks.ai/"},
+        {"name": "Baseten", "kind": "commercial", "url": "https://www.baseten.co/"},
+        {"name": "Modal", "kind": "commercial", "url": "https://modal.com/"},
+        {"name": "Amazon Bedrock", "kind": "commercial", "url": "https://aws.amazon.com/bedrock/"},
+        {"name": "Google Vertex AI / Gemini Enterprise Agent Platform", "kind": "commercial", "url": "https://cloud.google.com/vertex-ai"},
+        {"name": "Microsoft Foundry", "kind": "commercial", "url": "https://ai.azure.com/"}
+      ],
+      "mapTopics": ["Inference", "Model routing", "Cloud & APIs"]
+    },
+    {
+      "id": "retrieval-rag",
+      "name": "Retrieval, vector databases and memory",
+      "description": "Tools that store documents as embeddings so a model can look up relevant facts before answering (RAG), and that give agents long-term memory.",
+      "tools": [
+        {"name": "Pinecone", "kind": "commercial", "url": "https://www.pinecone.io/"},
+        {"name": "turbopuffer", "kind": "commercial", "url": "https://turbopuffer.com/"},
+        {"name": "Qdrant", "kind": "open-source", "url": "https://github.com/qdrant/qdrant"},
+        {"name": "Weaviate", "kind": "open-source", "url": "https://github.com/weaviate/weaviate"},
+        {"name": "Milvus / Zilliz", "kind": "open-source", "url": "https://github.com/milvus-io/milvus"},
+        {"name": "pgvector", "kind": "open-source", "url": "https://github.com/pgvector/pgvector"},
+        {"name": "Chroma", "kind": "open-source", "url": "https://github.com/chroma-core/chroma"},
+        {"name": "LanceDB", "kind": "open-source", "url": "https://github.com/lancedb/lancedb"},
+        {"name": "LlamaIndex", "kind": "open-source", "url": "https://github.com/run-llama/llama_index"},
+        {"name": "Haystack", "kind": "open-source", "url": "https://github.com/deepset-ai/haystack"}
+      ],
+      "mapTopics": ["RAG", "Embeddings", "Vector search", "Memory", "Knowledge graphs"]
+    },
+    {
+      "id": "tools-protocols",
+      "name": "Tools, protocols and execution (MCP, sandboxes, computer use)",
+      "description": "Standards and infrastructure that let models use tools and data, talk to other agents, run code safely and operate browsers or desktops.",
+      "tools": [
+        {"name": "Model Context Protocol (MCP)", "kind": "open-source", "url": "https://modelcontextprotocol.io/"},
+        {"name": "A2A (Agent2Agent) protocol", "kind": "open-source", "url": "https://a2a-protocol.org/"},
+        {"name": "AGENTS.md", "kind": "open-source", "url": "https://agents.md/"},
+        {"name": "goose", "kind": "open-source", "url": "https://github.com/block/goose"},
+        {"name": "E2B sandboxes", "kind": "commercial", "url": "https://e2b.dev/"},
+        {"name": "Browserbase", "kind": "commercial", "url": "https://www.browserbase.com/"}
+      ],
+      "mapTopics": ["Tool use", "MCP", "Computer use", "Agents"]
+    },
+    {
+      "id": "agent-frameworks",
+      "name": "Agent frameworks and harnesses",
+      "description": "Code that runs the agent loop: call the model, run the tools it asks for, feed results back, keep state and memory, and hand work between agents.",
+      "tools": [
+        {"name": "LangGraph / LangChain", "kind": "open-source", "url": "https://github.com/langchain-ai/langgraph"},
+        {"name": "OpenAI Agents SDK", "kind": "open-source", "url": "https://github.com/openai/openai-agents-python"},
+        {"name": "Claude Agent SDK", "kind": "open-source", "url": "https://code.claude.com/docs/en/agent-sdk/overview"},
+        {"name": "CrewAI", "kind": "open-source", "url": "https://github.com/crewAIInc/crewAI"},
+        {"name": "Google ADK", "kind": "open-source", "url": "https://github.com/google/adk-python"},
+        {"name": "Pydantic AI", "kind": "open-source", "url": "https://github.com/pydantic/pydantic-ai"},
+        {"name": "Mastra", "kind": "open-source", "url": "https://github.com/mastra-ai/mastra"},
+        {"name": "Vercel AI SDK", "kind": "open-source", "url": "https://github.com/vercel/ai"},
+        {"name": "Microsoft Agent Framework", "kind": "open-source", "url": "https://github.com/microsoft/agent-framework"},
+        {"name": "smolagents", "kind": "open-source", "url": "https://github.com/huggingface/smolagents"},
+        {"name": "AWS Strands Agents", "kind": "open-source", "url": "https://github.com/strands-agents/sdk-python"},
+        {"name": "n8n", "kind": "commercial", "url": "https://n8n.io/"}
+      ],
+      "mapTopics": ["Agents", "Agent harness", "Multi-agent systems", "Tool use", "Structured outputs"]
+    },
+    {
+      "id": "evals-observability-guardrails",
+      "name": "Evals, observability and guardrails",
+      "description": "Tests that score model and agent quality (evals), traces that show every step an AI app took (observability), and real-time filters that block unsafe inputs and outputs (guardrails).",
+      "tools": [
+        {"name": "LangSmith", "kind": "commercial", "url": "https://www.langchain.com/langsmith"},
+        {"name": "Braintrust", "kind": "commercial", "url": "https://www.braintrust.dev/"},
+        {"name": "Langfuse", "kind": "open-source", "url": "https://github.com/langfuse/langfuse"},
+        {"name": "Arize Phoenix", "kind": "open-source", "url": "https://github.com/Arize-ai/phoenix"},
+        {"name": "Comet Opik", "kind": "open-source", "url": "https://github.com/comet-ml/opik"},
+        {"name": "Helicone", "kind": "open-source", "url": "https://github.com/Helicone/helicone"},
+        {"name": "Promptfoo", "kind": "open-source", "url": "https://github.com/promptfoo/promptfoo"},
+        {"name": "Datadog LLM Observability", "kind": "commercial", "url": "https://www.datadoghq.com/product/llm-observability/"},
+        {"name": "NVIDIA NeMo Guardrails", "kind": "open-source", "url": "https://github.com/NVIDIA/NeMo-Guardrails"}
+      ],
+      "mapTopics": ["Evals", "Benchmarks", "AI safety", "Red teaming", "Monitoring"]
+    },
+    {
+      "id": "coding-tools",
+      "name": "AI coding tools",
+      "description": "Assistants and agents that write, edit, test and review code, in the terminal, the IDE or the cloud. Coding is the largest AI application market in 2026.",
+      "tools": [
+        {"name": "Claude Code", "kind": "commercial", "url": "https://www.claude.com/product/claude-code"},
+        {"name": "OpenAI Codex", "kind": "commercial", "url": "https://openai.com/codex/"},
+        {"name": "GitHub Copilot", "kind": "commercial", "url": "https://github.com/features/copilot"},
+        {"name": "Cursor", "kind": "commercial", "url": "https://cursor.com/"},
+        {"name": "Devin / Windsurf (Cognition)", "kind": "commercial", "url": "https://devin.ai/"},
+        {"name": "Aider", "kind": "open-source", "url": "https://github.com/Aider-AI/aider"},
+        {"name": "Cline", "kind": "open-source", "url": "https://github.com/cline/cline"},
+        {"name": "OpenCode", "kind": "open-source", "url": "https://github.com/sst/opencode"}
+      ],
+      "mapTopics": ["Code generation", "Agents", "Agent harness"]
+    },
+    {
+      "id": "app-builders",
+      "name": "App builders (vibe coding)",
+      "description": "Describe an app in plain words and get a working website or app, with hosting and a database, without writing code yourself.",
+      "tools": [
+        {"name": "Lovable", "kind": "commercial", "url": "https://lovable.dev/"},
+        {"name": "v0 by Vercel", "kind": "commercial", "url": "https://v0.app/"},
+        {"name": "Bolt", "kind": "commercial", "url": "https://bolt.new/"},
+        {"name": "Replit", "kind": "commercial", "url": "https://replit.com/"}
+      ],
+      "mapTopics": ["Code generation", "Agents"]
+    },
+    {
+      "id": "voice-stack",
+      "name": "Voice AI stack",
+      "description": "Speech-to-text, a language model and text-to-speech joined by real-time transport and telephony, or a single speech-to-speech model, to build talking agents.",
+      "tools": [
+        {"name": "Deepgram", "kind": "commercial", "url": "https://deepgram.com/"},
+        {"name": "ElevenLabs", "kind": "commercial", "url": "https://elevenlabs.io/"},
+        {"name": "Cartesia", "kind": "commercial", "url": "https://cartesia.ai/"},
+        {"name": "AssemblyAI", "kind": "commercial", "url": "https://www.assemblyai.com/"},
+        {"name": "LiveKit Agents", "kind": "open-source", "url": "https://github.com/livekit/agents"},
+        {"name": "Pipecat", "kind": "open-source", "url": "https://github.com/pipecat-ai/pipecat"},
+        {"name": "Vapi", "kind": "commercial", "url": "https://vapi.ai/"},
+        {"name": "Retell AI", "kind": "commercial", "url": "https://www.retellai.com/"},
+        {"name": "Whisper", "kind": "open-source", "url": "https://github.com/openai/whisper"}
+      ],
+      "mapTopics": ["Speech recognition", "Speech synthesis", "Agents"]
+    },
+    {
+      "id": "image-video-generation",
+      "name": "Image and video generation tools",
+      "description": "Models and apps that create or edit pictures, video and audio from text or reference images, plus local workflow tools for running open models.",
+      "tools": [
+        {"name": "Google Veo / Nano Banana", "kind": "commercial", "url": "https://deepmind.google/models/veo/"},
+        {"name": "OpenAI GPT Image", "kind": "commercial", "url": "https://openai.com/api/"},
+        {"name": "Midjourney", "kind": "commercial", "url": "https://www.midjourney.com/"},
+        {"name": "Runway", "kind": "commercial", "url": "https://runwayml.com/"},
+        {"name": "Kling", "kind": "commercial", "url": "https://kling.ai/"},
+        {"name": "Adobe Firefly", "kind": "commercial", "url": "https://firefly.adobe.com/"},
+        {"name": "Ideogram", "kind": "commercial", "url": "https://ideogram.ai/"},
+        {"name": "Black Forest Labs FLUX", "kind": "open-source", "url": "https://bfl.ai/"},
+        {"name": "ComfyUI", "kind": "open-source", "url": "https://www.comfy.org/"},
+        {"name": "Stable Diffusion", "kind": "open-source", "url": "https://stability.ai/"},
+        {"name": "Wan (Alibaba)", "kind": "open-source", "url": "https://github.com/Wan-Video/Wan2.2"},
+        {"name": "HunyuanVideo", "kind": "open-source", "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5"},
+        {"name": "fal.ai", "kind": "commercial", "url": "https://fal.ai/"},
+        {"name": "Replicate", "kind": "commercial", "url": "https://replicate.com/"}
+      ],
+      "mapTopics": ["Diffusion", "Image generation", "Video generation", "Multimodal models"]
+    },
+    {
+      "id": "robotics-stack",
+      "name": "Robotics / physical AI stack",
+      "description": "Robot foundation models (vision-language-action), simulators and open training libraries used to teach robots general skills.",
+      "tools": [
+        {"name": "NVIDIA Isaac GR00T", "kind": "open-source", "url": "https://www.nvidia.com/en-us/industries/robotics/isaac-groot/"},
+        {"name": "NVIDIA Isaac Lab / Isaac Sim", "kind": "open-source", "url": "https://github.com/isaac-sim/IsaacLab"},
+        {"name": "Hugging Face LeRobot", "kind": "open-source", "url": "https://github.com/huggingface/lerobot"},
+        {"name": "Physical Intelligence openpi (pi0)", "kind": "open-source", "url": "https://github.com/Physical-Intelligence/openpi"},
+        {"name": "MuJoCo", "kind": "open-source", "url": "https://github.com/google-deepmind/mujoco"},
+        {"name": "ROS 2", "kind": "open-source", "url": "https://docs.ros.org/"}
+      ],
+      "mapTopics": ["Robotics", "Vision-language-action models", "Reinforcement learning", "Simulation", "World models"]
+    }
+  ],
+  "productCategories": [
+    {"id": "chat-assistants", "name": "General chat assistants", "examples": ["ChatGPT", "Claude", "Gemini", "Grok"], "mapTopics": ["Large language models", "Chatbots"]},
+    {"id": "coding-agents", "name": "Coding agents and AI IDEs", "examples": ["Claude Code", "OpenAI Codex", "Cursor", "GitHub Copilot", "Devin"], "mapTopics": ["Agents", "Code generation"]},
+    {"id": "app-builders", "name": "App builders (vibe coding)", "examples": ["Lovable", "v0", "Bolt", "Replit"], "mapTopics": ["Code generation", "Agents"]},
+    {"id": "enterprise-copilots", "name": "Enterprise copilots and work assistants", "examples": ["Microsoft Copilot", "Gemini in Workspace", "Claude Cowork"], "mapTopics": ["Agents", "RAG"]},
+    {"id": "customer-support-agents", "name": "Customer-support agents", "examples": ["Intercom Fin", "Sierra", "Decagon", "Ada"], "mapTopics": ["Agents", "RAG", "Speech recognition"]},
+    {"id": "search-answer-engines", "name": "Search and answer engines", "examples": ["Perplexity", "Google AI Overviews", "ChatGPT search"], "mapTopics": ["RAG", "Information retrieval"]},
+    {"id": "deep-research-agents", "name": "Deep-research agents", "examples": ["ChatGPT deep research", "Gemini Deep Research", "Claude Research"], "mapTopics": ["Agents", "RAG"]},
+    {"id": "voice-agents", "name": "Voice agents", "examples": ["ElevenLabs Agents", "Vapi", "Retell AI", "Deepgram Voice Agent"], "mapTopics": ["Speech recognition", "Speech synthesis", "Agents"]},
+    {"id": "computer-use-agents", "name": "Computer-use and browser agents", "examples": ["Codex with computer use", "Claude computer use", "OpenAI Operator-style agents"], "mapTopics": ["Computer use", "Agents"]},
+    {"id": "health-ai", "name": "AI for health", "examples": ["Abridge", "Ambience Healthcare", "Heidi Health", "OpenEvidence"], "mapTopics": ["AI in healthcare", "Speech recognition", "RAG"]},
+    {"id": "legal-ai", "name": "AI for law", "examples": ["Harvey"], "mapTopics": ["AI in law", "Fine-tuning", "RAG"]},
+    {"id": "finance-ai", "name": "AI for finance", "examples": ["Hebbia", "Rogo"], "mapTopics": ["AI in finance", "RAG", "Agents"]},
+    {"id": "science-ai", "name": "AI for science and drug discovery", "examples": ["AlphaFold", "Isomorphic Labs", "AI-assisted drug programmes"], "mapTopics": ["AI for science", "Protein structure prediction"]},
+    {"id": "creative-tools", "name": "Creative image, video and audio tools", "examples": ["Midjourney", "Google Veo", "Kling", "Runway", "Adobe Firefly"], "mapTopics": ["Diffusion", "Image generation", "Video generation"]},
+    {"id": "productivity-meetings", "name": "Meeting and productivity tools", "examples": ["Granola", "Notion AI"], "mapTopics": ["Summarisation", "Speech recognition"]},
+    {"id": "companions", "name": "Companions and role-play", "examples": ["Character.ai"], "mapTopics": ["Chatbots"]},
+    {"id": "robots", "name": "General-purpose and humanoid robots", "examples": ["Figure", "Physical Intelligence", "NVIDIA GR00T-based humanoids"], "mapTopics": ["Robotics", "Vision-language-action models"]}
+  ],
+  "glossary": [
+    {"term": "harness", "plain": "Everything around a model that turns it into an agent: the loop, tools, prompts, memory and checks. Coding agent = model + harness.", "mapTopic": "Agents"},
+    {"term": "context engineering", "plain": "Choosing what goes into the model's limited context window at each step: instructions, files, tool results and memory.", "mapTopic": "Agents"},
+    {"term": "prompt engineering", "plain": "Writing instructions that get a model to behave the way you want.", "mapTopic": "Prompting"},
+    {"term": "RAG", "plain": "Retrieval-augmented generation: look up relevant documents first, then let the model answer using them.", "mapTopic": "RAG"},
+    {"term": "embeddings", "plain": "Lists of numbers that represent text or images so similar things end up close together.", "mapTopic": "Embeddings"},
+    {"term": "vector database", "plain": "A database that quickly finds the stored embeddings most similar to a query.", "mapTopic": "RAG"},
+    {"term": "tool calling", "plain": "The model asks to run a function such as search or a calculator, and the result is fed back to it.", "mapTopic": "Tool use"},
+    {"term": "MCP", "plain": "Model Context Protocol: a shared plug standard for connecting tools and data sources to any AI model.", "mapTopic": "Tool use"},
+    {"term": "A2A", "plain": "Agent2Agent: a protocol that lets agents built on different systems talk and hand off work.", "mapTopic": "Multi-agent systems"},
+    {"term": "structured outputs", "plain": "Forcing a model to reply in an exact format, such as JSON that matches a schema, so software can read it.", "mapTopic": "Structured outputs"},
+    {"term": "agent loop", "plain": "Think, act by calling a tool, look at the result, and repeat until the task is done.", "mapTopic": "Agents"},
+    {"term": "subagents", "plain": "Splitting a big job across several helper agents, for example one that does the work and one that checks it.", "mapTopic": "Multi-agent systems"},
+    {"term": "long-running agent", "plain": "An agent that keeps working across many sessions, leaving itself notes so each fresh session can pick up where the last one stopped.", "mapTopic": "Agents"},
+    {"term": "sandbox", "plain": "A locked-down computer where an agent can run code without harming anything real.", "mapTopic": "Agents"},
+    {"term": "computer use", "plain": "An agent operating a real screen by clicking, typing and reading what it sees.", "mapTopic": "Computer use"},
+    {"term": "evals", "plain": "Repeatable tests that score how well a model or agent does on the tasks you care about.", "mapTopic": "Evals"},
+    {"term": "LLM-as-judge", "plain": "Using one AI model to grade the answers of another.", "mapTopic": "Evals"},
+    {"term": "observability", "plain": "Recording every step an AI app took (prompts, tool calls, cost, time) so you can debug it.", "mapTopic": "Evals"},
+    {"term": "guardrails", "plain": "Real-time filters that block unsafe, private or off-topic inputs and outputs.", "mapTopic": "AI safety"},
+    {"term": "inference", "plain": "Running a trained model to get answers, as opposed to training it.", "mapTopic": "Inference"},
+    {"term": "tokens", "plain": "The word-pieces models read and write; also the unit AI usage is priced in.", "mapTopic": "Tokenization"},
+    {"term": "KV cache", "plain": "Memory of the model's work on earlier text, reused so repeated or continuing prompts are faster and cheaper.", "mapTopic": "Inference"},
+    {"term": "quantization", "plain": "Storing a model's numbers with fewer bits so it fits and runs on smaller hardware.", "mapTopic": "Quantization"},
+    {"term": "model routing", "plain": "Sending each request to the cheapest or fastest model that can handle it well.", "mapTopic": "Inference"},
+    {"term": "AI gateway", "plain": "A middleman in front of model calls that handles routing, fallbacks, budgets, logging and guardrails.", "mapTopic": "Inference"},
+    {"term": "fine-tuning", "plain": "Further training an existing model on your own examples to specialise it.", "mapTopic": "Fine-tuning"},
+    {"term": "LoRA", "plain": "A cheap way to fine-tune by training small add-on weights instead of the whole model. QLoRA does this on a compressed 4-bit model.", "mapTopic": "Fine-tuning"},
+    {"term": "reinforcement fine-tuning", "plain": "Improving a model by rewarding its good attempts (e.g. with GRPO) rather than showing it answers to copy.", "mapTopic": "Reinforcement learning"},
+    {"term": "RL environment", "plain": "A simulated workplace with mock apps, tasks and graders where models practise and get rewarded.", "mapTopic": "Reinforcement learning"},
+    {"term": "distillation", "plain": "Training a small model to imitate a bigger one, keeping much of the skill at lower cost.", "mapTopic": "Distillation"},
+    {"term": "small / on-device model", "plain": "A model compact enough to run on a laptop or phone, without the cloud.", "mapTopic": "On-device AI"},
+    {"term": "open-weight model", "plain": "A model whose trained weights are published so anyone can download, run and modify it.", "mapTopic": "Open-weight models"},
+    {"term": "vibe coding", "plain": "Building software by describing what you want to an AI and steering it, often without reading the code.", "mapTopic": "Code generation"},
+    {"term": "agentic inference", "plain": "Model calls made by agents rather than people; now most AI traffic.", "mapTopic": "Agents"},
+    {"term": "speech-to-speech", "plain": "A single model that listens to audio and replies in audio, without converting to text in between.", "mapTopic": "Speech recognition"},
+    {"term": "VLA model", "plain": "Vision-language-action model: sees through cameras, understands instructions and outputs robot movements.", "mapTopic": "Robotics"},
+    {"term": "inference cost curve", "plain": "The price of reaching a fixed level of AI ability keeps falling, about 47% per quarter since 2023, even as total spending rises.", "mapTopic": "Inference"}
+  ]
+}

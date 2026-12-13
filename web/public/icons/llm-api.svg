@@ -1,0 +1,30 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="wall-socket">
+<path id="Vector" d="M161 71H71C57.7452 71 47 81.7452 47 95V224C47 237.255 57.7452 248 71 248H161C174.255 248 185 237.255 185 224V95C185 81.7452 174.255 71 161 71Z" fill="#B8C4CC" stroke-width="6" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M116 204C141.957 204 163 182.957 163 157C163 131.043 141.957 110 116 110C90.0426 110 69 131.043 69 157C69 182.957 90.0426 204 116 204Z" fill="#B8C4CC" stroke-width="5" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M116 96C118.761 96 121 93.7614 121 91C121 88.2386 118.761 86 116 86C113.239 86 111 88.2386 111 91C111 93.7614 113.239 96 116 96Z" fill="#B8C4CC" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M113 91H119" stroke-width="3" stroke-linecap="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M116 233C118.761 233 121 230.761 121 228C121 225.239 118.761 223 116 223C113.239 223 111 225.239 111 228C111 230.761 113.239 233 116 233Z" fill="#B8C4CC" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M113 228H119" stroke-width="3" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="power-cable">
+<path id="Vector_7" d="M116 187V264C116 298 147 309 187 309H260C319 309 363 273 363 204" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M116 187V264C116 298 147 309 187 309H260C319 309 363 273 363 204" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#FA8F3E"/>
+</g>
+<g id="plug">
+<path id="Vector_9" d="M121 174H111C107.686 174 105 176.686 105 180V194C105 197.314 107.686 200 111 200H121C124.314 200 127 197.314 127 194V180C127 176.686 124.314 174 121 174Z" fill="#FA8F3E" stroke-width="5" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M129 130H103C94.7157 130 88 136.716 88 145V168C88 176.284 94.7157 183 103 183H129C137.284 183 144 176.284 144 168V145C144 136.716 137.284 130 129 130Z" fill="#FA8F3E" stroke-width="6" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M100 146V166M132 146V166" stroke-width="4" stroke-linecap="round" stroke="#1D1D1B"/>
+</g>
+<g id="cloud">
+<path id="Vector_12" d="M298 211C276 211 260 196 260 176C260 158 272 144 289 140C286 116 304 96 327 96C335 96 342 98 348 102C358 84 376 75 393 80C414 84 426 100 427 119C450 120 467 137 467 159C467 181 452 196 432 198C428 207 418 211 406 211H298Z" fill="#3FA7D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="coin-meter">
+<path id="Vector_13" d="M280 263H241C233.82 263 228 268.82 228 276V322C228 329.18 233.82 335 241 335H280C287.18 335 293 329.18 293 322V276C293 268.82 287.18 263 280 263Z" fill="#FFD23F" stroke-width="6" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_14" d="M260.5 300C268.232 300 274.5 293.732 274.5 286C274.5 278.268 268.232 272 260.5 272C252.768 272 246.5 278.268 246.5 286C246.5 293.732 252.768 300 260.5 300Z" fill="#FFD23F" stroke-width="4" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M260.5 280V292" stroke-width="4" stroke-linecap="round" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M272.5 312H248.5C247.119 312 246 313.119 246 314.5C246 315.881 247.119 317 248.5 317H272.5C273.881 317 275 315.881 275 314.5C275 313.119 273.881 312 272.5 312Z" fill="#1D1D1B" stroke-width="2" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

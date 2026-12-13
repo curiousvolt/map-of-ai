@@ -1,0 +1,75 @@
+{
+  "time-series": {
+    "whatItIs": "A time series is a list of measurements taken in order over time, such as hourly electricity use, daily sales or a patient's heart rate. Forecasting means predicting the next values while accounting for seasonal patterns, long-term trends and sudden breaks. Methods range from classic statistics like ARIMA to gradient-boosted trees and, most recently, large pretrained forecasting models.",
+    "inRealLife": "Supermarkets forecast how much milk each store will sell next week, and power companies forecast tomorrow's electricity demand hour by hour so they can schedule power stations. Your smartwatch also watches your heart-rate series and flags readings that break your usual pattern.",
+    "howItWorks": [
+      "Collect past measurements in time order, plus helpful extras like holidays or weather.",
+      "Fit a model that learns trends, weekly or yearly cycles, and how recent values predict later ones.",
+      "Predict future values with a range of uncertainty, then update as fresh data arrives."
+    ],
+    "whyItMatters": "Forecasts drive everyday decisions about stock levels, staffing, energy and money, so small accuracy gains are worth a lot. In the M5 forecasting competition on Walmart sales data, gradient-boosted trees such as LightGBM dominated the leaderboard, showing that classic machine learning still shines on this kind of data. Since 2024, researchers have built foundation models for time series, such as Google's TimesFM and Amazon's Chronos, which are pretrained on large collections of series and can forecast new ones with no extra training.",
+    "sources": [
+      "https://doi.org/10.1016/j.ijforecast.2021.11.013",
+      "https://arxiv.org/abs/2310.10688",
+      "https://arxiv.org/abs/2403.07815"
+    ]
+  },
+  "robustness": {
+    "whatItIs": "A model is robust when it keeps working as conditions change. Distribution shift happens when real-world data differs from the training data, for example photos from a new hospital's scanner or a different country's road signs. Adversarial examples are a sharper case: tiny, carefully chosen changes to an input, often invisible to people, that flip a model's answer.",
+    "inRealLife": "A skin-condition app trained mostly on photos of light skin may miss problems on darker skin, and a self-driving system tuned in sunny weather can struggle in snow. Engineers test for these gaps before launch because the real world rarely looks exactly like the training set.",
+    "howItWorks": [
+      "Test the model on data from new places, times or groups, not just a held-out slice.",
+      "Search for small input changes or hidden shortcuts that make the model fail.",
+      "Retrain with more varied data or robust training methods, then retest on the hardest cases."
+    ],
+    "whyItMatters": "Benchmark scores can overstate how well a model works in practice. When researchers rebuilt the ImageNet test set by carefully copying the original process, image classifiers lost 11% to 14% accuracy, and the 2021 WILDS benchmark found similar drops across real shifts between hospitals, wildlife camera traps and satellite regions. Adversarial examples, first reported in 2013, still matter for safety-critical systems and now extend to language models through crafted prompts.",
+    "sources": [
+      "https://arxiv.org/abs/1902.10811",
+      "https://arxiv.org/abs/2012.07421",
+      "https://arxiv.org/abs/1312.6199"
+    ]
+  },
+  "military-ai": {
+    "whatItIs": "Military AI covers the use of machine learning in defence: spotting objects in surveillance footage, planning logistics, guiding drones and helping analysts choose targets. The most debated part is lethal autonomous weapons, systems that can select and attack a target without a person approving each strike. Supporters argue AI can be faster and more precise, while critics worry about errors, accountability and an arms race.",
+    "inRealLife": "Coverage of recent wars regularly describes small drones that use onboard vision to stay locked on a target in the final moments of flight, even when radio links are jammed. Older defensive systems, such as ship-mounted guns that shoot down incoming missiles, have fired automatically for decades because there is no time for a person to react.",
+    "howItWorks": [
+      "Sensors such as cameras, radar and drones collect huge streams of battlefield data.",
+      "Vision and pattern models flag objects, people or vehicles and suggest possible targets.",
+      "A person approves each action, or in autonomous modes the system acts within preset limits."
+    ],
+    "whyItMatters": "Military use is one of the highest-stakes questions in AI governance, because mistakes can cost lives and responsibility can blur when software helps choose targets. On 2 December 2024, the UN General Assembly adopted Resolution 79/62 on lethal autonomous weapons systems by 166 votes to 3, with 15 abstentions, and called for wider talks in 2025. Countries still disagree on whether to ban some systems outright or simply require meaningful human control over them.",
+    "sources": [
+      "https://digitallibrary.un.org/record/4068497?ln=en",
+      "https://www.hrw.org/news/2024/12/05/killer-robots-un-vote-should-spur-treaty-negotiations"
+    ]
+  },
+  "industry-logistics": {
+    "whatItIs": "Industrial AI applies vision, forecasting and optimisation to physical operations. Cameras check products for defects on production lines, sensor models predict when a machine will break so it can be fixed first, and planning software routes vehicles and warehouse robots. On farms, the same ideas guide machines that treat each plant individually instead of a whole field at once.",
+    "inRealLife": "John Deere's See & Spray sprayers use cameras to spot weeds among crops and spray herbicide only where it is needed. Inside Amazon's warehouses, fleets of mobile robots carry shelves and parcels to workers, coordinated by software that plans their routes.",
+    "howItWorks": [
+      "Sensors, cameras and machine logs stream data from equipment, vehicles, warehouses or fields.",
+      "Models spot defects, predict failures or forecast demand from those readings.",
+      "Planning software turns predictions into schedules, robot routes or precise machine actions."
+    ],
+    "whyItMatters": "Physical industries are where AI turns into real savings in materials, fuel and time. John Deere reported that See & Spray cut herbicide use by an average of 59% across more than 1 million acres in the 2024 season, saving an estimated 8 million gallons of herbicide mix. In 2025, Amazon said it had deployed its millionth robot and introduced DeepFleet, a foundation model that coordinates robot traffic and cut fleet travel time by 10%.",
+    "sources": [
+      "https://www.deere.com/en-us/john-deere-news/see-spray-59-percent-herbicide-savings",
+      "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+      "https://www.amazon.science/blog/amazon-builds-first-foundation-model-for-multirobot-coordination"
+    ]
+  },
+  "neuro-ai": {
+    "whatItIs": "AI and neuroscience have shaped each other from the start: artificial neurons and convolutional networks were loosely modelled on the brain. Today the influence also runs the other way, with machine learning used to read brain signals, map neurons and test theories of how the brain computes. Brain-computer interfaces (BCIs) use AI to turn recorded brain activity into text, speech or cursor movements.",
+    "inRealLife": "People paralysed by illness or injury have used experimental brain implants to type, move a computer cursor or produce speech just by attempting to move or speak. Hospitals also use increasingly AI-based software to analyse brainwave (EEG) recordings when diagnosing conditions such as epilepsy.",
+    "howItWorks": [
+      "Electrodes or scanners record activity from many neurons while a person thinks, moves or speaks.",
+      "A neural network learns to map those activity patterns to intended words, sounds or movements.",
+      "The decoded output drives a screen, speaker or device, improving as the user practises."
+    ],
+    "whyItMatters": "Medical BCIs are one of AI's most direct ways to restore lost abilities. In a 2023 Nature study, a speech implant let a person with ALS communicate at 62 words per minute, 3.4 times faster than the previous record, with a 23.8% word error rate on a 125,000-word vocabulary. In 2025, the MICrONS project published a map of mouse visual cortex covering more than 200,000 cells and about half a billion synapses, giving researchers a detailed look at real neural circuits.",
+    "sources": [
+      "https://www.nature.com/articles/s41586-023-06377-x",
+      "https://www.nature.com/articles/s41586-025-08790-w"
+    ]
+  }
+}

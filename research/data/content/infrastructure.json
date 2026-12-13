@@ -1,0 +1,179 @@
+{
+  "gpu": {
+    "whatItIs": "A graphics processing unit (GPU) is a computer chip packed with thousands of small arithmetic cores that run calculations in parallel. While a standard computer processor (CPU) handles a few complex jobs in order, a GPU excels at multiplying large grids of numbers at the same time. That exact operation is what neural networks perform billions of times when learning patterns or generating answers.",
+    "inRealLife": "Inside a gaming laptop or desktop, a GPU renders 3D game scenes and speeds up video editing. Behind the scenes in cloud data centres, specialised GPUs run the maths whenever you ask a chatbot a question or generate an image.",
+    "howItWorks": [
+      "Software loads a model's weights, its learned numerical settings, into the chip's fast high-bandwidth memory.",
+      "Special matrix units called tensor cores multiply large grids of numbers simultaneously across thousands of parallel threads.",
+      "Results return to memory and feed into the next layer until the full output is ready."
+    ],
+    "whyItMatters": "Modern deep learning took off once researchers began using NVIDIA's CUDA programming platform to run neural networks on GPUs. According to Epoch AI's trends tracker, AI chip performance per dollar has grown by 49% per year since 2023, while frontier language model training compute, the total computational work spent training a model, has grown roughly fivefold each year since 2020. By 2025 and 2026, hardware design has shifted from single cards to liquid-cooled racks such as NVIDIA's GB200 NVL72, which links 72 Blackwell GPUs so they behave like one giant chip.",
+    "sources": [
+      "https://developer.nvidia.com/cuda-zone",
+      "https://epoch.ai/trends",
+      "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+    ]
+  },
+  "ai-accelerators": {
+    "whatItIs": "Custom AI chips are application-specific integrated circuits (ASICs), silicon built from the ground up for one job: running neural network maths. Unlike general-purpose graphics chips, they omit video rendering circuitry and devote almost their entire surface to matrix multipliers and fast on-chip memory. Major cloud providers and hardware startups design them to cut electricity bills and reduce reliance on a single GPU supplier.",
+    "inRealLife": "When organisations train or run large models on Google Cloud TPUs or Amazon Web Services Trainium servers, custom AI silicon does the work instead of standard GPUs. Smaller custom chips called neural processing units (NPUs) also sit inside modern laptops and smartphones to run background features like voice transcription and photo cleanup without draining the battery.",
+    "howItWorks": [
+      "A compiler translates model code from frameworks like PyTorch or JAX into instructions tailored to the chip.",
+      "Numbers stream through grids of matrix-multiply units, staying on chip to avoid slow memory transfers.",
+      "Built-in links pass partial results straight between neighbouring chips without routing through a standard server processor."
+    ],
+    "whyItMatters": "Custom silicon has become a serious alternative to GPUs for both training and serving models at scale. Google's seventh-generation TPU, Ironwood (TPU7x), connects up to 9,216 liquid-cooled chips in a single pod reaching 42.5 exaflops, or quintillions of low-precision (FP8) calculations per second, while Amazon's 3-nanometre Trainium3 packs 144 gigabytes of high-bandwidth memory per chip. The main open challenge is software maturity, because building compilers and libraries that rival the ease and breadth of NVIDIA's CUDA ecosystem remains difficult.",
+    "sources": [
+      "https://cloud.google.com/tpu/docs/intro-to-tpu",
+      "https://cloud.google.com/tpu/docs/tpu7x",
+      "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/general/arch/trainium3/trainium3-arch.html"
+    ]
+  },
+  "chip-supply-chain": {
+    "whatItIs": "The AI semiconductor supply chain is the global network of specialised factories, precision tools, and component makers needed to turn a chip blueprint into physical hardware. No single company or country handles every step: one firm designs the chip, another builds the light-printing machines, a foundry etches the silicon, and memory makers supply stacked high-bandwidth memory (HBM). Because leading-edge AI chips sit at the centre of economic and national security competition, governments increasingly restrict who can buy them through export controls.",
+    "inRealLife": "Whenever a new AI feature has a waitlist, cloud GPU rental prices climb, or news headlines cover trade restrictions on advanced chips, this supply chain is the reason. Every AI chatbot query depends on silicon wafers etched in Taiwan with lithography machines built in the Netherlands and paired with memory made mainly in South Korea and the United States.",
+    "howItWorks": [
+      "Extreme ultraviolet (EUV) lithography machines from ASML project tiny light patterns onto silicon wafers to print microscopic circuits.",
+      "Foundries such as TSMC etch billions of transistors onto each wafer and cut it into individual logic chips.",
+      "Advanced packaging bonds those logic chips beside tall stacks of high-bandwidth memory on a shared silicon base."
+    ],
+    "whyItMatters": "Physical manufacturing limits now set the pace of AI hardware growth. An Epoch AI analysis of 2025 chip production found that the four largest AI chip designers (NVIDIA, AMD, Google, and Amazon) used only about 12% of global leading-edge logic wafer capacity, yet consumed roughly 90% of global CoWoS advanced packaging and HBM supply, with HBM alone making up 63% of chip component costs. Upstream, ASML remains the world's sole maker of EUV lithography machines, reporting 32.7 billion euros in 2025 net sales as foundries race to expand factory capacity.",
+    "sources": [
+      "https://epoch.ai/blog/advanced-packaging-and-hbm-not-logic-dies-were-the-bottlenecks-on-ai-chip-production-in-2025",
+      "https://www.asml.com/en/news/press-releases/2026/2025-q4-and-full-year-results"
+    ]
+  },
+  "data-centres": {
+    "whatItIs": "AI data centres are warehouse-scale buildings designed to house tens or hundreds of thousands of AI chips working together. Compared with older cloud facilities that host websites and databases, AI buildings pack far more electrical power and heat into every cabinet, requiring liquid cooling pipes directly attached to the chips. Alongside major cloud providers called hyperscalers, specialist GPU-cloud operators known as neoclouds build and rent out these clusters.",
+    "inRealLife": "Every time you open an AI assistant, translate a page, or ask a coding tool to review a file, your request travels over the internet to a data centre, often hundreds of miles away. Residents near newly built campuses also encounter them through construction booms, new electrical substations, and local debates over land and water use.",
+    "howItWorks": [
+      "High-voltage power lines and backup generators feed electricity into rows of tightly packed server racks.",
+      "Liquid cooling loops pump chilled fluid past hot AI chips to prevent overheating during continuous calculations.",
+      "Scheduling software distributes training jobs and live user requests across thousands of linked machines."
+    ],
+    "whyItMatters": "Building AI data centres has turned into one of the largest physical infrastructure races in technology. Epoch AI's tracking of frontier clusters shows that the record IT power capacity, the electricity drawn directly by computing hardware, of a single AI data centre campus has doubled roughly every 10 months since mid-2024, pushing leading sites toward the 1-gigawatt mark. Meanwhile, Menlo Ventures estimated in November 2026 that enterprise spending reached 99.5 billion dollars on AI deployment infrastructure alongside 87.2 billion dollars on training compute, making construction speed and power supply central bottlenecks.",
+    "sources": [
+      "https://epoch.ai/data-insights/largest-ai-data-center-power",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    ]
+  },
+  "energy": {
+    "whatItIs": "Energy and power for AI refers to the electricity and cooling water required to train foundation models and serve millions of daily queries. Training a frontier model can run thousands of power-hungry chips nonstop for months, while serving live answers requires continuous power around the clock. Operators track efficiency using power usage effectiveness (PUE), the ratio of a facility's total energy use to the electricity that actually reaches its computing chips.",
+    "inRealLife": "A single chat message uses only a tiny amount of electricity, but billions of daily queries add up across regional power grids. In areas with dense clusters of data centres, utilities face long queues for new grid connections and communities debate how new power plants and electricity costs should be shared.",
+    "howItWorks": [
+      "Power plants generate electricity and send it through high-voltage grids and local substations to data centres.",
+      "Chips turn nearly all of that electrical energy into heat while training models and generating answers.",
+      "Cooling towers, chillers, and liquid loops carry heat away, using extra power and often water."
+    ],
+    "whyItMatters": "Access to reliable electricity has become a primary limit on where and how fast AI labs can expand. In its Energy and AI report, the International Energy Agency (IEA) projected that global data centre electricity use will more than double from an estimated 415 terawatt-hours (TWh) in 2024 to around 945 TWh by 2030, slightly more than Japan's current total, though still just under 3% of global demand. Meanwhile, an Epoch AI and EPRI analysis estimated that a single frontier AI training run could require 4 to 16 gigawatts of power by 2030, pushing technology firms into long-term deals for nuclear, natural gas, and renewable generation.",
+    "sources": [
+      "https://www.iea.org/reports/energy-and-ai/executive-summary",
+      "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai",
+      "https://epoch.ai/blog/power-demands-of-frontier-ai-training"
+    ]
+  },
+  "networking": {
+    "whatItIs": "Networking and interconnect are the high-speed cables, switches, and protocols that move numbers between AI chips during training and serving. Engineers split these links into two layers: scale-up interconnects such as NVIDIA's NVLink wire neighbouring chips inside one rack at extreme bandwidth (data-transfer speed), while scale-out fabrics such as InfiniBand or AI-tuned Ethernet link thousands of racks across a data centre. Without fast links, expensive GPUs sit idle waiting for numbers from other chips.",
+    "inRealLife": "Whenever a large AI model replies to you quickly, its weights (the learned numbers inside the model) are often spread across several GPUs that must exchange partial results at every word generated. High-speed interconnects keep that split invisible so answers stream smoothly onto your screen instead of stalling.",
+    "howItWorks": [
+      "Chips inside a rack share memory directly over short copper or optical scale-up links such as NVLink.",
+      "Dedicated network adapters move data straight between GPU memories across servers, bypassing slower standard processors.",
+      "High-speed switches coordinate synchronised data exchanges across racks so every chip stays updated without traffic jams."
+    ],
+    "whyItMatters": "As models outgrow individual chips, interconnect speed directly limits how efficiently large clusters run. NVIDIA's fifth-generation NVLink provides 1.8 terabytes per second of bidirectional bandwidth per Blackwell GPU, totalling 130 terabytes per second across a 72-GPU rack so the whole cabinet behaves as one compute unit. Across racks, open-standard Ethernet is challenging proprietary InfiniBand: in June 2025 the Ultra Ethernet Consortium published its 1.0 specification, redesigned to carry heavy AI cluster traffic with low delay and minimal data loss.",
+    "sources": [
+      "https://www.nvidia.com/en-us/data-center/nvlink/",
+      "https://www.ultraethernet.org/specification-history"
+    ]
+  },
+  "distributed-training": {
+    "whatItIs": "Distributed training coordinates hundreds or thousands of chips to train a single AI model together as one job. Because modern frontier models contain far too many parameters, the adjustable numbers a model learns, to fit inside one chip's memory, software splits both the training data and the model itself across the cluster. Techniques such as DeepSpeed's ZeRO and PyTorch's Fully Sharded Data Parallel (FSDP) also shard, or slice up, memory-heavy training states so chips do not store duplicate copies.",
+    "inRealLife": "Every general-purpose assistant you chat with, translate text with, or use to generate images exists because distributed training compressed years of single-chip computation into weeks or months. Without it, frontier models with hundreds of billions of parameters could neither fit in memory nor finish training within a practical budget.",
+    "howItWorks": [
+      "Training software splits data batches, model layers, and weight slices across thousands of linked chips.",
+      "Each chip computes gradients, the small adjustments needed to reduce errors, on its assigned piece of data.",
+      "Chips synchronise those updates over high-speed networks and periodically save checkpoints in case hardware fails."
+    ],
+    "whyItMatters": "At cluster scale, keeping thousands of chips healthy is just as hard as making them fast. Meta's Llama 3 technical report documented 419 unexpected interruptions during a 54-day training run on 16,384 NVIDIA H100 GPUs, roughly one failure every three hours, mostly from faulty GPUs and memory. To stop a single broken chip from halting an entire cluster, 2026 research on Fault Tolerant HSDP by Meta and collaborators isolates and restarts only the failed replica group, cutting recovery stalls from 10 minutes to 3 minutes and raising effective training time from 44% to 80% in their large-scale evaluations.",
+    "sources": [
+      "https://arxiv.org/abs/1910.02054",
+      "https://arxiv.org/abs/2407.21783",
+      "https://arxiv.org/abs/2602.00277"
+    ]
+  },
+  "frameworks": {
+    "whatItIs": "Deep learning frameworks are Python software toolkits that provide ready-made building blocks for neural networks, from attention layers to memory management across chips. Their core feature is automatic differentiation (autograd), which works out the exact numerical adjustment each weight needs during training so engineers never have to do the calculus by hand. PyTorch leads research and general development, JAX is widely used on Google TPUs and large clusters, and TensorFlow remains common in established enterprise and mobile deployments.",
+    "inRealLife": "Almost every modern AI product you use, from speech transcription tools to coding assistants and photo editors, was written and trained inside a framework like PyTorch or JAX. When a student or startup engineer tests a new model idea on a laptop, they usually start by importing one of these libraries rather than writing raw chip code.",
+    "howItWorks": [
+      "Developers assemble a model in Python by chaining layers that operate on multi-dimensional number arrays called tensors.",
+      "The framework records each calculation during a forward pass, then runs autograd backward to compute weight updates.",
+      "A compiler or runtime turns those Python operations into fast machine instructions for GPUs, TPUs, or standard processors."
+    ],
+    "whyItMatters": "Frameworks have moved from running line by line in Python toward automatic compilation, where PyTorch's torch.compile and JAX's XLA compiler fuse separate steps into faster chip code without rewriting the model. Open-source AI tooling is also consolidating under shared governance: in 2025 the PyTorch Foundation expanded into an umbrella organisation adding 16 corporate members and bringing the vLLM serving engine, DeepSpeed training library, and Ray compute framework under one roof. An open challenge is keeping that automatic compilation easy to debug when custom models break optimisation rules or move onto non-NVIDIA hardware.",
+    "sources": [
+      "https://pytorch.org/docs/stable/torch.compiler.html",
+      "https://pytorch.org/blog/pytorch-foundation-in-2025-a-year-in-review-and-the-road-ahead/",
+      "https://docs.jax.dev/"
+    ]
+  },
+  "gpu-kernels": {
+    "whatItIs": "A GPU kernel is a small, specialised program that runs directly across thousands of threads on a graphics chip to perform one mathematical step, such as matrix multiplication or attention. Because modern chips calculate far faster than they can shuttle data to and from main memory, engineers use compilers and hand-tuned kernels to perform kernel fusion, combining several steps into one trip to memory. Languages like NVIDIA's CUDA and OpenAI's Python-like Triton, alongside compilers such as XLA and torch.compile, translate high-level model code into these tight hardware routines.",
+    "inRealLife": "When a chatbot starts answering almost immediately and handles a long document without slowing down, optimised attention kernels such as FlashAttention are doing the heavy lifting underneath. Faster kernels lower cloud electricity bills, helping AI providers serve quick, affordable chat and coding tools.",
+    "howItWorks": [
+      "A compiler inspects the model's maths graph and merges neighbouring operations to avoid redundant memory reads and writes.",
+      "Each kernel loads small tiles of numbers into fast on-chip memory rather than fetching from slower main memory.",
+      "Thousands of chip threads run the fused calculation in parallel and write only the final result back."
+    ],
+    "whyItMatters": "Smart kernels often unlock speedups comparable to buying newer hardware. The original FlashAttention algorithm sped up attention, the step where language models weigh relationships between words, by keeping intermediate numbers inside fast on-chip memory. By March 2026, FlashAttention-4 reached 1,613 trillion operations per second (71% of peak hardware speed) on NVIDIA Blackwell B200 GPUs, running up to 2.7 times faster than Triton-compiled baselines while cutting compile times 20 to 30 times by moving from C++ templates to Python-embedded CuTe-DSL.",
+    "sources": [
+      "https://arxiv.org/abs/2205.14135",
+      "https://arxiv.org/abs/2603.05451",
+      "https://triton-lang.org/"
+    ]
+  },
+  "model-hubs": {
+    "whatItIs": "Model hubs are public online repositories, much like GitHub for software, where researchers and companies upload trained AI models, training datasets, and live interactive demos. Each upload usually includes a model card, a short fact sheet explaining how the model was trained, tested, and licensed, along with weight files stored in secure formats like safetensors that load quickly without running risky hidden code. Companion open-source libraries such as Hugging Face Transformers let developers download and run thousands of different models through one consistent interface.",
+    "inRealLife": "If you have ever tried a free browser demo that removes photo backgrounds, transcribes a voice note, or compares two chatbots on Hugging Face Spaces, you have used a model hub directly. Behind the scenes, startups and researchers pull models and datasets from hubs every day instead of training from scratch.",
+    "howItWorks": [
+      "Creators upload model weight files, configuration files, and a model card to a version-controlled online repository.",
+      "Users search by task, size, or licence and inspect evaluation notes before downloading the files.",
+      "Standard libraries fetch the weights locally or route requests to hosted servers through one shared software interface."
+    ],
+    "whyItMatters": "Shared hubs and file standards turned AI from isolated lab code into a remixable ecosystem where new releases spread worldwide within hours of publication. On August 21, 2026, Hugging Face reported that its Hub had crossed 3 million public models, noting that while the first million took years, the second and third million each arrived in roughly eleven months. As catalogues reach millions of fine-tuned variants, key challenges in 2026 include verifying model origins, keeping unsafe files out with formats like safetensors, and helping developers separate genuinely strong releases from noisy clones.",
+    "sources": [
+      "https://huggingface.co/docs/hub/index",
+      "https://huggingface.co/docs/safetensors/index",
+      "https://huggingface.co/blog/three-million-models-and-counting"
+    ]
+  },
+  "open-weight-models": {
+    "whatItIs": "Open-weight models are AI systems whose trained parameters, the billions of learned numerical weights that store their abilities, are published for anyone to download, run on their own hardware, and fine-tune. Unlike proprietary models accessible only through a company's paid website or application programming interface (API), open-weight releases give developers full control over privacy, customisation, and hosting costs. They are distinct from strictly open-source AI, because most labs publish the final weights under various licences while keeping their raw training data and full training code private.",
+    "inRealLife": "Hospitals, banks, and software companies often host open-weight models such as Qwen, DeepSeek, or Llama on their own private servers so sensitive customer records never leave their network. Hobbyists and developers also download smaller open-weight models to power free offline coding helpers and personal assistants.",
+    "howItWorks": [
+      "A lab trains a base model on large clusters and publishes the final weight files under a licence.",
+      "Developers download the weights and optionally adapt them to specialist tasks using lightweight fine-tuning add-ons.",
+      "Serving engines or local apps load the weights to generate answers on private servers or personal devices."
+    ],
+    "whyItMatters": "Open-weight models have narrowed the gap with closed frontier systems and reshaped global AI competition. Stanford's 2026 AI Index reported that by March 2026 the top closed-weight model led the top open-weight model by 3.3% on public human-preference Arena scores, while the 2026 State of AI Report found Alibaba's Qwen overtaking Meta's Llama in research paper mentions as Chinese open-weight families grew from 9% to 31% of mentions. In enterprise use, Menlo Ventures estimated in November 2026 that open-weight models handled 19% of enterprise AI tokens, the word pieces models process, while accounting for only 4% of deployment spend, with Chinese labs taking 89% of that open-weight spend.",
+    "sources": [
+      "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "https://www.stateof.ai/2026-explore/research",
+      "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    ]
+  },
+  "local-ai": {
+    "whatItIs": "Local and on-device AI means running a trained neural network directly on a personal computer, smartphone, or embedded gadget instead of sending requests to a remote cloud server. Because consumer devices have far less memory and battery power than data centres, local AI relies on smaller language models and quantisation, a compression method that stores model weights using fewer bits. Modern laptops and phones pair these compressed models with dedicated neural processing units (NPUs) or unified memory chips so answers stay private, fast, and usable offline.",
+    "inRealLife": "When an iPhone summarises notifications or rewrites notes locally using Apple Intelligence, or when a developer runs an open-weight assistant on a laptop with llama.cpp while offline on a flight, the model executes entirely on the device. Your prompts and files remain on your own hardware with no per-message cloud fee.",
+    "howItWorks": [
+      "A compact model is compressed via quantisation into smaller files, such as GGUF, to fit device memory.",
+      "A local runtime like llama.cpp or Apple's MLX loads those weights into system or graphics memory.",
+      "The device's processor, GPU, or NPU generates word pieces called tokens locally without sending data to external servers."
+    ],
+    "whyItMatters": "On-device AI has moved from hobbyist experiments into standard operating systems and developer toolkits because it reduces cloud server costs and protects user privacy. In its 2025 Foundation Language Models technical report, Apple detailed how its roughly 3-billion-parameter on-device model uses quantisation-aware training to compress weights to an average of 2 bits per weight while sharing attention memory across layers to cut memory overhead by 37.5%. Meanwhile, open-source runtimes such as llama.cpp and Apple's MLX framework let laptops run capable models offline, though fitting long conversations and multi-step reasoning into phone-sized memory remains an active research limit.",
+    "sources": [
+      "https://machinelearning.apple.com/papers/apple_intelligence_foundation_language_models_tech_report_2025.pdf",
+      "https://github.com/ggml-org/llama.cpp",
+      "https://github.com/ml-explore/mlx"
+    ]
+  }
+}

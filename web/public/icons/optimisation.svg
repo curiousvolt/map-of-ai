@@ -1,0 +1,22 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="valley">
+<path id="Vector" d="M36 110C100 110 125 237 226 277C307 310 378 225 476 126V181C378 280 307 365 226 332C125 292 100 165 36 165V110Z" fill="#59CD90"/>
+<path id="Vector_2" d="M36 137C100 137 125 264 226 304C307 337 378 252 476 153V181C378 280 307 365 226 332C125 292 100 165 36 165V137Z" fill="#3FA7D6"/>
+<path id="Vector_3" d="M36 137C100 137 125 264 226 304C307 337 378 252 476 153" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M36 110C100 110 125 237 226 277C307 310 378 225 476 126V181C378 280 307 365 226 332C125 292 100 165 36 165V110Z" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="motion-arrow">
+<path id="Vector_5" d="M65 59C91 70 108 94 120 124" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M103 116L120 124L125 105" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="rolling-ball">
+<path id="Vector_7" d="M148 218C162.912 218 175 205.912 175 191C175 176.088 162.912 164 148 164C133.088 164 121 176.088 121 191C121 205.912 133.088 218 148 218Z" fill="#EE4B3E" stroke-width="5" stroke="#1D1D1B"/>
+</g>
+<g id="goal-flag">
+<path id="Vector_8" d="M267 184L327 202L267 222V184Z" fill="#FFD23F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_9" d="M267 179V283" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M258 284H276" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</svg>

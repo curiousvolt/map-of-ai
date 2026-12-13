@@ -1,0 +1,120 @@
+---
+/* One static page per topic: shareable, search-engine friendly, and links back into the map at that topic. */
+import Base from '../../layouts/Base.astro';
+import data from '../../data/map.json';
+import { iconFor } from '../../data/icons';
+import { domainOf } from '../../scripts/card';
+import { PORTFOLIO_URL } from '../../scripts/chrome/share';
+import { u } from '../../scripts/base';
+
+export function getStaticPaths() {
+  return data.topics.map(t => ({ params: { id: t.id } }));
+}
+const { id } = Astro.params;
+const t: any = data.topics.find(x => x.id === id)!;
+const reg = data.regions.find(r => r.id === t.region)!;
+const byId = Object.fromEntries(data.topics.map(x => [x.id, x]));
+const links = (t.connections ?? []).filter((c: any) => byId[c.to]);
+const backlinks = data.topics.filter((x: any) => x.id !== t.id && x.connections?.some((c: any) => c.to === t.id));
+const regionTopics = data.topics.filter(x => x.region === t.region);
+const idx = regionTopics.findIndex(x => x.id === t.id);
+const prevTopic = regionTopics[(idx - 1 + regionTopics.length) % regionTopics.length];
+const nextTopic = regionTopics[(idx + 1) % regionTopics.length];
+const steps: string[] = Array.isArray(t.howItWorks) ? t.howItWorks.filter(Boolean) : [];
+const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//i.test(s));
+---
+<Base title={`${t.name} · Map of AI`} description={t.oneLiner} active={null} bodyClass="grid-bg" ogImage={`/og/${t.id}.png`}>
+  <main class="wrap">
+    <article
+      class="page glass"
+      id="topic-page"
+      style={`--tint:${reg.color}`}
+      data-topic-id={t.id}
+      data-topic-name={t.name}
+      data-topic-one={t.oneLiner}
+    >
+      <div class="ic" set:html={t.iconFile ? `<img src="${u(t.iconFile)}" alt="">` : iconFor(t.icon)} />
+      <div class="reg">{reg.name}</div>
+      <h1>{t.name}</h1>
+      <p class="one">{t.oneLiner}</p>
+      <div class="act-row">
+        <button type="button" class="act-btn" id="tshare" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="2.2"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="14.5" cy="15.5" r="2.2"/><path d="M7.5 8.9l5-3.3M7.5 11.1l5 3.3"/></svg>
+          Share
+        </button>
+      </div>
+      {t.whatItIs && <section><h2>What it is</h2><p>{t.whatItIs}</p></section>}
+      {t.inRealLife && <section><h2>In real life</h2><p>{t.inRealLife}</p></section>}
+      {t.howItWorks && (steps.length > 0 || typeof t.howItWorks === 'string') && <section><h2>How it works</h2>
+        {Array.isArray(t.howItWorks)
+          ? <ol class="steps">{steps.map((s: string) => <li><span>{s}</span></li>)}</ol>
+          : <p>{t.howItWorks}</p>}
+      </section>}
+      {t.whyItMatters && <section><h2>Why it matters</h2><p>{t.whyItMatters}</p></section>}
+      {links.length > 0 && <section><h2>Connected to</h2><ul class="chips">{links.map((c: any) => <li><a class="chip" href={u(`/topic/${c.to}`)}>{c.relation} · {byId[c.to].name}</a></li>)}</ul></section>}
+      {t.subTerms?.length > 0 && <section><h2>Key terms</h2><ul class="chips">{t.subTerms.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul></section>}
+      {t.roles?.length > 0 && <section><h2>Who works on this</h2><ul class="chips">{t.roles.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul></section>}
+      {t.tools?.length > 0 && <section><h2>Tools people use</h2><ul class="chips">{t.tools.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul></section>}
+      {t.startups?.length > 0 && <section><h2>Startups here</h2><ul class="chips">{t.startups.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul></section>}
+      {sources.length > 0 && <section><h2>Go deeper</h2><ul class="src">{sources.map((s: string) => <li><a href={s} target="_blank" rel="noopener noreferrer">{domainOf(s)} <span aria-hidden="true">↗</span></a></li>)}</ul></section>}
+      {t.born && <section><h2>Born</h2><p>{t.born}</p></section>}
+      {backlinks.length > 0 && <section class="builds"><h2>Builds on this</h2><ul class="chips">{backlinks.map((x: any) => <li><a class="chip" href={u(`/topic/${x.id}`)}>{x.name}</a></li>)}</ul></section>}
+      <p class="cta"><a class="btn" href={u(`/#t=${t.id}`)}>See it on the map →</a></p>
+      <nav class="pager" aria-label={`More in ${reg.name}`}>
+        <a class="pager-btn" href={u(`/topic/${prevTopic.id}`)} aria-label={`Previous topic: ${prevTopic.name}`} title={prevTopic.name}>
+          <span>‹ Previous</span>
+          <small>{prevTopic.name}</small>
+        </a>
+        <a class="pager-btn pager-next" href={u(`/topic/${nextTopic.id}`)} aria-label={`Next topic: ${nextTopic.name}`} title={nextTopic.name}>
+          <span>Next ›</span>
+          <small>{nextTopic.name}</small>
+        </a>
+      </nav>
+    </article>
+    <footer class="t-credit">
+      Made by <a href={PORTFOLIO_URL} target="_blank" rel="noopener">CuriousVolt <span aria-hidden="true">→</span></a>
+    </footer>
+  </main>
+</Base>
+<script>
+  import { pushRecent } from '../../scripts/chrome/recent';
+  import { topicSharePayload, triggerShare } from '../../scripts/chrome/share';
+
+  const page = document.getElementById('topic-page');
+  if (page) {
+    const id = page.dataset.topicId ?? '';
+    const name = page.dataset.topicName ?? document.title;
+    const oneLiner = page.dataset.topicOne ?? '';
+
+    if (id) pushRecent(id);
+
+    const shareBtn = document.getElementById('tshare');
+    shareBtn?.addEventListener('click', () => {
+      if (id) triggerShare(shareBtn, topicSharePayload(id, name, oneLiner));
+    });
+  }
+</script>
+<style>
+  .wrap{max-width:720px;margin:0 auto;padding:110px 16px 48px}
+  .page{border-radius:var(--r-panel);padding:32px;background-image:linear-gradient(color-mix(in srgb,var(--tint) 50%,transparent),transparent 220px)}
+  .t-credit{margin-top:20px;text-align:center;font:600 13px var(--ui);color:var(--ink);opacity:.72}
+  .t-credit a{text-decoration:none;padding:4px 10px;border-radius:999px;transition:background .18s}
+  .t-credit a:hover,.t-credit a:focus-visible{background:rgba(255,255,255,.7);opacity:1}
+  .ic :global(svg){width:110px;height:110px}
+  .ic :global(img){width:176px;height:132px;object-fit:contain}
+  .reg{font:600 12px var(--ui);opacity:.6;letter-spacing:.4px;text-transform:uppercase}
+  h1{font:44px/1.05 var(--hand);margin:4px 0 8px}
+  .one{font-size:18px;line-height:1.5;opacity:.85;margin:0 0 14px}
+  h2{font:20px var(--hand);margin:22px 0 6px}
+  p{font-size:16px;line-height:1.6;margin:0}
+  ul.chips,ul.src{list-style:none;margin:0;padding:0}
+  ul.chips li{display:inline}
+  ul.src li{margin:0 0 6px}
+  ul.src a{display:inline-flex;gap:6px;font:600 14px var(--ui);color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.7)}
+  ul.src a:hover{background:#fff}
+  ol.steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+  ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;font-size:16px;line-height:1.55}
+  ol.steps li::before{content:counter(s);flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--yellow);font:700 14px/28px var(--ui);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .cta{margin-top:28px}
+  @media (max-width:640px){.page{padding:22px}h1{font-size:36px}}
+</style>

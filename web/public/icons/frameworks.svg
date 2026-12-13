@@ -1,0 +1,39 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="Group">
+<g id="lid-handle">
+<path id="Vector" d="M207 112V91C207 82.3333 211.333 78 220 78H292C300.667 78 305 82.3333 305 91V112H287V98H225V112H207Z" fill="#B8C4CC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="open-lid">
+<path id="Vector_2" d="M111 111H401C410.333 111 415 115.667 415 125V272H97V125C97 115.667 101.667 111 111 111Z" fill="#4E5D6C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M385 132H127C121.477 132 117 136.477 117 142V241C117 246.523 121.477 251 127 251H385C390.523 251 395 246.523 395 241V142C395 136.477 390.523 132 385 132Z" fill="#B8C4CC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="toolbox-opening">
+<path id="Vector_4" d="M106 264H406L432 294V316H80V294L106 264Z" fill="#B8C4CC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M117 278H395L412 297H100L117 278Z" fill="#4E5D6C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="blue-gear">
+<path id="Vector_6" d="M171 163H197L201 182L214 187L230 176L249 195L238 211L243 224L262 228V254L243 258L238 271L249 287L230 306L214 295L201 300L197 319H171L167 300L154 295L138 306L119 287L130 271L125 258L106 254V228L125 224L130 211L119 195L138 176L154 187L167 182L171 163Z" fill="#3FA7D6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_7" d="M184 270C200.016 270 213 257.016 213 241C213 224.984 200.016 212 184 212C167.984 212 155 224.984 155 241C155 257.016 167.984 270 184 270Z" fill="#B8C4CC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="yellow-wrench">
+<path id="Vector_8" d="M278.001 321C268.001 315.667 265.668 308 271.001 298L317.001 210C307.001 198.667 304.668 186.333 310.001 173C314.001 162.333 321.668 154.667 333.001 150L332.001 178L350.001 190L374.001 176C376.001 190 371.668 201.667 361.001 211C354.335 217 347.001 219.667 339.001 219L296.001 311C292.001 320.333 286.001 323.667 278.001 321Z" fill="#FFD23F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="toolbox-body">
+<path id="Vector_9" d="M80 298H432L421 414C420.333 425.333 414.333 431 403 431H109C97.6667 431 91.6667 425.333 91 414L80 298Z" fill="#B8C4CC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M80 298H112L121 431H109C97.6667 431 91.6667 425.333 91 414L80 298Z" fill="#4E5D6C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M400 298H432L421 414C420.333 425.333 414.333 431 403 431H391L400 298Z" fill="#4E5D6C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_12" d="M428 291H84C80.134 291 77 294.134 77 298V308C77 311.866 80.134 315 84 315H428C431.866 315 435 311.866 435 308V298C435 294.134 431.866 291 428 291Z" fill="#B8C4CC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="front-latches">
+<path id="Vector_13" d="M165 306H146C143.239 306 141 308.239 141 311V339C141 341.761 143.239 344 146 344H165C167.761 344 170 341.761 170 339V311C170 308.239 167.761 306 165 306Z" fill="#4E5D6C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_14" d="M150 329H161" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M366 306H347C344.239 306 342 308.239 342 311V339C342 341.761 344.239 344 347 344H366C368.761 344 371 341.761 371 339V311C371 308.239 368.761 306 366 306Z" fill="#4E5D6C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M351 329H362" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="flame-emblem">
+<path id="Vector_17" d="M255.999 407C232.999 407 217.999 394 219.999 375C220.999 364 228.999 355 236.999 350C233.999 362 236.999 369 242.999 372C255.999 358 247.999 344 260.999 330C261.999 348 276.999 353 281.999 366C287.999 362 290.999 355 289.999 351C305.999 369 299.999 389 286.999 400C277.999 407 266.999 408 255.999 407Z" fill="#FA8F3E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,1157 @@
+{
+  "linear-algebra": {
+    "prompt": "A neat 3x3 grid of rounded square number tiles in blue (#3FA7D6) and cream (#FFF6E0) beside a multiplication sign and a vertical column of 3 yellow (#FFD23F) tiles, with a curved arrow linking them. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Check grid alignment and clean rounded tiles with no messy digits"
+  },
+  "probability-statistics": {
+    "prompt": "Two rounded white-cream (#FFF6E0) dice showing black pips beside a smooth, symmetrical bell curve drawn as a thick blue (#3FA7D6) arch with a shaded green (#59CD90) centre band. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Ensure dice pips are perfect circles and bell curve is smooth"
+  },
+  "information-theory": {
+    "prompt": "A wide machine-grey (#B8C4CC) funnel with crisp '0' and '1' tiles in yellow (#FFD23F) and blue (#3FA7D6) entering the top and a single neat stream of compact green (#59CD90) blocks exiting the spout. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #B8C4CC), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Check '0' and '1' digits are legible and not garbled"
+  },
+  "optimisation": {
+    "prompt": "A bright red (#EE4B3E) ball rolling down a smooth green (#59CD90) and blue (#3FA7D6) curved valley profile toward a yellow (#FFD23F) flag at the lowest dip, with a curved motion arrow behind the ball. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#59CD90, #EE4B3E, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Ball must be a perfect circle clearly rolling toward the lowest point"
+  },
+  "learning-theory": {
+    "prompt": "Two side-by-side mini scatter plots on cream (#FFF6E0) cards: left card has blue (#3FA7D6) dots with one smooth green (#59CD90) curve threading through the middle; right card has the same dots with a wild zigzagging red (#EE4B3E) line hitting every dot. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #EE4B3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "high",
+    "note": "Verify left curve is smooth (generalisation) and right curve overfits every dot"
+  },
+  "supervised-learning": {
+    "prompt": "A machine-grey (#B8C4CC) conveyor belt carrying three rounded photo cards of a cat, a dog and a bird, each card clipped with a bright yellow (#FFD23F) or green (#59CD90) name tag. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Keep tag shapes clear without unreadable tiny text"
+  },
+  "unsupervised-learning": {
+    "prompt": "A square frame with scattered dots sorting into three neat rounded clusters—one blue (#3FA7D6), one green (#59CD90), one orange (#FA8F3E)—each loosely ringed by a dashed outline. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "All dots must be perfect circles clearly grouped into 3 coloured clusters"
+  },
+  "self-supervised-learning": {
+    "prompt": "A cream (#FFF6E0) sentence strip made of blue (#3FA7D6) word blocks where one middle block is covered by a bright yellow (#FFD23F) sticky note displaying a bold black question mark '?'. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Sticky note and '?' must be crisp; avoid garbled text on other blocks"
+  },
+  "neural-network": {
+    "prompt": "Three vertical columns of perfectly round nodes—4 blue (#3FA7D6) input circles, 5 yellow (#FFD23F) hidden circles, 3 green (#59CD90) output circles—connected by clean black lines with rounded ends. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Check all nodes are perfect circles and lines connect cleanly"
+  },
+  "backpropagation": {
+    "prompt": "Three columns of blue (#3FA7D6) circular network nodes with a green (#59CD90) arrow pointing right across the top (forward) and bold red (#EE4B3E) arrows curving back left along the bottom toward the earlier nodes. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Ensure forward (green) and backward (red) arrows point in opposite directions"
+  },
+  "classic-ml": {
+    "prompt": "A neat branching decision tree of green (#59CD90) and yellow (#FFD23F) rounded boxes beside a small chart where a straight black line cleanly separates blue (#3FA7D6) dots from orange (#FA8F3E) dots. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#59CD90, #FFD23F, #3FA7D6, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Keep both tree and divider line uncluttered at 120px"
+  },
+  "probabilistic-models": {
+    "prompt": "A small network of 4 blue (#3FA7D6) circular nodes connected by arrows, with each node accompanied by a tiny two-bar yellow (#FFD23F) and green (#59CD90) probability meter. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Circles must be round and probability bars simple and readable"
+  },
+  "transfer-learning": {
+    "prompt": "A bright orange (#FA8F3E) backpack filled with colourful skill badges (a star, a gear, a book) being carried from an open blue (#3FA7D6) doorway toward an open green (#59CD90) doorway. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FA8F3E, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Doors and backpack should read clearly without tiny details"
+  },
+  "causality": {
+    "prompt": "Two cream (#FFF6E0) dominoes with black pips: the left blue-trimmed (#3FA7D6) domino is tilting forward to tip the right yellow-trimmed (#FFD23F) domino, with a bold green (#59CD90) curved arrow above showing cause to effect. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Arrow must clearly point from the first tipping domino to the second"
+  },
+  "ai-history-philosophy": {
+    "prompt": "A chunky 1950s machine-grey (#B8C4CC) and slate (#4E5D6C) teletype terminal with round keys and a long cream (#FFF6E0) paper roll feeding out the top bearing a single bold yellow (#FFD23F) question mark '?'. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #4E5D6C, #FFF6E0, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Only '?' on paper roll, no garbled text"
+  },
+  "search-algorithms": {
+    "prompt": "A clean top-down rounded square maze in slate (#4E5D6C) and cream (#FFF6E0) with one glowing yellow (#FFD23F) shortest path winding from a blue (#3FA7D6) start dot to a green (#59CD90) flag. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFD23F, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Ensure the glowing path actually connects start to flag without crossing walls"
+  },
+  "logic-knowledge": {
+    "prompt": "An open cream (#FFF6E0) notebook showing simple 'IF' (blue #3FA7D6) and 'THEN' (green #59CD90) rule blocks linked by arrows into a small tidy logic tree. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "high",
+    "note": "Check 'IF' and 'THEN' text is spelled correctly and legible"
+  },
+  "expert-systems": {
+    "prompt": "A chunky beige-cream (#FFF6E0) 1980s desktop computer displaying a checklist of green (#59CD90) rule bars on its screen, with a blue (#3FA7D6) doctor's stethoscope draped beside the monitor. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Stethoscope and retro monitor should both read clearly at 120px"
+  },
+  "automated-planning": {
+    "prompt": "A cream (#FFF6E0) clipboard checklist with three numbered coloured step blocks (blue #3FA7D6, yellow #FFD23F, green #59CD90) connected in sequence by arrows leading up to a red (#EE4B3E) goal flag. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Keep step blocks as clean bars without tiny unreadable text"
+  },
+  "constraint-solving": {
+    "prompt": "A bold 4x4 Sudoku-style rounded grid in cream (#FFF6E0) and slate (#4E5D6C) with a few coloured number tiles (blue #3FA7D6, yellow #FFD23F, green #59CD90) snapping neatly into the remaining empty slots. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Check grid lines are even and any digits 1-4 are crisp"
+  },
+  "theorem-proving": {
+    "prompt": "A slate (#4E5D6C) chalkboard with three clean white-cream (#FFF6E0) maths equation bars, each marked with a bright green (#59CD90) checkmark tick on the right. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFF6E0, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Keep maths symbols simple (e.g. A=B, x+y) so they don't garble"
+  },
+  "evolutionary-computation": {
+    "prompt": "A branching family tree of small friendly geometric creatures—circles and triangles in machine grey (#B8C4CC) and blue (#3FA7D6)—with the top fittest shape glowing bright yellow (#FFD23F) with a star. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Tree branches should clearly converge/select toward the yellow highlighted shape"
+  },
+  "game-theory": {
+    "prompt": "Two chess pawns—one blue (#3FA7D6) and one red (#EE4B3E)—facing each other across a 2x2 payoff grid of yellow (#FFD23F) and cream (#FFF6E0) rounded squares. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #EE4B3E, #FFD23F, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Ensure both pawns are symmetrical and grid is clean 2x2"
+  },
+  "cnn": {
+    "prompt": "A cream (#FFF6E0) card with a handwritten digit '9' being scanned by a small yellow (#FFD23F) square magnifier window, leading into three shrinking stacks of blue (#3FA7D6) and purple (#9B72CF) grid feature maps. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #FFD23F, #3FA7D6, #9B72CF), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Feature map grids must visibly shrink from left to right; digit '9' must be clear"
+  },
+  "rnn-lstm": {
+    "prompt": "A horizontal chain of four rounded blue (#3FA7D6) boxes linked by curved arrows, passing a bright yellow (#FFD23F) glowing memory envelope from box to box. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Arrows must flow sequentially left-to-right between boxes"
+  },
+  "attention": {
+    "prompt": "Four rounded cream (#FFF6E0) word tiles reading 'the', 'cat', 'sat', 'down' in a row, with curved purple (#9B72CF) and yellow (#FFD23F) attention lines of varying thickness arcing above to connect 'cat' and 'sat'. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #9B72CF, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "high",
+    "note": "Words 'the cat sat down' must be spelled right and curved lines must connect tiles"
+  },
+  "transformer": {
+    "prompt": "A tall stack of three identical rounded blue (#3FA7D6) and purple (#9B72CF) processor blocks with yellow (#FFD23F) word tiles entering the bottom and an output tile emerging from the top. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #9B72CF, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Keep blocks cleanly stacked with clear upward flow arrows"
+  },
+  "mixture-of-experts": {
+    "prompt": "A central yellow (#FFD23F) router diamond directing coloured token circles along branching tracks into one of four specialist desks—blue (#3FA7D6), purple (#9B72CF), green (#59CD90), orange (#FA8F3E)—with only two desks lit up active. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #3FA7D6, #9B72CF, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Show sparse activation clearly: only a subset of specialist blocks highlighted"
+  },
+  "state-space-models": {
+    "prompt": "A long flowing blue (#3FA7D6) ribbon of text tiles feeding smoothly into a compact, fixed-size purple (#9B72CF) memory cube with a glowing yellow (#FFD23F) core. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #9B72CF, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Contrast long input ribbon with small fixed-size memory box"
+  },
+  "autoencoder": {
+    "prompt": "An hourglass-shaped neural diagram: a wide purple (#9B72CF) picture card enters on the left, squeezes through a tiny yellow (#FFD23F) bottleneck block in the middle, and expands back into a matching blue (#3FA7D6) picture card on the right. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#9B72CF, #FFD23F, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Hourglass squeeze and expansion must be symmetrical and clear"
+  },
+  "gnn": {
+    "prompt": "A molecule-like graph of 5 colourful circular nodes (blue #3FA7D6, purple #9B72CF, green #59CD90) joined by thick rounded sticks, with small yellow (#FFD23F) message dots travelling along the edges. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #9B72CF, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "All nodes must be perfect circles connected cleanly by edges"
+  },
+  "embeddings": {
+    "prompt": "A clean 2D coordinate grid on a cream (#FFF6E0) card where colourful dots sit in semantic pairs—two purple (#9B72CF) dots clustered near each other on top-left and two blue (#3FA7D6) dots clustered on bottom-right, with tiny crown and star icons beside the dots. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #9B72CF, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Avoid tiny unreadable text; use simple icons or clean dots on grid"
+  },
+  "diffusion-language-models": {
+    "prompt": "Three stacked rounded page cards transforming from left to right: first card filled with scattered purple (#9B72CF) and grey (#B8C4CC) confetti dots, middle card half-formed blue (#3FA7D6) text bars, right card crisp neat green (#59CD90) text lines. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#9B72CF, #3FA7D6, #59CD90, #B8C4CC), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Progression from noisy dots to neat text bars must read left-to-right"
+  },
+  "training-data": {
+    "prompt": "A large machine-grey (#B8C4CC) funnel hopper being filled from above with colourful books, web-page cards and photo tiles in orange (#FA8F3E), blue (#3FA7D6) and yellow (#FFD23F). Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #FA8F3E, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Keep items going into hopper distinct and uncluttered"
+  },
+  "data-labelling": {
+    "prompt": "A friendly person sitting at a cream (#FFF6E0) desk looking at a stack of photo cards, with a large green (#59CD90) checkmark stamp and yellow (#FFD23F) tag stickers beside the stack; hands simple or hidden behind the desk edge. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #59CD90, #FFD23F, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "high",
+    "note": "Check person's hands are hidden behind desk or simple mittens"
+  },
+  "tokens": {
+    "prompt": "A long cream (#FFF6E0) sentence bar neatly chopped by vertical dashed cut lines into distinct rounded word-piece tiles coloured yellow (#FFD23F), orange (#FA8F3E), blue (#3FA7D6) and green (#59CD90). Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #FA8F3E, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Ensure tiles look clearly sliced into subword chunks without garbled letters"
+  },
+  "pretraining": {
+    "prompt": "A friendly blue (#3FA7D6) robot sitting beside a towering stack of orange (#FA8F3E) and yellow (#FFD23F) books, with a wide green (#59CD90) progress bar loading across the top. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FA8F3E, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Progress bar and book stack must both be crisp and balanced"
+  },
+  "large-language-model": {
+    "prompt": "A tall, neat stack of colourful hardcover books in orange (#FA8F3E), blue (#3FA7D6) and yellow (#FFD23F) topped by a bright green (#59CD90) speech bubble containing three clean text lines. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FA8F3E, #3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Distinguish from Pretraining (no progress bar or robot; focus on books + speech bubble)"
+  },
+  "frontier-models": {
+    "prompt": "A three-step winners podium in blue (#3FA7D6) and slate (#4E5D6C) holding three gleaming yellow (#FFD23F) and orange (#FA8F3E) trophies of different heights, with a small sparkle star above the tallest trophy. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #FA8F3E, #4E5D6C), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Trophies should be clean silhouettes with no tiny unreadable text"
+  },
+  "scaling-laws": {
+    "prompt": "A cream (#FFF6E0) chart card with a straight, upward-climbing orange (#FA8F3E) trend line above three progressively taller stacks of machine-grey (#B8C4CC) and blue (#3FA7D6) GPU boxes. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #FA8F3E, #B8C4CC, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Trend line should be straight and clearly rise alongside taller compute stacks"
+  },
+  "synthetic-data": {
+    "prompt": "A compact blue (#3FA7D6) robot printer outputting crisp cream (#FFF6E0) pages that loop neatly via a green (#59CD90) arrow back into a stack of orange (#FA8F3E) training books. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFF6E0, #59CD90, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Looping arrow from printed pages to book stack must be clear"
+  },
+  "post-training": {
+    "prompt": "A rough machine-grey (#B8C4CC) stone block on the left transforming via a chisel and yellow (#FFD23F) sparkles into a friendly smiling blue (#3FA7D6) and green (#59CD90) robot figure on the right. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #FFD23F, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Contrast rough grey block with polished friendly robot"
+  },
+  "fine-tuning": {
+    "prompt": "A shiny machine-grey (#B8C4CC) tuning fork beside a round blue (#3FA7D6) rotary dial with a yellow (#FFD23F) indicator notch turned to a green (#59CD90) tick mark. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Dial must be a perfect circle"
+  },
+  "peft-lora": {
+    "prompt": "A large slate (#4E5D6C) and machine-grey (#B8C4CC) mainframe machine with a small, bright green (#59CD90) and yellow (#FFD23F) clip-on adapter module snapping onto its side. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #B8C4CC, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Make the small colourful clip-on piece visibly distinct from the big grey machine"
+  },
+  "rlhf": {
+    "prompt": "Two cream (#FFF6E0) answer cards side by side: the left card has a bright green (#59CD90) thumbs-up badge and the right card has a red (#EE4B3E) thumbs-down badge. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #59CD90, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Check thumbs-up and thumbs-down mitten shapes look clean, not uncanny fingers"
+  },
+  "constitutional-ai": {
+    "prompt": "A cream (#FFF6E0) parchment scroll of rules stamped with a yellow (#FFD23F) seal beside a blue (#3FA7D6) robot using a green (#59CD90) pen to mark a checkmark on a second robot's answer sheet. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #FFD23F, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Keep robot hands simple mittens or holding pen cleanly"
+  },
+  "dpo": {
+    "prompt": "Two cream (#FFF6E0) answer cards side by side, one outlined in green (#59CD90) with a star and one outlined in red (#EE4B3E) with an 'X', with a bold green (#59CD90) arrow pointing directly to the winning card. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #59CD90, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Distinguish from RLHF (no thumbs; use star vs X and selection arrow)"
+  },
+  "rlvr": {
+    "prompt": "A cream (#FFF6E0) maths answer sheet with simple '2+2=4' bars receiving a bold green (#59CD90) automatic checkmark stamp from a mechanical blue (#3FA7D6) stamper arm. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Any maths text must be crisp or replaced with clean bar lines + checkmark"
+  },
+  "prompting": {
+    "prompt": "A bright yellow (#FFD23F) instruction note card with three neat blue (#3FA7D6) text lines being slid into the mail slot of a friendly green (#59CD90) robot's door. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep card sliding into slot clear without tiny text"
+  },
+  "sampling-decoding": {
+    "prompt": "A colourful spinning prize wheel divided into blue (#3FA7D6), green (#59CD90), yellow (#FFD23F) and orange (#FA8F3E) slices with a pointer needle, beside a red (#EE4B3E) thermometer dial. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #FFD23F, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Prize wheel must be a perfect circle with clean wedges"
+  },
+  "distillation": {
+    "prompt": "A tall blue (#3FA7D6) teacher robot pointing at a slate (#4E5D6C) blackboard with a simple glowing yellow (#FFD23F) lightbulb, teaching a tiny green (#59CD90) student robot sitting at a small desk. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #4E5D6C, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Size difference between big teacher robot and small student robot must be obvious"
+  },
+  "evals": {
+    "prompt": "A cream (#FFF6E0) clipboard checklist with green (#59CD90) checkmarks and one red (#EE4B3E) X, paired with a yellow (#FFD23F) ruler and a blue-rimmed (#3FA7D6) magnifying glass. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #59CD90, #FFD23F, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Magnifying glass rim must be a perfect circle"
+  },
+  "benchmarks": {
+    "prompt": "A cream (#FFF6E0) scoreboard display board showing three ranked horizontal bar charts in gold-yellow (#FFD23F), blue (#3FA7D6) and green (#59CD90) mounted above a small winners podium. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #FFD23F, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Distinguish from Frontier Models (include bar-chart scoreboard, not trophies); no garbled model names"
+  },
+  "hallucination": {
+    "prompt": "A smiling blue (#3FA7D6) robot speaking a large cream (#FFF6E0) speech bubble that contains a dashed-outline ghost book in pink (#F28C9B) with a red (#EE4B3E) exclamation mark '!'. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFF6E0, #F28C9B, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Make the dashed ghost book inside the speech bubble clearly look 'made-up'"
+  },
+  "inference": {
+    "prompt": "A boxy machine-grey (#B8C4CC) and slate (#4E5D6C) processor unit with a blue (#3FA7D6) question card entering the left slot and a glowing green (#59CD90) answer card emerging from the right slot. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #4E5D6C, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep '?' on input card and clean lines on output card"
+  },
+  "model-serving": {
+    "prompt": "A stainless machine-grey (#B8C4CC) restaurant ticket rail with four colourful order tickets (yellow #FFD23F, orange #FA8F3E, blue #3FA7D6, green #59CD90) clipped side by side above a busy server box. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #FFD23F, #FA8F3E, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Tickets must look neatly clipped in a batch without tiny unreadable text"
+  },
+  "kv-cache": {
+    "prompt": "A tidy slate (#4E5D6C) and machine-grey (#B8C4CC) index-card filing cabinet with one drawer pulled open showing tabbed yellow (#FFD23F) and blue (#3FA7D6) cards right beside a small GPU chip. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #B8C4CC, #FFD23F, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Ensure both filing drawer and adjacent chip read clearly"
+  },
+  "quantization": {
+    "prompt": "A large detailed blue (#3FA7D6) and green (#59CD90) mountain picture card on the left shrinking via a funnel arrow into a small compact 4x4 blocky pixel card of the same mountain on the right. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #B8C4CC), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Right thumbnail must be clearly smaller and grid-blocky while keeping the same colours"
+  },
+  "llm-api": {
+    "prompt": "A rounded machine-grey (#B8C4CC) wall plug socket with a thick orange (#FA8F3E) power cable leading to a fluffy blue (#3FA7D6) cloud and a small yellow (#FFD23F) coin meter attached to the cord. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #FA8F3E, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep socket pins, cloud, and coin meter simple and clean"
+  },
+  "cloud-deployment": {
+    "prompt": "A large rounded blue (#3FA7D6) cloud enclosing two slate (#4E5D6C) server racks with green (#59CD90) status lights, with clean arrows connecting down to a laptop and a smartphone. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #4E5D6C, #59CD90, #B8C4CC), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Server status lights must be perfect circles"
+  },
+  "context-window": {
+    "prompt": "A bright yellow (#FFD23F) rectangular window frame sliding over a very long unrolled cream (#FFF6E0) paper scroll, spotlighting only a short section of blue (#3FA7D6) text bars inside the frame. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #FFF6E0, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Contrast the long scroll extending outside with the highlighted window frame"
+  },
+  "context-engineering": {
+    "prompt": "An open machine-grey (#B8C4CC) bento tray neatly packed with a cream (#FFF6E0) document card, a yellow (#FFD23F) wrench icon and a green (#59CD90) note tile, sliding into a blue (#3FA7D6) robot slot. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #FFF6E0, #FFD23F, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Keep the 3 items in the tray large and distinct"
+  },
+  "rag": {
+    "prompt": "A friendly blue (#3FA7D6) librarian robot holding an open orange (#FA8F3E) and cream (#FFF6E0) reference book right beside a green (#59CD90) chat bubble with a small citation badge. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FA8F3E, #FFF6E0, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Robot hands simple mittens holding the open book"
+  },
+  "vector-database": {
+    "prompt": "A cylindrical slate (#4E5D6C) and machine-grey (#B8C4CC) database tower with an open front drawer revealing a small cream (#FFF6E0) coordinate grid dotted with blue (#3FA7D6) and yellow (#FFD23F) points. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #B8C4CC, #FFF6E0, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Dots on the coordinate grid must be perfect circles"
+  },
+  "observability": {
+    "prompt": "A wide slate (#4E5D6C) monitoring dashboard screen showing a round yellow (#FFD23F) speedometer gauge and a green (#59CD90) heartbeat line chart watching over a small blue (#3FA7D6) robot at work. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFD23F, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Gauge must be a perfect circle; keep chart lines bold"
+  },
+  "guardrails": {
+    "prompt": "A straight slate (#4E5D6C) road lined on both sides with sturdy yellow-and-orange (#FFD23F, #FA8F3E) highway crash barriers, with a cheerful blue (#3FA7D6) robot rolling safely down the centre lane. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFD23F, #FA8F3E, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Ensure crash barriers on both sides look solid and protective"
+  },
+  "mlops": {
+    "prompt": "A circular looping machine-grey (#B8C4CC) conveyor belt ring carrying four distinct colourful icons around the loop: a blue (#3FA7D6) database, an orange (#FA8F3E) gear, a green (#59CD90) checkmark and a yellow (#FFD23F) rocket. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #3FA7D6, #FA8F3E, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Conveyor ring must be a clean circle/oval with directional arrows"
+  },
+  "chat-assistants": {
+    "prompt": "A sleek slate (#4E5D6C) smartphone screen displaying three alternating rounded chat bubbles: two blue (#3FA7D6) user bubbles on the right and a bright green (#59CD90) assistant bubble with a tiny sparkle on the left. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #3FA7D6, #59CD90, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "No garbled text inside bubbles; use clean horizontal text bars"
+  },
+  "ai-agent": {
+    "prompt": "A cheerful blue (#3FA7D6) robot wearing an orange (#FA8F3E) toolbelt walking along a glowing yellow (#FFD23F) circular looping arrow path with small step markers. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FA8F3E, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Looping arrow path should clearly show continuous observe-think-act cycle"
+  },
+  "tool-use": {
+    "prompt": "A friendly blue (#3FA7D6) robot using a simple mitten-shaped hand to lift a bright orange (#FA8F3E) wrench off a cream (#FFF6E0) pegboard holding a magnifying glass and a calculator. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FA8F3E, #FFF6E0, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Robot hand must be a simple mitten clamp, not detailed fingers"
+  },
+  "agent-harness": {
+    "prompt": "A glowing yellow (#FFD23F) AI chip strapped neatly inside a sturdy machine-grey (#B8C4CC) and orange (#FA8F3E) mechanical harness frame fitted with two small gears and plug cables. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #B8C4CC, #FA8F3E, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Make the outer mechanical frame clearly wrap around the glowing core chip"
+  },
+  "mcp": {
+    "prompt": "A chunky blue (#3FA7D6) and yellow (#FFD23F) universal plug adapter hub in the centre with three different cables—green (#59CD90), orange (#FA8F3E) and purple (#9B72CF)—plugging neatly into its ports. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Cables must connect cleanly into distinct ports without tangling"
+  },
+  "agent-memory": {
+    "prompt": "A blue (#3FA7D6) robot wearing an orange (#FA8F3E) backpack clipped with a cream (#FFF6E0) spiral notebook and a yellow (#FFD23F) index-card filing box. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FA8F3E, #FFF6E0, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Ensure notebook and filing box on robot's back read clearly at 120px"
+  },
+  "agent-planning": {
+    "prompt": "A cream (#FFF6E0) whiteboard mounted on a slate (#4E5D6C) frame showing one large blue (#3FA7D6) goal card at the top branching into three neat yellow (#FFD23F) and green (#59CD90) sticky-note steps with checkmarks. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #4E5D6C, #3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "No tiny text on sticky notes; use clean horizontal lines and checkmarks"
+  },
+  "multi-agent": {
+    "prompt": "Three small friendly robots in blue (#3FA7D6), green (#59CD90) and orange (#FA8F3E) gathered around a round cream (#FFF6E0) table passing yellow (#FFD23F) task cards between them; hands simple or hidden under the table edge. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #FA8F3E, #FFF6E0, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Keep robot hands hidden or simple mittens; table must be a clean oval/circle"
+  },
+  "computer-use": {
+    "prompt": "A slate (#4E5D6C) desktop monitor displaying a cream (#FFF6E0) webpage with a bold yellow (#FFD23F) mouse cursor arrow clicking a green (#59CD90) button, with a blue (#3FA7D6) robot mitten hand resting on a mouse in front. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFF6E0, #FFD23F, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Check robot hand on mouse is a simple mitten, not uncanny fingers"
+  },
+  "coding-agents": {
+    "prompt": "A blue (#3FA7D6) robot typing on a keyboard in front of a dark slate (#4E5D6C) terminal window showing colourful code bars and a bright green (#59CD90) checkmark badge; hands simple mittens on the keys. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #4E5D6C, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Hands on keyboard must be simple mittens; no garbled text in terminal"
+  },
+  "sandboxes": {
+    "prompt": "A friendly blue (#3FA7D6) robot working inside a square wooden-orange (#FA8F3E) walled sandbox filled with yellow (#FFD23F) sand, with a transparent glass-blue (#3FA7D6) safety lid propped above it. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FA8F3E, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Walled enclosure must clearly contain the robot"
+  },
+  "agent-skills": {
+    "prompt": "A cream (#FFF6E0) ring-binder booklet of colourful how-to recipe cards (yellow #FFD23F, green #59CD90, orange #FA8F3E) with a gear symbol on the cover, clipped onto a blue (#3FA7D6) robot's belt. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #FFD23F, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Ring binder tabs and gear icon should be large and readable"
+  },
+  "agent-frameworks": {
+    "prompt": "Three colourful interlocking Lego-like plastic bricks (blue #3FA7D6, yellow #FFD23F, green #59CD90) arranged as a neat flowchart and joined by bold orange (#FA8F3E) directional arrows. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Lego studs must be uniform rounded shapes and arrows clear"
+  },
+  "deep-research": {
+    "prompt": "A blue (#3FA7D6) robot wearing round glasses sitting behind a cream (#FFF6E0) desk piled with open orange (#FA8F3E) journals and a magnifying glass, with a tall green (#59CD90) finished report stack; hands hidden behind desk. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFF6E0, #FA8F3E, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Robot glasses must be perfect circles; hands hidden behind desk"
+  },
+  "computer-vision": {
+    "prompt": "A slate (#4E5D6C) and machine-grey (#B8C4CC) camera lens aiming at a cream (#FFF6E0) photo card of an orange (#FA8F3E) cat framed inside a crisp green (#59CD90) detection box. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #B8C4CC, #FA8F3E, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Camera lens must be a perfect circle; bounding box around cat clean"
+  },
+  "object-detection": {
+    "prompt": "A simple street scene card showing a red (#EE4B3E) car, a blue (#3FA7D6) pedestrian silhouette and a yellow (#FFD23F) dog, each tightly outlined by its own bright green (#59CD90) or purple (#9B72CF) bounding box. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#EE4B3E, #3FA7D6, #FFD23F, #59CD90, #9B72CF), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Each object must sit cleanly inside its own coloured bounding box"
+  },
+  "vision-transformer": {
+    "prompt": "A colourful landscape photo of a yellow (#FFD23F) sun and blue (#3FA7D6) hills sliced into 9 square patch tiles, with the tiles lining up in a neat horizontal row below like word tokens. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #3FA7D6, #59CD90, #9B72CF), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Ensure the 3x3 image patches visibly unroll into a 1D row of tiles"
+  },
+  "ocr-documents": {
+    "prompt": "A cream (#FFF6E0) scanned paper document under a glowing blue (#3FA7D6) scanner beam, with neat purple (#9B72CF) and green (#59CD90) text bars lifting cleanly off the page into a digital card. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #9B72CF, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Avoid garbled letters; represent extracted text as crisp rounded bars"
+  },
+  "video-understanding": {
+    "prompt": "A slate (#4E5D6C) film strip with four colourful blue (#3FA7D6) and yellow (#FFD23F) action frames connected to a large cream (#FFF6E0) speech bubble summarising the scene with neat purple (#9B72CF) text lines. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #3FA7D6, #FFD23F, #9B72CF), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Film sprocket holes must be uniform; no garbled text in speech bubble"
+  },
+  "3d-vision": {
+    "prompt": "A small house shape formed out of a crisp cloud of blue (#3FA7D6), purple (#9B72CF) and yellow (#FFD23F) circular dots, flanked by two small slate (#4E5D6C) cameras aiming at it from different angles. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #9B72CF, #FFD23F, #4E5D6C), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Point-cloud house must still be recognisable as a house at 120px"
+  },
+  "speech-recognition": {
+    "prompt": "A colourful purple (#9B72CF) and blue (#3FA7D6) audio waveform bar pattern flowing from left to right through an arrow into a cream (#FFF6E0) text card with neat green (#59CD90) typed line bars. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#9B72CF, #3FA7D6, #FFF6E0, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Waveform bars must have rounded ends"
+  },
+  "voice-ai": {
+    "prompt": "A friendly blue (#3FA7D6) and machine-grey (#B8C4CC) speaker cone emitting curved pink (#F28C9B) and yellow (#FFD23F) sound-wave arcs shaped into a cheerful smile. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #B8C4CC, #F28C9B, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Distinguish from Speech Recognition (speaker cone outputting sound, not waveform-to-text)"
+  },
+  "multimodal-models": {
+    "prompt": "A round blue (#3FA7D6) eye icon, a pink (#F28C9B) ear icon and a yellow (#FFD23F) speech bubble all wired by thick curved lines into one central purple (#9B72CF) rounded processor chip. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #F28C9B, #FFD23F, #9B72CF), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Eye iris must be a perfect circle; all three sensory icons must be clear"
+  },
+  "nlp": {
+    "prompt": "A cream (#FFF6E0) sentence strip made of three coloured word blocks (blue #3FA7D6, yellow #FFD23F, green #59CD90) with small bracket arrows underneath pointing to neat grammatical tag badges. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Avoid tiny unreadable POS tags; use clean coloured blocks and brackets"
+  },
+  "machine-translation": {
+    "prompt": "Two overlapping speech bubbles—a blue (#3FA7D6) bubble on the left with 'A' and a pink (#F28C9B) bubble on the right with a crisp '文' character—joined by a bold yellow (#FFD23F) two-way arrow. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #F28C9B, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "high",
+    "note": "Verify both characters ('A' and '文') are crisp and accurate"
+  },
+  "face-recognition": {
+    "prompt": "A simple friendly round face outline covered with a neat purple (#9B72CF) geometric landmark dot-mesh, positioned inside a blue (#3FA7D6) ID badge frame with a green (#59CD90) checkmark corner. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #9B72CF, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Keep face geometric and friendly; landmark dots must be perfect circles"
+  },
+  "generative-ai": {
+    "prompt": "A bright purple (#9B72CF) magic paintbrush with yellow (#FFD23F) sparkles painting a colourful blue-and-pink (#3FA7D6, #F28C9B) landscape onto a canvas directly from a cream (#FFF6E0) prompt card. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#9B72CF, #FFD23F, #3FA7D6, #F28C9B), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep prompt card and paintbrush flow clear at 120px"
+  },
+  "gan": {
+    "prompt": "Two robots facing each other: a purple (#9B72CF) artist robot painting a picture on an easel on the left, and a blue (#3FA7D6) detective robot inspecting the painting through a yellow (#FFD23F) magnifying glass on the right; hands simple mittens. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#9B72CF, #3FA7D6, #FFD23F, #F28C9B), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Magnifying glass must be a perfect circle; robot hands simple mittens"
+  },
+  "diffusion-models": {
+    "prompt": "Three square cards in a row showing progressive denoising: left card filled with purple (#9B72CF) and grey (#B8C4CC) TV-static dots, middle card showing a blurry orange (#FA8F3E) cat silhouette, right card showing a crisp friendly orange (#FA8F3E) cat. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#9B72CF, #B8C4CC, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Distinguish from Diffusion Language Models (use cat picture instead of text lines)"
+  },
+  "text-to-image": {
+    "prompt": "A cream (#FFF6E0) prompt card with neat purple (#9B72CF) text lines feeding via an arrow into a golden-yellow (#FFD23F) framed painting of pink (#F28C9B) mountains under a blue (#3FA7D6) sky. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #9B72CF, #FFD23F, #F28C9B, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Distinguish from Generative AI (no paintbrush; framed painting next to prompt card)"
+  },
+  "video-generation": {
+    "prompt": "A classic slate (#4E5D6C) and yellow (#FFD23F) movie clapperboard with a purple (#9B72CF) play-button triangle and a small pink (#F28C9B) sparkle star on its front panel. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFD23F, #9B72CF, #F28C9B), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "No tiny unreadable text on the clapperboard; use bold play icon"
+  },
+  "3d-generation": {
+    "prompt": "A cream (#FFF6E0) prompt card with a blue (#3FA7D6) arrow pointing to a half-wireframe, half-solid purple (#9B72CF) and pink (#F28C9B) 3D teapot cube object. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #9B72CF, #F28C9B), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Wireframe grid lines on the 3D object must be clean and rounded"
+  },
+  "music-audio-generation": {
+    "prompt": "A cream (#FFF6E0) prompt card feeding into a curved staff of musical notes in purple (#9B72CF), pink (#F28C9B) and yellow (#FFD23F) floating upward with small sparkles. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #9B72CF, #F28C9B, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Music note heads must be clean rounded ovals/circles"
+  },
+  "world-models": {
+    "prompt": "A clear glass-blue (#3FA7D6) snow globe sitting on a slate (#4E5D6C) base containing a tiny green (#59CD90) and yellow (#FFD23F) miniature landscape with trees and roads, paired with a purple (#9B72CF) game controller in front. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #4E5D6C, #59CD90, #FFD23F, #9B72CF), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Globe dome must be a perfect circle; controller buttons simple circles"
+  },
+  "reinforcement-learning": {
+    "prompt": "A cheerful orange (#FA8F3E) robot dog sitting neatly on a green (#59CD90) mat, reaching toward a golden-yellow (#FFD23F) star-shaped treat biscuit held above it. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FA8F3E, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Keep robot dog friendly and distinct from Legged Locomotion (sitting for treat)"
+  },
+  "deep-rl": {
+    "prompt": "A retro slate (#4E5D6C) and red (#EE4B3E) arcade joystick with yellow (#FFD23F) buttons wired by a thick cable to a small three-layer purple (#9B72CF) and blue (#3FA7D6) neural network grid. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #EE4B3E, #FFD23F, #9B72CF, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Joystick ball top and network nodes must be perfect circles"
+  },
+  "reasoning-models": {
+    "prompt": "A friendly blue (#3FA7D6) robot with a large cream (#FFF6E0) thought bubble above its head containing three numbered yellow (#FFD23F), orange (#FA8F3E) and green (#59CD90) step-blocks ('1', '2', '3') leading to a lightbulb. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFF6E0, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Digits '1', '2', '3' must be legible; thought-bubble puffs perfect circles"
+  },
+  "chain-of-thought": {
+    "prompt": "Four ascending cream (#FFF6E0) stepping-stone note cards arranged like a staircase, linked by curved orange (#FA8F3E) arrows climbing up to a glowing green (#59CD90) answer box with a checkmark. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #FA8F3E, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Distinguish from Reasoning Models (no robot; focus on ascending step-by-step cards)"
+  },
+  "test-time-compute": {
+    "prompt": "A round yellow (#FFD23F) stopwatch with a red (#EE4B3E) sweeping hand beside a purple (#9B72CF) slider dial turned up high, with glowing orange (#FA8F3E) spark lines around the clock. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #EE4B3E, #9B72CF, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Stopwatch face must be a perfect circle; avoid tiny unreadable dial labels"
+  },
+  "mcts": {
+    "prompt": "A top-down branching search tree of circular cream (#FFF6E0) and grey (#B8C4CC) nodes where one winning path of nodes and thick branches glows bright yellow (#FFD23F) and green (#59CD90). Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #B8C4CC, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "All tree nodes must be perfect circles; winning branch clearly brighter"
+  },
+  "game-playing": {
+    "prompt": "A warm yellow-cream (#FFF6E0) Go board corner with neat black (#1d1d1b) and white-blue (#3FA7D6) round stones, and a sleek machine-grey (#B8C4CC) robot gripper hand placing one stone cleanly on an intersection. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #B8C4CC), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Go stones must be perfect circles; robot gripper simple two-prong claw"
+  },
+  "reward-models": {
+    "prompt": "A bright yellow (#FFD23F) judge's scorecard paddle showing a bold green (#59CD90) '10' or star rating held up beside a cream (#FFF6E0) robot answer card. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #59CD90, #FFF6E0, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "If using a star instead of '10', keep it crisp and unmistakable as a score"
+  },
+  "robotics": {
+    "prompt": "An orange (#FA8F3E) and machine-grey (#B8C4CC) articulated industrial robot arm mounted on a slate (#4E5D6C) base, with a blue (#3FA7D6) camera eye sensor and a simple two-finger pincer gripper. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FA8F3E, #B8C4CC, #4E5D6C, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Arm joints must be perfect circles; keep pincer gripper simple"
+  },
+  "manipulation": {
+    "prompt": "Two simple machine-grey (#B8C4CC) and orange (#FA8F3E) robot mitten-claw hands gently folding a neat bright blue (#3FA7D6) T-shirt on a flat cream (#FFF6E0) tabletop. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #FA8F3E, #3FA7D6, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "high",
+    "note": "Robot grippers must be simple two-prong claws or mittens, not human-like fingers"
+  },
+  "locomotion": {
+    "prompt": "A sturdy four-legged yellow (#FFD23F) and slate (#4E5D6C) robot dog mid-trot stepping cleanly over three rounded machine-grey (#B8C4CC) rocks on a trail. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #4E5D6C, #B8C4CC), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "All four legs must be clearly attached and proportioned"
+  },
+  "humanoid-robots": {
+    "prompt": "A friendly bipedal humanoid robot in machine grey (#B8C4CC) and blue (#3FA7D6) with a rounded visor head, carrying a cardboard-orange (#FA8F3E) box in a tidy warehouse; simple mitten hands gripping the box sides. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #3FA7D6, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Check hands are simple mittens flat on the sides of the box"
+  },
+  "self-driving": {
+    "prompt": "A sleek rounded blue (#3FA7D6) autonomous car with a small slate (#4E5D6C) lidar dome on its roof driving along a straight road, surrounded by concentric yellow (#FFD23F) radar arcs. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #4E5D6C, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Wheels must be perfect circles and radar arcs smooth"
+  },
+  "slam-navigation": {
+    "prompt": "A round blue (#3FA7D6) and machine-grey (#B8C4CC) robot vacuum driving across a cream (#FFF6E0) room grid, leaving a glowing green (#59CD90) mapped floor-plan outline trail behind it. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #B8C4CC, #FFF6E0, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Robot vacuum must be a clean circle/oval; floor plan lines simple"
+  },
+  "imitation-learning": {
+    "prompt": "A friendly person in a yellow (#FFD23F) sweater moving a simple blue (#3FA7D6) joystick controller while an orange (#FA8F3E) robot arm beside them mirrors the exact same arc; person's hands simple mittens on the controller. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #3FA7D6, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "high",
+    "note": "Check person's hands are simple mittens and robot arm clearly mirrors motion"
+  },
+  "sim-to-real": {
+    "prompt": "A bright orange (#FA8F3E) and machine-grey (#B8C4CC) robot stepping forward out of a glowing blue (#3FA7D6) wireframe computer monitor screen onto a solid green (#59CD90) real-world floor tile. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FA8F3E, #B8C4CC, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Transition from wireframe screen to solid floor must read clearly"
+  },
+  "vla-models": {
+    "prompt": "An orange (#FA8F3E) robot arm reaching toward a bright red (#EE4B3E) apple, paired with a blue (#3FA7D6) camera eye icon and a yellow (#FFD23F) speech bubble showing an apple icon inside. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FA8F3E, #EE4B3E, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Use apple icon inside speech bubble instead of tiny text 'pick up the apple'"
+  },
+  "ai-alignment": {
+    "prompt": "A round cream (#FFF6E0) compass with a bright red (#EE4B3E) and blue (#3FA7D6) needle pointing straight toward a waving yellow (#FFD23F) target flag on a bullseye. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #EE4B3E, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Compass and bullseye must be perfect circles; needle clearly aligned with flag"
+  },
+  "interpretability": {
+    "prompt": "A large blue-rimmed (#3FA7D6) magnifying glass held over a dark slate (#4E5D6C) neural network box, illuminating glowing yellow (#FFD23F) and green (#59CD90) circuit paths and labelled node circles inside. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #4E5D6C, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Magnifying glass rim and inner nodes must be perfect circles"
+  },
+  "ai-control": {
+    "prompt": "A slate (#4E5D6C) control-room desk with a monitor showing a blue (#3FA7D6) robot inside a boxed cage, watched by a friendly supervisor in yellow (#FFD23F) with a red (#EE4B3E) emergency stop button; supervisor's hands hidden behind desk. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #3FA7D6, #FFD23F, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Keep supervisor's hands hidden behind desk; stop button a perfect circle"
+  },
+  "frontier-safety": {
+    "prompt": "A blue (#3FA7D6) robot standing behind a transparent glass-blue (#3FA7D6) safety test chamber with a bold yellow (#FFD23F) and red (#EE4B3E) hazard warning triangle badge on the front frame. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #EE4B3E, #B8C4CC), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Hazard triangle must have rounded corners"
+  },
+  "ai-security": {
+    "prompt": "A sturdy yellow (#FFD23F) padlock guarding a blue (#3FA7D6) robot, while a sneaky red (#EE4B3E) envelope note with a bug icon slips secretly into a stack of cream (#FFF6E0) input papers. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #3FA7D6, #EE4B3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Red sneaky note must contrast clearly with cream document stack"
+  },
+  "fairness-bias": {
+    "prompt": "A balanced golden-yellow (#FFD23F) and slate (#4E5D6C) justice scale with two round friendly person figures—one blue (#3FA7D6) and one pink (#F28C9B)—sitting evenly on the two pans. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #4E5D6C, #3FA7D6, #F28C9B), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Scale beam must be level and symmetrical"
+  },
+  "privacy": {
+    "prompt": "A sealed cream (#FFF6E0) envelope protected in front by a bright blue (#3FA7D6) shield displaying a bold yellow (#FFD23F) keyhole icon in the centre. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Shield and envelope silhouettes must be crisp at 120px"
+  },
+  "ai-governance": {
+    "prompt": "A classic slate (#4E5D6C) and cream (#FFF6E0) civic courthouse building with pillars beside a yellow (#FFD23F) wooden gavel and a blue (#3FA7D6) rulebook stamped with a scales emblem. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFF6E0, #FFD23F, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep courthouse pillars simple (3-4 thick pillars) so they don't clutter"
+  },
+  "copyright": {
+    "prompt": "A bright red (#EE4B3E) circular copyright '©' symbol stamped boldly onto the cover of an orange (#FA8F3E) hardcover book sitting beside a blue (#3FA7D6) robot. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#EE4B3E, #FA8F3E, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Copyright '©' circle and 'C' inside must be crisp and legible"
+  },
+  "deepfakes": {
+    "prompt": "Two identical friendly round face portraits side by side on cream (#FFF6E0) cards: the left blue (#3FA7D6) portrait is plain, and the right pink (#F28C9B) portrait carries a bold red (#EE4B3E) corner watermark tag. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #F28C9B, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Both faces must look identical except for the provenance tag"
+  },
+  "societal-impact": {
+    "prompt": "A friendly group of three diverse simple people in yellow (#FFD23F), green (#59CD90) and pink (#F28C9B) standing in a town plaza beside a blue (#3FA7D6) robot, with a clock tower behind them; hands simple or tucked at sides. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #59CD90, #F28C9B, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "high",
+    "note": "Check people's hands are hidden or simple rounded sleeves"
+  },
+  "human-ai-interaction": {
+    "prompt": "A friendly person in a yellow (#FFD23F) shirt and a blue (#3FA7D6) robot facing each other across a clean cream (#FFF6E0) desk with a glowing green (#59CD90) dialogue bubble between them; hands resting simply out of view behind desk. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #3FA7D6, #FFF6E0, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Keep hands hidden behind desk to avoid handshake finger artifacts"
+  },
+  "agi-risk": {
+    "prompt": "A winding slate (#4E5D6C) road splitting at a dramatic fork into a bright green (#59CD90) sunlit path and a red (#EE4B3E) stormy path, beneath a giant glowing yellow (#FFD23F) question mark '?' in the sky. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #59CD90, #EE4B3E, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Fork in road and '?' must be bold and immediately readable"
+  },
+  "gpu": {
+    "prompt": "A sleek machine-grey (#B8C4CC) and slate (#4E5D6C) graphics card with two round spinning green (#59CD90) cooling fans, a row of bright yellow (#FFD23F) gold connector pins along the bottom, and a small heat-pipe tube. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #4E5D6C, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Fans must be perfect circles; connector pins uniform"
+  },
+  "ai-accelerators": {
+    "prompt": "A square slate (#4E5D6C) and machine-grey (#B8C4CC) custom processor chip surrounded by gold-yellow (#FFD23F) pins, with its centre filled by a bright 4x4 grid of glowing blue (#3FA7D6) matrix-multiply tiles. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #B8C4CC, #FFD23F, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Distinguish from GPU (square systolic-array chip, no fans)"
+  },
+  "chip-supply-chain": {
+    "prompt": "A shiny round blue-and-grey (#3FA7D6, #B8C4CC) silicon wafer etched with a grid of tiny yellow (#FFD23F) chip dies, sitting beside a compact slate (#4E5D6C) precision lithography lens machine. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #B8C4CC, #FFD23F, #4E5D6C), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Silicon wafer must be a perfect circle with clean grid lines"
+  },
+  "data-centres": {
+    "prompt": "A wide slate (#4E5D6C) and machine-grey (#B8C4CC) data-centre building with a cutaway front showing three tall server racks with green (#59CD90) lights, topped by blue (#3FA7D6) cooling pipes and vents. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #B8C4CC, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Server LEDs must be perfect circles; keep building silhouette clean"
+  },
+  "energy": {
+    "prompt": "A chunky machine-grey (#B8C4CC) power transformer station with a bright yellow (#FFD23F) lightning bolt badge, sending thick orange (#FA8F3E) power cables over to a slate (#4E5D6C) server rack building. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #FFD23F, #FA8F3E, #4E5D6C), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Lightning bolt and cables must read clearly at 120px"
+  },
+  "networking": {
+    "prompt": "Two tall slate (#4E5D6C) server racks side by side, linked by a bright bundle of glowing yellow (#FFD23F), green (#59CD90) and blue (#3FA7D6) fibre-optic cables arching neatly between their ports. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFD23F, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Cables should arch cleanly without turning into a messy tangle"
+  },
+  "distributed-training": {
+    "prompt": "Four small machine-grey (#B8C4CC) GPU boxes arranged around a central large colourful puzzle (blue #3FA7D6, yellow #FFD23F, green #59CD90, orange #FA8F3E), each GPU pushing its own puzzle piece into place. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Keep puzzle pieces simple (4 large pieces) so they read clearly"
+  },
+  "frameworks": {
+    "prompt": "An open slate (#4E5D6C) and machine-grey (#B8C4CC) metal toolbox with a bright orange (#FA8F3E) flame emblem on the front, holding a blue (#3FA7D6) gear and a yellow (#FFD23F) wrench sticking out the top. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #B8C4CC, #FA8F3E, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Toolbox silhouette and flame emblem should be bold and clean"
+  },
+  "gpu-kernels": {
+    "prompt": "A tiny sleek machine-grey (#B8C4CC) V-twin engine block sitting directly on top of a blue (#3FA7D6) silicon chip, being tuned by a bright yellow (#FFD23F) wrench and glowing orange (#FA8F3E) sparks. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #3FA7D6, #FFD23F, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Keep engine block simple so it doesn't clutter at 120px"
+  },
+  "model-hubs": {
+    "prompt": "A tidy slate (#4E5D6C) library bookshelf holding colourful rounded model boxes in yellow (#FFD23F), blue (#3FA7D6) and green (#59CD90), topped with a cheerful round yellow (#FFD23F) smiley-face sign. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFD23F, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Smiley sign must be a perfect circle"
+  },
+  "open-weight-models": {
+    "prompt": "An open cardboard-orange (#FA8F3E) crate holding a pair of slate (#4E5D6C) and machine-grey (#B8C4CC) barbell weight plates, with a bright green (#59CD90) downward download arrow hovering above. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FA8F3E, #4E5D6C, #B8C4CC, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Weight plates must be perfect circles/discs"
+  },
+  "local-ai": {
+    "prompt": "A machine-grey (#B8C4CC) laptop beside a slate (#4E5D6C) smartphone, each screen displaying a cheerful green (#59CD90) mini-robot face, with a small offline shield badge in yellow (#FFD23F). Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#B8C4CC, #4E5D6C, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep both device screens simple with friendly robot faces"
+  },
+  "protein-structure": {
+    "prompt": "A graceful folded 3D protein ribbon structure made of smooth curling coils and flat arrow strands coloured in bright blue (#3FA7D6), green (#59CD90), yellow (#FFD23F) and pink (#F28C9B). Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #FFD23F, #F28C9B), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Ribbon folds must have thick outlines and flat fills, no 3D shading gradients"
+  },
+  "drug-discovery": {
+    "prompt": "A two-tone red-and-cream (#EE4B3E, #FFF6E0) medicine pill capsule beside a blue (#3FA7D6) ball-and-stick molecule model and a green (#59CD90) lab test tube. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#EE4B3E, #FFF6E0, #3FA7D6, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Molecule atoms must be perfect circles"
+  },
+  "materials-discovery": {
+    "prompt": "A clear glass-blue (#3FA7D6) conical Erlenmeyer lab flask containing a glowing yellow (#FFD23F) and green (#59CD90) geometric crystal lattice cube. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Crystal lattice inside flask must be crisp and geometric"
+  },
+  "ai-for-maths": {
+    "prompt": "A dark slate (#4E5D6C) classroom chalkboard showing a crisp white-cream (#FFF6E0) geometry triangle and 'π' symbol, with a blue (#3FA7D6) robot mitten hand holding a piece of yellow (#FFD23F) chalk. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFF6E0, #3FA7D6, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "medium",
+    "note": "Distinguish from Theorem Proving (use geometry triangle + 'π' + robot hand instead of green checkmarks)"
+  },
+  "weather-climate": {
+    "prompt": "A round blue-and-green (#3FA7D6, #59CD90) Earth globe wrapped with swirling cream (#FFF6E0) wind and cloud bands, paired with a bright red (#EE4B3E) thermometer on the right. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #FFF6E0, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Globe and thermometer bulb must be perfect circles"
+  },
+  "ai-for-science": {
+    "prompt": "A cheerful blue (#3FA7D6) robot surrounded symmetrically by a green (#59CD90) microscope on the left, a yellow (#FFD23F) atom symbol above, and an orange (#FA8F3E) telescope on the right. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #59CD90, #FFD23F, #FA8F3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep microscope, telescope and atom silhouettes simple and balanced"
+  },
+  "medical-imaging": {
+    "prompt": "A dark slate (#4E5D6C) chest X-ray film displaying clean cream (#FFF6E0) ribcage arcs with one bright yellow (#FFD23F) or green (#59CD90) rounded detection box highlighting a spot. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFF6E0, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "medium",
+    "note": "Keep ribcage symmetrical and simple; highlight box must stand out"
+  },
+  "clinical-ai": {
+    "prompt": "A blue (#3FA7D6) doctor's stethoscope looped neatly around a cream (#FFF6E0) medical tablet screen showing a green (#59CD90) chat bubble and a red (#EE4B3E) medical cross badge. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFF6E0, #59CD90, #EE4B3E), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Distinguish from Expert Systems (modern tablet + red cross, not 1980s monitor)"
+  },
+  "code-generation": {
+    "prompt": "A slate (#4E5D6C) code editor window with a yellow (#FFD23F) sparkle icon and colourful syntax-highlighted horizontal code bars in green (#59CD90), blue (#3FA7D6) and pink (#F28C9B) appearing beside a vertical cursor. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFD23F, #59CD90, #3FA7D6, #F28C9B), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Represent code as clean coloured bars, no garbled characters"
+  },
+  "education": {
+    "prompt": "A classic slate (#4E5D6C) graduation cap with a yellow (#FFD23F) tassel resting on top of an open machine-grey (#B8C4CC) laptop displaying a friendly green (#59CD90) tutor chat bubble. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #FFD23F, #B8C4CC, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Graduation cap and laptop must both be instantly recognisable"
+  },
+  "finance": {
+    "prompt": "A neat stack of bright yellow (#FFD23F) gold coins beside a cream (#FFF6E0) card with an upward green (#59CD90) line chart and a protective blue (#3FA7D6) shield. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFD23F, #FFF6E0, #59CD90, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep coin stack clean and chart line bold"
+  },
+  "legal": {
+    "prompt": "An orange-brown (#FA8F3E) wooden judge's gavel resting on top of a neat stack of cream (#FFF6E0) legal contract pages, paired with a blue-rimmed (#3FA7D6) magnifying glass. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FA8F3E, #FFF6E0, #3FA7D6), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Distinguish from AI Governance (no courthouse building; gavel on contracts + magnifying glass)"
+  },
+  "creative-work": {
+    "prompt": "A cream (#FFF6E0) artist's paint palette dotted with bright circles of red (#EE4B3E), yellow (#FFD23F), blue (#3FA7D6) and green (#59CD90) paint, crossed with a purple (#9B72CF) robot paintbrush and a slate (#4E5D6C) film reel. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #EE4B3E, #FFD23F, #3FA7D6, #9B72CF), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Paint blobs and film reel must be perfect circles"
+  },
+  "recommender-systems": {
+    "prompt": "A slate (#4E5D6C) smartphone screen showing a vertical feed of three colourful item cards (blue #3FA7D6, yellow #FFD23F, pink #F28C9B), with a green (#59CD90) heart badge and a curved orange (#FA8F3E) arrow pointing to the top pick. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #3FA7D6, #FFD23F, #F28C9B, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Distinguish from Chat Assistants (feed cards + heart badge, not chat bubbles)"
+  },
+  "enterprise-ai": {
+    "prompt": "A tidy cream (#FFF6E0) office desk with a blue (#3FA7D6) robot assistant wearing a yellow (#FFD23F) telephone headset beside a green (#59CD90) bar-chart monitor; robot hands hidden behind the desk. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #FFD23F, #59CD90), no gradients, no shading, no texture, simple friendly shapes, transparent background, hands simple or hidden.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Keep robot hands hidden behind desk; headset mic clean"
+  },
+  "ai-cybersecurity": {
+    "prompt": "A sturdy slate (#4E5D6C) and blue (#3FA7D6) security shield with a bright red (#EE4B3E) software bug beetle spotted right under a yellow-rimmed (#FFD23F) magnifying glass. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#4E5D6C, #3FA7D6, #EE4B3E, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x512",
+    "risk": "low",
+    "note": "Magnifying glass rim must be a perfect circle; bug clearly visible"
+  },
+  "ai-search": {
+    "prompt": "A rounded cream (#FFF6E0) search bar with a blue (#3FA7D6) magnifying glass icon on top, directly above a crisp green (#59CD90) answer summary card tagged with two small yellow (#FFD23F) citation badges. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#FFF6E0, #3FA7D6, #59CD90, #FFD23F), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "No garbled text inside search bar or summary card; use clean horizontal bars"
+  },
+  "time-series": {
+    "prompt": "A cream chart panel with axes; a solid blue line of past values with dots, continuing past a dotted 'now' line as a dashed orange forecast inside a soft yellow wedge-shaped uncertainty band. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  },
+  "robustness": {
+    "prompt": "Two small framed photos stacked on the left, one sunny landscape and one snowy landscape, each with an arrow pointing to a friendly blue robot on the right that wears a green tick badge. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  },
+  "military-ai": {
+    "prompt": "A grey quadcopter drone with four pale-blue rotors and a round camera underneath, looking down at a dashed orange targeting circle with four short crosshair ticks. No people, no weapons fire. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  },
+  "industry-logistics": {
+    "prompt": "A dark conveyor belt with round rollers carrying two cardboard boxes; an overhead camera shines a pale scan beam onto one box, which has a small green tick; a young green crop sprout grows from a soil mound beside the belt. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  },
+  "neuro-ai": {
+    "prompt": "A pink brain with simple fold lines, wired by a thin circuit trace to a small blue microchip, which connects to a cream speech bubble containing blue text lines. Educational science-poster illustration: thick black outlines (#1d1d1b) with rounded line ends and rounded corners, perfect circles, flat bright fills (#3FA7D6, #FFD23F, #59CD90, #FA8F3E, #FFF6E0), no gradients, no shading, no texture, simple friendly shapes, transparent background.",
+    "kind": "illustration",
+    "size": "512x384",
+    "risk": "low",
+    "note": "Placeholder drawn by Claude in matching style; regenerate in Figma if wanted."
+  }
+}

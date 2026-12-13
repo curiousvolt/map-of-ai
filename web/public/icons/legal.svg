@@ -1,0 +1,34 @@
+<svg width="512" height="384" viewBox="0 0 512 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="contract-stack">
+<path id="Vector" d="M80.0016 191C78.6682 187 80.6682 185 86.0016 185H329.002C333.002 185 335.668 187 337.002 191L367.002 313C368.335 317.667 366.335 320 361.002 320H113.002C109.002 320 106.335 317.667 105.002 313L80.0016 191Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_2" d="M76.0016 179C74.6682 175 76.6682 173 82.0016 173H333.002C337.002 173 339.668 175 341.002 179L371.002 301C372.335 305.667 370.335 308 365.002 308H109.002C105.002 308 102.335 305.667 101.002 301L76.0016 179Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_3" d="M72.0016 167C70.6682 163 72.6682 161 78.0016 161H337.002C341.002 161 343.668 163 345.002 167L375.002 289C376.335 293.667 374.335 296 369.002 296H105.002C101.002 296 98.3349 293.667 97.0016 289L72.0016 167Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_4" d="M104 190H148M109 209H167M114 228H187M119 247H215" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_5" d="M125 277L137 263L143 276L153 268C157 275.333 162.667 277 170 273H184" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_6" d="M235 274H285" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="gavel">
+<g id="gavel-handle">
+<path id="Vector_7" d="M188.88 135.476L205.841 124.877L235.728 174.594C241.027 183.075 248.446 191.803 257.986 200.778C262.296 205.16 262.719 209.612 259.256 214.134L245.688 222.613C240.105 223.743 236.289 221.411 234.24 215.616C230.355 203.108 225.762 192.613 220.463 184.133L188.88 135.476Z" fill="#FA8F3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_8" d="M234.344 212.012L254.697 199.294" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="gavel-head">
+<path id="Vector_9" d="M136.305 121.161L216.021 71.3484L240.927 111.207L161.211 161.019L136.305 121.161Z" fill="#FA8F3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_10" d="M136.308 111.727L125.284 118.616C122.473 120.372 121.619 124.073 123.375 126.884L150.401 170.134C152.157 172.944 155.858 173.799 158.669 172.043L169.693 165.154C172.503 163.398 173.358 159.696 171.602 156.886L144.576 113.636C142.82 110.825 139.118 109.971 136.308 111.727Z" fill="#FA8F3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_11" d="M218.566 60.3247L207.541 67.2137C204.731 68.9697 203.877 72.6713 205.633 75.4815L232.659 118.732C234.415 121.542 238.116 122.397 240.926 120.641L251.951 113.752C254.761 111.996 255.616 108.294 253.86 105.484L226.834 62.2335C225.078 59.4233 221.376 58.5687 218.566 60.3247Z" fill="#FA8F3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+<g id="magnifying-glass">
+<g id="magnifier-handle">
+<path id="Vector_12" d="M391 278L405 266L446 314C449.333 318.667 448.667 323 444 327L439 331C435 334.333 431 333.667 427 329L391 278Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_13" d="M400 289L414 277" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+<g id="magnifier-lens">
+<path id="Vector_14" d="M363 294C393.376 294 418 269.376 418 239C418 208.624 393.376 184 363 184C332.624 184 308 208.624 308 239C308 269.376 332.624 294 363 294Z" fill="#3FA7D6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_15" d="M363 281C386.196 281 405 262.196 405 239C405 215.804 386.196 197 363 197C339.804 197 321 215.804 321 239C321 262.196 339.804 281 363 281Z" fill="#FFF6E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+<path id="Vector_16" d="M340 223H379M340 239H389M345 255H374" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#1D1D1B"/>
+</g>
+</g>
+</g>
+</svg>

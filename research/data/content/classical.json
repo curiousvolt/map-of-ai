@@ -1,0 +1,135 @@
+{
+  "ai-history-philosophy": {
+    "whatItIs": "This area traces how artificial intelligence grew from a 1950s dream into modern software, and asks what machine intelligence actually means. Researchers have long swung between two approaches: symbolic AI, which uses hand-written rules, and neural networks, which learn patterns from data. Philosophers also debate whether a convincing chatbot truly understands anything or merely rearranges words without conscious experience.",
+    "inRealLife": "Whenever you prove you are human on a website or wonder if a customer support reply came from a person or a chatbot, you are living inside Alan Turing's 1950 imitation game. Those everyday encounters now fuel public debates over whether AI systems could ever deserve moral consideration or simply mimic human language.",
+    "howItWorks": [
+      "Researchers propose a test or definition of intelligence, such as fooling a human judge in conversation.",
+      "Engineers build systems with explicit rules or data-driven learning, cycling through booms and funding downturns called AI winters.",
+      "Philosophers and scientists examine how these systems behave to ask what counts as understanding, agency, or moral status."
+    ],
+    "whyItMatters": "Old philosophical thought experiments have become practical research questions. In a March 2025 controlled three-party Turing test with five-minute text chats, UC San Diego researchers Cameron Jones and Benjamin Bergen found that GPT-4.5 given a casual human persona was judged human 73% of the time, ahead of actual human participants. In April 2025, Anthropic also launched a model welfare research programme to study whether future AI systems could merit moral consideration, even as sceptics argue fluent mimicry is not conscious experience.",
+    "sources": [
+      "https://academic.oup.com/mind/article/LIX/236/433/986238",
+      "https://arxiv.org/abs/2503.23674",
+      "https://www.anthropic.com/news/exploring-model-welfare"
+    ]
+  },
+  "search-algorithms": {
+    "whatItIs": "Search and pathfinding algorithms systematically explore chains of possible choices to find a good route from a starting state to a goal. Algorithms like A* (pronounced 'A-star') use a heuristic, a quick educated guess of remaining distance, to focus on promising paths instead of checking every dead end. In two-player games, methods like alpha-beta pruning look several moves ahead and skip branches that cannot beat an already known option.",
+    "inRealLife": "Open-source routing engines like Valhalla use bidirectional A* search to compute turn-by-turn driving and walking routes across road networks. Game engines such as Godot also include built-in A* pathfinding tools so video game characters can walk smoothly around walls and obstacles.",
+    "howItWorks": [
+      "Represent the problem as a map of connected states, with costs attached to moving between them.",
+      "Score each unexplored option using the cost spent so far plus an estimated cost to the goal.",
+      "Expand the most promising option first, discarding worse branches until reaching the goal state."
+    ],
+    "whyItMatters": "Classical search gives AI exact, predictable lookahead that pattern matching alone struggles to guarantee. In 2025 and 2026, a major research direction blends classical tree search with neural networks so reasoning models test multiple steps before answering. For example, Meta FAIR's Searchformer, a neural network trained to imitate and shorten A* search steps, optimally solved 93.7% of unseen Sokoban box-pushing puzzles while taking up to 26.8% fewer search steps than the baseline A* algorithm.",
+    "sources": [
+      "https://github.com/valhalla/valhalla/blob/master/src/thor/bidirectional_astar.cc",
+      "https://docs.godotengine.org/en/stable/classes/class_astar2d.html",
+      "https://arxiv.org/abs/2402.14083"
+    ]
+  },
+  "logic-knowledge": {
+    "whatItIs": "Logic and knowledge representation store facts about the world in a strict, structured format that software can inspect and combine. Instead of leaving information buried in plain text, engineers link entities like people, places, and concepts inside knowledge graphs or ontologies, which are formal maps of categories and relationships. This lets a program draw exact conclusions by following logical rules rather than guessing from word patterns.",
+    "inRealLife": "When you search for a person, book, or city on Google, the summary box beside your results draws structured facts from Google's Knowledge Graph. Behind the scenes, organisations also store product catalogues and compliance policies in structured graphs so software can check rules consistently.",
+    "howItWorks": [
+      "Turn real-world facts into structured triples, such as 'Paris', 'is capital of', and 'France'.",
+      "Define clear categories and logical rules that specify how those facts can combine.",
+      "Query the graph or apply logic rules to deduce new facts and spot contradictions."
+    ],
+    "whyItMatters": "Pure language models can sound fluent while inventing false links between facts, so structured knowledge has returned through neurosymbolic AI, which pairs neural networks with symbolic rules. A major enterprise trend is GraphRAG, where an AI extracts a knowledge graph from a document collection before summarising answers across it. In Microsoft Research's GraphRAG evaluation against standard text-similarity search, global graph summaries won on comprehensiveness in 72% to 83% of comparisons on a podcast transcript dataset and 72% to 80% on a news article dataset.",
+    "sources": [
+      "https://blog.google/products/search/reintroduction-knowledge-graph-and-knowledge-panels/",
+      "https://arxiv.org/abs/2404.16130"
+    ]
+  },
+  "expert-systems": {
+    "whatItIs": "Expert systems were early AI programs built by interviewing human specialists and encoding their judgment into hundreds of explicit if-then rules. Each system separated a knowledge base, which stored domain facts and rules, from an inference engine, the software that applied those rules to a new case. Because every conclusion followed a written rule chain, users could inspect exactly why the system gave its advice.",
+    "inRealLife": "Classic expert systems struggled to scale as rule lists grew hard to maintain, yet their direct descendants still run inside modern business rules engines such as Apache Drools. You meet this rule-based logic whenever hospital software alerts a doctor to dangerous drug interactions or a bank flags a transaction against fixed compliance rules.",
+    "howItWorks": [
+      "Engineers interview human specialists and translate their judgment into explicit if-then rules.",
+      "A user enters facts about a new case, such as a patient's symptoms and lab results.",
+      "The inference engine matches facts against rules, chaining them forward or backward to reach advice."
+    ],
+    "whyItMatters": "Expert systems proved early that written rules could rival specialists on narrow tasks: in a 1979 blinded JAMA evaluation across 10 meningitis cases, Stanford's MYCIN earned 65% expert-rated acceptability compared with 42.5% to 62.5% for five infectious-disease faculty specialists. Hand-coded rules eventually proved too brittle and costly to maintain, pushing the field toward machine learning. Today, explicit rule checks are returning as safety guardrails around language models: in an October 2025 evaluation, the hybrid CLIN-LLM framework paired language models with drug-interaction rules from the RxNorm medical database, cutting unsafe antibiotic suggestions by 67% compared with GPT-5.",
+    "sources": [
+      "https://docs.drools.org/",
+      "https://pubmed.ncbi.nlm.nih.gov/480542/",
+      "https://arxiv.org/abs/2510.22609"
+    ]
+  },
+  "automated-planning": {
+    "whatItIs": "Automated planning and scheduling figures out what actions to take, in what order, and at what time to reach a goal under real-world limits like power, space, or deadlines. Classical planners describe tasks in formal languages such as PDDL (Planning Domain Definition Language), listing each action's starting requirements and effects. Unlike rigid step-by-step scripts, a planner adapts by searching for a valid action sequence from any starting situation.",
+    "inRealLife": "Space agencies rely on automated planners and schedulers to organise daily science and driving tasks on Mars rovers like NASA's Perseverance while respecting strict power and terrain limits. On Earth, similar planning software schedules factory machines, delivery routes, and hospital operating rooms.",
+    "howItWorks": [
+      "Define the starting state, the target goal, and every allowed action with its rules and effects.",
+      "Search through combinations of actions while checking limits such as time windows, power, or capacity.",
+      "Output an ordered schedule of actions and adjust it if real-world conditions change."
+    ],
+    "whyItMatters": "Automated planning turns passive AI models into agents that reliably complete multi-step work under strict constraints. Because large language models still make errors on long-horizon planning alone, researchers increasingly pair them with symbolic planners or external verifiers in what Arizona State University's Subbarao Kambhampati calls LLM-Modulo frameworks. A visible milestone came in December 2025, when NASA's Perseverance rover completed the first generative-AI-planned drives on Mars, travelling 210 metres on December 8 and 246 metres on December 10 after engineers verified the AI-generated waypoints on a ground simulator.",
+    "sources": [
+      "https://www.jpl.nasa.gov/news/nasas-perseverance-rover-completes-first-ai-planned-drive-on-mars/",
+      "https://arxiv.org/abs/2402.01817"
+    ]
+  },
+  "constraint-solving": {
+    "whatItIs": "Constraint satisfaction and optimisation solvers find valid assignments for thousands or millions of variables that must obey strict rules at the same time. SAT solvers check whether a set of true-or-false logical conditions can all be met, while mixed-integer programming solvers also pick the cheapest, fastest, or most efficient solution among all valid choices. Rather than guessing, these solvers use mathematical search to prove an answer obeys every rule.",
+    "inRealLife": "Airlines such as Air France use commercial optimisation solvers like Gurobi to assign specific aircraft to flights while meeting maintenance deadlines and aviation rules, saving an estimated 1% in annual fuel costs. Open-source solvers such as Google's OR-Tools CP-SAT are widely used to build staff shift schedules, vehicle routes, and timetables.",
+    "howItWorks": [
+      "Write every decision as a variable and encode all hard requirements as mathematical rules.",
+      "Narrow down possible values by eliminating combinations that break any rule.",
+      "Search remaining choices systematically until finding a valid answer that best meets the goal."
+    ],
+    "whyItMatters": "Optimisation solvers quietly keep airlines, power grids, and computer chip verification running reliably where guesswork is unacceptable. A longstanding bottleneck has been translating messy business rules from plain English into exact mathematical equations. Current research uses language models as translators in front of classical solvers: on the ComplexOR benchmark of real-world operations research problems, the OptiMUS-0.3 agent paired with Gurobi reached 66.7% solving accuracy, compared with 9.5% for standard prompting alone.",
+    "sources": [
+      "https://www.gurobi.com/case_studies/air-france-tail-assignment-optimization/",
+      "https://developers.google.com/optimization/cp/cp_solver",
+      "https://arxiv.org/abs/2407.19633"
+    ]
+  },
+  "theorem-proving": {
+    "whatItIs": "Theorem proving and formal verification use strict mathematical software to check whether a proof or computer program is completely free of logical gaps. Proof assistants like Lean and Isabelle require every step to be written in a formal language and checked by a tiny, trusted software core called a kernel. Unlike normal testing, which checks only selected examples, formal verification mathematically proves a property holds for every possible input.",
+    "inRealLife": "Cloud providers such as Amazon Web Services use automated reasoning and formal verification to continuously check critical security code like s2n-tls, which encrypts internet traffic. Mathematicians also use the Lean proof assistant to verify complex research proofs line by line.",
+    "howItWorks": [
+      "Translate a mathematical theorem or software safety requirement into precise formal logic.",
+      "Build a step-by-step proof, either by hand or with an AI proposing candidate steps.",
+      "Run the proof assistant's kernel to verify every single deduction without leaving any gaps."
+    ],
+    "whyItMatters": "Formal proof checkers catch AI hallucinations, or confident false claims, immediately and give exact pass-or-fail feedback for training reasoning models. In November 2025, Google DeepMind published AlphaProof in Nature, showing that reinforcement learning, or learning from trial and feedback, inside Lean combined with AlphaGeometry 2 scored 28 out of 42 points on the 2024 International Mathematical Olympiad, matching a silver medal. Open-weight provers, whose learned numbers are publicly released, have progressed rapidly too: DeepSeek-Prover-V2 achieved an 88.9% pass rate on the miniF2F-test benchmark of competition maths problems in Lean 4.",
+    "sources": [
+      "https://aws.amazon.com/blogs/security/automated-reasoning-and-amazon-s2n/",
+      "https://www.nature.com/articles/s41586-025-09833-y",
+      "https://arxiv.org/abs/2504.21801"
+    ]
+  },
+  "evolutionary-computation": {
+    "whatItIs": "Evolutionary computation tackles hard design and search problems by maintaining a population of candidate solutions and evolving them over many generations. Each candidate is scored by a fitness function, a test that measures how well it solves the problem, and the best candidates are combined and randomly mutated to create the next round. This lets computers discover effective designs even when engineers cannot write down a smooth mathematical formula for how to improve them.",
+    "inRealLife": "NASA used evolutionary algorithms to design a twisted, wire-shaped radio antenna that flew aboard its Space Technology 5 satellites in 2006. More recently, Google deployed scheduling code evolved by its AlphaEvolve system inside its own data centres to recover 0.7% of worldwide compute resources.",
+    "howItWorks": [
+      "Generate a starting population of varied candidate solutions, such as designs or pieces of code.",
+      "Score every candidate with an automated fitness test and keep the strongest performers.",
+      "Combine and mutate the winners to form a new generation, repeating until performance stops improving."
+    ],
+    "whyItMatters": "Classic evolutionary algorithms often needed millions of random mutations because blind edits rarely improved complex code. In 2025, Google DeepMind's AlphaEvolve revived the approach by using Gemini language models as guided mutators inside an automated evolutionary loop. Across roughly 50 open maths problems, AlphaEvolve matched the best known solutions 75% of the time and improved on them 20% of the time, including finding a procedure to multiply 4-by-4 complex matrices, or grids of numbers, in 48 multiplications to beat Strassen's 1969 record.",
+    "sources": [
+      "https://ntrs.nasa.gov/api/citations/20060024675/downloads/20060024675.pdf",
+      "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+      "https://arxiv.org/abs/2506.13131"
+    ]
+  },
+  "game-theory": {
+    "whatItIs": "Game theory studies how rational decision-makers choose actions when each player's outcome depends on what everyone else does. A core concept is a Nash equilibrium, a situation where no player can do better by changing their strategy alone. Mechanism design works in reverse, setting the rules of a game or auction so that self-interested participants naturally act honestly and produce a good group outcome.",
+    "inRealLife": "Every time you search the web, platforms like Google Ads run real-time auctions built on mechanism design to rank ads and set prices. Game-theoretic AI also powers bots that negotiate or bluff in games with hidden information, such as poker and Diplomacy.",
+    "howItWorks": [
+      "List the players, their allowed moves, what each knows, and the payoff for every outcome.",
+      "Analyse how players respond to each other to find stable strategies like a Nash equilibrium.",
+      "When designing an auction, set the rules so truthful bidding is every participant's best option."
+    ],
+    "whyItMatters": "Game theory helped AI move beyond pure win-or-lose contests into mixed-motive settings requiring both alliances and competition: in Meta's 2022 Science study, the Diplomacy agent CICERO finished in the top 10% of multi-game human players across 40 anonymous online matches. Now that autonomous language-model agents are starting to bid, negotiate, and coordinate with one another, game theory is becoming essential for multi-agent AI. A January 2026 survey on game-theoretic multi-agent systems highlights equilibrium coordination and incentive-compatible communication as key open problems when interacting AI agents have competing goals or partial information.",
+    "sources": [
+      "https://support.google.com/google-ads/answer/142918",
+      "https://www.science.org/doi/10.1126/science.ade9097",
+      "https://arxiv.org/abs/2601.15047"
+    ]
+  }
+}
