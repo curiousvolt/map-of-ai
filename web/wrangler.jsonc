@@ -4,5 +4,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "map-of-ai",
   "compatibility_date": "2026-12-08",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "curiousvolt.com/mapofai*", "zone_name": "curiousvolt.com" },
+    { "pattern": "www.curiousvolt.com/mapofai*", "zone_name": "curiousvolt.com" }
+  ],
+  // keeps the old workers.dev address alive; its root forwards to /mapofai/
+  "workers_dev": true
 }

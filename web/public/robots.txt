@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# PLACEHOLDER domain: keep in sync with `site` in astro.config.mjs
-Sitemap: https://mapof.ai/sitemap-index.xml
+Sitemap: https://curiousvolt.com/mapofai/sitemap-index.xml

@@ -2,13 +2,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+// The site lives at https://curiousvolt.com/mapofai/ (a Cloudflare route to this Worker).
+const base = process.env.BASE_PATH ?? '/mapofai';
+
 // https://astro.build/config
 export default defineConfig({
-  // PLACEHOLDER: replace with the real production domain before launch.
   // Needed for the sitemap, canonical links and absolute og:image URLs.
-  site: process.env.SITE_URL ?? 'https://mapof.ai',
-  // Set BASE_PATH=/map-of-ai for the GitHub Pages test build (served from a subfolder).
-  base: process.env.BASE_PATH ?? '/',
+  site: process.env.SITE_URL ?? 'https://curiousvolt.com',
+  base,
+  // Workers static assets match the full URL path, so the files sit in a matching subfolder of dist/.
+  outDir: `./dist${base === '/' ? '' : base}`,
   integrations: [sitemap()],
   devToolbar: { enabled: false },
   // CSS minifier target: keeps -webkit-backdrop-filter for Safari < 18 next to the standard property
