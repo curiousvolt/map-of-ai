@@ -1,0 +1,22 @@
+---
+import { PORTFOLIO_URL } from '../scripts/chrome/share';
+---
+<footer class="site-credit">
+  <span>Made with <span role="img" aria-label="love">❤️</span> by</span>
+  <a class="site-tag" href={PORTFOLIO_URL} target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+      <circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none" />
+    </svg>
+    CuriousVolt
+  </a>
+</footer>
+
+<style>
+  .site-credit{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:20px;padding-inline:16px;text-align:center;font:600 13px var(--ui);color:var(--ink)}
+  .site-tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:6px 12px;border-radius:999px;background:var(--yellow);border:1px solid rgba(29,29,27,.14);box-shadow:0 2px 6px rgba(20,40,60,.12);color:var(--ink);text-decoration:none;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+  .site-tag svg{flex:none}
+  .site-tag:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(20,40,60,.18)}
+  .site-tag:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.site-tag{transition:none}}
+</style>

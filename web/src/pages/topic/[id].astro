@@ -1,10 +1,10 @@
 ---
 /* One static page per topic: shareable, search-engine friendly, and links back into the map at that topic. */
 import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 import data from '../../data/map.json';
 import { iconFor } from '../../data/icons';
 import { domainOf } from '../../scripts/card';
-import { PORTFOLIO_URL } from '../../scripts/chrome/share';
 import { u } from '../../scripts/base';
 
 export function getStaticPaths() {
@@ -71,9 +71,7 @@ const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//
         </a>
       </nav>
     </article>
-    <footer class="t-credit">
-      Made by <a href={PORTFOLIO_URL} target="_blank" rel="noopener">CuriousVolt <span aria-hidden="true">→</span></a>
-    </footer>
+    <SiteFooter />
   </main>
 </Base>
 <script>
@@ -97,9 +95,6 @@ const sources: string[] = (t.sources ?? []).filter((s: string) => /^https?:\/\//
 <style>
   .wrap{max-width:720px;margin:0 auto;padding:110px 16px 48px}
   .page{border-radius:var(--r-panel);padding:32px;background-image:linear-gradient(color-mix(in srgb,var(--tint) 50%,transparent),transparent 220px)}
-  .t-credit{margin-top:20px;text-align:center;font:600 13px var(--ui);color:var(--ink);opacity:.72}
-  .t-credit a{text-decoration:none;padding:4px 10px;border-radius:999px;transition:background .18s}
-  .t-credit a:hover,.t-credit a:focus-visible{background:rgba(255,255,255,.7);opacity:1}
   .ic :global(svg){width:110px;height:110px}
   .ic :global(img){width:176px;height:132px;object-fit:contain}
   .reg{font:600 12px var(--ui);opacity:.6;letter-spacing:.4px;text-transform:uppercase}

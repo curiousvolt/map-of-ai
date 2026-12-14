@@ -25,7 +25,7 @@ a{color:inherit}
    so popups inside a blurred bar showed the page through sharply. */
 .top.glass,.bottom.glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .top.glass::before,.bottom.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
-  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+  background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.30) 55%,rgba(255,255,255,.38));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
 @supports not (backdrop-filter:blur(1px)){.top.glass::before,.bottom.glass::before{background:rgba(255,255,255,.94)}}
 
 /* top bar (pill): identical on every page */
@@ -185,8 +185,9 @@ html.is-scrolling,.card.is-scrolling,.card-scroll.is-scrolling,.results.is-scrol
 html.coarse-ui .glass{background-color:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
 @media (pointer:coarse),(hover:none){
   .top.glass,.bottom.glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .top.glass::before,.bottom.glass::before{background-color:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+  .top.glass::before,.bottom.glass::before{background-color:transparent;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
 }
 html.coarse-ui .top.glass,html.coarse-ui .bottom.glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-html.coarse-ui .top.glass::before,html.coarse-ui .bottom.glass::before{background-color:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+html.coarse-ui .top.glass::before,html.coarse-ui .bottom.glass::before{background-color:transparent;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
 @supports not (backdrop-filter:blur(1px)){.glass{background-color:rgba(255,255,255,.94)}}
+@supports not (backdrop-filter:blur(1px)){.top.glass::before,.bottom.glass::before,html.coarse-ui .top.glass::before,html.coarse-ui .bottom.glass::before{background:rgba(255,255,255,.94)}}

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import data from '../data/timeline.json';
 import { ART } from '../data/timeline-art';
 import { u } from '../scripts/base';
@@ -51,6 +52,7 @@ const topicHref = (id: string | null, label: string) =>
     ))}
   </div>
 </main>
+<SiteFooter />
 <noscript><style>.txt{opacity:1}.pin{display:none}.story{grid-template-columns:minmax(0,1fr)}.mini{display:flex;align-items:center;gap:14px;margin-bottom:12px}.mini svg{width:84px;height:66px;flex:none}.mini span{font:34px/1 var(--hand)}</style></noscript>
 </Base>
 <script is:inline>
@@ -96,7 +98,7 @@ html{scroll-behavior:smooth}
 .eras a{flex:none;text-decoration:none;color:var(--ink);font:600 12.5px var(--ui);padding:6px 12px;border-radius:999px;white-space:nowrap}
 .eras a.on{background:var(--yellow)}
 /* story layout (desktop): pinned illustration left, chapters right */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:0 24px 160px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:0 24px 48px}
 .pin{position:sticky;top:150px;height:calc(100vh - 240px);display:flex;align-items:center;justify-content:center}
 .stagecard{position:relative;width:100%;max-width:480px;max-height:100%;aspect-ratio:1/1;border-radius:36px;overflow:hidden}
 .ill{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;transform:translate3d(0,14px,0) scale(.97);transition:opacity .5s var(--ease),transform .6s var(--ease)}
@@ -126,9 +128,10 @@ html{scroll-behavior:smooth}
 .chips a{display:inline-block;text-decoration:none;color:var(--ink);font:600 12px var(--ui);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.75);margin:4px 4px 0 0}
 .chips a::before{content:"↗ ";opacity:.5}
 .src{font-size:12px;opacity:.55;margin-top:12px}
+footer.site-credit{margin-top:0;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* tablets & phones: no pinned panel (it covered the cards); each card carries its own picture */
 @media (max-width:900px){
-  .story{grid-template-columns:minmax(0,1fr);gap:0;padding:0 16px 140px}
+  .story{grid-template-columns:minmax(0,1fr);gap:0;padding:0 16px 48px}
   .pin{display:none}
   .chapters{padding-top:2vh}.chapters::before{left:17px}
   .era{margin-left:50px;scroll-margin-top:140px}
